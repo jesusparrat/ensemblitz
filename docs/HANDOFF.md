@@ -4,7 +4,7 @@ Short, factual status of `main`. This is the shared state entry point for agents
 
 ## Last functional merge
 
-GitHub **#25**, `fix: split the open margin tail into 15-21 and 22+`. New snapshots use eleven final-margin bands.
+GitHub **#29**, `fix: restore week table layout by fixing grid-template-areas`. Corrects a typo in `.game` grid-template-areas that stacked week-card content in the margin column on viewports wider than 640px.
 
 ## Last weekly publication
 
