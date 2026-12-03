@@ -1,90 +1,90 @@
 {
  "provenance": {
   "experiment_id": "P3.1",
-  "generated_at_utc": "2026-12-03T21:49:36Z",
-  "repository_commit_sha": "82af831cd0a022a8d2fcfddb8adfbde78ad0d8aa",
+  "generated_at_utc": "2026-12-03T22:09:31Z",
+  "repository_commit_sha": "7a0261a3aff8120cda0a7e35871e9f2103f9743f",
   "origin_main_sha": "26ffea0667007358ce0410ad059af30eddda633a",
   "inputs_clean_at_run": true,
   "src_tree_sha": "97f93a044d03307e7fcef3c16508a7d5533657b6",
   "uv_lock_sha256": "8a8f898d1a905e71fe2fd9ba126da96b05b88b9d247a7dd68cb40f7f27112d5b",
   "model_version": "0.2.0",
-  "pbp_vintage_id": "nflverse-pbp-2015-2025-3800339b6ad915fc",
+  "pbp_vintage_id": "nflverse-pbp-2015-2025-af7d6ab19259fb2a",
   "e2_audit_vintage_id": "nflverse-pbp-2015-2025-af7d6ab19259fb2a",
   "pbp_seasons": [
    {
     "season": 2015,
-    "sha256": "bb6d6f4f8dfd52d8506fda36c1c4438ac00f950c55dbb201ae7b17ad8cacf223",
+    "sha256": "8be9506f8179f16b55527c46aaa4e23243635597a2fa7da5b53b56daa4723936",
     "row_count": 48122,
     "file_size": 631716
    },
    {
     "season": 2016,
-    "sha256": "84835098ab83f7b1d3edaf04678c1c1d3a6a3a4e2a5add08c7a11685a9816f36",
+    "sha256": "ec5918036ae021414a18e478793352709972ab355798fde5285590e5ebf1ee03",
     "row_count": 47651,
     "file_size": 615156
    },
    {
     "season": 2017,
-    "sha256": "ada7f6f4f31e5e7d245aab1241eb245117c84e5f1f6448ecbd54d7d1e5d78b69",
+    "sha256": "4c740bda6d657b3abce4ff0176c1b15f44abf61e979eebdf1199bfeed1957cdc",
     "row_count": 47245,
     "file_size": 611853
    },
    {
     "season": 2018,
-    "sha256": "4bd22f7ff5ae590a56f4f795864f06184a3f796659a58b2e0fb15adb0417bb27",
+    "sha256": "aecf9d5e4271526ac98cc562fc02708e8d89e7ee9f63f8a4b903507812191e09",
     "row_count": 47109,
     "file_size": 608162
    },
    {
     "season": 2019,
-    "sha256": "91fd15f56849f9468ad5116a10f004b68ace23f12f353f222cda6dd1ace2e21a",
+    "sha256": "2670687bd6510010923fc2f654d601ccf5ceff13abe1d02791244564a7c3fe42",
     "row_count": 47260,
     "file_size": 608925
    },
    {
     "season": 2020,
-    "sha256": "852ef0b1031cdda84871853e2c602c5436b106b6e93c77682fa31b7ca859049c",
+    "sha256": "6ea6dc9cafeb57081e1315da894850f3f51698a154e98dde444c710dec0e7214",
     "row_count": 47705,
     "file_size": 612019
    },
    {
     "season": 2021,
-    "sha256": "a7ba0997f7a758eab62a02e0d39dd69e647c5d9609238b9e5f93905079cfddf0",
+    "sha256": "eb2ed0a57284e0f77190a87ce54ff776dd9321c9757caea1f3986a2565684c26",
     "row_count": 49922,
     "file_size": 642038
    },
    {
     "season": 2022,
-    "sha256": "de59c7849620cbe59eabe3c0c187071b91f9eb31c49bba6ea4218705dfb2afed",
+    "sha256": "5036df4554101ba84ba0e18bc9df3e7369d9f6fec9e48c3a7fcc354b582bcc35",
     "row_count": 49434,
     "file_size": 635325
    },
    {
     "season": 2023,
-    "sha256": "496694bcfc38cfa99771aac101d3759921ad6e9d5a8c69857ec229e93124b242",
+    "sha256": "40639dd9677d93202d6c76b936777c40c19b17921bd5c4ba2b0118ec71b48ac5",
     "row_count": 49665,
     "file_size": 637977
    },
    {
     "season": 2024,
-    "sha256": "41294bfa104a93247784837851cd6ff42cf7e5ba4a0ec3c9c6e94857cd450904",
+    "sha256": "06d38ba8c30357dff7182c3391abfd8f265f73e0ac1e3f121a15e14e2573c7a1",
     "row_count": 49492,
     "file_size": 634957
    },
    {
     "season": 2025,
-    "sha256": "27f759af4d70aa61a50bb558675cf196ab96c77792a186fe196754987e41589e",
+    "sha256": "5dbc82e9f183c3fe5dc11cb103754c1eda5befa6e3733680ac0f69b99a95d504",
     "row_count": 48771,
     "file_size": 638584
    }
   ],
-  "team_games_sha256": "e8918a5a8dc273606ebef7e0ccfc5d613952a8872089a3c5ff1f93329ffb6195",
-  "qb_games_sha256": "7fdd4c30df311e12b28dd4f5c06a78ef39cc38d0c3fc2c6660fbd79430dd2594",
+  "team_games_sha256": "8bc718456054cf8d67f6cc7d2dc4ba2d65ddebb61f80bbe7ca5a9d919e4fc8b9",
+  "qb_games_sha256": "5c4c9cd9c9e54625fb1616c29ef1e49ee3d0c5e8e7055f0381b2c1c8b04a1f93",
   "other_inputs_sha256": {
-   "schedules": "4e783724402194e2fbfafffce0d630001a8bd6aeff119c32990175e97913ca50",
-   "injuries": "3a8609b3239e6ce7db807fffe415af28c97b5cc59ee31d4ddd7edf1eadee4189",
-   "team_games": "e8918a5a8dc273606ebef7e0ccfc5d613952a8872089a3c5ff1f93329ffb6195",
-   "qb_games": "7fdd4c30df311e12b28dd4f5c06a78ef39cc38d0c3fc2c6660fbd79430dd2594",
+   "schedules": "16b4483493b0060a882ad77e5c4961f4bbe2c46b9b0ad27c529aaae9fdeb7087",
+   "injuries": "560379465fb710a97c5fa937da27d2de991eac68b4cdf503f3d225596186af4c",
+   "team_games": "8bc718456054cf8d67f6cc7d2dc4ba2d65ddebb61f80bbe7ca5a9d919e4fc8b9",
+   "qb_games": "5c4c9cd9c9e54625fb1616c29ef1e49ee3d0c5e8e7055f0381b2c1c8b04a1f93",
    "kf_params": "dc2c3ee7f46589d37e0ca2538128d2e9b0db4fba00483db4bb4f9a672404a6bd"
   },
   "baseline_components_sha256": "b25826889c288cf0766b73ff52807c9036c845bbcbd99d27511b6dc2c50eecd6",
@@ -100,7 +100,22 @@
    "seed": 20260,
    "block_weeks": 2,
    "scheme": "paired, stratified within season, contiguous 2-week blocks, percentile CI"
-  }
+  },
+  "pbp_to_processed_verified": true,
+  "pbp_to_processed_method": "In-memory rebuild of team_games and qb_games via load.aggregate_pbp on the exact raw PBP files whose SHA-256 hashes are recorded in pbp_seasons. The experiment uses those rebuilt frames. Production files under data/processed/ are not overwritten.",
+  "rebuilt_processed_file_sha256": {
+   "team_games_sha256": "8bc718456054cf8d67f6cc7d2dc4ba2d65ddebb61f80bbe7ca5a9d919e4fc8b9",
+   "qb_games_sha256": "5c4c9cd9c9e54625fb1616c29ef1e49ee3d0c5e8e7055f0381b2c1c8b04a1f93"
+  },
+  "rebuilt_processed_content_sha256": {
+   "team_games_content_sha256": "ffd44f85ef4e45d131248ffe3e76fc1d81c6195cdce2cc315980ac8958b7697f",
+   "qb_games_content_sha256": "1080567fd311743fe2cbd06038f6947cc85d78e99bc10a77c6b8acf486883b04"
+  },
+  "on_disk_processed_sha256": {
+   "team_games_sha256": "8bc718456054cf8d67f6cc7d2dc4ba2d65ddebb61f80bbe7ca5a9d919e4fc8b9",
+   "qb_games_sha256": "5c4c9cd9c9e54625fb1616c29ef1e49ee3d0c5e8e7055f0381b2c1c8b04a1f93"
+  },
+  "on_disk_processed_matched_rebuild": true
  },
  "design": {
   "arms": {
@@ -131,7 +146,7 @@
   },
   "regimes": {
    "R1": "kickoff starter (home_qb_id / away_qb_id): oracle-starter upper bound",
-   "R2": "deterministic Tuesday-plausible proxy: the first team game of a season uses the kickoff starter; later, a kickoff starter that differs from the previous game's starter is accepted only if he threw at least 10 dropbacks for that team in the previous game, otherwise the previous game's starter is kept. Depth charts were not used: nflverse 2018 to 2024 weekly charts carry no timestamp and the 2025 file has timestamps but no week, so no uniform pre-Tuesday timestamp exists."
+   "R2": "pure prior-game carry-forward baseline with zero evaluated-game starter lookahead: home_qb_id and away_qb_id of the evaluated game are never read, not even as a candidate. If the team already has a completed game in season S in a strictly earlier week, Regime 2 uses that previous game's kickoff starter. If the team has no prior completed game in S (Week 1, or a later first game after a week-1 bye), it uses the team's primary starter from season S-1 (most starts, ties to the most recent), or unknown/None if that is unavailable. Depth charts were not used: nflverse 2018 to 2024 weekly charts carry no timestamp and the 2025 file has timestamps but no week, so no uniform pre-Tuesday timestamp exists."
   },
   "replacement_pool": "starter-games of seasons < S (2016 onward; 2015 is state burn-in) whose starter had fewer than 100 pre-game effective dropbacks or was not the team's previous starter; mean EPA per dropback weighted by dropbacks",
   "continuity_features": [
@@ -167,7 +182,7 @@
   },
   "stack": "fit_stack over elo, kf, lgbm (MODEL_COMPONENTS); Ensemble never instantiated",
   "kalman": "stored per-season hyper-parameters (models/kf_params.json), shared by every arm",
-  "gate": "paired log loss, arm minus control, same vintage, 2-week block bootstrap, 10,000 reps, seed 20260; pass only if the upper 95% bound is strictly below 0.0000"
+  "gate": "paired log loss, arm minus control, same vintage, 2-week block bootstrap, 10,000 reps, seed 20260. Adoption (Regime 1) and Regime 2 survival both require (i) unadjusted 95% CI upper bound strictly below 0.0000 on n = 2,133 and (ii) Holm-Bonferroni adjusted p < 0.05 across the three pre-registered arms. Bonferroni 98.33% intervals are reported but are not the decision criterion."
  },
  "training_seasons": {
   "2016": {
@@ -343,7 +358,7 @@
   "cache_only_log_loss": 0.6343967426111006,
   "e2_current_production_log_loss": 0.633668692040869,
   "v0_equals_e2_current_production": true,
-  "r2_team_sides_changed": 304,
+  "r2_team_sides_changed": 518,
   "r2_team_sides_total": 4266
  },
  "leakage_checks": {
@@ -375,8 +390,46 @@
    ],
    "earlier_predictions_compared": 1454,
    "earlier_predictions_identical": true,
-   "later_predictions_moved": 667,
+   "later_predictions_moved": 665,
    "passed": true
+  },
+  "r2_no_lookahead_layer": {
+   "cuts": [
+    [
+     2019,
+     5
+    ],
+    [
+     2021,
+     1
+    ],
+    [
+     2023,
+     10
+    ]
+   ],
+   "modes": [
+    "blank",
+    "scramble"
+   ],
+   "r2_week_rows_compared": 90,
+   "r2_week_assignments_identical": true,
+   "r1_week_assignments_moved": 6,
+   "passed": true,
+   "rule": "Blanking or scrambling home_qb_id and away_qb_id on the evaluated week W leaves Regime 2 starter assignments for week W bit-for-bit identical; Regime 1 assignments for week W move, so the check is not vacuous."
+  },
+  "r2_no_lookahead_predictions": {
+   "arm": "C",
+   "regime": "R2",
+   "cut": [
+    2023,
+    10
+   ],
+   "mode": "blank",
+   "week_predictions_compared": 14,
+   "week_predictions_identical": true,
+   "passed": true,
+   "rule": "Blanking home_qb_id and away_qb_id on the evaluated week W leaves Regime 2 model_only_prob for week W bit-for-bit identical."
   }
  },
  "gate": {
@@ -399,8 +452,10 @@
      "bonferroni_ci95_low": -0.00040936755697870285,
      "bonferroni_ci95_high": 0.0008677382649748973,
      "share_of_reps_below_zero": 0.1893,
-     "passes_gate": false,
-     "holm_p": 1.0
+     "unadjusted_ci_pass": false,
+     "holm_p": 1.0,
+     "holm_pass": false,
+     "passes_gate": false
     },
     "B": {
      "n": 2133,
@@ -412,8 +467,10 @@
      "bonferroni_ci95_low": -0.0007136858166456752,
      "bonferroni_ci95_high": 0.0005663789060805539,
      "share_of_reps_below_zero": 0.5842,
-     "passes_gate": false,
-     "holm_p": 1.0
+     "unadjusted_ci_pass": false,
+     "holm_p": 1.0,
+     "holm_pass": false,
+     "passes_gate": false
     },
     "C": {
      "n": 2133,
@@ -425,88 +482,96 @@
      "bonferroni_ci95_low": -0.0010166177815050252,
      "bonferroni_ci95_high": 0.0006165131603751187,
      "share_of_reps_below_zero": 0.7323,
-     "passes_gate": false,
-     "holm_p": 1.0
+     "unadjusted_ci_pass": false,
+     "holm_p": 1.0,
+     "holm_pass": false,
+     "passes_gate": false
     }
    }
   },
   "R2": {
    "n": 2133,
    "log_loss": {
-    "V0": 0.6361556396023503,
-    "A": 0.6364157612304883,
-    "B": 0.6362844140677894,
-    "C": 0.6366038977414858
+    "V0": 0.637200549047861,
+    "A": 0.6370446277187807,
+    "B": 0.6369865204206823,
+    "C": 0.6369381834771274
    },
    "arms": {
     "A": {
      "n": 2133,
-     "delta_log_loss": 0.0002601216281379463,
-     "ci95_low": -0.00010387719048278275,
-     "ci95_high": 0.0006176815892154213,
+     "delta_log_loss": -0.0001559213290802961,
+     "ci95_low": -0.0003546615691531672,
+     "ci95_high": 4.413470171765817e-05,
      "ci_note": null,
-     "p_two_sided": 0.15478452154784522,
-     "bonferroni_ci95_low": -0.0001953899005489556,
-     "bonferroni_ci95_high": 0.0006891243202621118,
-     "share_of_reps_below_zero": 0.0773,
-     "passes_gate": false,
-     "holm_p": 0.30956904309569044
+     "p_two_sided": 0.1297870212978702,
+     "bonferroni_ci95_low": -0.00040159071398402756,
+     "bonferroni_ci95_high": 8.215445397009108e-05,
+     "share_of_reps_below_zero": 0.9352,
+     "unadjusted_ci_pass": false,
+     "holm_p": 0.25717428257174285,
+     "holm_pass": false,
+     "passes_gate": false
     },
     "B": {
      "n": 2133,
-     "delta_log_loss": 0.00012877446543900077,
-     "ci95_low": -0.00022488251214033947,
-     "ci95_high": 0.00047562980268238875,
+     "delta_log_loss": -0.00021402862717865393,
+     "ci95_low": -0.000488451527771602,
+     "ci95_high": 6.703773753697377e-05,
      "ci_note": null,
-     "p_two_sided": 0.47895210478952105,
-     "bonferroni_ci95_low": -0.00029095820776510527,
-     "bonferroni_ci95_high": 0.0005536109335767228,
-     "share_of_reps_below_zero": 0.2394,
-     "passes_gate": false,
-     "holm_p": 0.47895210478952105
+     "p_two_sided": 0.12858714128587143,
+     "bonferroni_ci95_low": -0.0005465613760518292,
+     "bonferroni_ci95_high": 0.00013099601858541603,
+     "share_of_reps_below_zero": 0.9358,
+     "unadjusted_ci_pass": false,
+     "holm_p": 0.25717428257174285,
+     "holm_pass": false,
+     "passes_gate": false
     },
     "C": {
      "n": 2133,
-     "delta_log_loss": 0.0004482581391356487,
-     "ci95_low": 3.24579354108832e-05,
-     "ci95_high": 0.0008622215133432559,
+     "delta_log_loss": -0.0002623655707336598,
+     "ci95_low": -0.0005560018555196643,
+     "ci95_high": 4.306752883389085e-05,
      "ci_note": null,
-     "p_two_sided": 0.034396560343965606,
-     "bonferroni_ci95_low": -5.8856535242097877e-05,
-     "bonferroni_ci95_high": 0.0009379887074727491,
-     "share_of_reps_below_zero": 0.0171,
-     "passes_gate": false,
-     "holm_p": 0.10318968103189682
+     "p_two_sided": 0.08559144085591441,
+     "bonferroni_ci95_low": -0.0006191620939905363,
+     "bonferroni_ci95_high": 0.00011605118263055139,
+     "share_of_reps_below_zero": 0.9573,
+     "unadjusted_ci_pass": false,
+     "holm_p": 0.25677432256774324,
+     "holm_pass": false,
+     "passes_gate": false
     }
    }
   },
   "R2_vs_oracle_control": {
    "V0": {
     "n": 2133,
-    "delta_log_loss": 0.0024869475614813746,
-    "ci95_low": 0.0011735405273913286,
-    "ci95_high": 0.003865299950930027,
+    "delta_log_loss": 0.0035318570069920122,
+    "ci95_low": 0.0020034785211530087,
+    "ci95_high": 0.00513534183996531,
     "ci_note": null
    },
    "A": {
     "n": 2133,
-    "delta_log_loss": 0.0027470691896193215,
-    "ci95_low": 0.0013485148558835625,
-    "ci95_high": 0.004208527025498903,
+    "delta_log_loss": 0.003375935677911716,
+    "ci95_low": 0.0018292145796108864,
+    "ci95_high": 0.004970523400260201,
     "ci_note": null
    },
    "B": {
     "n": 2133,
-    "delta_log_loss": 0.0026157220269203757,
-    "ci95_low": 0.001240118406758972,
-    "ci95_high": 0.004065555566758728,
+    "delta_log_loss": 0.0033178283798133584,
+    "ci95_low": 0.0017364345405261282,
+    "ci95_high": 0.004945072413203859,
     "ci_note": null
    },
    "C": {
     "n": 2133,
-    "delta_log_loss": 0.0029352057006170234,
-    "ci95_low": 0.0015029812639040956,
-    "ci95_high": 0.004439196008402182,
+    "delta_log_loss": 0.0032694914362583526,
+    "ci95_low": 0.0018240942263316243,
+    "ci95_high": 0.004755810191097005,
     "ci_note": null
    }
   }
@@ -651,138 +716,138 @@
   },
   "R2": {
    "all_games": {
-    "V0_log_loss": 0.6361556396023503,
+    "V0_log_loss": 0.637200549047861,
     "A": {
      "n": 2133,
-     "delta_log_loss": 0.0002601216281379463,
-     "ci95_low": -0.00010387719048278275,
-     "ci95_high": 0.0006176815892154213,
+     "delta_log_loss": -0.0001559213290802961,
+     "ci95_low": -0.0003546615691531672,
+     "ci95_high": 4.413470171765817e-05,
      "ci_note": null,
-     "arm_log_loss": 0.6364157612304883
+     "arm_log_loss": 0.6370446277187807
     },
     "B": {
      "n": 2133,
-     "delta_log_loss": 0.00012877446543900077,
-     "ci95_low": -0.00022488251214033947,
-     "ci95_high": 0.00047562980268238875,
+     "delta_log_loss": -0.00021402862717865393,
+     "ci95_low": -0.000488451527771602,
+     "ci95_high": 6.703773753697377e-05,
      "ci_note": null,
-     "arm_log_loss": 0.6362844140677894
+     "arm_log_loss": 0.6369865204206823
     },
     "C": {
      "n": 2133,
-     "delta_log_loss": 0.0004482581391356487,
-     "ci95_low": 3.24579354108832e-05,
-     "ci95_high": 0.0008622215133432559,
+     "delta_log_loss": -0.0002623655707336598,
+     "ci95_low": -0.0005560018555196643,
+     "ci95_high": 4.306752883389085e-05,
      "ci_note": null,
-     "arm_log_loss": 0.6366038977414858
+     "arm_log_loss": 0.6369381834771274
     }
    },
    "qb_change_games": {
-    "V0_log_loss": 0.6506642901479319,
+    "V0_log_loss": 0.6533391530160961,
     "A": {
      "n": 467,
-     "delta_log_loss": 0.00039923135872852963,
-     "ci95_low": -0.000396823794448398,
-     "ci95_high": 0.0011644332853314654,
+     "delta_log_loss": -0.0003052373319839778,
+     "ci95_low": -0.0007247960693586068,
+     "ci95_high": 9.192003099077871e-05,
      "ci_note": null,
-     "arm_log_loss": 0.6510635215066604
+     "arm_log_loss": 0.6530339156841122
     },
     "B": {
      "n": 467,
-     "delta_log_loss": 0.00017247559907861018,
-     "ci95_low": -0.0005677919028601398,
-     "ci95_high": 0.0008958483682358749,
+     "delta_log_loss": -0.0002548292514363273,
+     "ci95_low": -0.0008752546392134168,
+     "ci95_high": 0.00031198497035495374,
      "ci_note": null,
-     "arm_log_loss": 0.6508367657470105
+     "arm_log_loss": 0.6530843237646599
     },
     "C": {
      "n": 467,
-     "delta_log_loss": 0.000488298025246145,
-     "ci95_low": -0.0005611409665457817,
-     "ci95_high": 0.001534239035437145,
+     "delta_log_loss": -0.0008228011644999084,
+     "ci95_low": -0.0013495006593981585,
+     "ci95_high": -0.00029015755543218574,
      "ci_note": null,
-     "arm_log_loss": 0.651152588173178
+     "arm_log_loss": 0.6525163518515962
     }
    },
    "qb_change_and_gap_ge_10pp": {
-    "V0_log_loss": 0.7042024195964466,
+    "V0_log_loss": 0.7067451181937915,
     "A": {
      "n": 181,
-     "delta_log_loss": -3.4915002330323706e-05,
-     "ci95_low": -0.0012485911437806931,
-     "ci95_high": 0.0011452540455907459,
+     "delta_log_loss": -0.00034987035406869153,
+     "ci95_low": -0.00097514690212728,
+     "ci95_high": 0.00030449489700075676,
      "ci_note": null,
-     "arm_log_loss": 0.7041675045941163
+     "arm_log_loss": 0.7063952478397227
     },
     "B": {
      "n": 181,
-     "delta_log_loss": -0.0004475458734536138,
-     "ci95_low": -0.0012700760887074999,
-     "ci95_high": 0.00032443912729702106,
+     "delta_log_loss": -0.00025919366113144246,
+     "ci95_low": -0.0012222700764684094,
+     "ci95_high": 0.0007372422094795118,
      "ci_note": null,
-     "arm_log_loss": 0.7037548737229928
+     "arm_log_loss": 0.70648592453266
     },
     "C": {
      "n": 181,
-     "delta_log_loss": -0.00023361928511870817,
-     "ci95_low": -0.0017331403132539417,
-     "ci95_high": 0.001170957658819877,
+     "delta_log_loss": -0.000248390008539926,
+     "ci95_low": -0.0010747452181921408,
+     "ci95_high": 0.0005751758149000588,
      "ci_note": null,
-     "arm_log_loss": 0.7039688003113278
+     "arm_log_loss": 0.7064967281852516
     }
    },
    "stable_qb_games": {
-    "V0_log_loss": 0.6320886889392131,
+    "V0_log_loss": 0.6326767026774133,
     "A": {
      "n": 1666,
-     "delta_log_loss": 0.00022112748396879725,
-     "ci95_low": -0.0001705578169167806,
-     "ci95_high": 0.0006101574639046057,
+     "delta_log_loss": -0.00011406624303226532,
+     "ci95_low": -0.0003518620767088128,
+     "ci95_high": 0.00011965252770832154,
      "ci_note": null,
-     "arm_log_loss": 0.632309816423182
+     "arm_log_loss": 0.6325626364343809
     },
     "B": {
      "n": 1666,
-     "delta_log_loss": 0.00011652450781013065,
-     "ci95_low": -0.00022591677752305942,
-     "ci95_high": 0.00045502384346213107,
+     "delta_log_loss": -0.00020259171749778147,
+     "ci95_low": -0.0004883762751843473,
+     "ci95_high": 9.216816618123543e-05,
      "ci_note": null,
-     "arm_log_loss": 0.6322052134470233
+     "arm_log_loss": 0.6324741109599156
     },
     "C": {
      "n": 1666,
-     "delta_log_loss": 0.00043703447358126583,
-     "ci95_low": -4.880932494999772e-05,
-     "ci95_high": 0.0009134825292760833,
+     "delta_log_loss": -0.00010526867860350486,
+     "ci95_low": -0.00043747935707330734,
+     "ci95_high": 0.00023324643565428044,
      "ci_note": null,
-     "arm_log_loss": 0.6325257234127943
+     "arm_log_loss": 0.6325714339988099
     }
    },
    "gap_ge_10pp_all": {
-    "V0_log_loss": 0.6819880150893043,
+    "V0_log_loss": 0.6831351782363896,
     "A": {
      "n": 490,
-     "delta_log_loss": 0.0002425402165487876,
-     "ci95_low": -0.00043122677372089854,
-     "ci95_high": 0.0009023903417769878,
+     "delta_log_loss": -0.00012306922136239552,
+     "ci95_low": -0.0005332097290134882,
+     "ci95_high": 0.00027385331881128386,
      "ci_note": null,
-     "arm_log_loss": 0.6822305553058531
+     "arm_log_loss": 0.6830121090150273
     },
     "B": {
      "n": 490,
-     "delta_log_loss": 0.00031748648979148565,
-     "ci95_low": -0.0002594190898369807,
-     "ci95_high": 0.000877395883431677,
+     "delta_log_loss": 3.419400485104825e-05,
+     "ci95_low": -0.0005937064095093005,
+     "ci95_high": 0.0006444074607093696,
      "ci_note": null,
-     "arm_log_loss": 0.6823055015790958
+     "arm_log_loss": 0.6831693722412405
     },
     "C": {
      "n": 490,
-     "delta_log_loss": 0.000307526272247099,
-     "ci95_low": -0.0004589901306922743,
-     "ci95_high": 0.0010613610679985118,
+     "delta_log_loss": -0.00014224662035865014,
+     "ci95_low": -0.0007305427084084655,
+     "ci95_high": 0.0004429530556369799,
      "ci_note": null,
-     "arm_log_loss": 0.6822955413615513
+     "arm_log_loss": 0.6829929316160309
     }
    }
   }
@@ -978,184 +1043,184 @@
    "2018": {
     "A": {
      "n": 258,
-     "delta_log_loss": -0.0003034857317891707,
-     "ci95_low": -0.0009901469493127618,
-     "ci95_high": 0.00013361699190226454,
+     "delta_log_loss": -0.0001856416744618298,
+     "ci95_low": -0.0004903145154094224,
+     "ci95_high": -5.589666469577127e-07,
      "ci_note": null
     },
     "B": {
      "n": 258,
-     "delta_log_loss": -0.00027903186705994376,
-     "ci95_low": -0.0009183306397403424,
-     "ci95_high": 0.00013379698229702697,
+     "delta_log_loss": -0.00013223235114863245,
+     "ci95_low": -0.0003317581159289945,
+     "ci95_high": -3.6759365192421886e-07,
      "ci_note": null
     },
     "C": {
      "n": 258,
-     "delta_log_loss": -0.00023323516514159128,
-     "ci95_low": -0.0007812589451223761,
-     "ci95_high": 0.00013407684407576158,
+     "delta_log_loss": -0.00013907974006222663,
+     "ci95_low": -0.0003533058651749071,
+     "ci95_high": 5.627799898379616e-07,
      "ci_note": null
     }
    },
    "2019": {
     "A": {
      "n": 259,
-     "delta_log_loss": -1.1178371671487494e-05,
-     "ci95_low": -0.00031493403374969635,
-     "ci95_high": 0.0003518654440186529,
+     "delta_log_loss": 1.032777527777245e-06,
+     "ci95_low": -1.097334817504177e-06,
+     "ci95_high": 3.3226701664675338e-06,
      "ci_note": null
     },
     "B": {
      "n": 259,
-     "delta_log_loss": -7.475240310415714e-06,
-     "ci95_low": -0.00031703082092246937,
-     "ci95_high": 0.00036567013532492923,
+     "delta_log_loss": 3.666525071144096e-06,
+     "ci95_low": -2.305407372380917e-07,
+     "ci95_high": 8.132306469652429e-06,
      "ci_note": null
     },
     "C": {
      "n": 259,
-     "delta_log_loss": -9.66672959714354e-06,
-     "ci95_low": -0.0003138122717836269,
-     "ci95_high": 0.00035419475794503335,
+     "delta_log_loss": 2.643875654560735e-06,
+     "ci95_low": -7.543099464053444e-07,
+     "ci95_high": 6.6001778834712555e-06,
      "ci_note": null
     }
    },
    "2020": {
     "A": {
      "n": 261,
-     "delta_log_loss": 0.001966895684310255,
-     "ci95_low": 0.0005827795589745945,
-     "ci95_high": 0.003130127557456271,
+     "delta_log_loss": -0.00012480693827675974,
+     "ci95_low": -0.00041674595948204074,
+     "ci95_high": 5.9779504374785947e-05,
      "ci_note": null
     },
     "B": {
      "n": 261,
-     "delta_log_loss": 0.0010413800215534376,
-     "ci95_low": 0.00019914156805183667,
-     "ci95_high": 0.0017596397586782813,
+     "delta_log_loss": -0.0004307390983853146,
+     "ci95_low": -0.0009841822793166652,
+     "ci95_high": -2.141811880877913e-05,
      "ci_note": null
     },
     "C": {
      "n": 261,
-     "delta_log_loss": 0.0023305371756870688,
-     "ci95_low": 0.0006914070738442085,
-     "ci95_high": 0.0037699445834382993,
+     "delta_log_loss": -0.0005499366333848633,
+     "ci95_low": -0.001254462712919759,
+     "ci95_high": -9.352251864102576e-07,
      "ci_note": null
     }
    },
    "2021": {
     "A": {
      "n": 271,
-     "delta_log_loss": 0.00013485141140478417,
-     "ci95_low": -0.0013232622615314026,
-     "ci95_high": 0.0018601643127716585,
+     "delta_log_loss": -0.00018675486012217015,
+     "ci95_low": -0.0009891487515563675,
+     "ci95_high": 0.0004759159948499266,
      "ci_note": null
     },
     "B": {
      "n": 271,
-     "delta_log_loss": 0.00023773093355587024,
-     "ci95_low": -0.0016674475687161287,
-     "ci95_high": 0.002223139971526076,
+     "delta_log_loss": -0.0006161227946367756,
+     "ci95_low": -0.002325829105806103,
+     "ci95_high": 0.0010480637139610976,
      "ci_note": null
     },
     "C": {
      "n": 271,
-     "delta_log_loss": 0.001153267833681653,
-     "ci95_low": -0.0005006028389538042,
-     "ci95_high": 0.0029683162468146828,
+     "delta_log_loss": -0.0005649805608706522,
+     "ci95_low": -0.0013457760750998323,
+     "ci95_high": 0.0002404328671246137,
      "ci_note": null
     }
    },
    "2022": {
     "A": {
      "n": 269,
-     "delta_log_loss": 0.00016841391458921292,
-     "ci95_low": -0.0006027959868679475,
-     "ci95_high": 0.0008537621213853641,
+     "delta_log_loss": 3.0815330326592104e-05,
+     "ci95_low": -0.0006143431142603782,
+     "ci95_high": 0.0007925818110038131,
      "ci_note": null
     },
     "B": {
      "n": 269,
-     "delta_log_loss": -7.703202331062084e-05,
-     "ci95_low": -0.0008193820059654748,
-     "ci95_high": 0.0005117476841557672,
+     "delta_log_loss": 0.00024173382667268132,
+     "ci95_low": -0.0001606707877136363,
+     "ci95_high": 0.0007986323996423509,
      "ci_note": null
     },
     "C": {
      "n": 269,
-     "delta_log_loss": -0.00012656400276355844,
-     "ci95_low": -0.0011745399466368445,
-     "ci95_high": 0.0008470483869740176,
+     "delta_log_loss": -2.5079512832229832e-05,
+     "ci95_low": -0.0009090266385854937,
+     "ci95_high": 0.0010240089680726232,
      "ci_note": null
     }
    },
    "2023": {
     "A": {
      "n": 272,
-     "delta_log_loss": 8.221634069699813e-05,
-     "ci95_low": -0.0005867581679178738,
-     "ci95_high": 0.0007182745818656511,
+     "delta_log_loss": -0.0003017287256767198,
+     "ci95_low": -0.0011531948231186845,
+     "ci95_high": 0.0005115150419806507,
      "ci_note": null
     },
     "B": {
      "n": 272,
-     "delta_log_loss": 0.0004678932049827447,
-     "ci95_low": -0.00026703042437227714,
-     "ci95_high": 0.0012602510750511873,
+     "delta_log_loss": -0.00026326918050233254,
+     "ci95_low": -0.000829356869352733,
+     "ci95_high": 0.0002989203244149045,
      "ci_note": null
     },
     "C": {
      "n": 272,
-     "delta_log_loss": 0.0002516463545458064,
-     "ci95_low": -0.001044429548071654,
-     "ci95_high": 0.0012918385438057658,
+     "delta_log_loss": 9.9285728724156e-06,
+     "ci95_low": -0.001106057983901133,
+     "ci95_high": 0.001112425094289978,
      "ci_note": null
     }
    },
    "2024": {
     "A": {
      "n": 272,
-     "delta_log_loss": 0.00048698501752377177,
-     "ci95_low": -0.0005082784555719382,
-     "ci95_high": 0.0015533350009968789,
+     "delta_log_loss": -0.00023861839003497625,
+     "ci95_low": -0.0008450760970209777,
+     "ci95_high": 0.0003173709442788549,
      "ci_note": null
     },
     "B": {
      "n": 272,
-     "delta_log_loss": 0.0003835611939877096,
-     "ci95_low": -0.00022384509804764622,
-     "ci95_high": 0.0010260164169752196,
+     "delta_log_loss": -0.000330479421265146,
+     "ci95_low": -0.0010889256265949013,
+     "ci95_high": 0.000407885945628026,
      "ci_note": null
     },
     "C": {
      "n": 272,
-     "delta_log_loss": 0.0008005376882948827,
-     "ci95_low": 1.743293647930633e-05,
-     "ci95_high": 0.0016285333659851412,
+     "delta_log_loss": -0.00024370097492508347,
+     "ci95_low": -0.0009141854067718586,
+     "ci95_high": 0.0004841514750232381,
      "ci_note": null
     }
    },
    "2025": {
     "A": {
      "n": 271,
-     "delta_log_loss": -0.00042065191392420625,
-     "ci95_low": -0.0017581843620671001,
-     "ci95_high": 0.0007983427886946743,
+     "delta_log_loss": -0.0002327744010986841,
+     "ci95_low": -0.0007261897908736412,
+     "ci95_high": 0.0003449823369985902,
      "ci_note": null
     },
     "B": {
      "n": 271,
-     "delta_log_loss": -0.0007324612809787559,
-     "ci95_low": -0.001888141537297434,
-     "ci95_high": 0.0005170375760329573,
+     "delta_log_loss": -0.0001752448075210768,
+     "ci95_low": -0.000843155229838925,
+     "ci95_high": 0.0005507899259388778,
      "ci_note": null
     },
     "C": {
      "n": 271,
-     "delta_log_loss": -0.0005687865769106779,
-     "ci95_low": -0.001970676831245499,
-     "ci95_high": 0.0009495456269708108,
+     "delta_log_loss": -0.0005810047144419986,
+     "ci95_low": -0.0017948444334613598,
+     "ci95_high": 0.0007472094957673617,
      "ci_note": null
     }
    }
@@ -1181,7 +1246,14 @@
   },
   "arms_passing_both": [],
   "recommendation": "NO-GO",
-  "rule": "GO for a follow-up src/ PR only for an arm whose Regime 1 gate passes (upper bound of the 95% CI strictly below 0.0000 on n = 2,133) and whose Regime 2 within-regime delta also has an upper bound strictly below 0.0000; otherwise NO-GO and nothing is wired."
+  "rule": "GO for a follow-up src/ PR only for an arm that passes the Regime 1 adoption gate and survives Regime 2; otherwise NO-GO and nothing is wired. The Regime 1 gate requires, on n = 2,133: (i) the upper bound of the unadjusted 95% CI strictly below 0.0000, and (ii) the Holm-Bonferroni adjusted p-value strictly below 0.05 across the three pre-registered arms. Regime 2 survival uses the same two conditions on the within-regime (R2 arm minus R2 control) delta.",
+  "gate_conditions": {
+   "n": 2133,
+   "unadjusted_95ci_upper_bound_strictly_below": 0.0,
+   "holm_bonferroni_alpha": 0.05,
+   "n_arms": 3,
+   "regime_2_survival": "same conditions on the within-regime R2 delta"
+  }
  },
  "command": "python scripts/audit_p3_1_qb_valuation.py"
 }

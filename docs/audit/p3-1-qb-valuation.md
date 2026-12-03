@@ -14,17 +14,16 @@ negative means the arm is better.
 <!-- BEGIN GENERATED:verdict -->
 | arm | Regime 1 gate (n = 2,133) | Regime 1 delta [95% CI] | Holm p | Regime 2 survival | Regime 2 delta [95% CI] |
 |---|---|---|---:|---|---|
-| Arm A: replacement-level prior, k = 200 | FAIL | +0.0002 [-0.0003, +0.0008] | 1.0000 | DOES NOT SURVIVE | +0.0003 [-0.0001, +0.0006] |
-| Arm B: replacement-level prior, k = 100 | FAIL | -0.0001 [-0.0006, +0.0005] | 1.0000 | DOES NOT SURVIVE | +0.0001 [-0.0002, +0.0005] |
-| Arm C: Arm A + QB continuity features | FAIL | -0.0002 [-0.0009, +0.0005] | 1.0000 | DOES NOT SURVIVE | +0.0004 [+0.0000, +0.0009] |
+| Arm A: replacement-level prior, k = 200 | FAIL | +0.0002 [-0.0003, +0.0008] | 1.0000 | DOES NOT SURVIVE | -0.0002 [-0.0004, +0.0000] |
+| Arm B: replacement-level prior, k = 100 | FAIL | -0.0001 [-0.0006, +0.0005] | 1.0000 | DOES NOT SURVIVE | -0.0002 [-0.0005, +0.0001] |
+| Arm C: Arm A + QB continuity features | FAIL | -0.0002 [-0.0009, +0.0005] | 1.0000 | DOES NOT SURVIVE | -0.0003 [-0.0006, +0.0000] |
 
-Recommendation: **NO-GO**. GO for a follow-up src/ PR only for an arm whose Regime 1 gate passes (upper bound of the 95% CI strictly below 0.0000 on n = 2,133) and whose Regime 2 within-regime delta also has an upper bound strictly below 0.0000; otherwise NO-GO and nothing is wired.
+Recommendation: **NO-GO**. GO for a follow-up src/ PR only for an arm that passes the Regime 1 adoption gate and survives Regime 2; otherwise NO-GO and nothing is wired. The Regime 1 gate requires, on n = 2,133: (i) the upper bound of the unadjusted 95% CI strictly below 0.0000, and (ii) the Holm-Bonferroni adjusted p-value strictly below 0.05 across the three pre-registered arms. Regime 2 survival uses the same two conditions on the within-regime (R2 arm minus R2 control) delta.
 <!-- END GENERATED:verdict -->
 
-- Gate (Regime 1, kickoff starter, n = 2,133): the upper bound of the 95% CI must be strictly below 0.0000. The upper bounds are +0.0008 (A), +0.0005 (B) and +0.0005 (C). The best point estimate is Arm C at -0.0002, inside the noise of this frame (a CI half-width of about 0.0007).
-- Multiplicity: the Holm-adjusted p-values are 1.0000 for every arm. No arm would pass even if the gate were a plain significance test, so the correction changes nothing.
-- Regime 2 (Tuesday-plausible proxy) does not rescue any arm. Against the Regime 2 control the deltas are +0.0003 (A), +0.0001 (B) and +0.0004 (C, CI [+0.0000, +0.0009], Holm p 0.1032). The sign is the wrong way for every arm.
-- The oracle-starter result is already null, so Regime 2 could only weaken it. It is reported because both regimes were fixed before the run.
+- Gate (Regime 1, kickoff starter, n = 2,133): an arm passes only if the unadjusted 95% CI upper bound is strictly below 0.0000 *and* the Holm-Bonferroni adjusted p-value is strictly below 0.05. The upper bounds are +0.0008 (A), +0.0005 (B) and +0.0005 (C). Holm p = 1.0000 for every arm. The best point estimate is Arm C at -0.0002, inside the noise of this frame (a CI half-width of about 0.0007). Neither condition holds for any arm, so the multiplicity correction is now part of the decision rule rather than a footnote.
+- Regime 2 (prior-game carry-forward baseline, zero evaluated-game starter lookahead) does not rescue any arm. Against the Regime 2 control the deltas are -0.0002 (A, CI [-0.0004, +0.0000]), -0.0002 (B, CI [-0.0005, +0.0001]) and -0.0003 (C, CI [-0.0006, +0.0000]); Holm p is 0.2572, 0.2572 and 0.2568. Every unadjusted upper bound is still at or above zero.
+- The oracle-starter result is already null, so Regime 2 could only weaken it. It is reported because both regimes were fixed before the run, and because this follow-up removes any use of the evaluated game's kickoff starter from the Regime 2 rule.
 - Reading: the leak the error audit located (QB-change games lose to the market) is not repaired by changing how a new or backup QB is valued, or how fast the rating adapts. Section 4 shows where the small oracle-regime gains on QB-change games go.
 
 ## 2. Pre-registered design and vintage provenance
@@ -49,7 +48,7 @@ Definitions fixed in the script before any result was read:
 ### 2.2 Starter-identity regimes
 
 - **Regime 1 (oracle-starter upper bound).** `home_qb_id` and `away_qb_id` from the nflverse schedule, the same identity input as V0. It is certain only at kickoff, so it includes Thursday to Sunday changes a Tuesday model cannot see. The paired delta isolates the QB valuation formula.
-- **Regime 2 (Tuesday-plausible proxy).** Local depth charts cannot give a timestamped version: nflverse 2018 to 2024 weekly charts carry no timestamp and the 2025 file has timestamps but no week, so no pre-Tuesday timestamp exists across 2018 to 2025 and none was invented. The deterministic proxy: a team's first game of a season uses the kickoff starter (offseason and Week 1 decisions). Later, a kickoff starter equal to the previous game's starter changes nothing. A different one is accepted only when he threw at least 10 dropbacks for that team in the previous game (a replacement already seen on Tuesday); otherwise the previous game's starter is kept (a single-game surprise). Only earlier games are read. The proxy changes the assumed starter on 304 of the 4,266 scored team-sides. In Regime 2 the control is V0 under the same proxy, so each delta is within-regime.
+- **Regime 2 (prior-game carry-forward baseline).** Local depth charts cannot give a timestamped version: nflverse 2018 to 2024 weekly charts carry no timestamp and the 2025 file has timestamps but no week, so no pre-Tuesday timestamp exists across 2018 to 2025 and none was invented. The rule never consults `home_qb_id` or `away_qb_id` of the evaluated game, not even as a candidate. If the team already has a completed game in season `S` in a strictly earlier week, Regime 2 carries forward that previous game's kickoff starter. If it has no prior completed game in `S` (Week 1, or a later first game after a week-1 bye), it uses the team's primary starter from season `S - 1` (most starts, ties to the most recent), or unknown if that is unavailable. This isolates Tuesday-available continuity against Regime 1 (the oracle kickoff-starter upper bound). A self-test blanks or scrambles the evaluated week's kickoff IDs and requires Regime 2 assignments and predictions for that week to stay bit-for-bit identical; Regime 1 assignments for the same week move, so the check is not vacuous. The carry-forward baseline changes the assumed starter on 518 of the 4,266 scored team-sides. In Regime 2 the control is V0 under the same rule, so each delta is within-regime.
 
 ### 2.3 Walk-forward training seasons
 
@@ -77,12 +76,19 @@ Control, every arm and both regimes run in one harness on one local PBP vintage 
 <!-- BEGIN GENERATED:provenance -->
 | item | value |
 |---|---|
-| repository_commit_sha | `82af831cd0a022a8d2fcfddb8adfbde78ad0d8aa` |
+| repository_commit_sha | `7a0261a3aff8120cda0a7e35871e9f2103f9743f` |
 | inputs_clean_at_run | true |
-| generated_at_utc | 2026-12-03T21:49:36Z |
-| PBP vintage id | `nflverse-pbp-2015-2025-3800339b6ad915fc` |
-| team_games SHA-256 | `e8918a5a8dc273606ebef7e0ccfc5d613952a8872089a3c5ff1f93329ffb6195` |
-| qb_games SHA-256 | `7fdd4c30df311e12b28dd4f5c06a78ef39cc38d0c3fc2c6660fbd79430dd2594` |
+| generated_at_utc | 2026-12-03T22:09:31Z |
+| PBP vintage id | `nflverse-pbp-2015-2025-af7d6ab19259fb2a` |
+| E2 audit vintage id (PR #38) | `nflverse-pbp-2015-2025-af7d6ab19259fb2a` |
+| pbp_to_processed_verified | true |
+| on-disk processed matched rebuild | true |
+| team_games SHA-256 (on-disk) | `8bc718456054cf8d67f6cc7d2dc4ba2d65ddebb61f80bbe7ca5a9d919e4fc8b9` |
+| qb_games SHA-256 (on-disk) | `5c4c9cd9c9e54625fb1616c29ef1e49ee3d0c5e8e7055f0381b2c1c8b04a1f93` |
+| team_games SHA-256 (rebuilt Parquet) | `8bc718456054cf8d67f6cc7d2dc4ba2d65ddebb61f80bbe7ca5a9d919e4fc8b9` |
+| qb_games SHA-256 (rebuilt Parquet) | `5c4c9cd9c9e54625fb1616c29ef1e49ee3d0c5e8e7055f0381b2c1c8b04a1f93` |
+| team_games content SHA-256 (rebuild used in run) | `ffd44f85ef4e45d131248ffe3e76fc1d81c6195cdce2cc315980ac8958b7697f` |
+| qb_games content SHA-256 (rebuild used in run) | `1080567fd311743fe2cbd06038f6947cc85d78e99bc10a77c6b8acf486883b04` |
 | baseline_components.parquet SHA-256 | `b25826889c288cf0766b73ff52807c9036c845bbcbd99d27511b6dc2c50eecd6` |
 | baseline_components.parquet untouched | true |
 | src tree SHA | `97f93a044d03307e7fcef3c16508a7d5533657b6` |
@@ -94,17 +100,17 @@ PBP season SHA-256 (slim `download.PBP_COLS` files):
 
 | season | rows | SHA-256 |
 |---|---:|---|
-| 2015 | 48122 | `bb6d6f4f8dfd52d8506fda36c1c4438ac00f950c55dbb201ae7b17ad8cacf223` |
-| 2016 | 47651 | `84835098ab83f7b1d3edaf04678c1c1d3a6a3a4e2a5add08c7a11685a9816f36` |
-| 2017 | 47245 | `ada7f6f4f31e5e7d245aab1241eb245117c84e5f1f6448ecbd54d7d1e5d78b69` |
-| 2018 | 47109 | `4bd22f7ff5ae590a56f4f795864f06184a3f796659a58b2e0fb15adb0417bb27` |
-| 2019 | 47260 | `91fd15f56849f9468ad5116a10f004b68ace23f12f353f222cda6dd1ace2e21a` |
-| 2020 | 47705 | `852ef0b1031cdda84871853e2c602c5436b106b6e93c77682fa31b7ca859049c` |
-| 2021 | 49922 | `a7ba0997f7a758eab62a02e0d39dd69e647c5d9609238b9e5f93905079cfddf0` |
-| 2022 | 49434 | `de59c7849620cbe59eabe3c0c187071b91f9eb31c49bba6ea4218705dfb2afed` |
-| 2023 | 49665 | `496694bcfc38cfa99771aac101d3759921ad6e9d5a8c69857ec229e93124b242` |
-| 2024 | 49492 | `41294bfa104a93247784837851cd6ff42cf7e5ba4a0ec3c9c6e94857cd450904` |
-| 2025 | 48771 | `27f759af4d70aa61a50bb558675cf196ab96c77792a186fe196754987e41589e` |
+| 2015 | 48122 | `8be9506f8179f16b55527c46aaa4e23243635597a2fa7da5b53b56daa4723936` |
+| 2016 | 47651 | `ec5918036ae021414a18e478793352709972ab355798fde5285590e5ebf1ee03` |
+| 2017 | 47245 | `4c740bda6d657b3abce4ff0176c1b15f44abf61e979eebdf1199bfeed1957cdc` |
+| 2018 | 47109 | `aecf9d5e4271526ac98cc562fc02708e8d89e7ee9f63f8a4b903507812191e09` |
+| 2019 | 47260 | `2670687bd6510010923fc2f654d601ccf5ceff13abe1d02791244564a7c3fe42` |
+| 2020 | 47705 | `6ea6dc9cafeb57081e1315da894850f3f51698a154e98dde444c710dec0e7214` |
+| 2021 | 49922 | `eb2ed0a57284e0f77190a87ce54ff776dd9321c9757caea1f3986a2565684c26` |
+| 2022 | 49434 | `5036df4554101ba84ba0e18bc9df3e7369d9f6fec9e48c3a7fcc354b582bcc35` |
+| 2023 | 49665 | `40639dd9677d93202d6c76b936777c40c19b17921bd5c4ba2b0118ec71b48ac5` |
+| 2024 | 49492 | `06d38ba8c30357dff7182c3391abfd8f265f73e0ac1e3f121a15e14e2573c7a1` |
+| 2025 | 48771 | `5dbc82e9f183c3fe5dc11cb103754c1eda5befa6e3733680ac0f69b99a95d504` |
 <!-- END GENERATED:provenance -->
 
 Parity and leakage checks:
@@ -119,57 +125,60 @@ Parity and leakage checks:
 | E2 audit `current_production` log loss (same harness, other vintage id) | `0.633668692040869` |
 | V0 equals the E2 `current_production` value bit for bit | true |
 | cache-only MODEL_ONLY log loss (informational, other vintage) | `0.6343967426111006` |
-| R2 scored team-sides whose assumed starter differs from the kickoff starter | 304 of 4266 |
+| R2 scored team-sides whose assumed starter differs from the kickoff starter | 518 of 4266 |
 
 Layer leakage check (QB state, identities, priors): rows compared 10088, passed true.
-End-to-end leakage check (arm C, R2, cut 2023 week 10): 1454 earlier predictions identical, 667 later predictions moved, passed true.
+End-to-end leakage check (arm C, R2, cut 2023 week 10): 1454 earlier predictions identical, 665 later predictions moved, passed true.
+Regime 2 no-lookahead layer check (blank and scramble home_qb_id / away_qb_id on weeks [[2019, 5], [2021, 1], [2023, 10]]): 90 R2 week-W rows identical, R1 moved in 6 masked weeks, passed true.
+Regime 2 no-lookahead prediction check (arm C, blank 2023 week 10): 14 week-W predictions identical, passed true.
 <!-- END GENERATED:parity -->
 
 Reading of the checks:
 
-- V0 on this vintage equals the E2 audit's `current_production` log loss to the last bit although the PBP vintage id differs from the E2 id (`nflverse-pbp-2015-2025-af7d6ab19259fb2a`). The values that reach `MODEL_ONLY` are the same; why the file hashes differ was not investigated.
-- The cache-only value (0.6344) shows the earlier vintage effect and is for information only.
+- V0 on this vintage equals the E2 audit's `current_production` log loss to the last bit. The PBP vintage id is now `nflverse-pbp-2015-2025-af7d6ab19259fb2a`, the same as PR #38 (E2). The earlier P3.1 head recorded a different id (`nflverse-pbp-2015-2025-3800339b6ad915fc`) with the same row counts, the same byte sizes, and already bit-exact V0 versus the fresh-PBP #38 harness; that id difference is consistent with a different on-disk serialization or hash-recipe scope, not with an nflverse EPA revision of the values that reach `MODEL_ONLY`. V0's bit-exact parity is against that fresh-PBP control harness (as in #38), not against the old cached `baseline_components.parquet` of #40 (the cache-only log loss 0.6344 is informational only).
+- `pbp_to_processed_verified` is true: before scoring, the script rebuilds `team_games` and `qb_games` in memory with `load.aggregate_pbp` from the exact raw PBP files whose SHA-256 hashes are recorded, uses those rebuilt frames, and confirms that the on-disk processed Parquet files match the rebuild exactly. Nothing under `data/processed/` is overwritten.
 - The layer check perturbs results, starters, team EPA and QB dropbacks from three cuts on and requires that nothing before the cut moves. It was broken on purpose once, by adding the next week's dropbacks to the QB state: the check went red (`DataFrame.iloc[:, 2] (column name="h_sw") are different`).
-- The end-to-end check reruns Arm C under Regime 2 (features, Kalman, LightGBM, stack) on inputs perturbed from 2023 week 10 on: all 1,454 earlier predictions are identical and 667 later ones move, so the check is not vacuous.
+- The end-to-end check reruns Arm C under Regime 2 (features, Kalman, LightGBM, stack) on inputs perturbed from 2023 week 10 on: all 1,454 earlier predictions are identical and 665 later ones move, so the check is not vacuous.
+- The Regime 2 no-lookahead checks blank or scramble `home_qb_id` and `away_qb_id` on the evaluated week W. R2 starter assignments for those weeks stay bit-for-bit identical (90 rows across three cuts and two modes) while R1 assignments move; Arm C R2 predictions for 2023 week 10 stay identical after blanking that week's kickoff IDs (14 games).
 - Reproducibility is not point-in-time fidelity. nflverse files are retrospective and may have been corrected after each game.
 
 ## 3. Global gate results (n = 2,133)
 
-Paired log-loss difference, 2-week block bootstrap stratified by season, 10,000 reps, seed 20260, percentile CI. The p-value is two-sided from the same replicates. Holm adjusts the three arms. The Bonferroni interval is the 98.33% interval (95% divided by three arms) and only makes multiplicity visible; the gate uses the raw 95% CI.
+Paired log-loss difference, 2-week block bootstrap stratified by season, 10,000 reps, seed 20260, percentile CI. The p-value is two-sided from the same replicates. The adoption gate (and Regime 2 survival) requires both (i) an unadjusted 95% CI upper bound strictly below 0.0000 on n = 2,133 and (ii) a Holm-Bonferroni adjusted p-value strictly below 0.05 across the three pre-registered arms. The Bonferroni interval is the 98.33% interval (95% divided by three arms) and is reported only; it is not the decision criterion.
 
 <!-- BEGIN GENERATED:gate -->
 **Regime 1: kickoff starter (oracle-starter upper bound), GATING** (n = 2133)
 
-| arm | log loss | delta vs control | 95% CI | p (two-sided) | Holm p | Bonferroni 98.33% CI | upper bound < 0 |
-|---|---:|---:|---|---:|---:|---|---|
+| arm | log loss | delta vs control | 95% CI | p (two-sided) | Holm p | Bonferroni 98.33% CI | unadjusted 95% CI < 0 | Holm p < 0.05 | passes gate |
+|---|---:|---:|---|---:|---:|---|---|---|---|
 | Control (V0) | 0.6337 | 0 | | | | | |
-| Arm A: replacement-level prior, k = 200 | 0.6339 | +0.0002 | [-0.0003, +0.0008] | 0.3788 | 1.0000 | [-0.0004, +0.0009] | FAIL |
-| Arm B: replacement-level prior, k = 100 | 0.6336 | -0.0001 | [-0.0006, +0.0005] | 0.8317 | 1.0000 | [-0.0007, +0.0006] | FAIL |
-| Arm C: Arm A + QB continuity features | 0.6334 | -0.0002 | [-0.0009, +0.0005] | 0.5355 | 1.0000 | [-0.0010, +0.0006] | FAIL |
+| Arm A: replacement-level prior, k = 200 | 0.6339 | +0.0002 | [-0.0003, +0.0008] | 0.3788 | 1.0000 | [-0.0004, +0.0009] | FAIL | FAIL | FAIL |
+| Arm B: replacement-level prior, k = 100 | 0.6336 | -0.0001 | [-0.0006, +0.0005] | 0.8317 | 1.0000 | [-0.0007, +0.0006] | FAIL | FAIL | FAIL |
+| Arm C: Arm A + QB continuity features | 0.6334 | -0.0002 | [-0.0009, +0.0005] | 0.5355 | 1.0000 | [-0.0010, +0.0006] | FAIL | FAIL | FAIL |
 
-**Regime 2: Tuesday-plausible proxy, within-regime control, stress test** (n = 2133)
+**Regime 2: prior-game carry-forward baseline, within-regime control, stress test** (n = 2133)
 
-| arm | log loss | delta vs control | 95% CI | p (two-sided) | Holm p | Bonferroni 98.33% CI | upper bound < 0 |
-|---|---:|---:|---|---:|---:|---|---|
-| Control (V0) | 0.6362 | 0 | | | | | |
-| Arm A: replacement-level prior, k = 200 | 0.6364 | +0.0003 | [-0.0001, +0.0006] | 0.1548 | 0.3096 | [-0.0002, +0.0007] | FAIL |
-| Arm B: replacement-level prior, k = 100 | 0.6363 | +0.0001 | [-0.0002, +0.0005] | 0.4790 | 0.4790 | [-0.0003, +0.0006] | FAIL |
-| Arm C: Arm A + QB continuity features | 0.6366 | +0.0004 | [+0.0000, +0.0009] | 0.0344 | 0.1032 | [-0.0001, +0.0009] | FAIL |
+| arm | log loss | delta vs control | 95% CI | p (two-sided) | Holm p | Bonferroni 98.33% CI | unadjusted 95% CI < 0 | Holm p < 0.05 | passes gate |
+|---|---:|---:|---|---:|---:|---|---|---|---|
+| Control (V0) | 0.6372 | 0 | | | | | |
+| Arm A: replacement-level prior, k = 200 | 0.6370 | -0.0002 | [-0.0004, +0.0000] | 0.1298 | 0.2572 | [-0.0004, +0.0001] | FAIL | FAIL | FAIL |
+| Arm B: replacement-level prior, k = 100 | 0.6370 | -0.0002 | [-0.0005, +0.0001] | 0.1286 | 0.2572 | [-0.0005, +0.0001] | FAIL | FAIL | FAIL |
+| Arm C: Arm A + QB continuity features | 0.6369 | -0.0003 | [-0.0006, +0.0000] | 0.0856 | 0.2568 | [-0.0006, +0.0001] | FAIL | FAIL | FAIL |
 
 Supplementary: Regime 2 arms against the Regime 1 oracle control (V0 with the kickoff starter):
 
 | arm (R2) | delta vs V0 (R1) | 95% CI |
 |---|---:|---|
-| Control (V0) | +0.0025 | [+0.0012, +0.0039] |
-| Arm A: replacement-level prior, k = 200 | +0.0027 | [+0.0013, +0.0042] |
-| Arm B: replacement-level prior, k = 100 | +0.0026 | [+0.0012, +0.0041] |
-| Arm C: Arm A + QB continuity features | +0.0029 | [+0.0015, +0.0044] |
+| Control (V0) | +0.0035 | [+0.0020, +0.0051] |
+| Arm A: replacement-level prior, k = 200 | +0.0034 | [+0.0018, +0.0050] |
+| Arm B: replacement-level prior, k = 100 | +0.0033 | [+0.0017, +0.0049] |
+| Arm C: Arm A + QB continuity features | +0.0033 | [+0.0018, +0.0048] |
 <!-- END GENERATED:gate -->
 
 Findings:
 
-- Regime 1: the deltas are +0.0002, -0.0001 and -0.0002, every CI contains zero. An improvement of the size the error audit sketched (about 0.003 if a quarter of the QB-change excess were recovered) is excluded for every arm; the lowest lower bound is -0.0009.
-- Regime 2: the control itself is worse than the oracle control by +0.0025 [+0.0012, +0.0039]. That gap is the cost of not knowing late-week starter changes and it is larger than any arm effect. Arm C is the worst arm in Regime 2 (+0.0004, raw p 0.0344, Holm 0.1032).
+- Regime 1: the deltas are +0.0002, -0.0001 and -0.0002, every CI contains zero, and every Holm p is 1.0000. An improvement of the size the error audit sketched (about 0.003 if a quarter of the QB-change excess were recovered) is excluded for every arm; the lowest lower bound is -0.0009.
+- Regime 2: the carry-forward control itself is worse than the oracle control by +0.0035 [+0.0020, +0.0051]. That gap is the cost of not knowing late-week starter changes and it is larger than any arm effect. The within-regime arm deltas now point in the better direction (-0.0002, -0.0002, -0.0003) but every unadjusted upper bound is still at or above zero and every Holm p is about 0.26, so none survives.
 
 ## 4. Mechanism and regression diagnostics (non-gating)
 
@@ -194,15 +203,15 @@ Slices are realized-starter and retrospective, defined as in `docs/audit/model-o
 
 | slice | n | arm | delta vs control | 95% CI |
 |---|---:|---|---:|---|
-| Realized QB-change games | 467 | A | +0.0004 | [-0.0004, +0.0012] |
-| Realized QB-change games | 467 | B | +0.0002 | [-0.0006, +0.0009] |
-| Realized QB-change games | 467 | C | +0.0005 | [-0.0006, +0.0015] |
-| QB-change and >= 10 pp discrepancy games | 181 | A | -0.0000 | [-0.0012, +0.0011] |
-| QB-change and >= 10 pp discrepancy games | 181 | B | -0.0004 | [-0.0013, +0.0003] |
-| QB-change and >= 10 pp discrepancy games | 181 | C | -0.0002 | [-0.0017, +0.0012] |
-| Stable-QB games (regression check) | 1666 | A | +0.0002 | [-0.0002, +0.0006] |
-| Stable-QB games (regression check) | 1666 | B | +0.0001 | [-0.0002, +0.0005] |
-| Stable-QB games (regression check) | 1666 | C | +0.0004 | [-0.0000, +0.0009] |
+| Realized QB-change games | 467 | A | -0.0003 | [-0.0007, +0.0001] |
+| Realized QB-change games | 467 | B | -0.0003 | [-0.0009, +0.0003] |
+| Realized QB-change games | 467 | C | -0.0008 | [-0.0013, -0.0003] |
+| QB-change and >= 10 pp discrepancy games | 181 | A | -0.0003 | [-0.0010, +0.0003] |
+| QB-change and >= 10 pp discrepancy games | 181 | B | -0.0003 | [-0.0012, +0.0007] |
+| QB-change and >= 10 pp discrepancy games | 181 | C | -0.0002 | [-0.0011, +0.0006] |
+| Stable-QB games (regression check) | 1666 | A | -0.0001 | [-0.0004, +0.0001] |
+| Stable-QB games (regression check) | 1666 | B | -0.0002 | [-0.0005, +0.0001] |
+| Stable-QB games (regression check) | 1666 | C | -0.0001 | [-0.0004, +0.0002] |
 
 **Season by season (delta vs control, 95% CI)**
 
@@ -223,14 +232,14 @@ R2:
 
 | season | n | A | B | C |
 |---:|---:|---|---|---|
-| 2018 | 258 | -0.0003 [-0.0010, +0.0001] | -0.0003 [-0.0009, +0.0001] | -0.0002 [-0.0008, +0.0001] |
-| 2019 | 259 | -0.0000 [-0.0003, +0.0004] | -0.0000 [-0.0003, +0.0004] | -0.0000 [-0.0003, +0.0004] |
-| 2020 | 261 | +0.0020 [+0.0006, +0.0031] | +0.0010 [+0.0002, +0.0018] | +0.0023 [+0.0007, +0.0038] |
-| 2021 | 271 | +0.0001 [-0.0013, +0.0019] | +0.0002 [-0.0017, +0.0022] | +0.0012 [-0.0005, +0.0030] |
-| 2022 | 269 | +0.0002 [-0.0006, +0.0009] | -0.0001 [-0.0008, +0.0005] | -0.0001 [-0.0012, +0.0008] |
-| 2023 | 272 | +0.0001 [-0.0006, +0.0007] | +0.0005 [-0.0003, +0.0013] | +0.0003 [-0.0010, +0.0013] |
-| 2024 | 272 | +0.0005 [-0.0005, +0.0016] | +0.0004 [-0.0002, +0.0010] | +0.0008 [+0.0000, +0.0016] |
-| 2025 | 271 | -0.0004 [-0.0018, +0.0008] | -0.0007 [-0.0019, +0.0005] | -0.0006 [-0.0020, +0.0009] |
+| 2018 | 258 | -0.0002 [-0.0005, -0.0000] | -0.0001 [-0.0003, -0.0000] | -0.0001 [-0.0004, +0.0000] |
+| 2019 | 259 | +0.0000 [-0.0000, +0.0000] | +0.0000 [-0.0000, +0.0000] | +0.0000 [-0.0000, +0.0000] |
+| 2020 | 261 | -0.0001 [-0.0004, +0.0001] | -0.0004 [-0.0010, -0.0000] | -0.0005 [-0.0013, -0.0000] |
+| 2021 | 271 | -0.0002 [-0.0010, +0.0005] | -0.0006 [-0.0023, +0.0010] | -0.0006 [-0.0013, +0.0002] |
+| 2022 | 269 | +0.0000 [-0.0006, +0.0008] | +0.0002 [-0.0002, +0.0008] | -0.0000 [-0.0009, +0.0010] |
+| 2023 | 272 | -0.0003 [-0.0012, +0.0005] | -0.0003 [-0.0008, +0.0003] | +0.0000 [-0.0011, +0.0011] |
+| 2024 | 272 | -0.0002 [-0.0008, +0.0003] | -0.0003 [-0.0011, +0.0004] | -0.0002 [-0.0009, +0.0005] |
+| 2025 | 271 | -0.0002 [-0.0007, +0.0003] | -0.0002 [-0.0008, +0.0006] | -0.0006 [-0.0018, +0.0007] |
 
 <!-- END GENERATED:diagnostics -->
 
@@ -238,8 +247,8 @@ Reading:
 
 - QB-change games (Regime 1): all three arms improve (-0.0012, -0.0014, -0.0015). Only Arm B's CI excludes zero ([-0.0028, -0.0001]). In the QB-change and >= 10 pp slice the gains are larger (-0.0023, -0.0031, -0.0040; B and C exclude zero). These are oracle-starter slices, and they are small next to the QB-change excess versus the market of +0.0483 per game found by the error audit.
 - Stable-QB games (regression check): Arm A is worse (+0.0006 [+0.0001, +0.0012]), Arm B is +0.0003 and Arm C is flat (+0.0001). The QB-change gain is not free, and weighted by the 467 and 1,666 games the two effects cancel in the global delta.
-- Regime 2: the QB-change gains disappear (+0.0004, +0.0002, +0.0005) and the stable-QB slice does not improve. Without late-week starter information the replacement prior has nothing to correct.
-- Seasons: no arm improves consistently. In Regime 1 Arm A is worse in 2019 and 2023 (CIs above zero) and better in 2022 by a noise-sized amount; no season CI excludes zero for Arms B and C. In Regime 2 Arm C is worse in 2020 and 2024 (lower bounds +0.0007 and +0.0000), Arm A and Arm B in 2020 as well.
+- Regime 2: the QB-change gains shrink (-0.0003, -0.0003, -0.0008; only Arm C's CI excludes zero) and the stable-QB slice is essentially flat. Without late-week starter information the replacement prior has little to correct, and the global R2 deltas remain inside the gate's noise.
+- Seasons: no arm improves consistently. In Regime 1 Arm A is worse in 2019 and 2023 (CIs above zero) and better in 2022 by a noise-sized amount; no season CI excludes zero for Arms B and C. In Regime 2 a few season CIs just exclude zero in the better direction (A and B in 2018, B and C in 2020) but the effects are a few ten-thousandths and do not repeat.
 - The replacement-level EPA per dropback is about -0.05 from 2018 on (table 2.3), so the prior pulls low-sample QBs down by up to 0.05 times `k / (sw + k)`. That is a real change in the feature, but LightGBM and the stack turn it into a few ten-thousandths of log loss.
 
 ## 5. Reproducible command and next-step boundary
@@ -258,13 +267,13 @@ download.update_injuries(seasons)
 download.update_history()
 load.build_processed()
 PYEOF
-uv run --frozen python scripts/audit_p3_1_qb_valuation.py --expect-vintage nflverse-pbp-2015-2025-3800339b6ad915fc
+uv run --frozen python scripts/audit_p3_1_qb_valuation.py --expect-vintage nflverse-pbp-2015-2025-af7d6ab19259fb2a
 ```
 
-`--expect-vintage` stops the run if the local PBP files differ from the vintage used here. nflverse revises files in place; a different vintage is a different experiment and must be recomputed in full, not spliced. The run takes about two minutes on four cores.
+`--expect-vintage` stops the run if the local PBP files differ from the vintage used here. The script itself rebuilds `team_games` and `qb_games` in memory from those hashed raw PBP files and will refuse to run if an on-disk processed cache does not match that rebuild; `load.build_processed()` above only prepares the optional on-disk copy. nflverse revises files in place; a different vintage is a different experiment and must be recomputed in full, not spliced. The run takes about three minutes on four cores, including the leakage and no-lookahead self-tests.
 
 Boundary:
 
 - **NO-GO.** No arm passes the Regime 1 gate and none survives Regime 2. A `src/` PR implementing any arm is not warranted.
 - Adopting a future QB-valuation arm needs its own `src/` PR that implements only the passing arm, carries a test that changes results and inputs from week W on and checks that earlier predictions do not move, and passes the baseline gate again with its CI.
-- What the data say about the next lever, without authorizing it: the 0.0025 gap between the oracle and the Tuesday-plausible control is larger than every arm effect, so what limits the QB-change leak is knowing who starts, not how a known starter is valued. A starter-identity input that exists on Tuesday belongs to P2c. It is not tested here.
+- What the data say about the next lever, without authorizing it: the 0.0035 gap between the oracle and the prior-game carry-forward control is larger than every arm effect, so what limits the QB-change leak is knowing who starts, not how a known starter is valued. A starter-identity input that exists on Tuesday belongs to P2c. It is not tested here.
