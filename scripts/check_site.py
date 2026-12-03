@@ -87,6 +87,13 @@ SPANISH_TEAMS = re.compile(
 # Closing-line wording is only valid on historical method pages (2018-2025 closing backtest).
 CLOSING_WORD = re.compile(r"\b(cierre|closing)\b", re.I)
 METHOD_PAGES = frozenset({"metodo.html", "en/method.html"})
+# Season projection pages: pure HTML and CSS, with the method and tiebreaker caveats in view.
+PLAYOFF_PAGES = {"playoffs.html": "es", "en/playoffs.html": "en"}
+INLINE_SCRIPT = re.compile(r"<script\b(?![^>]*\bsrc=)", re.I)
+OFFICIAL_TIEBREAK_CLAIM = re.compile(
+    r"\b(12|doce)[- ](level|step|niveles|pasos)|(exact|official|oficial)\w*\s+(NFL\s+)?tiebreak",
+    re.I,
+)
 
 
 class _VisibleTextParser(HTMLParser):
@@ -330,9 +337,44 @@ def check_output(out: Path) -> list[str]:
     return errors
 
 
+def check_playoffs(out: Path) -> list[str]:
+    """Both season projection pages exist, carry no script or canvas of their own and say how
+    the table was made (simulation count, seed, tiebreaker approximation)."""
+    errors = []
+    for rel, lang in PLAYOFF_PAGES.items():
+        path = out / rel
+        if not path.exists():
+            errors.append(f"{rel}: season projection page missing")
+            continue
+        text = path.read_text(encoding="utf-8")
+        visible = _strip_tags(text)
+        if INLINE_SCRIPT.search(text) or re.search(r"<canvas\b", text, re.I):
+            errors.append(f"{rel}: inline script or canvas on a pure HTML and CSS page")
+        if 'class="proj-method"' not in text:
+            if 'class="empty"' not in text:
+                errors.append(f"{rel}: neither the method note nor the empty notice")
+            continue
+        if not re.search(r"\b10[.,]000\b", visible) or "20260" not in visible:
+            errors.append(f"{rel}: simulation count or seed missing from the method note")
+        need = "net points" if lang == "en" else "puntos netos"
+        if need not in visible:
+            errors.append(f"{rel}: tiebreaker approximation note missing ({need!r})")
+        if OFFICIAL_TIEBREAK_CLAIM.search(visible):
+            errors.append(f"{rel}: claims the full official tiebreaker procedure")
+        if 'class="pbar-s"' not in text or visible.count("%") < 32:
+            errors.append(f"{rel}: probability bars must sit next to printed percentages")
+    return errors
+
+
 def main() -> int:
     out = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "site/_build"
-    errors = check_contrast() + check_css_rules() + check_output(out) + check_parity(out)
+    errors = (
+        check_contrast()
+        + check_css_rules()
+        + check_output(out)
+        + check_parity(out)
+        + check_playoffs(out)
+    )
     for e in errors:
         print("FAIL:", e)
     if not errors:

@@ -24,6 +24,7 @@ from ensemblitz import contract_io
 from ensemblitz import ledger as L
 from ensemblitz import news as N
 from ensemblitz import outcome_bands as OB
+from ensemblitz import playoffs as PO
 from ensemblitz.data.stadiums import HOME_STADIUMS, haversine_km
 from ensemblitz.explain import DISCREPANCY_10PP_HISTORY as DISC
 from ensemblitz.site import charts, og
@@ -45,6 +46,7 @@ ROUTES = {
         "history": "historial.html",
         "method": "metodo.html",
         "verify": "verificar.html",
+        "playoffs": "playoffs.html",
     },
     "en": {
         "home": "en/index.html",
@@ -53,6 +55,7 @@ ROUTES = {
         "history": "en/history.html",
         "method": "en/method.html",
         "verify": "en/verify.html",
+        "playoffs": "en/playoffs.html",
     },
 }
 MODEL_KEYS = ["market", "elo", "kf", "lgbm", "lgbm_mkt", "sim", "ens"]
@@ -64,6 +67,64 @@ OFFICIAL_RECORD_SEASON = 2026
 def shown_pct(x: float) -> int:
     """The whole percentage the page prints for a probability."""
     return int(f"{x * 100:.0f}")
+
+
+LEVERAGE_TOP = 3
+LEVERAGE_SECOND_SIDE_PTS = 10  # the other team of a game is named too when it swings this much
+
+
+def _clamped_pct(p: float) -> int:
+    """Printed whole percentage that never shows a false 0 or 100 (only exact 0 and 1 do)."""
+    if p <= 0.0 or p >= 1.0:
+        return 100 if p >= 1.0 else 0
+    return min(99, max(1, shown_pct(p)))
+
+
+def prob_text(L: Lang, p: float) -> str:
+    """Season-table probability: exact 0 and 1 print as such, near misses as <1 % and >99 %."""
+    if 0.0 < p < 0.005:
+        return L.text("po.lt1")
+    if 0.995 <= p < 1.0:
+        return L.text("po.gt99")
+    return L.pct(p)
+
+
+def _leverage_view(proj: PO.Projection, games: list[dict]) -> list[dict]:
+    """Top games of the published week by playoff swing, in printed whole percentages."""
+    kick = {g["id"]: g["kick_utc"] for g in games}
+    out = []
+    for lv in proj.leverage:
+        if lv["id"] not in kick:
+            continue
+        sides = []
+        for side in (lv["home_side"], lv["away_side"]):
+            if side["if_win"] is None or side["if_loss"] is None:
+                continue
+            win, loss = _clamped_pct(side["if_win"]), _clamped_pct(side["if_loss"])
+            sides.append({"team": side["team"], "win": win, "loss": loss, "swing": abs(win - loss)})
+        sides.sort(key=lambda x: (-x["swing"], x["team"]))
+        if not sides or sides[0]["swing"] == 0:
+            continue
+        shown = [sides[0]] + [x for x in sides[1:] if x["swing"] >= LEVERAGE_SECOND_SIDE_PTS]
+        out.append({"id": lv["id"], "home": lv["home"], "away": lv["away"], "sides": shown})
+    return out[:LEVERAGE_TOP]
+
+
+def _projection_view(proj: PO.Projection, L: Lang) -> list[dict]:
+    conferences = []
+    for conf in ("AFC", "NFC"):
+        rows = []
+        for r in proj.conference(conf):
+            _, div, _ = PO.DIVISIONS[r["division"]]
+            rows.append(
+                {
+                    **r,
+                    "name": full(r["team"]),
+                    "division_label": f"{conf} {L.text('po.div_' + div)}",
+                }
+            )
+        conferences.append({"code": conf, "rows": rows})
+    return conferences
 
 
 DISC_KEYS = frozenset({"method.market_4", "game.flag_text", "game.gap_body", "week.gap_warn"})
@@ -866,6 +927,7 @@ class Site:
             )
         current = _current_week(week_pages, self.now)
         hist = _history(inputs)
+        self.projection = PO.build_projection(self.root, inputs["preds"])
         domain_label = _domain_label(self.base_url)
         for code in LANGS:
             L = Lang(code)
@@ -923,6 +985,7 @@ class Site:
     ) -> None:
         inputs = self.inputs
         proof = _proof(inputs, hist)
+        proj = self.projection
         for key, games in week_pages.items():
             for g in games:
                 g["kick"] = L.kick(g["kick_utc"])
@@ -943,6 +1006,9 @@ class Site:
                 "legacy": any(g["legacy"] for g in games),
                 "team_options": TEAM_OPTIONS,
                 "proof": proof,
+                "leverage": _leverage_view(proj, games)
+                if proj.cutoff_week is not None and key == (proj.season, proj.cutoff_week)
+                else [],
             }
             week_img = og.week_card_rel(key[0], key[1], L.code)
             self.render(
@@ -1006,6 +1072,22 @@ class Site:
                 og_image_rel=og.home_card_rel(L.code),
                 og_image_alt=L.text("og.alt_home"),
             )
+        has_season = any(k[0] == proj.season for k in inputs["preds"])
+        frozen_doc = inputs["preds"].get((proj.season, proj.cutoff_week))
+        count = (lambda v: f"{v:,}") if L.code == "en" else (lambda v: f"{v:,}".replace(",", "."))
+        self.render(
+            L,
+            "playoffs.html",
+            "playoffs",
+            og_title=f"{L.text('po.title')} | ensemblitz",
+            og_description=L.text("po.desc"),
+            proj=proj if has_season else None,
+            conferences=_projection_view(proj, L) if has_season else [],
+            prob=lambda p: prob_text(L, p),
+            sims=count(proj.n_sims),
+            games_left=proj.remaining_games,
+            frozen_at=frozen_doc.get("generated_at") if frozen_doc else None,
+        )
         hist_ctx = {
             "hist": hist,
             "chart": _history_chart(hist, L),

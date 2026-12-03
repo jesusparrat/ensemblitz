@@ -88,3 +88,46 @@ def test_semantic_state_tokens_are_registered_and_guarded(tmp_path):
     finally:
         check_site.CSS = orig
     assert any("warn on paper" in e for e in errs)
+
+
+def _playoffs_body(extra="", method=True):
+    rows = "".join(
+        f'<tr><td><span class="pbar-s"><i></i></span>{i} 5%</td></tr>' for i in range(40)
+    )
+    note = (
+        '<section class="proj-method"><p>10,000 simulations, seed 20260. '
+        "The net points step is replaced by a draw.</p></section>"
+        if method
+        else ""
+    )
+    return f"<table>{rows}</table>{note}{extra}"
+
+
+def _both_playoff_pages(tmp_path, extra="", method=True):
+    _page(
+        tmp_path,
+        "playoffs.html",
+        _playoffs_body(extra, method).replace("net points", "puntos netos"),
+    )
+    _page(tmp_path, "en/playoffs.html", _playoffs_body(extra, method), lang="en")
+
+
+def test_playoff_pages_pass_and_missing_page_is_caught(tmp_path):
+    _both_playoff_pages(tmp_path)
+    assert check_site.check_playoffs(tmp_path) == []
+    (tmp_path / "en/playoffs.html").unlink()
+    assert any("missing" in e for e in check_site.check_playoffs(tmp_path))
+
+
+def test_playoff_pages_reject_scripts_canvas_and_official_tiebreak_claims(tmp_path):
+    _both_playoff_pages(tmp_path, extra="<script>x()</script><canvas></canvas>")
+    assert any("inline script or canvas" in e for e in check_site.check_playoffs(tmp_path))
+    _both_playoff_pages(tmp_path, extra="<p>Exact official NFL tiebreakers.</p>")
+    assert any("official tiebreaker" in e for e in check_site.check_playoffs(tmp_path))
+    _both_playoff_pages(tmp_path, extra='<script src="a.js"></script>')
+    assert check_site.check_playoffs(tmp_path) == []
+
+
+def test_playoff_pages_need_the_method_note(tmp_path):
+    _both_playoff_pages(tmp_path, method=False)
+    assert any("method note" in e for e in check_site.check_playoffs(tmp_path))

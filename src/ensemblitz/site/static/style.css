@@ -371,3 +371,37 @@ table.ledger td, table.ledger th { white-space: nowrap; }
   .reliability td:last-child { width: auto; }
   table.stack.calib tbody td:last-child .calbar { flex: 1; max-width: 60%; }
 }
+
+/* season projections and playoff leverage */
+.head.proj h1 { font-size: clamp(44px, 7.6vw, 104px); line-height: .92; }
+.proj-conf h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s3); }
+.proj-conf h2 .sub { margin-left: 0; }
+table.proj td, table.proj th { vertical-align: middle; }
+table.proj th:not(:first-child), table.proj td:not(:first-child) { white-space: nowrap; }
+.tdiv { display: block; margin-top: 2px; font: 400 13px/1.3 var(--font-sans); color: var(--ink-2); }
+.tm-name { font-weight: 600; }
+.pcell { display: inline-flex; align-items: center; justify-content: flex-end; gap: var(--s2); width: 100%; }
+.pcell .pv { min-width: 4ch; text-align: right; }
+.pbar-s { position: relative; display: inline-block; flex: none; width: 96px; height: 8px; background: var(--cell-off); }
+.pbar-s i { position: absolute; inset: 0 auto 0 0; background: var(--model); }
+.proj-method .rules { max-width: 78ch; }
+.lev { border-top: 2px solid var(--ink); margin-top: var(--s6); padding-top: var(--s4); }
+.lev h2 { margin: 0 0 var(--s2); padding: 0; border: 0; font-stretch: 75%; font-size: 20px; line-height: 1.2; }
+.lev ol { list-style: none; margin: var(--s3) 0 0; padding: 0; }
+.lev li { display: grid; grid-template-columns: 112px minmax(0, 1fr); column-gap: var(--s4); row-gap: 2px; align-items: baseline; padding: var(--s3) 0 var(--s3) var(--s3); border-left: 4px solid var(--flag); border-bottom: 1px dotted var(--ink-3); font-size: 15px; }
+.lev li a { grid-row: 1 / span 2; font: 600 15px var(--font-mono); }
+.lev li span { grid-column: 2; max-width: 72ch; }
+.lev-link { margin: var(--s2) 0 0; }
+.lev-link a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+@media (max-width: 640px) {
+  .head.proj h1 { font-size: clamp(40px, 12.5vw, 64px); }
+  .nav a { padding: 0 7px; font-size: 14px; }
+  .nav { justify-content: space-between; }
+  table.stack.proj tbody td { white-space: normal; }
+  table.stack.proj .pcell { width: auto; flex: 1; justify-content: flex-end; max-width: 60%; }
+  table.stack.proj .pbar-s { flex: 1; min-width: 48px; width: auto; }
+  table.stack.proj tbody td:first-child { flex-direction: column; align-items: flex-start; gap: 0; }
+  .lev li { grid-template-columns: minmax(0, 1fr); padding-left: var(--s3); }
+  .lev li a { grid-row: auto; display: inline-flex; align-items: center; min-height: 44px; }
+  .lev li span { grid-column: 1; }
+}

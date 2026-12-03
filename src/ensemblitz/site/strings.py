@@ -729,6 +729,82 @@ ES: dict[str, str] = {
     "verify.col_link": "Repositorio",
     "verify.view_gh": "Ver en GitHub",
     "verify.empty": "Todavía no hay archivos registrados en predictions/MANIFEST.json.",
+    # season projections and playoff leverage
+    "nav.playoffs": "Playoffs",
+    "po.title": "Proyecciones de temporada",
+    "po.desc": (
+        "Probabilidad de cada equipo de la NFL de llegar a playoffs, ganar su división y "
+        "conseguir el primer puesto, a partir de 10.000 temporadas simuladas."
+    ),
+    "po.lede": (
+        "Cómo puede acabar la temporada regular: playoffs, título de división, primer puesto "
+        "(descanso en la primera ronda) y victorias esperadas de los 32 equipos."
+    ),
+    "po.read_aria": "Resumen de la proyección",
+    "po.read_sims": "temporadas simuladas",
+    "po.read_games": "partidos por jugar",
+    "po.read_week": "primera jornada por jugar",
+    "po.empty": "Todavía no hay picks publicados de esta temporada, así que no hay proyección.",
+    "po.lt1": "<1\u202f%",
+    "po.gt99": ">99\u202f%",
+    "po.conf_AFC": "Conferencia Americana",
+    "po.conf_NFC": "Conferencia Nacional",
+    "po.div_East": "Este",
+    "po.div_North": "Norte",
+    "po.div_South": "Sur",
+    "po.div_West": "Oeste",
+    "po.caption": (
+        "{conf}: probabilidad de playoffs, de título de división y de primer puesto, y "
+        "victorias esperadas, ordenado por probabilidad de playoffs."
+    ),
+    "po.col_team": "Equipo",
+    "po.col_record": "Balance",
+    "po.col_playoffs": "Llega a playoffs",
+    "po.col_division": "Gana la división",
+    "po.col_seed1": "Primer puesto",
+    "po.col_wins": "Victorias esperadas",
+    "po.method_h": "Cómo se calcula",
+    "po.method_1": (
+        "Cada uno de los {games} partidos que faltan se simula {sims} veces (semilla {seed}). "
+        "Los resultados hasta la jornada {through} están fijados."
+    ),
+    "po.method_2_frozen": (
+        "La jornada {week} usa los picks guardados el {when}: la misma probabilidad del modelo "
+        "que muestra la página de la jornada. Las jornadas posteriores son proyecciones previas "
+        "al guardado: salen de la fuerza Elo de cada equipo y de la ventaja de local, no de "
+        "picks guardados, y cambiarán con cada resultado."
+    ),
+    "po.method_2_open": (
+        "Todavía no hay picks guardados para la jornada {week}. Esa jornada y las siguientes "
+        "son proyecciones previas al guardado: salen de la fuerza Elo de cada equipo y de la "
+        "ventaja de local, y cambiarán con cada resultado."
+    ),
+    "po.method_3": (
+        "100\u202f% y 0\u202f% significan que las {sims} temporadas simuladas coincidieron. Menos de "
+        "1\u202f% y más de 99\u202f% significan que al menos una temporada difirió."
+    ),
+    "po.method_4": (
+        "Los empates se deshacen por porcentaje de victorias, enfrentamiento directo (o barrido "
+        "en empates entre divisiones), balance de división, balance de conferencia, fuerza de "
+        "las victorias y fuerza del calendario. No es el procedimiento oficial completo de la "
+        "NFL: partidos comunes, puntos netos y el sorteo final se sustituyen por un sorteo "
+        "con semilla fija, y el procedimiento no se reinicia cuando un equipo sale de un empate "
+        "de varios. Los partidos por jugar acaban en victoria o derrota; no se simulan empates."
+    ),
+    "po.method_5": (
+        "No son picks: no se puntúan y se recalculan en cada publicación. No usan el mercado."
+    ),
+    "lev.title": "Partidos que mueven los playoffs",
+    "lev.lede": (
+        "Los partidos de esta jornada cuyo resultado más cambia las opciones de playoffs de un "
+        "equipo. Los porcentajes salen de la proyección de temporada, que usa los picks "
+        "guardados de esta jornada."
+    ),
+    "lev.side": (
+        "{team}: {win} de llegar a playoffs si gana, {loss} si pierde (diferencia de {swing} "
+        "puntos porcentuales)."
+    ),
+    "lev.link": "Ver la proyección completa de la temporada",
 }
 
 EN: dict[str, str] = {
@@ -1424,6 +1500,82 @@ EN: dict[str, str] = {
     "verify.col_link": "Repository",
     "verify.view_gh": "View on GitHub",
     "verify.empty": "No artifacts are indexed in predictions/MANIFEST.json yet.",
+    # season projections and playoff leverage
+    "nav.playoffs": "Playoffs",
+    "po.title": "Season projections",
+    "po.desc": (
+        "Each NFL team's chance of making the playoffs, winning its division and earning the "
+        "top seed, from 10,000 simulated seasons."
+    ),
+    "po.lede": (
+        "How the regular season can end: playoffs, division title, the top seed (a first-round "
+        "bye) and expected wins for all 32 teams."
+    ),
+    "po.read_aria": "Projection summary",
+    "po.read_sims": "simulated seasons",
+    "po.read_games": "games left to play",
+    "po.read_week": "first week still to play",
+    "po.empty": "There are no published picks for this season yet, so there is no projection.",
+    "po.lt1": "<1%",
+    "po.gt99": ">99%",
+    "po.conf_AFC": "American Football Conference",
+    "po.conf_NFC": "National Football Conference",
+    "po.div_East": "East",
+    "po.div_North": "North",
+    "po.div_South": "South",
+    "po.div_West": "West",
+    "po.caption": (
+        "{conf}: chance of making the playoffs, winning the division and getting the top "
+        "seed, plus expected wins, ordered by playoff chance."
+    ),
+    "po.col_team": "Team",
+    "po.col_record": "Record",
+    "po.col_playoffs": "Makes playoffs",
+    "po.col_division": "Wins division",
+    "po.col_seed1": "Top seed",
+    "po.col_wins": "Expected wins",
+    "po.method_h": "How it is calculated",
+    "po.method_1": (
+        "Each of the {games} games still to play is simulated {sims} times (seed {seed}). "
+        "Results through week {through} are locked."
+    ),
+    "po.method_2_frozen": (
+        "Week {week} uses the picks saved {when}: the same model probability the week page "
+        "shows. Later weeks are pre-freeze projections: they come from each team's Elo "
+        "strength and home-field advantage, not from saved picks, and will change as results "
+        "arrive."
+    ),
+    "po.method_2_open": (
+        "There are no saved picks for week {week} yet. That week and the following ones are "
+        "pre-freeze projections: they come from each team's Elo strength and home-field "
+        "advantage, and will change as results arrive."
+    ),
+    "po.method_3": (
+        "100% and 0% mean all {sims} simulated seasons agreed. Less than 1% and more than 99% "
+        "mean at least one season differed."
+    ),
+    "po.method_4": (
+        "Ties are broken by win percentage, head-to-head (or sweep in cross-division ties), "
+        "division record, conference record, strength of victory and strength of schedule. "
+        "This is not the full official NFL procedure: common games, net points and the final "
+        "coin toss are replaced by a seeded random draw, and the procedure does not restart "
+        "when one club drops out of a multi-team tie. Games still to play end in a win or a "
+        "loss; ties are not simulated."
+    ),
+    "po.method_5": (
+        "These are not picks: they are not graded and are recalculated on every publication. "
+        "They do not use the market."
+    ),
+    "lev.title": "Games that move the playoff race",
+    "lev.lede": (
+        "The games this week whose result changes a team's playoff chances the most. The "
+        "percentages come from the season projection, which uses this week's saved picks."
+    ),
+    "lev.side": (
+        "{team}: {win} to make the playoffs with a win, {loss} with a loss (a swing of "
+        "{swing} percentage points)."
+    ),
+    "lev.link": "See the full season projection",
 }
 
 STRINGS = {"es": ES, "en": EN}

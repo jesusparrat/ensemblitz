@@ -60,6 +60,18 @@
 </section>
 {% endif %}
 
+{% if leverage %}
+<section class="lev" aria-labelledby="lev-h">
+  <h2 id="lev-h">{{ t('lev.title') }}</h2>
+  <p class="dim">{{ t('lev.lede') }}</p>
+  <ol>{% for x in leverage %}
+    <li><a href="{{ u('game', x.id) }}">{{ x.away }} {{ t('card.at') }} {{ x.home }}</a>{% for s in x.sides %}
+      <span>{{ t('lev.side', team=s.team, win=pct_int(s.win), loss=pct_int(s.loss), swing=s.swing) }}</span>{% endfor %}</li>{% endfor %}
+  </ol>
+  <p class="lev-link"><a href="{{ u('playoffs') }}">{{ t('lev.link') }}</a></p>
+</section>
+{% endif %}
+
 <div class="tools">
   <p class="legend">{{ t('week.legend') }}{% if flagged %} <span class="sig-swatch" aria-hidden="true"></span> {{ t('week.legend_flag', n=flag_pts) }}{% endif %}</p>
   <div class="controls">

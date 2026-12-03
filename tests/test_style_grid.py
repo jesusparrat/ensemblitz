@@ -42,3 +42,11 @@ def test_parser_flags_unequal_row_token_counts() -> None:
     counts = [len(row.split()) for row in rows]
     assert counts == [6, 6, 7, 6]
     assert len(set(counts)) != 1
+
+
+def test_season_projection_css_uses_only_tokens_and_no_pills() -> None:
+    css = CSS_PATH.read_text(encoding="utf-8")
+    block = css[css.index("/* season projections and playoff leverage */") :]
+    assert "#" not in re.sub(r"/\*.*?\*/", "", block, flags=re.S), "use :root tokens, not hex"
+    assert "border-radius" not in block and "animation" not in block
+    assert "grid-template-areas" not in block
