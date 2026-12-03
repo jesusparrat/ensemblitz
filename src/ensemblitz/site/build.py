@@ -29,6 +29,7 @@ from ensemblitz.data.stadiums import HOME_STADIUMS, haversine_km
 from ensemblitz.explain import DISCREPANCY_10PP_HISTORY as DISC
 from ensemblitz.site import charts, og
 from ensemblitz.site.i18n import LANGS, Lang
+from ensemblitz.site.matchup import build_card
 from ensemblitz.site.names import TEAMS, full
 
 HERE = Path(__file__).parent
@@ -928,6 +929,7 @@ class Site:
         current = _current_week(week_pages, self.now)
         hist = _history(inputs)
         self.projection = PO.build_projection(self.root, inputs["preds"])
+        self.schedule = PO.apply_results(PO.load_schedule(), self.root / "results")
         domain_label = _domain_label(self.base_url)
         for code in LANGS:
             L = Lang(code)
@@ -1058,6 +1060,9 @@ class Site:
                     ),
                     g=g,
                     charts=game_charts(g, L),
+                    card=build_card(
+                        g["explanation"], g["home"], g["away"], key[0], key[1], self.schedule
+                    ),
                     season=key[0],
                     week=key[1],
                     facts=[fact_text(L, f) for f in g["facts"]],

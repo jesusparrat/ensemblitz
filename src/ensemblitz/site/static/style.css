@@ -405,3 +405,13 @@ table.proj th:not(:first-child), table.proj td:not(:first-child) { white-space: 
   .lev li a { grid-row: auto; display: inline-flex; align-items: center; min-height: 44px; }
   .lev li span { grid-column: 1; }
 }
+
+.mu-edge { font-weight: 600; }
+.mu-bar { position: relative; display: block; width: 100%; max-width: 160px; height: 6px; margin-top: 4px; background: var(--cell-off); }
+.mu-bar i { position: absolute; inset: 0 auto 0 0; background: var(--ink); }
+table.mu-table td, table.mu-table th { white-space: normal; }
+table.mu-table td.mu-edge-cell, table.mu-table th:last-child { text-align: left; }
+@media (max-width: 640px) {
+  table.mu-table tbody td.mu-edge-cell { flex-direction: row; flex-wrap: wrap; }
+  table.mu-table .mu-bar { flex: 1 0 100%; max-width: none; margin-top: 0; }
+}

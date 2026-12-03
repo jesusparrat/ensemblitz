@@ -1,6 +1,8 @@
 {% extends "base.html" %}
 {% from "_macros.html" import icon, pbar, absences, bands with context %}
 {% set nav = 'game' %}
+{% macro mu_cell(v, nn, nd, unit) %}{% if v is none %}{{ t('na') }}{% else %}{{ t('mu.val_' + unit, v=signed(v, nd), n=(n(nn, 1 if unit == 'db' else 0) if nn is not none else t('na'))) }}{% endif %}{% endmacro %}
+{% macro mu_edge(r, team_off, team_dfn) %}{% if r.edge is none %}{{ t('na') }}{% elif r.to is none %}{{ t('mu.even') }}{% else %}<span class="mu-edge">{{ t('mu.edge_val', team=(team_off if r.to in ('off', 'home') else team_dfn), v=n(r.edge|abs, r.nd)) }}</span><span class="mu-bar" aria-hidden="true"><i style="width:{{ r.bar }}%"></i></span>{% endif %}{% endmacro %}
 {% block title %}{{ g.away }} {{ t('card.at') }} {{ g.home }}{% endblock %}
 {% block description %}{{ tx('game.description', away=g.away_name, home=g.home_name, fav=g.fav, p=pct(g.p_win)) }}{% endblock %}
 {% block hero %}
@@ -54,6 +56,28 @@
 <h2>{{ t('game.bands_h') }}</h2>
 {{ bands(g) }}
 <p class="small">{{ t('game.bands_note') }}</p>
+{% endif %}
+
+<h2>{{ t('mu.h') }}</h2>
+{% if card.available %}
+{% for b in card.blocks %}
+<h3 class="sub-h">{{ t('mu.block', off=b.off_team, dfn=b.def_team) }}</h3>
+<table class="stack mu-table">
+<thead><tr><th>{{ t('mu.col_metric') }}</th><th>{{ t('mu.col_off', team=b.off_team) }}</th><th>{{ t('mu.col_def', team=b.def_team) }}</th><th>{{ t('mu.col_edge') }}</th></tr></thead>
+<tbody>
+{% for r in b.rows %}
+<tr><td data-label="{{ tx('mu.col_metric') }}">{{ t('mu.m_' + r.key) }}</td><td data-label="{{ tx('mu.col_off', team=b.off_team) }}">{{ mu_cell(r.off, r.off_n, r.nd, 'games') }}</td><td data-label="{{ tx('mu.col_def', team=b.def_team) }}">{{ mu_cell(r.def, r.def_n, r.nd, 'games') }}</td><td data-label="{{ tx('mu.col_edge') }}" class="mu-edge-cell">{{ mu_edge(r, b.off_team, b.def_team) }}</td></tr>
+{% endfor %}
+</tbody></table>
+{% endfor %}
+<h3 class="sub-h">{{ t('mu.qb_h') }}</h3>
+<table class="stack mu-table">
+<thead><tr><th>{{ t('mu.col_metric') }}</th><th>{{ t('mu.qb_col_team', team=card.away) }}</th><th>{{ t('mu.qb_col_team_home', team=card.home) }}</th><th>{{ t('mu.col_edge') }}</th></tr></thead>
+<tbody><tr><td data-label="{{ tx('mu.col_metric') }}">EPA/dropback</td><td data-label="{{ tx('mu.qb_col_team', team=card.away) }}">{{ mu_cell(card.qb.away, card.qb.away_n, card.qb.nd, 'db') }}</td><td data-label="{{ tx('mu.qb_col_team_home', team=card.home) }}">{{ mu_cell(card.qb.home, card.qb.home_n, card.qb.nd, 'db') }}</td><td data-label="{{ tx('mu.col_edge') }}" class="mu-edge-cell">{{ mu_edge(card.qb, card.home, card.away) }}</td></tr></tbody></table>
+<p class="small">{{ t('mu.note', week=week, kp=card.k.pass|int, kr=card.k.rush|int, ks=card.k.sr|int, kq=card.k.qb|int) }}</p>
+<p class="small">{{ t('mu.note_n', season=season) }} {{ t('mu.sr_gap') }}</p>
+{% else %}
+<p class="small">{{ t('mu.unavailable') }}</p>
 {% endif %}
 
 {% if g.explanation %}
