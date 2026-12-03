@@ -38,6 +38,11 @@ Ranked regimes (share of total excess log loss; regimes overlap, so shares do no
 5. **Low-sample QBs (< 100 prior dropbacks, 265 games, 12.4%): 23.2% of the excess**, delta +0.0462
    [+0.0184, +0.0747]. Combined with a QB change: 141 games, delta +0.0837 [+0.0369, +0.1296].
 
+QB starter-change and low-sample-QB slices in this audit are **realized-starter /
+retrospective slices** (definitions in section 3). They diagnose where the closing market
+beats `MODEL_ONLY`; they are not a claim that every input to those labels was available at a
+Tuesday or Friday publication.
+
 What is not a leak:
 
 - **Weeks 1 to 4** carry 19.1% of the excess on 23.6% of games (concentration 0.81). Early-season
@@ -60,10 +65,13 @@ the market 35.9%, and it won 35.1% of the time. The market is within +0.75 pp of
 
 ## 2. P3.1 go / defer recommendation
 
-**GO. P3.1 (QB valuation and starter continuity) should be the first pre-registered `src/`
-experiment.** No other regime is both large and attributable to a missing input: Weeks 1 to 4 are
-under-represented in the loss, calibration is not uniformly off, and the late-season and
-discrepancy leaks overlap QB changes heavily.
+**GO to prioritize opening a pre-registered P3.1 experiment.** This GO is a prioritization,
+not authorization to implement or deploy a model change. P3.1 (QB valuation and starter
+continuity) should be the first pre-registered `src/` experiment. Formal pre-registration, an
+anti-leakage starter-identity guard, and the global n = 2,133 gate (95% CI upper bound
+strictly < 0.0000) must be closed before any `src/` change. No other regime is both large and
+attributable to a missing input: Weeks 1 to 4 are under-represented in the loss, calibration is
+not uniformly off, and the late-season and discrepancy leaks overlap QB changes heavily.
 
 Why this is the right target:
 
@@ -81,13 +89,22 @@ What to pre-register (design constraints, not code):
 2. Fit any experience-tier prior only on seasons before the evaluated one (walk-forward), per
    `AGENTS.md`, with a test that changes results and inputs from week W on and checks that no
    earlier prediction moves.
-3. Gate: paired log-loss difference against production `MODEL_ONLY` on the same 2,133 games,
-   95% CI below zero to wire it. Secondary read-outs: delta on QB-change games and the
-   affected-team bias (+8.20 pp today).
-4. Knowability at publication time. The backtest here and in production features uses the starter
-   named on the nflverse schedule, which is only certain at kickoff. A Tuesday or Friday snapshot
-   does not know it. The experiment must say which QB information exists at snapshot time (for
-   example the Friday report status) and measure on that, or the gain is not reachable.
+3. Gate: adoption is decided only by the paired log-loss difference against production
+   `MODEL_ONLY` on the same 2,133 games (95% CI upper bound strictly < 0.0000, 2-week block
+   bootstrap, 10,000 reps, seed 20260). The delta on QB-change games and the affected-team
+   bias (+8.20 pp today) are mechanism diagnostics, never the approval criterion.
+4. Knowability at publication time, and a starter-identity guard. QB starter-change and
+   low-sample-QB slices here are realized-starter / retrospective slices: prior dropbacks and
+   the previous starter are strictly pre-game (`< week`), but the current game's starter is
+   the realized `home_qb_id` / `away_qb_id` from the nflverse schedule, certain only at
+   kickoff and retrospective relative to a Tuesday or Friday forecast. That label mixes two
+   distinct phenomena: changes already known on Tuesday (offseason moves, rookies, repeat
+   backup starts) versus late Thursday-Sunday injury or benching changes that a Tuesday
+   model cannot anticipate until P2c. A formal P3.1 experiment must document the
+   starter-identity source used in the backtest versus the Tuesday depth chart available in
+   production, must not infer the starter from the evaluated game's own statistics or
+   dropbacks, and must measure on the information that exists at snapshot time (for example
+   the Friday report status), or the gain is not reachable.
 5. Power. About 2,000 games detect roughly 0.002 in log loss only as noise. Recovering a quarter
    of the 0.0106 QB-change excess would be about 0.003, so a null result is plausible and must be
    reported as such, not wired.
@@ -123,17 +140,32 @@ Two inputs, kept apart:
   (`reports/pbp_closed_hashes.json`), so this PBP is a later retrospective download used only to
   count dropbacks. It is not mixed into any `MODEL_ONLY` number.
 
-Pre-game slice definitions (all use only games in strictly earlier (season, week) batches; the
-current game's own starter is the QB the schedule names for it):
+Slice definitions. QB starter-change and low-sample-QB slices are **realized-starter /
+retrospective slices**. They do not represent information that was necessarily available when
+a Tuesday or Friday forecast would have been published.
 
-- QB starter change: a team's starter differs from its previous game's starter in the same season,
-  or, with no earlier game that season, from its most frequent starter of the previous season.
-  Either-team change versus both teams unchanged (`stable_qb_matchup`).
-- Prior dropbacks: cumulative passing dropbacks of the starter from 2015 up to the previous week.
-  Low sample means either starter has fewer than 100. This is raw cumulative count, not the
-  decayed `h_qb_exp` weight of the feature builder.
-- Incoming less experienced: a changed starter with fewer prior dropbacks than the starter he
-  replaces.
+- Prior dropbacks (`< week`) and the previous starter (`< week`) are strictly pre-game: they
+  use only games in strictly earlier (season, week) batches.
+- The current game's starting QB identity is the realized starter at kickoff:
+  `home_qb_id` / `away_qb_id` from the nflverse schedule of that same game. That identity is
+  retrospective relative to a Tuesday or Friday publication. A strictly `< week` claim for
+  these slices would require reconstructing them from the starter information available at
+  the publication cutoff.
+- This retrospective label is valid for diagnosing where the closing market beats
+  `MODEL_ONLY`, but it mixes two distinct phenomena: changes already known on Tuesday
+  (offseason moves, rookies, repeat backup starts) versus late Thursday-Sunday injury or
+  benching changes that a Tuesday model cannot anticipate until P2c.
+
+Definitions:
+
+- QB starter change: a team's realized starter differs from its previous game's starter in the
+  same season, or, with no earlier game that season, from its most frequent starter of the
+  previous season. Either-team change versus both teams unchanged (`stable_qb_matchup`).
+- Prior dropbacks: cumulative passing dropbacks of the realized starter from 2015 up to the
+  previous week. Low sample means either realized starter has fewer than 100. This is raw
+  cumulative count, not the decayed `h_qb_exp` weight of the feature builder.
+- Incoming less experienced: a changed realized starter with fewer prior dropbacks than the
+  starter he replaces.
 - Favorite buckets: favorite-side probability in [50, 60), [60, 75), [75, 100] of `MODEL_ONLY` or
   of the market, separately.
 - Discrepancy: the site's `gap_pts` convention, the difference of the two printed integer
@@ -141,8 +173,10 @@ current game's own starter is the QB the schedule names for it):
   a sensitivity (455 games).
 - Short week: either team with `<= 5` rest days. Rest advantage: `home_rest - away_rest` of at
   least 2 days either way.
-- No label uses a result, a post-game quantity or the final inactive list. A runtime self-check
-  permutes schedule QB ids, rest and division flags and inflates dropbacks from three cut points on
+- No label uses a result, a post-game quantity or the final inactive list. The current
+  starter identity is a kickoff fact from the finished schedule, not a post-game stat, but it
+  is still retrospective relative to a pre-week publication. A runtime self-check permutes
+  schedule QB ids, rest and division flags and inflates dropbacks from three cut points on
   (2019 W5, 2021 W1, 2023 W10) and asserts that every earlier label is unchanged (5,044 rows
   compared, passed). Run once with a deliberately leaky labeler, it failed as intended.
 
@@ -427,9 +461,13 @@ Structural gaps found:
    dropbacks (`features/ratings.py:31`), so it shrinks with both age and the season factor and is
    not comparable to a career count; the model cannot tell a rookie from a veteran returning from a
    long injury except through that weight.
-5. **Retrospective starter.** Because the starter is read from the finished schedule, the backtest
-   gives the model information a Tuesday snapshot does not have. The measured gap to the market is
-   therefore, if anything, optimistic for the model.
+5. **Retrospective starter (realized-starter / retrospective slices).** Because the starter
+   is read from the finished schedule (`home_qb_id` / `away_qb_id`), the current-game starter
+   identity is known with certainty only at kickoff. Prior dropbacks and the previous starter
+   remain strictly `< week`. The backtest therefore gives the model information a Tuesday
+   snapshot does not have, and the label mixes Tuesday-known changes with late Thursday-Sunday
+   injury or benching changes that a Tuesday model cannot anticipate until P2c. The measured
+   gap to the market is, if anything, optimistic for the model.
 
 ## 6. Reproducible command
 
