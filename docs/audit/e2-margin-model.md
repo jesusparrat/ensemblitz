@@ -16,7 +16,7 @@ Secondary, non-gating (band probabilities cannot be paired against historical pr
 
 - Original `reports/baseline_components.parquet` SHA-256: `b25826889c288cf0766b73ff52807c9036c845bbcbd99d27511b6dc2c50eecd6` (unchanged after the run: True).
 - Selected PBP vintage identifier: `nflverse-pbp-2015-2025-af7d6ab19259fb2a` (SHA-256 of the per-season hashes below; retrieval times are excluded from it).
-- Repository commit at run time: `1d91445cef83299288d23baab214fef732a200ef`; `origin/main`: `27849042fb37f99f216f0cce6708c02f97eacb8a`; `src/` tree: `7d9149728df1299660b26755bc24d7b3101abe67`.
+- Repository commit at run time: `574af0e19f43286d3f929f247f39aef37aa630ee`; `origin/main`: `27849042fb37f99f216f0cce6708c02f97eacb8a`; `src/` tree: `7d9149728df1299660b26755bc24d7b3101abe67`.
 - `uv.lock` SHA-256: `8a8f898d1a905e71fe2fd9ba126da96b05b88b9d247a7dd68cb40f7f27112d5b`.
 - Model version `0.2.0`; libraries {'nflreadpy': '0.1.5', 'lightgbm': '4.7.0'}.
 - Other input `schedules` SHA-256: `16b4483493b0060a882ad77e5c4961f4bbe2c46b9b0ad27c529aaae9fdeb7087`.

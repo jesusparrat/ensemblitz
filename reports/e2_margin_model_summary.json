@@ -1,7 +1,7 @@
 {
  "provenance": {
   "experiment_id": "P3.0b",
-  "generated_at_utc": "2026-12-03T19:14:49Z",
+  "generated_at_utc": "2026-12-03T19:29:30Z",
   "original_baseline_components_sha256": "b25826889c288cf0766b73ff52807c9036c845bbcbd99d27511b6dc2c50eecd6",
   "baseline_components_untouched": true,
   "selected_pbp_vintage": "nflverse-pbp-2015-2025-af7d6ab19259fb2a",
@@ -122,7 +122,7 @@
    "injuries": "560379465fb710a97c5fa937da27d2de991eac68b4cdf503f3d225596186af4c",
    "kf_params": "dc2c3ee7f46589d37e0ca2538128d2e9b0db4fba00483db4bb4f9a672404a6bd"
   },
-  "repository_commit_sha": "1d91445cef83299288d23baab214fef732a200ef",
+  "repository_commit_sha": "574af0e19f43286d3f929f247f39aef37aa630ee",
   "origin_main_sha": "27849042fb37f99f216f0cce6708c02f97eacb8a",
   "src_tree_sha": "7d9149728df1299660b26755bc24d7b3101abe67",
   "uv_lock_sha256": "8a8f898d1a905e71fe2fd9ba126da96b05b88b9d247a7dd68cb40f7f27112d5b",
