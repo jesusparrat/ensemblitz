@@ -6,6 +6,10 @@ Short, factual status of `main`. This is the shared state entry point for agents
 
 GitHub **#33**, `feat: point-in-time capture contract pit.v1 (schema, package, CLI, tests, docs)`.
 
+## Maintenance
+
+`scripts/check_baseline.py --full` now prints per-column drift with the worst cell, and compares per-season closed-season PBP hashes against `reports/pbp_closed_hashes.json` to flag an upstream nflverse EPA revision. The manifest has no seasons pinned yet. `reports/baseline_components.parquet` is unchanged; adopting revised EPA stays a separate documented PR.
+
 ## Last weekly publication
 
 `79c101f` (2026-12-02T03:45:14Z), automated `weekly.yml` commit: `chore: weekly predictions and results [skip ci]`. Graded all 16 week-12 games and published week-13 snapshot `predictions/2026/week13/20261202T034349Z.json`.
