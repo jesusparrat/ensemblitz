@@ -297,12 +297,16 @@ ES: dict[str, str] = {
     "mu.qb_col_team_home": "{team} (local)",
     "mu.qb_edge_label": "Ventaja",
     "mu.note": (
-        "Solo datos de jornadas anteriores a la {week}, de nflverse, encogidos hacia la media "
-        "de la liga (0) con k = {kp} jugadas de pase, {kr} de carrera y {kq} dropbacks."
+        "Solo datos de jornadas anteriores a la {week}, de nflverse. El EPA de pase y de carrera, "
+        "y la tasa de éxito cuando esté, ya vienen encogidos con DecayedMean hacia la media de la "
+        "liga (0); k = {kp} jugadas de pase, {kr} de carrera, {ks} de tasa de éxito y {kq} dropbacks "
+        "de QB (jugadas/dropbacks, no partidos). Los ratings de ataque y defensa son del filtro "
+        "Kalman, no de DecayedMean."
     ),
     "mu.note_n": (
-        "n son los partidos de {season} ya jugados (los ratings arrastran parte de la "
-        "temporada anterior) o los dropbacks efectivos. La ventaja suma los dos valores mostrados."
+        "El n de equipo son partidos ya jugados en {season} (los pesos efectivos por jugada no "
+        "están en el snapshot); el n de QB son dropbacks efectivos con decaimiento. La ventaja "
+        "suma los dos valores mostrados."
     ),
     "mu.sr_gap": "La tasa de éxito aún no se guarda en el pick congelado, por eso aparece como n/d.",
     "mu.unavailable": "Este pick no guardó datos pre-partido para el cara a cara.",
@@ -1111,12 +1115,16 @@ EN: dict[str, str] = {
     "mu.qb_col_team_home": "{team} (home)",
     "mu.qb_edge_label": "Edge",
     "mu.note": (
-        "Only data from weeks before week {week}, from nflverse, shrunk toward the league mean "
-        "(0) with k = {kp} pass plays, {kr} rush plays and {kq} dropbacks."
+        "Only data from weeks before week {week}, from nflverse. Pass and rush EPA, and success "
+        "rate when present, already come shrunk with DecayedMean toward the league mean (0); "
+        "k = {kp} pass plays, {kr} rush plays, {ks} success-rate plays and {kq} QB dropbacks "
+        "(plays/dropbacks, not games). Offense and defense ratings are Kalman filter ratings, "
+        "not DecayedMean."
     ),
     "mu.note_n": (
-        "n is the number of {season} games already played (ratings carry part of last "
-        "season) or effective dropbacks. The edge adds the two printed values."
+        "Team n is prior {season} games already played (play-level effective weights are not "
+        "serialized in the snapshot); QB n is decayed effective dropbacks. The edge adds the "
+        "two printed values."
     ),
     "mu.sr_gap": "Success rate is not stored in the frozen pick yet, so it shows as n/a.",
     "mu.unavailable": "This pick did not store pre-game data for the head to head.",

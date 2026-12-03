@@ -202,11 +202,28 @@ def test_card_renders_in_both_languages_with_n_k_and_no_script(tmp_path):
     es, en = pages["es"], pages["en"]
     assert "Cara a cara" in es and "Head to head" in en
     assert "n=11 partidos" in es and "n=11 games" in en
-    assert "n=320 dropbacks" in es and "n=320 dropbacks" in en
+    assert "n=11,0 partidos" not in es and "n=11.0 games" not in en
+    assert "n=320,0 dropbacks" in es and "n=320.0 dropbacks" in en
     assert "+0,140" in es and "+0.140" in en
-    assert "k = 150 jugadas de pase, 100 de carrera y 200 dropbacks" in es
-    assert "k = 150 pass plays, 100 rush plays and 200 dropbacks" in en
+    assert "k = 150 jugadas de pase, 100 de carrera, 150 de tasa de éxito y 200 dropbacks" in es
+    assert "k = 150 pass plays, 100 rush plays, 150 success-rate plays and 200 QB dropbacks" in en
+    assert "jugadas/dropbacks, no partidos" in es and "plays/dropbacks, not games" in en
+    assert "filtro Kalman, no de DecayedMean" in es
+    assert "Kalman filter ratings, not DecayedMean" in en
     assert "nflverse" in es.split("Cara a cara", 1)[1] and "nflverse" in en
+
+
+def test_card_renders_fractional_qb_n_to_one_decimal(tmp_path):
+    ex = _sample_explanation(12)
+    ex["qb_matchup"]["home_dropbacks"] = 320.4
+    ex["qb_matchup"]["away_dropbacks"] = 210.7
+    out = _build(tmp_path, ex)
+    es, en = _pages(out)["es"], _pages(out)["en"]
+    assert "n=320,4 dropbacks" in es and "n=320.4 dropbacks" in en
+    assert "n=210,7 dropbacks" in es and "n=210.7 dropbacks" in en
+    assert "n=320 dropbacks" not in es and "n=320 dropbacks" not in en
+    assert "n=11 partidos" in es and "n=11 games" in en
+    assert "n=11,0 partidos" not in es and "n=11.0 games" not in en
 
 
 def test_card_has_no_script_canvas_or_gated_metrics(tmp_path):
