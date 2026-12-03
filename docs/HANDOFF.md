@@ -12,7 +12,7 @@ GitHub **#29**, `fix: restore week table layout by fixing grid-template-areas`. 
 
 ## Active phase
 
-**Wave 1 + P2b.2a (parallel on disjoint files).** P0 closed (PASS) on 2026-12-03. Active in parallel: P2b.1 (`kf_params` provenance audit) and P2b.2a (PIT capture contract). The Saturday 2026-12-05 catch-up cron check (GitHub #23) is an independent operational check and does not block Wave 1.
+**Wave 1: P2b.2a (PIT capture contract).** P0 closed (PASS) on 2026-12-03. P2b.1 (`kf_params` provenance audit) is complete: no temporal leakage found; 2018 to 2026 parameters reproduce bit-exactly from past seasons only, and 2015 to 2017 are hand-set defaults with undocumented origin (`docs/audit/kf-params-provenance.md`). The Saturday 2026-12-05 catch-up cron check (GitHub #23) is an independent operational check and does not block Wave 1.
 
 ## Next authorized phases
 
