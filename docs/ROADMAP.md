@@ -89,12 +89,15 @@ Read the published week-12 snapshots and grades. Do not rewrite a frozen pick. E
 
 Pre-close checks passed on 2026-11-28: main state, per-game freeze hashes, MANIFEST continuity from `d19d692`, Sigstore attestations, histograms, and band coverage.
 
-On 2026-12-02, `79c101f` published `predictions/2026/week13/` and expanded `results/2026/week12.json` to 16 games, 11 of them with `outcome_band_rank`. Formal P0 close (integrity, Sigstore, and band-rank review) remains the Wave 1 gate until Jesús confirms it.
+**P0 closed (PASS) on 2026-12-03.** The scheduled `weekly.yml` run `46804643919` (Wednesday 2026-12-02 04:43 CET, about 20h43 late versus the Tuesday 07:00 UTC cron) ran on `50f94bf` and pushed `79c101f` to `main`.
 
-Still the Wave 1 gate until that confirmation:
+- All 16 week-12 games are graded once: 5 Thursday/Friday games against `20261124T182645Z`, and 11 Sunday/Monday games against `20261128T124938Z` with `outcome_band_rank` (top-3 54.5%).
+- Week 13 is published (`predictions/2026/week13/20261202T034349Z.json`, 14 games with bands) before kickoff. `predictions/MANIFEST.json` grew append-only from 14 to 15 entries. `verify_integrity.py` is ok against `d19d692` and `origin/main`. The Sigstore attestation is verified. The Pages deploy (`46804897629`) is green.
+- Known caveat: `week11.json` was rewritten by ULP noise on 3 log-loss values; picks and hits are unchanged.
 
-- (a) Week-12 grading of the Sunday and Monday games, including the outcome-band rank. Scheduled Tuesday 2026-12-01; the 2026-12-02 weekly commit is now on `main`, pending formal close.
-- (b) Saturday catch-up cron (GitHub #23) proven not to create empty commits. First fire Saturday 2026-12-05 (week 13). Runs in parallel and does not block Wave 1.
+Wave 1 (`P2a`, `P2b.1`) and `P2b.2a` are unblocked.
+
+The Saturday catch-up cron (GitHub #23) remains an independent operational check: first fire Saturday 2026-12-05 (week 13), proven not to create empty commits. It does not block Wave 1.
 
 Visible after P0-a: graded week-12 results and verified 11-band outcomes.
 
@@ -102,7 +105,7 @@ Visible after P0-a: graded week-12 results and verified 11-band outcomes.
 
 | Phase | Executor | Timing / dependency | Objective and hard gate | Visible on the site after this phase |
 |---|---|---|---|---|
-| P0 | Grok Bot | Tue 2026-12-01 (gate) + Sat 2026-12-05 (parallel) | Week-12 grading (including 11 bands), `verify_integrity.py`, Sigstore verify. Saturday cron must produce 0 empty commits. Formal close still needs Jesús's confirmation after the 2026-12-02 weekly commit. | Graded week-12 results and verified 11-band outcomes. |
+| P0 | Grok Bot | Closed (PASS) 2026-12-03; Sat 2026-12-05 catch-up cron remains an independent operational check | Week-12 grading (including 11 bands), `verify_integrity.py`, and Sigstore verify all passed on `79c101f`. Saturday cron must still produce 0 empty commits; it does not block Wave 1. | Graded week-12 results and verified 11-band outcomes. |
 | P2a | Cursor | Wave 1, after P0-a, parallel with P2b.1 | Bilingual >=10 percentage-point honest warning, reading `explain.py::DISCREPANCY_10PP_HISTORY` and reusing `site/strings.py`. Extend existing `:root` tokens in `style.css` and register new contrast pairs in `scripts/check_site.py` `PAIRS`. 375 px density audit (screenshots in the PR if a headless browser is too heavy for CI). No literal `pp` on `week.html`. | Compact warning on >=10-point week cards (plain words, no literal `pp`) and a full historical disclosure block on game pages. |
 | P2b.1 | Antigravity | Wave 1, after P0-a, parallel with P2a | Read-only temporal provenance audit of `models/kf_params.json` (2015-2026), `git log --follow -p` per file. Docs only (no site build). Zero Odds API calls. | Nothing (internal `docs/audit/kf-params-provenance.md` only). |
 | P2b.2a | Antigravity | May start Wed 2026-12-02 in parallel with Wave 1 (disjoint files) | Additive `pit.v1` contract: `schemas/pit_capture.v1.schema.json`, `src/ensemblitz/pit/`, CLI `--fail-soft`, `pit/.gitkeep`, raw under `data/pit_raw/`, `retention-days: 90` in `docs/CONTRACT.md`. `team` by `record_type` (not on weather). Keyless sources only (nflverse + Open-Meteo). Do not touch workflows. | Nothing (offline contract and CLI; zero production coupling). |
