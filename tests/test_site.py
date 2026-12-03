@@ -685,6 +685,83 @@ def test_flagged_card_does_not_duplicate_gap_number(tmp_path):
     assert "is-flagged" in en and "+11" in en and "(us +11)" not in en
 
 
+def _gap_build(tmp_path, market: float, name: str):
+    root = _repo(tmp_path, True, False)
+    odds_p = root / "reports/odds/2026_week11.json"
+    od = json.loads(odds_p.read_text())
+    od["games"][0]["consensus_home_prob_shin"] = market
+    odds_p.write_text(json.dumps(od))
+    before = {p: p.read_bytes() for p in (root / "predictions").rglob("*") if p.is_file()}
+    out = build_site(root=root, out=root / "site" / name)
+    assert before == {p: p.read_bytes() for p in (root / "predictions").rglob("*") if p.is_file()}
+    return root, out
+
+
+def _game_page(out, prefix):
+    return (out / prefix / "2026_11_IND_HOU.html").read_text(encoding="utf-8")
+
+
+def test_gap_warning_two_levels_only_at_or_above_threshold(tmp_path):
+    from ensemblitz.explain import DISCREPANCY_10PP_HISTORY as DISC
+
+    warn = {"es": STRINGS["es"]["week.gap_warn"], "en": STRINGS["en"]["week.gap_warn"]}
+    warn = {k: v.format(n=DISC["threshold_pp"]) for k, v in warn.items()}
+    assert warn["es"].startswith("Discrepancia ≥ 10 puntos: el mercado acierta más aquí")
+    assert warn["en"].startswith("≥ 10-point gap: market is historically more accurate here")
+
+    _, below = _gap_build(tmp_path / "a", 0.55, "b9")  # 64% vs 55%: +9, not flagged
+    for page in ("index.html", "en/index.html"):
+        assert "gap-warn" not in _text(below, page)
+    assert "gap-alert" not in _game_page(below, "partido")
+    assert "gap-alert" not in _game_page(below, "en/game")
+
+    _, out = _gap_build(tmp_path / "b", 0.53, "b11")  # 64% vs 53%: +11, flagged
+    assert warn["es"] in _text(out, "index.html")
+    assert warn["en"] in _text(out, "en/index.html")
+    assert not re.search(r"\bpp\b", _text(out, "index.html") + _text(out, "en/index.html"))
+    es_game, en_game = _game_page(out, "partido"), _game_page(out, "en/game")
+    for page in (es_game, en_game):
+        assert 'class="gap-alert"' in page and 'class="gap-warn"' not in page
+    assert "No es una señal de valor ni una recomendación de apuesta" in es_game
+    assert "not a value signal and not a betting recommendation" in en_game
+
+
+def test_gap_numbers_come_from_the_history_constant_everywhere(tmp_path):
+    from ensemblitz.explain import DISCREPANCY_10PP_HISTORY as DISC
+    from ensemblitz.site.build import disc_fields
+    from ensemblitz.site.i18n import Lang
+
+    _, out = _gap_build(tmp_path, 0.53, "b")
+    for code, prefix, method in (
+        ("es", "partido", "metodo.html"),
+        ("en", "en/game", "en/method.html"),
+    ):
+        f = disc_fields(Lang(code))
+        assert f["n_games"].replace(",", "") == str(DISC["n_games"])
+        assert f["n_total"].replace(",", "") == str(DISC["n_total"])
+        game = _game_page(out, prefix)
+        meth = (out / method).read_text(encoding="utf-8")
+        for key in ("model_acc", "market_acc", "model_lo", "model_hi", "market_lo", "market_hi"):
+            assert f[key] in game and f[key] in meth, (code, key)
+        for key in ("gap", "gap_lo", "gap_hi"):
+            assert f[key] in game and f[key] in meth, (code, key)
+        assert f["share"] in game and f["share"] in meth
+    assert Lang("en").pct_int(DISC["market_acc"] * 100, 1) == "65.8%"
+    assert Lang("en").pct_int(DISC["model_only_acc"] * 100, 1) == "59.9%"
+    assert Lang("en").n(DISC["acc_diff_pp"], 1) == "\u22125.9"
+
+
+def test_gap_marking_does_not_change_model_figures(tmp_path):
+    _, below = _gap_build(tmp_path / "a", 0.55, "b9")
+    _, above = _gap_build(tmp_path / "b", 0.53, "b11")
+    board = r'<b class="board"[^>]*>[^<]*</b>'
+    pts = r'<b class="num">[^<]*</b>'
+    for page in ("index.html", "en/index.html"):
+        a, b = _text(below, page), _text(above, page)
+        assert re.findall(board, a) == re.findall(board, b)
+        assert re.findall(pts, a) == re.findall(pts, b)
+
+
 def test_data_stamp_v0_fallback_and_wall_clock_invariance(tmp_path, monkeypatch):
     from datetime import UTC, datetime
 

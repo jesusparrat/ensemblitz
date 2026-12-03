@@ -8,19 +8,15 @@ GitHub **#29**, `fix: restore week table layout by fixing grid-template-areas`. 
 
 ## Last weekly publication
 
-`b80f41e` (2026-11-28T12:50:27Z), automated `weekly.yml` commit: `chore: weekly predictions and results [skip ci]`. Week 12 snapshot `predictions/2026/week12/20261128T124938Z.json`.
+`79c101f` (2026-12-02T03:45:14Z), automated `weekly.yml` commit: `chore: weekly predictions and results [skip ci]`. Graded all 16 week-12 games and published week-13 snapshot `predictions/2026/week13/20261202T034349Z.json`.
 
 ## Active phase
 
-**P0. Week-12 close audit (read-only).** Pre-close checks passed on 2026-11-28. Still pending:
-
-- Week-12 grading of the Sunday and Monday games, including the outcome-band rank. Tuesday 2026-12-01.
-- Saturday catch-up cron (GitHub #23) proven not to create empty commits. First fire Saturday 2026-12-05 (week 13).
+**Wave 1 + P2b.2a (parallel on disjoint files).** P0 closed (PASS) on 2026-12-03. Active in parallel: P2b.1 (`kf_params` provenance audit) and P2b.2a (PIT capture contract). The Saturday 2026-12-05 catch-up cron check (GitHub #23) is an independent operational check and does not block Wave 1.
 
 ## Next authorized phases
 
-- After the Tuesday 2026-12-01 week-12 grading passes, Wave 1 may run in parallel on disjoint files: **P2a. Two-level discrepancy warning** (UI, Cursor) and **P2b.1. `kf_params` provenance audit** (Antigravity). They do not wait for the Saturday 2026-12-05 cron check, which closes P0 in parallel and blocks neither.
-- **P2b.2a. PIT capture contract** may start Wednesday 2026-12-02 in parallel (disjoint files). **P2b.2b. Isolated `pit` job** follows, with `needs: predict` and `predict` left byte-identical. Both land before Thursday 2026-12-10 so PIT archives from week 14.
+- **P2b.2b. Isolated `pit` job** follows P2b.2a, with `needs: predict` and `predict` left byte-identical. Both land before Thursday 2026-12-10 so PIT archives from week 14.
 - Mid-December, in parallel: **P4.1. Extend the existing track-record page** and a homepage proof strip (Cursor; official frozen record is 2026 weeks 11-12 onward only, never the 2018-2025 backtest) and **P3.0b. E2 margin-model audit** (Antigravity, offline). **P4.2. Season projection** follows P4.1 and is new scope (standings and NFL tiebreakers, or a documented simplification, before publishing playoff odds).
 - Then **P3.1. QB valuation**, **P3.2. Team unit strength**, and **P3.3. Rest/travel features** (Antigravity, same log-loss gate). **P4.3. Intra-week movement and RSS/Atom** (Cursor) once P2b.2 has at least two weeks of PIT. Email alerts are out of scope.
 - Deferred until timestamped PIT data accumulates (>=4-6 weeks): **P3.0a (E1 market-anchored blend)** and **P3.4 weather**. **E3 recalibration** is dropped. **P4.4. Drive/PBP simulator** is offseason, explanation layer only.
@@ -29,4 +25,4 @@ GitHub **#29**, `fix: restore week table layout by fixing grid-template-areas`. 
 
 `ENSEMBLITZ_GITHUB_TOKEN` is a fine-grained PAT scoped to this repo. It expires 2027-02-26. Renew it before then. It replaced the token that was due to expire on 2026-12-17.
 
-Last updated: 2026-11-28
+Last updated: 2026-12-03

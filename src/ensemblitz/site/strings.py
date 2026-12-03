@@ -172,9 +172,26 @@ ES: dict[str, str] = {
     "game.market_note": "Es solo una referencia: no usamos sus cifras para calcular las nuestras.",
     "game.flag_text": (
         "El modelo da a {fav} un {ours} y el mercado un {mkt}: {d} puntos de diferencia. En "
-        "2018-2025, con brechas de {n} puntos o más (506 de 2133 partidos), el modelo acertó un "
-        "59,9\u202f% (IC 95\u202f%: 56,1\u202f% a 63,7\u202f%) frente al 65,8\u202f% del mercado histórico "
-        "(61,5\u202f% a 70,2\u202f%). Esta marca indica desacuerdo entre lecturas, no una ventaja."
+        "2018-2025, con brechas de {n} puntos o más ({n_games} de {n_total} partidos), el modelo "
+        "acertó un {model_acc} (IC 95\u202f%: {model_lo} a {model_hi}) frente al {market_acc} del "
+        "mercado histórico ({market_lo} a {market_hi}). Esta marca indica desacuerdo entre "
+        "lecturas, no una ventaja."
+    ),
+    "week.gap_warn": "Discrepancia ≥ {n} puntos: el mercado acierta más aquí históricamente (no es señal de valor).",
+    "game.gap_h": "Discrepancia de {n} puntos o más: lectura con cautela",
+    "game.gap_stats_aria": "Acierto histórico con una discrepancia de {n} puntos o más",
+    "game.gap_model": "Solo el modelo",
+    "game.gap_market": "Mercado",
+    "game.gap_ci": "IC 95\u202f%: {lo} a {hi}",
+    "game.gap_body": (
+        "En {n_games} de {n_total} partidos decididos de 2018-2025 ({share}) la brecha fue de {n} "
+        "puntos o más. En esos partidos el mercado acertó un {market_acc} y el modelo solo un "
+        "{model_acc}: {gap} puntos de diferencia (IC 95\u202f%: {gap_lo} a {gap_hi}, bloques de "
+        "2 semanas)."
+    ),
+    "game.gap_caveat": (
+        "La brecha puede reflejar factores que el modelo no recoge. No es una señal de valor ni "
+        "una recomendación de apuesta."
     ),
     "game.close_text": "El modelo da a {fav} un {ours} y el mercado un {mkt}: lecturas parecidas.",
     "game.context_h": "Contexto",
@@ -459,12 +476,13 @@ ES: dict[str, str] = {
         "congelados v0 anteriores a este cambio conservan la regla previa sobre entradas."
     ),
     "method.market_4": (
-        "Marcamos con filete amarillo las diferencias de 10 puntos o más entre los porcentajes "
-        "mostrados. En el histórico 2018-2025 (2133 partidos decididos), esa brecha ocurrió en "
-        "506 partidos (23,7\u202f%): el modelo acertó el 59,9\u202f% (IC 95\u202f% por bloques "
-        "de 2 semanas: 56,1\u202f% a 63,7\u202f%; log loss 0,673) frente al 65,8\u202f% del "
-        "cierre de mercado (61,5\u202f% a 70,2\u202f%; log loss 0,607; diferencia de acierto "
-        "-5,9 puntos, IC -11,5 a -0,4). Señala desacuerdo entre lecturas, no una oportunidad."
+        "Marcamos con filete amarillo las diferencias de {n} puntos o más entre los porcentajes "
+        "mostrados. En el histórico 2018-2025 ({n_total} partidos decididos), esa brecha ocurrió "
+        "en {n_games} partidos ({share}): el modelo acertó el {model_acc} (IC 95\u202f% por "
+        "bloques de 2 semanas: {model_lo} a {model_hi}; log loss {model_ll}) frente al "
+        "{market_acc} del cierre de mercado ({market_lo} a {market_hi}; log loss {market_ll}; "
+        "diferencia de acierto {gap} puntos, IC {gap_lo} a {gap_hi}). Señala desacuerdo entre "
+        "lecturas, no una oportunidad."
     ),
     "method.inj_h": "Lesiones",
     "method.inj_1": (
@@ -812,9 +830,24 @@ EN: dict[str, str] = {
     "game.market_note": "It is only a reference: we do not use its numbers to compute ours.",
     "game.flag_text": (
         "The model gives {fav} {ours} and the market {mkt}: a gap of {d} points. In 2018-2025, on "
-        "gaps of {n} points or more (506 of 2,133 games), the model was right 59.9% of the time "
-        "(95% CI: 56.1% to 63.7%) against 65.8% for the historical market (61.5% to 70.2%). This "
-        "mark flags a reading disagreement, not an edge."
+        "gaps of {n} points or more ({n_games} of {n_total} games), the model was right {model_acc} "
+        "of the time (95% CI: {model_lo} to {model_hi}) against {market_acc} for the historical "
+        "market ({market_lo} to {market_hi}). This mark flags a reading disagreement, not an edge."
+    ),
+    "week.gap_warn": "≥ {n}-point gap: market is historically more accurate here (not a value signal).",
+    "game.gap_h": "Gap of {n} points or more: read with caution",
+    "game.gap_stats_aria": "Historical accuracy when the gap is {n} points or more",
+    "game.gap_model": "Model alone",
+    "game.gap_market": "Market",
+    "game.gap_ci": "95% CI: {lo} to {hi}",
+    "game.gap_body": (
+        "In {n_games} of {n_total} decided 2018-2025 games ({share}) the gap was {n} points or "
+        "more. In those games the market was right {market_acc} of the time and the model alone "
+        "{model_acc}: a difference of {gap} points (95% CI: {gap_lo} to {gap_hi}, 2-week blocks)."
+    ),
+    "game.gap_caveat": (
+        "The gap may reflect factors the model does not capture. It is not a value signal and not "
+        "a betting recommendation."
     ),
     "game.close_text": "The model gives {fav} {ours} and the market {mkt}: similar readings.",
     "game.context_h": "Context",
@@ -1090,11 +1123,12 @@ EN: dict[str, str] = {
         "before this change keep the earlier input-rule summary."
     ),
     "method.market_4": (
-        "A yellow bar marks gaps of 10 percentage points or more between printed probabilities. "
-        "In the 2018-2025 record (2,133 decided games), that occurred in 506 games (23.7%): the "
-        "model was right 59.9% of the time (2-week block 95% CI: 56.1% to 63.7%; log loss 0.673) "
-        "against 65.8% for the closing market (61.5% to 70.2%; log loss 0.607; accuracy gap "
-        "-5.9 points, 95% CI -11.5 to -0.4). It flags a reading gap, not a profitable edge."
+        "A yellow bar marks gaps of {n} percentage points or more between printed probabilities. "
+        "In the 2018-2025 record ({n_total} decided games), that occurred in {n_games} games "
+        "({share}): the model was right {model_acc} of the time (2-week block 95% CI: "
+        "{model_lo} to {model_hi}; log loss {model_ll}) against {market_acc} for the closing "
+        "market ({market_lo} to {market_hi}; log loss {market_ll}; accuracy gap {gap} points, "
+        "95% CI {gap_lo} to {gap_hi}). It flags a reading gap, not a profitable edge."
     ),
     "method.inj_h": "Injuries",
     "method.inj_1": (

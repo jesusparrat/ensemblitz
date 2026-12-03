@@ -64,12 +64,13 @@
     <div class="m">
       <h3><a href="{{ u('game', g.id) }}">{{ g.away }} <em>{{ t('card.at') }}</em> {{ g.home }}</a></h3>
       <div class="full">{{ g.away_name }} {{ t('card.at') }} {{ g.home_name }}</div>
-      {% if g.final %}<div class="final">{{ t('card.final', away=g.away, a=g.final.away, home=g.home, h=g.final.home) }} {% if g.final.ok %}{{ t('card.hit') }}{% else %}{{ t('card.miss') }}{% endif %}</div>{% endif %}
+      {% if g.final %}<div class="final">{{ t('card.final', away=g.away, a=g.final.away, home=g.home, h=g.final.home) }} {% if g.final.ok %}<span class="res is-hit">{{ t('card.hit') }}</span>{% else %}<span class="res is-miss">{{ t('card.miss') }}</span>{% endif %}</div>{% endif %}
     </div>
     <div class="p">
       <div class="win"><span class="who">{{ t('card.wins', team=g.fav) }}</span><b class="board" role="img" aria-label="{{ tx('card.win_aria', team=g.fav, p=pct(g.p_win)) }}">{{ shown(g.p_win) }}</b><span class="pc" aria-hidden="true">%</span></div>
       {{ pbar(g.p_win) }}
       {% if g.mkt_win is not none %}<div class="mkt">{% if g.flag %}<span class="sig">{{ signed(g.diff, 0) }}</span> {{ t('card.market_flagged', p=pct(g.mkt_win)) }}{% else %}{{ t('card.market', p=pct(g.mkt_win), d=signed(g.diff, 0)) }}{% endif %}</div>{% endif %}
+      {% if g.flag %}<p class="gap-warn">{{ icon('flag') }}<span>{{ t('week.gap_warn') }}</span></p>{% endif %}
     </div>
     <div class="x">
       {% for side, tm, v in (('away', g.away, g.pts_away), ('home', g.home, g.pts_home)) %}

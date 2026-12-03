@@ -30,6 +30,16 @@ PAIRS = [
     ("ink-2", "surface", 4.5),
     ("ink-3", "paper", 4.5),
     ("ink-3", "surface", 4.5),
+    ("hit", "paper", 4.5),
+    ("hit", "surface", 4.5),
+    ("miss", "paper", 4.5),
+    ("miss", "surface", 4.5),
+    ("warn", "paper", 4.5),
+    ("warn", "surface", 4.5),
+    ("mkt", "paper", 4.5),
+    ("mkt", "surface", 4.5),
+    ("model", "paper", 4.5),
+    ("model", "surface", 4.5),
     ("on-flag", "flag", 4.5),
     ("flag", "paper", 3.0),  # dark theme only, a mark without text
     ("cell-off", "paper", 1.0),  # decorative; the value is always in text

@@ -25,7 +25,19 @@
 {% block content %}
 
 {% if g.legacy %}<p class="note-legacy">{{ icon('info') }}<span>{{ t('game.legacy') }}</span></p>{% endif %}
-{% if g.final %}<p class="empty"><b>{{ t('card.final', away=g.away, a=g.final.away, home=g.home, h=g.final.home) }}</b> {% if g.final.ok %}{{ t('card.hit') }}{% else %}{{ t('card.miss') }}{% endif %}</p>{% endif %}
+{% if g.final %}<p class="empty"><b>{{ t('card.final', away=g.away, a=g.final.away, home=g.home, h=g.final.home) }}</b> {% if g.final.ok %}<span class="res is-hit">{{ t('card.hit') }}</span>{% else %}<span class="res is-miss">{{ t('card.miss') }}</span>{% endif %}</p>{% endif %}
+
+{% if g.flag %}
+<section class="gap-alert" aria-labelledby="gap-h">
+  <h2 id="gap-h">{{ icon('flag') }}<span>{{ t('game.gap_h', n=disc.n) }}</span></h2>
+  <dl class="gap-stats" aria-label="{{ tx('game.gap_stats_aria', n=disc.n) }}">
+    <div class="m-model"><dt>{{ t('game.gap_model') }}</dt><dd>{{ disc.model_acc }}</dd><small>{{ t('game.gap_ci', lo=disc.model_lo, hi=disc.model_hi) }}</small></div>
+    <div class="m-mkt"><dt>{{ t('game.gap_market') }}</dt><dd>{{ disc.market_acc }}</dd><small>{{ t('game.gap_ci', lo=disc.market_lo, hi=disc.market_hi) }}</small></div>
+  </dl>
+  <p>{{ t('game.gap_body') }}</p>
+  <p><b>{{ t('game.gap_caveat') }}</b></p>
+</section>
+{% endif %}
 
 <h2>{{ t('game.points_h') }}</h2>
 <table class="fit">
