@@ -414,6 +414,8 @@ def test_every_template_and_code_key_exists_in_both_languages():
         "unit_",
         "band.",
         "po.conf_",
+        "mu.m_",
+        "mu.val_",
     }
     missing = {k for k in used if k not in STRINGS["es"] and k not in dynamic}
     assert not missing, missing
@@ -423,6 +425,8 @@ def test_every_template_and_code_key_exists_in_both_languages():
         ("hist.src_", ["official", "model_only", "ensemble", "market"]),
         ("status_", ["out", "doubtful", "questionable", "returning", "other"]),
         ("fact.venue_", ["dome", "open", "open_nowx"]),
+        ("mu.m_", ["pass", "rush", "sr", "rating"]),
+        ("mu.val_", ["games", "db"]),
         (
             "band.",
             [

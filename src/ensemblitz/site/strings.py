@@ -278,6 +278,34 @@ ES: dict[str, str] = {
         "Media ponderada con decaimiento temporal de EPA por dropback del titular previsto "
         "(datos pre-partido de nflverse, sin ajuste por rival)."
     ),
+    "mu.h": "Cara a cara",
+    "mu.block": "Ataque de {off} contra defensa de {dfn}",
+    "mu.col_metric": "Métrica",
+    "mu.col_off": "Ataque de {team}",
+    "mu.col_def": "Defensa de {team}",
+    "mu.col_edge": "Ventaja",
+    "mu.m_pass": "EPA por jugada de pase (def.: permitida)",
+    "mu.m_rush": "EPA por jugada de carrera (def.: permitida)",
+    "mu.m_sr": "Tasa de éxito (def.: permitida)",
+    "mu.m_rating": "Rating Kalman en puntos (def.: permitidos)",
+    "mu.val_games": "{v} (n={n} partidos)",
+    "mu.val_db": "{v} (n={n} dropbacks)",
+    "mu.edge_val": "{team} +{v}",
+    "mu.even": "igualado",
+    "mu.qb_h": "Quarterback titular: EPA por dropback",
+    "mu.qb_col_team": "{team} (visitante)",
+    "mu.qb_col_team_home": "{team} (local)",
+    "mu.qb_edge_label": "Ventaja",
+    "mu.note": (
+        "Solo datos de jornadas anteriores a la {week}, de nflverse, encogidos hacia la media "
+        "de la liga (0) con k = {kp} jugadas de pase, {kr} de carrera y {kq} dropbacks."
+    ),
+    "mu.note_n": (
+        "n son los partidos de {season} ya jugados (los ratings arrastran parte de la "
+        "temporada anterior) o los dropbacks efectivos. La ventaja suma los dos valores mostrados."
+    ),
+    "mu.sr_gap": "La tasa de éxito aún no se guarda en el pick congelado, por eso aparece como n/d.",
+    "mu.unavailable": "Este pick no guardó datos pre-partido para el cara a cara.",
     "game.absences_cutoff": (
         "Diagnóstico de contexto de nflverse (corte {when}); no entra en ninguna probabilidad ni margen."
     ),
@@ -1064,6 +1092,34 @@ EN: dict[str, str] = {
         "Time-decayed EPA per dropback for the scheduled starter (pre-game nflverse play-by-play, "
         "not opponent-adjusted)."
     ),
+    "mu.h": "Head to head",
+    "mu.block": "{off} offense against {dfn} defense",
+    "mu.col_metric": "Metric",
+    "mu.col_off": "{team} offense",
+    "mu.col_def": "{team} defense",
+    "mu.col_edge": "Edge",
+    "mu.m_pass": "Pass EPA per play (def.: allowed)",
+    "mu.m_rush": "Rush EPA per play (def.: allowed)",
+    "mu.m_sr": "Success rate (def.: allowed)",
+    "mu.m_rating": "Kalman rating in points (def.: allowed)",
+    "mu.val_games": "{v} (n={n} games)",
+    "mu.val_db": "{v} (n={n} dropbacks)",
+    "mu.edge_val": "{team} +{v}",
+    "mu.even": "even",
+    "mu.qb_h": "Starting quarterback: EPA per dropback",
+    "mu.qb_col_team": "{team} (away)",
+    "mu.qb_col_team_home": "{team} (home)",
+    "mu.qb_edge_label": "Edge",
+    "mu.note": (
+        "Only data from weeks before week {week}, from nflverse, shrunk toward the league mean "
+        "(0) with k = {kp} pass plays, {kr} rush plays and {kq} dropbacks."
+    ),
+    "mu.note_n": (
+        "n is the number of {season} games already played (ratings carry part of last "
+        "season) or effective dropbacks. The edge adds the two printed values."
+    ),
+    "mu.sr_gap": "Success rate is not stored in the frozen pick yet, so it shows as n/a.",
+    "mu.unavailable": "This pick did not store pre-game data for the head to head.",
     "game.absences_cutoff": (
         "Contextual diagnostic from nflverse (cutoff {when}); not included in any probability or margin."
     ),

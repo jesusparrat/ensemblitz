@@ -4,7 +4,7 @@ Short, factual status of `main`. This is the shared state entry point for agents
 
 ## Last functional merge
 
-GitHub **#37**, `feat(site): official-record proof strip, full ledger, reliability diagram, per-source denominators`.
+GitHub **#39**, `feat(site): season projection Monte Carlo, Playoffs page and playoff-leverage strip`.
 
 ## Maintenance
 
