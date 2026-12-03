@@ -38,6 +38,7 @@
   <a class="brand" href="{{ u('home') }}" aria-label="{{ tx('nav.home_aria') }}"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><rect x="0" y="10" width="5" height="12" fill="currentColor"/><rect x="7" y="10" width="5" height="12" fill="currentColor"/><rect x="14" y="10" width="5" height="12" fill="currentColor"/><rect x="21" y="0" width="5" height="22" fill="#FFD60A"/><rect x="28" y="10" width="5" height="12" fill="currentColor"/></svg>ensemblitz</a>
   <nav class="nav" aria-label="{{ tx('nav.aria') }}">
     <a href="{{ u('home') }}"{% if nav == 'home' %} aria-current="page"{% elif nav == 'game' %} class="parent"{% endif %}>{{ t('nav.week') }}</a>
+    <a href="{{ u('playoffs') }}"{% if nav == 'playoffs' %} aria-current="page"{% endif %}>{{ t('nav.playoffs') }}</a>
     <a href="{{ u('history') }}"{% if nav == 'hist' %} aria-current="page"{% endif %}>{{ t('nav.history') }}</a>
     <a href="{{ u('method') }}"{% if nav == 'method' %} aria-current="page"{% endif %}>{{ t('nav.method') }}</a>
     <a href="{{ u('verify') }}"{% if nav == 'verify' %} aria-current="page"{% endif %}>{{ t('nav.verify') }}</a>

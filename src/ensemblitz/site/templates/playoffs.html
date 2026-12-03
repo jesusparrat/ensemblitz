@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% set nav = 'playoffs' %}
+{% block title %}{{ tx('po.title') }}{% endblock %}
+{% block hero %}
+<section class="hero-band" aria-labelledby="h"><div class="wrap head proj">
+  <div>
+    <h1 id="h">{{ t('po.title') }}</h1>
+    <p class="lede">{{ t('po.lede') }}</p>
+  </div>
+  {% if proj %}<div class="read" aria-label="{{ tx('po.read_aria') }}">
+    <div><b>{{ sims }}</b><span>{{ t('po.read_sims') }}</span></div>
+    <div><b>{{ games_left }}</b><span>{{ t('po.read_games') }}</span></div>
+    {% if proj.cutoff_week %}<div><b>{{ proj.cutoff_week }}</b><span>{{ t('po.read_week') }}</span></div>{% endif %}
+  </div>{% endif %}
+</div></section>
+{% endblock %}
+{% block content %}
+{% if not proj %}
+<div class="empty"><p>{{ t('po.empty') }}</p></div>
+{% else %}
+{% for c in conferences %}
+<section class="proj-conf" aria-labelledby="c-{{ c.code }}">
+<h2 id="c-{{ c.code }}">{{ c.code }}<span class="sub">{{ t('po.conf_' + c.code) }}</span></h2>
+<p class="small">{{ t('po.caption', conf=c.code) }}</p>
+<table class="stack proj" aria-label="{{ tx('po.caption', conf=c.code) }}">
+<thead><tr><th>{{ t('po.col_team') }}</th><th>{{ t('po.col_record') }}</th><th>{{ t('po.col_playoffs') }}</th><th>{{ t('po.col_division') }}</th><th>{{ t('po.col_seed1') }}</th><th>{{ t('po.col_wins') }}</th></tr></thead>
+<tbody>
+{% for r in c.rows %}
+<tr><td data-label="{{ tx('po.col_team') }}"><span class="tm-name">{{ r.name }}</span><small class="tdiv">{{ r.division_label }}</small></td><td data-label="{{ tx('po.col_record') }}">{{ r.record }}</td><td data-label="{{ tx('po.col_playoffs') }}"><span class="pcell"><span class="pv">{{ prob(r.make_playoffs_prob) }}</span><span class="pbar-s" aria-hidden="true"><i style="width:{{ (r.make_playoffs_prob * 100)|round(1) }}%"></i></span></span></td><td data-label="{{ tx('po.col_division') }}">{{ prob(r.win_division_prob) }}</td><td data-label="{{ tx('po.col_seed1') }}">{{ prob(r.first_seed_prob) }}</td><td data-label="{{ tx('po.col_wins') }}">{{ n(r.expected_wins, 1) }}</td></tr>
+{% endfor %}
+</tbody></table>
+</section>
+{% endfor %}
+
+<section class="proj-method" aria-labelledby="pm">
+<h2 id="pm">{{ t('po.method_h') }}</h2>
+<ul class="rules">
+  <li>{{ t('po.method_1', games=games_left, sims=sims, seed=proj.seed, through=(proj.cutoff_week - 1) if proj.cutoff_week else 18) }}</li>
+  {% if proj.cutoff_week %}<li>{% if frozen_at %}{{ t('po.method_2_frozen', week=proj.cutoff_week, when=stamp(frozen_at)) }}{% else %}{{ t('po.method_2_open', week=proj.cutoff_week) }}{% endif %}</li>{% endif %}
+  <li>{{ t('po.method_3', sims=sims) }}</li>
+  <li>{{ t('po.method_4') }}</li>
+  <li>{{ t('po.method_5') }}</li>
+</ul>
+</section>
+{% endif %}
+{% endblock %}

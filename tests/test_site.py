@@ -2,6 +2,8 @@ import json
 import re
 from pathlib import Path
 
+import pytest
+
 from ensemblitz.site.build import build_site
 from ensemblitz.site.i18n import Lang
 from ensemblitz.site.strings import STRINGS
@@ -411,6 +413,7 @@ def test_every_template_and_code_key_exists_in_both_languages():
         "grp_",
         "unit_",
         "band.",
+        "po.conf_",
     }
     missing = {k for k in used if k not in STRINGS["es"] and k not in dynamic}
     assert not missing, missing
@@ -1495,3 +1498,72 @@ def test_proof_strip_is_absent_without_graded_picks_and_site_guards_pass(tmp_pat
         text=True,
     )
     assert proc.returncode == 0, proc.stdout + proc.stderr
+
+
+def test_season_projection_pages_render_in_both_languages(tmp_path):
+    root, out = _build(tmp_path, odds=False, backtest=False)
+    for page, lang in (("playoffs.html", "es"), ("en/playoffs.html", "en")):
+        html = _text(out, page)
+        assert f'<html lang="{lang}"' in html
+        assert "\u2014" not in html
+        assert "<canvas" not in html
+        assert not re.search(r"<script\b(?![^>]*\bsrc=)", html)
+        assert html.count('class="pbar-s"') == 32
+        assert "20260" in html
+        assert 'aria-current="page"' in html
+    assert "10.000" in _text(out, "playoffs.html") and "10,000" in _text(out, "en/playoffs.html")
+    for page, other in (
+        ("playoffs.html", "en/playoffs.html"),
+        ("en/playoffs.html", "playoffs.html"),
+    ):
+        assert 'href="' + ("../" if page.startswith("en/") else "") in _text(out, page)
+        assert (out / other).exists()
+
+
+def test_nav_links_to_the_projection_page_from_every_page(tmp_path):
+    root, out = _build(tmp_path, odds=False, backtest=False)
+    for page in out.rglob("*.html"):
+        rel = page.relative_to(out).as_posix()
+        html = page.read_text()
+        href = ("../" * rel.count("/")) + (
+            "en/playoffs.html" if rel.startswith("en/") else "playoffs.html"
+        )
+        assert f'<a href="{href}"' in html, rel
+        assert (page.parent / href).resolve().exists(), rel
+
+
+def test_projection_page_states_method_and_tiebreaker_limits(tmp_path):
+    root, out = _build(tmp_path, odds=False, backtest=False)
+    es, en = _text(out, "playoffs.html"), _text(out, "en/playoffs.html")
+    assert "puntos netos" in es and "net points" in en
+    assert "pre-freeze" in en and "previas al guardado" in es
+    assert not re.search(r"12[- ]level|official NFL tiebreakers", en, re.I)
+
+
+def test_projection_page_without_season_picks_shows_only_an_empty_notice(tmp_path):
+    out = build_site(root=tmp_path, out=tmp_path / "site" / "_build")
+    assert "no hay picks publicados" in _text(out, "playoffs.html")
+    assert "pbar-s" not in _text(out, "en/playoffs.html")
+
+
+def test_week_page_leverage_strip_matches_the_projection_and_has_no_jargon(tmp_path):
+    from ensemblitz import playoffs as PO
+    from ensemblitz.site.build import load_inputs
+
+    root = Path(__file__).resolve().parents[1]
+    inputs = load_inputs(root)
+    if (2026, 13) not in inputs["preds"]:
+        pytest.skip("week 13 snapshot not published in this checkout")
+    proj = PO.build_projection(root, inputs["preds"])
+    out = build_site(root=root, out=tmp_path / "_build")
+    for page, week in (("jornada/13.html", "es"), ("en/week/13.html", "en")):
+        html = _text(out, page)
+        assert 'class="lev"' in html
+        assert html.count("<li><a href=") >= 1
+        strip = html[html.index('class="lev"') : html.index('class="tools"')]
+        visible = re.sub(r"<[^>]+>", " ", strip)
+        assert not re.search(r"\bpp\b", visible, re.I), week
+        assert len(re.findall(r'href="[^"]*(?:partido|game)/', strip)) <= 3
+        top = proj.leverage[0]
+        assert top["home"] in strip and top["away"] in strip
+    assert 'class="lev"' not in _text(out, "jornada/12.html")
