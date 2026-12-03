@@ -1567,3 +1567,54 @@ def test_week_page_leverage_strip_matches_the_projection_and_has_no_jargon(tmp_p
         top = proj.leverage[0]
         assert top["home"] in strip and top["away"] in strip
     assert 'class="lev"' not in _text(out, "jornada/12.html")
+
+
+def test_finished_season_omits_the_leverage_strip_and_renders_playoffs(tmp_path):
+    """When every regular-season game is in, the week page must not show a broken leverage strip."""
+    import shutil
+    from collections import defaultdict
+
+    from ensemblitz import playoffs as PO
+    from ensemblitz.site.build import _leverage_view, load_inputs
+
+    src = Path(__file__).resolve().parents[1]
+    games = PO.apply_results(PO.load_schedule(), src / "results")
+    remaining = [g for g in games if g["home_score"] is None]
+    work = tmp_path / "repo"
+    work.mkdir()
+    for name in ("predictions", "models", "reports", "results"):
+        if (src / name).exists():
+            shutil.copytree(src / name, work / name)
+    by_week = defaultdict(list)
+    for i, g in enumerate(remaining):
+        home, away = (24, 17) if i % 3 else (13, 20)
+        by_week[g["week"]].append(
+            {"game_id": g["id"], "result": float(home - away), "total": float(home + away)}
+        )
+    for week, rows in by_week.items():
+        dest = work / "results" / "2026" / f"week{week}.json"
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(json.dumps(rows))
+
+    inputs = load_inputs(work)
+    proj = PO.build_projection(work, inputs["preds"])
+    assert proj.remaining_games == 0
+    assert proj.cutoff_week is None
+    assert proj.leverage == []
+    assert _leverage_view(proj, []) == []
+
+    out = build_site(root=work, out=tmp_path / "_build")
+    for page in out.rglob("*.html"):
+        rel = page.relative_to(out).as_posix()
+        if (
+            rel in {"index.html", "en/index.html"}
+            or "/jornada/" in f"/{rel}"
+            or "/week/" in f"/{rel}"
+        ):
+            assert 'class="lev"' not in page.read_text(), rel
+    es, en = _text(out, "playoffs.html"), _text(out, "en/playoffs.html")
+    assert 'class="stack proj"' in es and 'class="stack proj"' in en
+    assert 'class="empty"' not in es
+    assert not re.search(r"<script\b(?![^>]*\bsrc=)", es)
+    assert "<canvas" not in es
+    assert re.search(r">0</b>|<b>0</b>", es)

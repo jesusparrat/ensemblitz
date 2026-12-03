@@ -131,6 +131,93 @@ def test_a_finished_season_gives_exact_zero_and_one(schedule):
         assert sum(r["first_seed_prob"] for r in rows) == 1.0
 
 
+def _play_through(games, last_played_week, *, winner=None, loser=None):
+    """Copy of ``games`` with every unplayed game through ``last_played_week`` decided.
+
+    ``winner`` always wins its remaining games in that window; ``loser`` always loses.
+    Other games are awarded to the home team. Weeks after ``last_played_week`` stay open.
+    """
+    out = [dict(g) for g in games]
+    for g in out:
+        if g["home_score"] is not None or g["week"] > last_played_week:
+            continue
+        if winner in (g["home"], g["away"]):
+            home_win = winner == g["home"]
+        elif loser in (g["home"], g["away"]):
+            home_win = loser == g["away"]
+        else:
+            home_win = True
+        g["home_score"], g["away_score"] = (24, 17) if home_win else (17, 24)
+    return out
+
+
+def _afc_windows(proj):
+    rows = {}
+    for t, r in proj.teams.items():
+        if r["conference"] != "AFC":
+            continue
+        left = 17 - r["wins"] - r["losses"] - r["ties"]
+        rows[t] = (r, left, r["wins"], r["wins"] + left)
+    return rows
+
+
+def test_clinched_and_eliminated_teams_while_games_remain(schedule):
+    # Two weeks left: a 14-1 club cannot be caught, a 1-14 club cannot reach the 7th seed.
+    open_weeks = sorted({g["week"] for g in schedule if g["home_score"] is None})
+    assert len(open_weeks) >= 3
+    clinch, out = "BUF", "TEN"
+    games = _play_through(schedule, open_weeks[-3], winner=clinch, loser=out)
+    todo = [g for g in games if g["home_score"] is None]
+    assert {g["week"] for g in todo} == set(open_weeks[-2:])
+    assert any(clinch in (g["home"], g["away"]) for g in todo)
+    assert any(out in (g["home"], g["away"]) for g in todo)
+    probs = {g["id"]: 0.5 for g in todo}
+    cutoff = min(g["week"] for g in todo)
+    _fresh()
+    proj = PO.simulate(games, probs, cutoff_week=cutoff, leverage_week=cutoff)
+    assert proj.remaining_games == len(todo) > 0
+    locked, dead = proj.teams[clinch], proj.teams[out]
+    assert locked["record"] == "14-1" and dead["record"] == "1-14"
+    windows = _afc_windows(proj)
+    _, _, clinch_floor, _ = windows[clinch]
+    _, _, _, out_ceil = windows[out]
+    assert max(ceil for t, (_, _, _, ceil) in windows.items() if t != clinch) < clinch_floor
+    floors = sorted((floor for t, (_, _, floor, _) in windows.items() if t != out), reverse=True)
+    assert floors[6] > out_ceil
+    assert locked["make_playoffs_prob"] == 1.0
+    assert dead["make_playoffs_prob"] == 0.0
+    for week in sorted({g["week"] for g in todo}):
+        page = PO.simulate(games, probs, cutoff_week=cutoff, leverage_week=week)
+        sides = [
+            side
+            for lv in page.leverage
+            for side in (lv["home_side"], lv["away_side"])
+            if side["team"] in {clinch, out}
+        ]
+        assert sides, f"{clinch}/{out} should still play in week {week}"
+        for side in sides:
+            assert side["swing"] == 0.0
+            assert side["if_win"] == side["if_loss"]
+            expected = 1.0 if side["team"] == clinch else 0.0
+            assert side["if_win"] == expected
+
+
+def test_a_finished_season_has_no_cutoff_and_no_leverage(schedule):
+    games = [dict(g) for g in schedule]
+    for i, g in enumerate(games):
+        if g["home_score"] is None:
+            g["home_score"], g["away_score"] = (24, 17) if i % 3 else (13, 20)
+    probs, cutoff, n_frozen, n_rating = PO.game_probabilities(games, {}, 2026)
+    assert (probs, cutoff, n_frozen, n_rating) == ({}, None, 0, 0)
+    proj = PO.simulate(games, probs, cutoff_week=cutoff, leverage_week=cutoff)
+    assert proj.remaining_games == 0
+    assert proj.cutoff_week is None
+    assert proj.leverage == []
+    from ensemblitz.site.build import _leverage_view
+
+    assert _leverage_view(proj, []) == []
+
+
 def test_record_counts_locked_results_with_ties(schedule):
     games = [dict(g) for g in schedule]
     first = next(g for g in games if g["home_score"] is not None)
@@ -358,6 +445,65 @@ def test_later_weeks_come_from_ratings_not_from_snapshots(schedule):
     probs, cutoff, n_frozen, _ = PO.game_probabilities(schedule, preds, 2026)
     assert cutoff == 13 and n_frozen == 0
     assert all(probs[g["id"]] != 0.01 for g in wk14)
+
+
+def test_playing_the_cutoff_week_advances_the_snapshot_and_rolls_elo(schedule, tmp_path):
+    """Cutoff, frozen probabilities and Elo follow the first unplayed week, not a fixed week number."""
+    games = [dict(g) for g in schedule]
+    open_weeks = sorted({g["week"] for g in games if g["home_score"] is None})
+    assert len(open_weeks) >= 2
+    first, second = open_weeks[0], open_weeks[1]
+    wk_first = [g for g in games if g["week"] == first]
+    wk_second = [g for g in games if g["week"] == second]
+    later = [g for g in games if g["week"] > second and g["home_score"] is None]
+    preds = {
+        (2026, first): {
+            "games": [
+                {
+                    "game_id": g["id"],
+                    "headline": {"home_win_prob": 0.111},
+                    "explanation": {"elo": {"home_rating": 1600.0, "away_rating": 1400.0}},
+                    "home_team": g["home"],
+                    "away_team": g["away"],
+                }
+                for g in wk_first
+            ]
+        },
+        (2026, second): _doc([(g["id"], 0.321) for g in wk_second]),
+    }
+    probs, cutoff, n_frozen, _ = PO.game_probabilities(games, preds, 2026)
+    assert cutoff == first and n_frozen == len(wk_first)
+    assert all(probs[g["id"]] == 0.111 for g in wk_first)
+    before = PO.elo_ratings(preds, games, 2026)
+    sample = wk_first[0]
+    assert before[sample["home"]] == 1600.0
+    assert before[sample["away"]] == 1400.0
+
+    (tmp_path / "2026").mkdir()
+    (tmp_path / "2026" / f"week{first}.json").write_text(
+        json.dumps([{"game_id": g["id"], "result": 14.0, "total": 40.0} for g in wk_first])
+    )
+    played = PO.apply_results(games, tmp_path)
+    assert all(
+        g["home_score"] == 27 and g["away_score"] == 13 for g in played if g["week"] == first
+    )
+    after = PO.elo_ratings(preds, played, 2026)
+    from ensemblitz.features.ratings import Elo
+
+    elo = Elo(PO.ELO)
+    elo.r[sample["home"]], elo.r[sample["away"]] = 1600.0, 1400.0
+    elo.update(sample["home"], sample["away"], 14, sample["neutral"])
+    assert after[sample["home"]] == pytest.approx(elo.r[sample["home"]])
+    assert after[sample["away"]] == pytest.approx(elo.r[sample["away"]])
+    assert after[sample["home"]] != before[sample["home"]]
+
+    probs, cutoff, n_frozen, n_rating = PO.game_probabilities(played, preds, 2026)
+    assert cutoff == second
+    assert n_frozen == len(wk_second)
+    assert all(probs[g["id"]] == 0.321 for g in wk_second)
+    assert all(g["id"] not in probs for g in wk_first)
+    assert n_rating == len(later)
+    assert all(probs[g["id"]] != 0.321 for g in later)
 
 
 def test_published_projection_uses_the_frozen_week_13_probabilities():
