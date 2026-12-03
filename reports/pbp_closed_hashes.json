@@ -1,0 +1,6 @@
+{
+  "baseline_components_sha256": "b25826889c288cf0766b73ff52807c9036c845bbcbd99d27511b6dc2c50eecd6",
+  "uv_lock_sha256": "8a8f898d1a905e71fe2fd9ba126da96b05b88b9d247a7dd68cb40f7f27112d5b",
+  "note": "No per-season hashes pinned yet: the vintage of nflverse PBP behind the committed cache is not recorded, so every season is unpinned. Run `python scripts/check_baseline.py --full --write-pbp-manifest` only against a cache known to match baseline_components.parquet.",
+  "seasons": []
+}

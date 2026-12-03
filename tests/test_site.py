@@ -1121,3 +1121,377 @@ def test_favorite_team_select_copy_link_and_hero_lede(tmp_path: Path) -> None:
         assert lede_m is not None
         sentences = [s.strip() for s in lede_m.group(1).strip().split(".") if s.strip()]
         assert len(sentences) == 2, lede_m.group(1)
+
+
+# ---------------------------------------------------------------- official record, proof strip
+def _v1_game(gid: str, home: str, away: str, kick: str, saved: str, home_prob: float) -> dict:
+    return {
+        "game_id": gid,
+        "home_team": home,
+        "away_team": away,
+        "kickoff_utc": kick,
+        "generated_at_utc": saved,
+        "headline": {
+            "home_win_prob": home_prob,
+            "home_points": 25.0,
+            "away_points": 20.0,
+            "distribution": {},
+            "example_score": {"home": 24, "away": 20, "prob": 0.01},
+        },
+        "ensemble": {"home_win_prob": 0.5, "margin_home": 2.5, "total": 45.0},
+        "components": {},
+        "market": [
+            {
+                "source": "nflverse_line",
+                "captured_at_utc": saved,
+                "is_closing": False,
+                "home_win_prob": 0.6,
+                "margin_home": 2.5,
+                "total_line": 44.5,
+            }
+        ],
+        "context": {
+            "home_qb_change": False,
+            "away_qb_change": False,
+            "home_rest_days": 7,
+            "away_rest_days": 7,
+            "dome": True,
+            "weather_known": False,
+        },
+        "absences": {"home": [], "away": []},
+    }
+
+
+def _graded_row(gid: str, home: str, away: str, margin: float, **kw) -> dict:
+    row = {
+        "game_id": gid,
+        "season": 2026,
+        "week": 12,
+        "home_team": home,
+        "away_team": away,
+        "result": margin,
+        "total": 40.0,
+        "headline": "model_only",
+        "pick": home,
+        "headline_correct": int(margin > 0),
+        "ensemble_model_only_correct": int(margin > 0),
+        "ensemble_model_only_logloss": 0.5,
+        "ensemble_correct": int(margin > 0),
+        "market_correct": int(margin > 0),
+        "market_logloss": 0.4,
+    }
+    row.update(kw)
+    return row
+
+
+def _history_inputs(rows: list[dict]) -> dict:
+    games = [
+        _v1_game(
+            f"2026_12_A{i}_H{i}",
+            f"H{i}",
+            f"A{i}",
+            f"2026-11-2{i}T18:00:00Z",
+            "2026-11-20T10:00:00Z",
+            0.65,
+        )
+        for i in range(1, 4)
+    ]
+    return {
+        "preds": {(2026, 12): {"games": games}},
+        "pred_meta": {(2026, 12): {"headline_kinds": {}}},
+        "graded": rows,
+    }
+
+
+def test_history_series_use_their_own_denominators_when_market_coverage_is_partial():
+    from ensemblitz.site.build import _history
+
+    rows = [
+        _graded_row("2026_12_A1_H1", "H1", "A1", 7.0),
+        _graded_row(
+            "2026_12_A2_H2",
+            "H2",
+            "A2",
+            -3.0,
+            market_correct=None,
+            market_logloss=None,
+        ),
+        _graded_row("2026_12_A3_H3", "H3", "A3", 3.0, market_correct=0, market_logloss=0.9),
+    ]
+    h = _history(_history_inputs(rows))
+    assert h["coverage"] == {"official": 3, "market": 2, "model_only": 3, "ensemble": 3}
+    assert h["sources"]["market"] == {"ok": 1, "n": 2}
+    assert h["sources"]["official"] == {"ok": 2, "n": 3}
+    # market hits over market-covered picks so far: 1/1, then unchanged, then 1/2 (never 1/3)
+    assert h["series"]["market"] == [1.0, 1.0, 0.5]
+    assert h["series"]["official"] == [1.0, 0.5, 2 / 3]
+    assert h["series"]["model_only"] == [1.0, 0.5, 2 / 3]
+    assert h["ll"]["n"] == 2 and h["ll"]["gap"] == round(0.5 - 0.65, 3)
+
+
+def test_history_series_start_empty_for_a_source_that_has_not_covered_a_pick_yet():
+    from ensemblitz.site.build import _history
+
+    rows = [
+        _graded_row("2026_12_A1_H1", "H1", "A1", 7.0, market_correct=None, market_logloss=None),
+        _graded_row("2026_12_A2_H2", "H2", "A2", 4.0),
+    ]
+    h = _history(_history_inputs(rows))
+    assert h["series"]["market"] == [None, 1.0]
+
+
+def _record_repo(tmp_path: Path) -> Path:
+    root = tmp_path / "repo"
+    (root / "predictions/2026").mkdir(parents=True)
+    (root / "results/2026").mkdir(parents=True)
+    (root / "reports").mkdir()
+    src = Path(__file__).resolve().parents[1] / "reports" / "backtest.json"
+    (root / "reports/backtest.json").write_text(src.read_text())
+    games = [
+        _v1_game(
+            "2026_12_IND_HOU", "HOU", "IND", "2026-11-26T18:00:00Z", "2026-11-24T18:26:45Z", 0.75
+        ),
+        _v1_game(
+            "2026_12_ARI_KC", "KC", "ARI", "2026-11-29T18:00:00Z", "2026-11-28T12:49:38Z", 0.55
+        ),
+        _v1_game(
+            "2026_12_BUF_MIA", "MIA", "BUF", "2026-11-29T21:00:00Z", "2026-11-28T12:49:38Z", 0.68
+        ),
+        _v1_game(
+            "2099_12_DEN_LV", "LV", "DEN", "2099-12-06T18:00:00Z", "2026-12-02T03:00:00Z", 0.6
+        ),
+    ]
+    games[0]["ensemble"]["margin_home"] = 9.5
+    games[1]["outcome_bands"] = {"top3": ["home_1_3"], "bands": [{"id": "home_1_3", "prob": 0.3}]}
+    doc = {
+        "schema_version": "1",
+        "season": 2026,
+        "week": 12,
+        "generated_at_utc": "2026-12-02T03:00:00Z",
+        "games": games,
+    }
+    (root / "predictions/2026/week12.json").write_text(json.dumps(doc))
+    rows = [
+        _graded_row("2026_12_IND_HOU", "HOU", "IND", 7.0),
+        _graded_row(
+            "2026_12_ARI_KC", "KC", "ARI", -3.0, outcome_band="home_1_3", outcome_band_rank=2
+        ),
+        _graded_row("2026_12_BUF_MIA", "MIA", "BUF", 3.0, market_correct=None, market_logloss=None),
+        # a 2019 result mixed into a 2026 file, with no matching 2019 snapshot
+        _graded_row("2019_05_AAA_BBB", "BBB", "AAA", 14.0, season=2019, week=5),
+    ]
+    (root / "results/2026/week12.json").write_text(json.dumps(rows))
+    # Frozen 2019 snapshot + matching graded result (later timestamp than the 2026 week).
+    # Must never enter the official record, weeks, sources, or the proof strip.
+    (root / "predictions/2019").mkdir(parents=True)
+    (root / "results/2019").mkdir(parents=True)
+    hist_game = _v1_game(
+        "2019_05_SEA_GB", "GB", "SEA", "2019-10-06T17:00:00Z", "2019-10-05T12:00:00Z", 0.91
+    )
+    hist_doc = {
+        "schema_version": "1",
+        "season": 2019,
+        "week": 5,
+        "generated_at_utc": "2026-12-03T23:00:00Z",
+        "games": [hist_game],
+    }
+    (root / "predictions/2019/week05.json").write_text(json.dumps(hist_doc))
+    (root / "results/2019/week05.json").write_text(
+        json.dumps([_graded_row("2019_05_SEA_GB", "GB", "SEA", 42.0, season=2019, week=5)])
+    )
+    return root
+
+
+def _section(page: str, cls: str) -> str:
+    return page.split(f'<section class="{cls}"', 1)[1].split("</section>", 1)[0]
+
+
+def test_proof_strip_and_track_record_use_only_the_official_graded_2026_picks(tmp_path):
+    root = _record_repo(tmp_path)
+    out = build_site(root=root, out=root / "site/_build")
+    es, en = _text(out, "index.html"), _text(out, "en/index.html")
+    for page in (es, en):
+        assert 'class="proof"' in page
+        strip = _section(page, "proof")
+        assert "2026-12-02 03:00:00 UTC" in strip
+    strip_es, strip_en = _section(es, "proof"), _section(en, "proof")
+    assert "2-1" in strip_es and "en 2 partidos" in strip_es  # official 3 picks, market 2
+    assert "2-1" in strip_en and "over 2 games" in strip_en
+    assert "no una atestación" in strip_es and "not an attestation" in strip_en
+    assert "Sigstore" not in strip_es and "Sigstore" not in strip_en
+    assert 'href="historial.html"' in strip_es and 'href="verificar.html"' in strip_es
+    assert 'href="../en/history.html"' in strip_en and 'href="../en/verify.html"' in strip_en
+    for page, cov in (
+        (_text(out, "historial.html"), "2 de 3"),
+        (_text(out, "en/history.html"), "2 of 3"),
+    ):
+        assert "2019_05" not in page and "2133" not in page and "2,133" not in page
+        assert "SEA" not in page and " at GB" not in page and " en GB" not in page
+        assert "2026-12-03 23:00:00" not in page
+        assert "nflverse_line" in page
+        assert cov in page
+        assert "2/3" in page  # official 2 hits over 3 picks
+        assert "1/2" in page  # market 1 hit over its own 2 covered picks, never 1/3
+    es_h, en_h = _text(out, "historial.html"), _text(out, "en/history.html")
+    assert "n = 1" in es_h and "n = 1" in en_h
+    assert "n/d" not in en_h
+    assert "n/a" in en_h
+    assert "grade.py" in es_h and "grade.py" in en_h
+    assert "casas de apuestas" in es_h and "sportsbook consensus" in en_h
+    # later-dated 2019 snapshot must not become the proof-strip headline
+    for page in (es, en):
+        strip = _section(page, "proof")
+        assert "2019" not in strip and "SEA" not in strip and "GB" not in strip
+
+
+def test_history_drops_a_frozen_historical_prediction_and_its_matching_result():
+    from ensemblitz.site.build import _history, _proof
+
+    hist_id = "2019_05_SEA_GB"
+    rows = [
+        _graded_row("2026_12_A1_H1", "H1", "A1", 7.0),
+        _graded_row(hist_id, "GB", "SEA", 42.0, season=2019, week=5),
+    ]
+    inputs = _history_inputs(rows)
+    inputs["preds"][(2019, 5)] = {
+        "season": 2019,
+        "week": 5,
+        "generated_at_utc": "2026-12-03T23:00:00Z",
+        "games": [
+            _v1_game(hist_id, "GB", "SEA", "2019-10-06T17:00:00Z", "2019-10-05T12:00:00Z", 0.91)
+        ],
+    }
+    h = _history(inputs)
+    ids = [r["game_id"] for r in h["rows"]]
+    assert ids == ["2026_12_A1_H1"]
+    assert all(r["season"] == 2026 for r in h["rows"])
+    assert h["sources"]["official"] == {"ok": 1, "n": 1}
+    assert h["coverage"]["official"] == 1
+    assert [w["season"] for w in h["weeks"]] == [2026]
+    assert hist_id not in ids
+    proof = _proof(inputs, h)
+    assert proof is not None
+    assert proof["n"] == 1 and proof["ok"] == 1
+    assert proof["snapshot"]["season"] == 2026
+    assert proof["snapshot"]["week"] == 12
+
+
+# Real graded games that predate outcome bands (week 11, all 13; week 12 Thu/Fri, first 5).
+WEEK11_PRE_BAND_IDS = (
+    "2026_11_IND_HOU",
+    "2026_11_ARI_KC",
+    "2026_11_BAL_CAR",
+    "2026_11_JAX_NYG",
+    "2026_11_MIA_BUF",
+    "2026_11_NO_CHI",
+    "2026_11_TB_DET",
+    "2026_11_TEN_DAL",
+    "2026_11_NYJ_LAC",
+    "2026_11_LV_DEN",
+    "2026_11_PIT_PHI",
+    "2026_11_MIN_SF",
+    "2026_11_CIN_WAS",
+)
+WEEK12_THU_FRI_PRE_BAND_IDS = (
+    "2026_12_GB_LA",
+    "2026_12_CHI_DET",
+    "2026_12_PHI_DAL",
+    "2026_12_KC_BUF",
+    "2026_12_DEN_PIT",
+)
+
+
+def test_real_pre_band_week11_and_week12_thu_fri_ids_have_no_invented_band():
+    from ensemblitz.site.build import _history, load_inputs
+
+    repo = Path(__file__).resolve().parents[1]
+    week11 = json.loads((repo / "results/2026/week11.json").read_text())
+    week12 = json.loads((repo / "results/2026/week12.json").read_text())
+    assert [r["game_id"] for r in week11] == list(WEEK11_PRE_BAND_IDS)
+    assert [r["game_id"] for r in week12[:5]] == list(WEEK12_THU_FRI_PRE_BAND_IDS)
+    pre_ids = WEEK11_PRE_BAND_IDS + WEEK12_THU_FRI_PRE_BAND_IDS
+    for row in list(week11) + week12[:5]:
+        assert not row.get("outcome_band_rank")
+    hist = _history(load_inputs(repo))
+    by_id = {r["game_id"]: r for r in hist["rows"]}
+    for gid in pre_ids:
+        assert gid in by_id
+        assert by_id[gid]["band_rank"] is None
+
+
+def test_pre_band_games_render_n_d_without_inventing_band_metrics_or_em_dashes(tmp_path):
+    root = _record_repo(tmp_path)
+    out = build_site(root=root, out=root / "site/_build")
+    es = _text(out, "historial.html")
+    ledger = es.split('class="sortable stack ledger"', 1)[1].split("</table>", 1)[0]
+    ledger = ledger.split("<tbody>", 1)[1]
+    rows = re.findall(r"<tr>(.*?)</tr>", ledger, re.S)
+    assert len(rows) == 3
+    bands = [re.search(r'data-label="Banda de margen">(.*?)</td>', r, re.S).group(1) for r in rows]
+    assert sorted(bands) == ["Puesto 2", "n/d", "n/d"]
+    weekly = es.split("Resumen por jornada", 1)[1].split("</table>", 1)[0]
+    assert "1/1 (100" in weekly  # one banded game, ranked 2: a top-3 hit
+    for page in out.rglob("*.html"):
+        assert "\u2014" not in page.read_text(), page.name
+
+
+def test_reliability_diagram_is_static_and_bins_add_up_to_the_graded_games(tmp_path):
+    root = _record_repo(tmp_path)
+    out = build_site(root=root, out=root / "site/_build")
+    for page, label in (("historial.html", "Partidos"), ("en/history.html", "Games")):
+        sec = _section(_text(out, page), "reliability")
+        assert "<script" not in sec and "<canvas" not in sec
+        counts = [int(x) for x in re.findall(rf'data-label="{label}">(\d+)', sec)]
+        assert sum(counts) == 3
+        assert "calbar" in sec and "style=" in sec
+
+
+def test_ensemble_margin_is_market_derived_and_not_a_headline_figure(tmp_path):
+    root = _record_repo(tmp_path)
+    out = build_site(root=root, out=root / "site/_build")
+    es_l, en_l = Lang("es"), Lang("en")
+    for lang, home, game, wk, label in (
+        (
+            es_l,
+            "index.html",
+            "partido/2026_12_IND_HOU.html",
+            "jornada/12.html",
+            "Margen derivado del mercado (no es un margen independiente del modelo)",
+        ),
+        (
+            en_l,
+            "en/index.html",
+            "en/game/2026_12_IND_HOU.html",
+            "en/week/12.html",
+            "Market-derived spread (not an independent model margin)",
+        ),
+    ):
+        shown = lang.spread_line("HOU", "IND", 9.5)
+        gp = _text(out, game)
+        assert label in gp and shown in gp
+        assert gp.index(label) > gp.index('<details class="tech">')
+        for page in (home, wk):
+            text = _text(out, page)
+            assert label not in text and shown not in text
+        hist = _text(out, "historial.html" if lang.code == "es" else "en/history.html")
+        assert label not in hist and shown not in hist
+
+
+def test_proof_strip_is_absent_without_graded_picks_and_site_guards_pass(tmp_path):
+    import subprocess
+    import sys
+
+    _, out = _build(tmp_path)
+    assert 'class="proof"' not in _text(out, "index.html")
+    root = _record_repo(tmp_path)
+    out = build_site(root=root, out=root / "site/_build")
+    proc = subprocess.run(
+        [
+            sys.executable,
+            str(Path(__file__).resolve().parents[1] / "scripts/check_site.py"),
+            str(out),
+        ],
+        capture_output=True,
+        text=True,
+    )
+    assert proc.returncode == 0, proc.stdout + proc.stderr
