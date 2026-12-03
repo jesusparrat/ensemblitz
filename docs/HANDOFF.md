@@ -4,7 +4,7 @@ Short, factual status of `main`. This is the shared state entry point for agents
 
 ## Last functional merge
 
-GitHub **#33**, `feat: point-in-time capture contract pit.v1 (schema, package, CLI, tests, docs)`.
+GitHub **#35**, `ci: isolated downstream pit job in weekly workflow`.
 
 ## Maintenance
 

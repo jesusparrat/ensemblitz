@@ -132,6 +132,12 @@
   {% endif %}{% endfor %}
   </tbody></table>
   <p class="small">{{ t('game.tech_note') }} <a href="{{ u('method') }}">{{ t('notes.method') }}</a></p>
+  {% if g.ens_margin is not none %}
+  <dl class="facts">
+    <dt>{{ t('game.ens_margin_label') }}</dt><dd>{{ spread_txt(g.home, g.away, g.ens_margin) }}</dd>
+  </dl>
+  <p class="small">{{ t('game.ens_margin_note') }}</p>
+  {% endif %}
   {% if g.explanation %}
   {% set ex = g.explanation %}
   <h3 class="sub-h">{{ t('game.tech_stack_h') }}</h3>

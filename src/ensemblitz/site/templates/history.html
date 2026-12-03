@@ -21,8 +21,10 @@
   <li>{{ t('hist.rule_4') }}</li>
 </ul>
 
-<h2>{{ t('hist.results_h') }}</h2>
+<h2>{{ t('hist.official_h') }}</h2>
+<p>{{ t('hist.scope') }}</p>
 {% if hist.rows %}
+<h3 class="sub-h">{{ t('hist.results_h') }}</h3>
 <table class="fit">
 <thead><tr><th>{{ t('hist.col_source') }}</th><th>{{ t('hist.col_hits') }}</th><th>{{ t('hist.col_pct') }}</th></tr></thead>
 <tbody>
@@ -30,19 +32,52 @@
 <tr{% if k == 'official' %} class="hl"{% endif %}><td>{{ t('hist.src_' + k) }}</td><td>{{ s.ok }}/{{ s.n }}</td><td>{{ pct(s.ok / s.n) }}</td></tr>
 {% endif %}{% endfor %}
 </tbody></table>
+{% if hist.coverage.market and hist.coverage.market != hist.coverage.official %}<p class="small">{{ t('hist.cov_note', m=hist.coverage.market, n=hist.coverage.official) }}</p>{% endif %}
+<p class="small">{{ t('hist.market_note') }}</p>
 {% if chart %}<div class="cols2"><div>{{ chart|safe }}</div><div><p>{{ t('hist.chart_note') }}</p></div></div>{% endif %}
 
-<h2>{{ t('hist.games_h') }}</h2>
-<table class="sortable stack">
-<thead><tr><th>{{ t('hist.col_date') }}</th><th>{{ t('hist.col_game') }}</th><th>{{ t('hist.col_pick') }}</th><th>{{ t('hist.col_p') }}</th><th>{{ t('hist.col_final') }}</th><th>{{ t('hist.col_ok') }}</th><th>{{ t('hist.col_kind') }}</th></tr></thead>
+<h2>{{ t('hist.weekly_h') }}</h2>
+<table class="stack">
+<thead><tr><th>{{ t('hist.col_week') }}</th><th>{{ t('hist.w_games') }}</th><th>{{ t('hist.w_acc') }}</th><th>{{ t('hist.w_ll') }}</th><th>{{ t('hist.w_mll') }}</th><th>{{ t('hist.w_gap') }}</th><th>{{ t('hist.w_band') }}</th></tr></thead>
 <tbody>
-{% for r in hist.rows|reverse %}{% set k = kick(r.kick_utc) %}
-<tr><td data-label="{{ tx('hist.col_date') }}" data-v="{{ k.date }}">{{ k.short }}</td><td data-label="{{ tx('hist.col_game') }}">{{ r.away_team }} {{ t('card.at') }} {{ r.home_team }}</td><td data-label="{{ tx('hist.col_pick') }}">{{ r.pick }}</td><td data-label="{{ tx('hist.col_p') }}" data-v="{{ r.p }}">{{ pct(r.p) }}</td><td data-label="{{ tx('hist.col_final') }}">{{ r.away_team }} {{ r.away_pts }}, {{ r.home_team }} {{ r.home_pts }}</td><td data-label="{{ tx('hist.col_ok') }}">{{ t('card.hit_short') if r.ok else t('card.miss_short') }}</td><td data-label="{{ tx('hist.col_kind') }}">{{ t('hist.kind_' + r.headline) }}</td></tr>
+{% for w in hist.weeks %}
+<tr><td data-label="{{ tx('hist.col_week') }}"><a href="{{ u('week', w.week) }}">{{ t('hist.week_n', week=w.week, season=w.season) }}</a></td><td data-label="{{ tx('hist.w_games') }}">{% if w.mkt_n != w.n %}{{ t('hist.w_with_mkt', n=w.n, m=w.mkt_n) }}{% else %}{{ w.n }}{% endif %}</td><td data-label="{{ tx('hist.w_acc') }}">{{ w.ok }}/{{ w.n }} ({{ pct(w.ok / w.n) }})</td><td data-label="{{ tx('hist.w_ll') }}">{{ n(w.ll.model, 3) if w.ll.n else t('na') }}</td><td data-label="{{ tx('hist.w_mll') }}">{{ n(w.ll.market, 3) if w.ll.n else t('na') }}</td><td data-label="{{ tx('hist.w_gap') }}">{{ signed(w.ll.gap, 3) if w.ll.n else t('na') }}</td><td data-label="{{ tx('hist.w_band') }}">{% if w.band_n %}{{ t('hist.w_band_v', hits=w.band_top3, n=w.band_n, pct=pct(w.band_top3 / w.band_n)) }}{% else %}{{ t('na') }}{% endif %}</td></tr>
+{% endfor %}
+<tr class="hl"><td data-label="{{ tx('hist.col_week') }}">{{ t('hist.w_total') }}</td><td data-label="{{ tx('hist.w_games') }}">{% if hist.coverage.market != hist.coverage.official %}{{ t('hist.w_with_mkt', n=hist.coverage.official, m=hist.coverage.market) }}{% else %}{{ hist.coverage.official }}{% endif %}</td><td data-label="{{ tx('hist.w_acc') }}">{{ hist.sources.official.ok }}/{{ hist.sources.official.n }} ({{ pct(hist.sources.official.ok / hist.sources.official.n) }})</td><td data-label="{{ tx('hist.w_ll') }}">{{ n(hist.ll.model, 3) if hist.ll.n else t('na') }}</td><td data-label="{{ tx('hist.w_mll') }}">{{ n(hist.ll.market, 3) if hist.ll.n else t('na') }}</td><td data-label="{{ tx('hist.w_gap') }}">{{ signed(hist.ll.gap, 3) if hist.ll.n else t('na') }}</td><td data-label="{{ tx('hist.w_band') }}">{% if hist.band_n %}{{ t('hist.w_band_v', hits=hist.band_top3, n=hist.band_n, pct=pct(hist.band_top3 / hist.band_n)) }}{% else %}{{ t('na') }}{% endif %}</td></tr>
+</tbody></table>
+<p class="small">{{ t('hist.weekly_note') }}</p>
+{% if hist.band_n %}<p class="small">{{ t('hist.band_note', n=hist.band_n) }}</p>{% endif %}
+
+<section class="reliability" aria-labelledby="cal-h">
+<h2 id="cal-h">{{ t('hist.cal_h') }}</h2>
+<p>{{ t('hist.cal_lede') }}</p>
+<table class="stack calib" aria-label="{{ tx('hist.cal_aria') }}">
+<thead><tr><th>{{ t('hist.cal_bin') }}</th><th>{{ t('hist.cal_n') }}</th><th>{{ t('hist.cal_pred') }}</th><th>{{ t('hist.cal_obs') }}</th><th>{{ t('hist.cal_bars') }}</th></tr></thead>
+<tbody>
+{% for c in hist.calibration %}
+<tr><td data-label="{{ tx('hist.cal_bin') }}">{{ t('hist.cal_bin_v', lo=c.lo, hi=c.hi) }}</td><td data-label="{{ tx('hist.cal_n') }}">{{ c.n }}{% if c.small %} ({{ t('hist.cal_small') }}){% endif %}</td><td data-label="{{ tx('hist.cal_pred') }}">{{ pct(c.pred) }}</td><td data-label="{{ tx('hist.cal_obs') }}">{% if c.n %}{{ c.ok }}/{{ c.n }} ({{ pct(c.obs) }}){% else %}{{ t('na') }}{% endif %}</td><td data-label="{{ tx('hist.cal_bars') }}"><span class="calbar" aria-hidden="true">{% if c.n %}<i class="obs" style="width:{{ (c.obs * 100)|round(1) }}%"></i><i class="pred" style="left:{{ (c.pred * 100)|round(1) }}%"></i>{% endif %}</span></td></tr>
 {% endfor %}
 </tbody></table>
+{% if hist.calibration|map(attribute='small')|select|list %}<p class="small caveat">{{ t('hist.cal_caveat', n=hist.sources.official.n, top=hist.calibration|map(attribute='n')|max, min=calib_min) }}</p>{% endif %}
+</section>
+
+<h2>{{ t('hist.ledger_h') }}</h2>
+<p>{{ t('hist.ledger_lede') }}</p>
+<div class="tbl-scroll" role="region" aria-label="{{ tx('hist.ledger_h') }}" tabindex="0">
+<table class="sortable stack ledger">
+<thead><tr><th>{{ t('hist.col_week') }}</th><th>{{ t('hist.col_game') }}</th><th>{{ t('hist.col_frozen') }}</th><th>{{ t('hist.col_pick') }}</th><th>{{ t('hist.col_model') }}</th><th>{{ t('hist.col_mkt') }}</th><th>{{ t('hist.col_final') }}</th><th>{{ t('hist.col_ok') }}</th><th>{{ t('hist.col_ll') }}</th><th>{{ t('hist.col_band') }}</th><th>{{ t('hist.col_kind') }}</th></tr></thead>
+<tbody>
+{% for r in hist.rows|reverse %}
+<tr><td data-label="{{ tx('hist.col_week') }}" data-v="{{ r.week }}">{{ r.week }}</td><td data-label="{{ tx('hist.col_game') }}" data-v="{{ r.kick_utc }}">{{ r.away_team }} {{ t('card.at') }} {{ r.home_team }}</td><td data-label="{{ tx('hist.col_frozen') }}" data-v="{{ r.saved_at }}">{{ utc(r.saved_at) }}</td><td data-label="{{ tx('hist.col_pick') }}">{{ r.pick }}</td><td data-label="{{ tx('hist.col_model') }}" data-v="{{ r.p }}">{{ pct(r.p) }}</td><td data-label="{{ tx('hist.col_mkt') }}" data-v="{{ r.mkt_p if r.mkt_p is not none else '' }}">{{ pct(r.mkt_p) }}</td><td data-label="{{ tx('hist.col_final') }}">{{ r.away_team }} {{ r.away_pts }}, {{ r.home_team }} {{ r.home_pts }}</td><td data-label="{{ tx('hist.col_ok') }}"><span class="res {{ 'is-hit' if r.ok else 'is-miss' }}">{{ t('card.hit_short') if r.ok else t('card.miss_short') }}</span></td><td data-label="{{ tx('hist.col_ll') }}" data-v="{{ r.ll if r.ll is not none else '' }}">{{ n(r.ll, 3) if r.ll is not none else t('na') }}</td><td data-label="{{ tx('hist.col_band') }}">{% if r.band_rank is none %}{{ t('na') }}{% elif r.band_rank == 'out' %}{{ t('hist.band_out') }}{% else %}{{ t('hist.band_rank', r=r.band_rank) }}{% endif %}</td><td data-label="{{ tx('hist.col_kind') }}">{{ t('hist.kind_' + r.headline) }}</td></tr>
+{% endfor %}
+</tbody></table>
+</div>
 {% else %}
 <div class="empty"><p>{{ t('hist.empty') }}</p></div>
 {% endif %}
+
+<h2>{{ t('hist.backtest_h') }}</h2>
+<p>{{ t('hist.backtest_body') }} <a href="{{ u('method') }}">{{ t('hist.backtest_link') }}</a></p>
 
 <h2>{{ t('hist.saved_h') }}</h2>
 <p>{{ t('hist.saved_lede') }}</p>
