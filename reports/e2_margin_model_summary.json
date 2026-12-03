@@ -1,7 +1,7 @@
 {
  "provenance": {
   "experiment_id": "P3.0b",
-  "generated_at_utc": "2026-12-03T17:50:40Z",
+  "generated_at_utc": "2026-12-03T19:14:49Z",
   "original_baseline_components_sha256": "b25826889c288cf0766b73ff52807c9036c845bbcbd99d27511b6dc2c50eecd6",
   "baseline_components_untouched": true,
   "selected_pbp_vintage": "nflverse-pbp-2015-2025-af7d6ab19259fb2a",
@@ -11,7 +11,7 @@
     "source": "nflverse-data release 'pbp' (play_by_play_2015) via nflreadpy, slimmed to download.PBP_COLS",
     "schema_hash": "ba5748794d754f1c338f014df0bdc9b515ae37dd222a60198d4c1b6cbb209950",
     "sha256": "8be9506f8179f16b55527c46aaa4e23243635597a2fa7da5b53b56daa4723936",
-    "retrieved_at_utc": "2026-12-03T17:41:14Z",
+    "retrieved_at_utc": "2026-12-03T16:48:21Z",
     "file_size": 631716,
     "row_count": 48122
    },
@@ -20,7 +20,7 @@
     "source": "nflverse-data release 'pbp' (play_by_play_2016) via nflreadpy, slimmed to download.PBP_COLS",
     "schema_hash": "ba5748794d754f1c338f014df0bdc9b515ae37dd222a60198d4c1b6cbb209950",
     "sha256": "ec5918036ae021414a18e478793352709972ab355798fde5285590e5ebf1ee03",
-    "retrieved_at_utc": "2026-12-03T17:41:14Z",
+    "retrieved_at_utc": "2026-12-03T16:48:21Z",
     "file_size": 615156,
     "row_count": 47651
    },
@@ -29,7 +29,7 @@
     "source": "nflverse-data release 'pbp' (play_by_play_2017) via nflreadpy, slimmed to download.PBP_COLS",
     "schema_hash": "ba5748794d754f1c338f014df0bdc9b515ae37dd222a60198d4c1b6cbb209950",
     "sha256": "4c740bda6d657b3abce4ff0176c1b15f44abf61e979eebdf1199bfeed1957cdc",
-    "retrieved_at_utc": "2026-12-03T17:41:14Z",
+    "retrieved_at_utc": "2026-12-03T16:48:21Z",
     "file_size": 611853,
     "row_count": 47245
    },
@@ -38,7 +38,7 @@
     "source": "nflverse-data release 'pbp' (play_by_play_2018) via nflreadpy, slimmed to download.PBP_COLS",
     "schema_hash": "ba5748794d754f1c338f014df0bdc9b515ae37dd222a60198d4c1b6cbb209950",
     "sha256": "aecf9d5e4271526ac98cc562fc02708e8d89e7ee9f63f8a4b903507812191e09",
-    "retrieved_at_utc": "2026-12-03T17:41:15Z",
+    "retrieved_at_utc": "2026-12-03T16:48:21Z",
     "file_size": 608162,
     "row_count": 47109
    },
@@ -47,7 +47,7 @@
     "source": "nflverse-data release 'pbp' (play_by_play_2019) via nflreadpy, slimmed to download.PBP_COLS",
     "schema_hash": "ba5748794d754f1c338f014df0bdc9b515ae37dd222a60198d4c1b6cbb209950",
     "sha256": "2670687bd6510010923fc2f654d601ccf5ceff13abe1d02791244564a7c3fe42",
-    "retrieved_at_utc": "2026-12-03T17:41:15Z",
+    "retrieved_at_utc": "2026-12-03T16:48:21Z",
     "file_size": 608925,
     "row_count": 47260
    },
@@ -56,7 +56,7 @@
     "source": "nflverse-data release 'pbp' (play_by_play_2020) via nflreadpy, slimmed to download.PBP_COLS",
     "schema_hash": "ba5748794d754f1c338f014df0bdc9b515ae37dd222a60198d4c1b6cbb209950",
     "sha256": "6ea6dc9cafeb57081e1315da894850f3f51698a154e98dde444c710dec0e7214",
-    "retrieved_at_utc": "2026-12-03T17:41:16Z",
+    "retrieved_at_utc": "2026-12-03T16:48:21Z",
     "file_size": 612019,
     "row_count": 47705
    },
@@ -65,7 +65,7 @@
     "source": "nflverse-data release 'pbp' (play_by_play_2021) via nflreadpy, slimmed to download.PBP_COLS",
     "schema_hash": "ba5748794d754f1c338f014df0bdc9b515ae37dd222a60198d4c1b6cbb209950",
     "sha256": "eb2ed0a57284e0f77190a87ce54ff776dd9321c9757caea1f3986a2565684c26",
-    "retrieved_at_utc": "2026-12-03T17:41:16Z",
+    "retrieved_at_utc": "2026-12-03T16:48:21Z",
     "file_size": 642038,
     "row_count": 49922
    },
@@ -74,7 +74,7 @@
     "source": "nflverse-data release 'pbp' (play_by_play_2022) via nflreadpy, slimmed to download.PBP_COLS",
     "schema_hash": "ba5748794d754f1c338f014df0bdc9b515ae37dd222a60198d4c1b6cbb209950",
     "sha256": "5036df4554101ba84ba0e18bc9df3e7369d9f6fec9e48c3a7fcc354b582bcc35",
-    "retrieved_at_utc": "2026-12-03T17:41:17Z",
+    "retrieved_at_utc": "2026-12-03T16:48:21Z",
     "file_size": 635325,
     "row_count": 49434
    },
@@ -83,7 +83,7 @@
     "source": "nflverse-data release 'pbp' (play_by_play_2023) via nflreadpy, slimmed to download.PBP_COLS",
     "schema_hash": "ba5748794d754f1c338f014df0bdc9b515ae37dd222a60198d4c1b6cbb209950",
     "sha256": "40639dd9677d93202d6c76b936777c40c19b17921bd5c4ba2b0118ec71b48ac5",
-    "retrieved_at_utc": "2026-12-03T17:41:17Z",
+    "retrieved_at_utc": "2026-12-03T16:48:21Z",
     "file_size": 637977,
     "row_count": 49665
    },
@@ -92,7 +92,7 @@
     "source": "nflverse-data release 'pbp' (play_by_play_2024) via nflreadpy, slimmed to download.PBP_COLS",
     "schema_hash": "ba5748794d754f1c338f014df0bdc9b515ae37dd222a60198d4c1b6cbb209950",
     "sha256": "06d38ba8c30357dff7182c3391abfd8f265f73e0ac1e3f121a15e14e2573c7a1",
-    "retrieved_at_utc": "2026-12-03T17:41:18Z",
+    "retrieved_at_utc": "2026-12-03T16:48:21Z",
     "file_size": 634957,
     "row_count": 49492
    },
@@ -101,20 +101,30 @@
     "source": "nflverse-data release 'pbp' (play_by_play_2025) via nflreadpy, slimmed to download.PBP_COLS",
     "schema_hash": "ba5748794d754f1c338f014df0bdc9b515ae37dd222a60198d4c1b6cbb209950",
     "sha256": "5dbc82e9f183c3fe5dc11cb103754c1eda5befa6e3733680ac0f69b99a95d504",
-    "retrieved_at_utc": "2026-12-03T17:41:18Z",
+    "retrieved_at_utc": "2026-12-03T16:48:21Z",
     "file_size": 638584,
     "row_count": 48771
    }
   ],
+  "processed_inputs": {
+   "team_games_sha256": "8bc718456054cf8d67f6cc7d2dc4ba2d65ddebb61f80bbe7ca5a9d919e4fc8b9",
+   "team_games_file_size": 186513,
+   "team_games_file_mtime_utc": "2026-12-03T19:13:29Z",
+   "team_games_row_count": 6056,
+   "qb_games_sha256": "5c4c9cd9c9e54625fb1616c29ef1e49ee3d0c5e8e7055f0381b2c1c8b04a1f93",
+   "qb_games_file_size": 130657,
+   "qb_games_file_mtime_utc": "2026-12-03T19:13:29Z",
+   "qb_games_row_count": 7394
+  },
   "other_inputs_sha256": {
    "schedules": "16b4483493b0060a882ad77e5c4961f4bbe2c46b9b0ad27c529aaae9fdeb7087",
    "schedules_history": "b81bd16f57e0f6916d6579f14cb10232606dafe529362da5686fd08f7343dfad",
    "injuries": "560379465fb710a97c5fa937da27d2de991eac68b4cdf503f3d225596186af4c",
    "kf_params": "dc2c3ee7f46589d37e0ca2538128d2e9b0db4fba00483db4bb4f9a672404a6bd"
   },
-  "repository_commit_sha": "0367a8ed47e673f0b43763c271289ec482cfb213",
-  "origin_main_sha": "857fce646a50d1cb27679f97cd4e46c6b3f71d5f",
-  "src_tree_sha": "218ed79027861a1ef24217af2775d789f9cc873c",
+  "repository_commit_sha": "1d91445cef83299288d23baab214fef732a200ef",
+  "origin_main_sha": "27849042fb37f99f216f0cce6708c02f97eacb8a",
+  "src_tree_sha": "7d9149728df1299660b26755bc24d7b3101abe67",
   "uv_lock_sha256": "8a8f898d1a905e71fe2fd9ba126da96b05b88b9d247a7dd68cb40f7f27112d5b",
   "model_version": "0.2.0",
   "library_versions": {
@@ -129,8 +139,10 @@
    ],
    "stack_pool_min_games": 150,
    "stack_prob_eps": 0.0001,
+   "walk_forward_function": "walk_forward_model_only",
    "walk_forward_first_season": 2017,
    "walk_forward_warmup_season": 2016,
+   "market_stack_instantiated": false,
    "lightgbm_params": {
     "objective": "regression",
     "n_estimators": 220,
@@ -146,9 +158,7 @@
     "n_jobs": 4,
     "random_state": 7
    },
-   "kalman_hyperparameters": "stored per season in models/kf_params.json (hash above)",
-   "walk_forward_function": "walk_forward_model_only",
-   "market_stack_instantiated": false
+   "kalman_hyperparameters": "stored per season in models/kf_params.json (hash above)"
   },
   "feature_generation_configuration": {
    "feature_params": {
@@ -224,10 +234,7 @@
    ],
    "pbp_schema_hash_pbp_cols": "8b4a0377557e1fdb"
   },
-  "reproducibility_vs_pit": "Reproducible against the selected frozen retrospective vintage: the hashes above identify the exact bytes. This is NOT historical point-in-time fidelity. nflverse play-by-play, schedules and injury files are retrospective and may have been corrected after each game; no archived point-in-time capture exists for 2015-2025, so no PIT claim is made.",
-  "processed_inputs": {
-   "note": "Not recorded in the original 2026-12-03 run. The script now hashes data/processed/team_games.parquet and data/processed/qb_games.parquet at runtime and writes team_games_sha256 / qb_games_sha256. This follow-up does not invent those hashes: the Dec 3 processed files were not available on the machine that applied the review fixes."
-  }
+  "reproducibility_vs_pit": "Reproducible against the selected frozen retrospective vintage: the hashes above identify the exact bytes. This is NOT historical point-in-time fidelity. nflverse play-by-play, schedules and injury files are retrospective and may have been corrected after each game; no archived point-in-time capture exists for 2015-2025, so no PIT claim is made."
  },
  "design": {
   "mu": "model_only_margin from walk_forward_model_only(first=2017), fit_stack over MODEL_COMPONENTS only; the ALL_COMPONENTS market stack is never instantiated",
@@ -858,13 +865,6 @@
    2018,
    2025
   ],
-  "forbidden_inputs_not_used": [
-   "market_margin",
-   "spread_line",
-   "market_prob",
-   "total_line",
-   "market_total"
-  ],
   "evaluated_seasons": [
    2018,
    2019,
@@ -876,8 +876,35 @@
    2025
   ],
   "n_games_from_2017_in_evaluation": 0,
+  "forbidden_inputs_not_used": [
+   "market_margin",
+   "spread_line",
+   "market_prob",
+   "total_line",
+   "market_total"
+  ],
   "market_stack_instantiated": false,
   "walk_forward": "walk_forward_model_only (MODEL_COMPONENTS only, no Ensemble)"
+ },
+ "first_season_parity": {
+  "compared_first_seasons": [
+   2017,
+   2018
+  ],
+  "seasons_checked": [
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ],
+  "model_only_prob_identical": true,
+  "model_only_margin_identical": true,
+  "n_rows_compared": 2227,
+  "note": "zero cross-fold state leak: 2018-2025 current_production does not depend on whether 2017 folds are scored"
  },
  "primary_gate": {
   "metric": "paired win-probability log loss, candidate (stern_normal, conditional on no tie) minus current_production (model_only)",
@@ -1696,34 +1723,5 @@
   "fresh_vintage_model_only_log_loss": 0.633668692040869
  },
  "walk_forward_folds_n": 162,
- "leakage_self_check": "passed: parameters for S unchanged when results and mu from S onward are altered",
- "first_season_parity": {
-  "compared_first_seasons": [
-   2017,
-   2018
-  ],
-  "seasons_checked": [
-   2018,
-   2019,
-   2020,
-   2021,
-   2022,
-   2023,
-   2024,
-   2025
-  ],
-  "model_only_prob_identical": true,
-  "model_only_margin_identical": true,
-  "n_rows_compared": 2227,
-  "note": "zero cross-fold state leak: 2018-2025 current_production does not depend on whether 2017 folds are scored",
-  "verification": {
-   "source": "committed reports/baseline_components.parquet",
-   "baseline_components_sha256": "b25826889c288cf0766b73ff52807c9036c845bbcbd99d27511b6dc2c50eecd6",
-   "official_scoring_frame_n": 2133,
-   "model_only_scoring_frame_n": 2133,
-   "game_ids_equal": true,
-   "market_free_vs_ensemble_no_market": "walk_forward_model_only (fit_stack over MODEL_COMPONENTS only) is bit-identical to baseline.walk_forward Ensemble.no_market on this cache for 2017-2025 model_only_prob and model_only_margin (max abs diff 0). Pool membership was identical because every played game had a closing line.",
-   "note": "The Dec 3 vintage files were not present when these review fixes were applied, so the published primary-gate numbers were not recomputed and remain those of vintage nflverse-pbp-2015-2025-af7d6ab19259fb2a."
-  }
- }
+ "leakage_self_check": "passed: parameters for S unchanged when results and mu from S onward are altered"
 }

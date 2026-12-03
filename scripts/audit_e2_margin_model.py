@@ -364,6 +364,7 @@ MODEL_ONLY_COLS = [
     "week",
     "played",
     "result",
+    "total",  # realized points; required by fit_stack, not a market input
     "kf_total",
     "elo_prob",
     "elo_margin",

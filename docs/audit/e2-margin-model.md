@@ -16,28 +16,29 @@ Secondary, non-gating (band probabilities cannot be paired against historical pr
 
 - Original `reports/baseline_components.parquet` SHA-256: `b25826889c288cf0766b73ff52807c9036c845bbcbd99d27511b6dc2c50eecd6` (unchanged after the run: True).
 - Selected PBP vintage identifier: `nflverse-pbp-2015-2025-af7d6ab19259fb2a` (SHA-256 of the per-season hashes below; retrieval times are excluded from it).
-- Repository commit at run time: `0367a8ed47e673f0b43763c271289ec482cfb213`; `origin/main`: `857fce646a50d1cb27679f97cd4e46c6b3f71d5f`; `src/` tree: `218ed79027861a1ef24217af2775d789f9cc873c`.
+- Repository commit at run time: `1d91445cef83299288d23baab214fef732a200ef`; `origin/main`: `27849042fb37f99f216f0cce6708c02f97eacb8a`; `src/` tree: `7d9149728df1299660b26755bc24d7b3101abe67`.
 - `uv.lock` SHA-256: `8a8f898d1a905e71fe2fd9ba126da96b05b88b9d247a7dd68cb40f7f27112d5b`.
 - Model version `0.2.0`; libraries {'nflreadpy': '0.1.5', 'lightgbm': '4.7.0'}.
 - Other input `schedules` SHA-256: `16b4483493b0060a882ad77e5c4961f4bbe2c46b9b0ad27c529aaae9fdeb7087`.
 - Other input `schedules_history` SHA-256: `b81bd16f57e0f6916d6579f14cb10232606dafe529362da5686fd08f7343dfad`.
 - Other input `injuries` SHA-256: `560379465fb710a97c5fa937da27d2de991eac68b4cdf503f3d225596186af4c`.
 - Other input `kf_params` SHA-256: `dc2c3ee7f46589d37e0ca2538128d2e9b0db4fba00483db4bb4f9a672404a6bd`.
-- Processed `team_games.parquet` / `qb_games.parquet`: Not recorded in the original 2026-12-03 run. The script now hashes data/processed/team_games.parquet and data/processed/qb_games.parquet at runtime and writes team_games_sha256 / qb_games_sha256. This follow-up does not invent those hashes: the Dec 3 processed files were not available on the machine that applied the review fixes.
+- Processed `team_games.parquet` SHA-256: `8bc718456054cf8d67f6cc7d2dc4ba2d65ddebb61f80bbe7ca5a9d919e4fc8b9` (6056 rows).
+- Processed `qb_games.parquet` SHA-256: `5c4c9cd9c9e54625fb1616c29ef1e49ee3d0c5e8e7055f0381b2c1c8b04a1f93` (7394 rows).
 
 | Season | Source | Schema hash | SHA-256 | Retrieved (UTC) | File size | Rows |
 |---|---|---|---|---|---|---|
-| 2015 | nflverse `pbp` release via nflreadpy | `ba5748794d754f1c` | `8be9506f8179f16b55527c46aaa4e23243635597a2fa7da5b53b56daa4723936` | 2026-12-03T17:41:14Z | 631,716 | 48,122 |
-| 2016 | nflverse `pbp` release via nflreadpy | `ba5748794d754f1c` | `ec5918036ae021414a18e478793352709972ab355798fde5285590e5ebf1ee03` | 2026-12-03T17:41:14Z | 615,156 | 47,651 |
-| 2017 | nflverse `pbp` release via nflreadpy | `ba5748794d754f1c` | `4c740bda6d657b3abce4ff0176c1b15f44abf61e979eebdf1199bfeed1957cdc` | 2026-12-03T17:41:14Z | 611,853 | 47,245 |
-| 2018 | nflverse `pbp` release via nflreadpy | `ba5748794d754f1c` | `aecf9d5e4271526ac98cc562fc02708e8d89e7ee9f63f8a4b903507812191e09` | 2026-12-03T17:41:15Z | 608,162 | 47,109 |
-| 2019 | nflverse `pbp` release via nflreadpy | `ba5748794d754f1c` | `2670687bd6510010923fc2f654d601ccf5ceff13abe1d02791244564a7c3fe42` | 2026-12-03T17:41:15Z | 608,925 | 47,260 |
-| 2020 | nflverse `pbp` release via nflreadpy | `ba5748794d754f1c` | `6ea6dc9cafeb57081e1315da894850f3f51698a154e98dde444c710dec0e7214` | 2026-12-03T17:41:16Z | 612,019 | 47,705 |
-| 2021 | nflverse `pbp` release via nflreadpy | `ba5748794d754f1c` | `eb2ed0a57284e0f77190a87ce54ff776dd9321c9757caea1f3986a2565684c26` | 2026-12-03T17:41:16Z | 642,038 | 49,922 |
-| 2022 | nflverse `pbp` release via nflreadpy | `ba5748794d754f1c` | `5036df4554101ba84ba0e18bc9df3e7369d9f6fec9e48c3a7fcc354b582bcc35` | 2026-12-03T17:41:17Z | 635,325 | 49,434 |
-| 2023 | nflverse `pbp` release via nflreadpy | `ba5748794d754f1c` | `40639dd9677d93202d6c76b936777c40c19b17921bd5c4ba2b0118ec71b48ac5` | 2026-12-03T17:41:17Z | 637,977 | 49,665 |
-| 2024 | nflverse `pbp` release via nflreadpy | `ba5748794d754f1c` | `06d38ba8c30357dff7182c3391abfd8f265f73e0ac1e3f121a15e14e2573c7a1` | 2026-12-03T17:41:18Z | 634,957 | 49,492 |
-| 2025 | nflverse `pbp` release via nflreadpy | `ba5748794d754f1c` | `5dbc82e9f183c3fe5dc11cb103754c1eda5befa6e3733680ac0f69b99a95d504` | 2026-12-03T17:41:18Z | 638,584 | 48,771 |
+| 2015 | nflverse `pbp` release via nflreadpy | `ba5748794d754f1c` | `8be9506f8179f16b55527c46aaa4e23243635597a2fa7da5b53b56daa4723936` | 2026-12-03T16:48:21Z | 631,716 | 48,122 |
+| 2016 | nflverse `pbp` release via nflreadpy | `ba5748794d754f1c` | `ec5918036ae021414a18e478793352709972ab355798fde5285590e5ebf1ee03` | 2026-12-03T16:48:21Z | 615,156 | 47,651 |
+| 2017 | nflverse `pbp` release via nflreadpy | `ba5748794d754f1c` | `4c740bda6d657b3abce4ff0176c1b15f44abf61e979eebdf1199bfeed1957cdc` | 2026-12-03T16:48:21Z | 611,853 | 47,245 |
+| 2018 | nflverse `pbp` release via nflreadpy | `ba5748794d754f1c` | `aecf9d5e4271526ac98cc562fc02708e8d89e7ee9f63f8a4b903507812191e09` | 2026-12-03T16:48:21Z | 608,162 | 47,109 |
+| 2019 | nflverse `pbp` release via nflreadpy | `ba5748794d754f1c` | `2670687bd6510010923fc2f654d601ccf5ceff13abe1d02791244564a7c3fe42` | 2026-12-03T16:48:21Z | 608,925 | 47,260 |
+| 2020 | nflverse `pbp` release via nflreadpy | `ba5748794d754f1c` | `6ea6dc9cafeb57081e1315da894850f3f51698a154e98dde444c710dec0e7214` | 2026-12-03T16:48:21Z | 612,019 | 47,705 |
+| 2021 | nflverse `pbp` release via nflreadpy | `ba5748794d754f1c` | `eb2ed0a57284e0f77190a87ce54ff776dd9321c9757caea1f3986a2565684c26` | 2026-12-03T16:48:21Z | 642,038 | 49,922 |
+| 2022 | nflverse `pbp` release via nflreadpy | `ba5748794d754f1c` | `5036df4554101ba84ba0e18bc9df3e7369d9f6fec9e48c3a7fcc354b582bcc35` | 2026-12-03T16:48:21Z | 635,325 | 49,434 |
+| 2023 | nflverse `pbp` release via nflreadpy | `ba5748794d754f1c` | `40639dd9677d93202d6c76b936777c40c19b17921bd5c4ba2b0118ec71b48ac5` | 2026-12-03T16:48:21Z | 637,977 | 49,665 |
+| 2024 | nflverse `pbp` release via nflreadpy | `ba5748794d754f1c` | `06d38ba8c30357dff7182c3391abfd8f265f73e0ac1e3f121a15e14e2573c7a1` | 2026-12-03T16:48:21Z | 634,957 | 49,492 |
+| 2025 | nflverse `pbp` release via nflreadpy | `ba5748794d754f1c` | `5dbc82e9f183c3fe5dc11cb103754c1eda5befa6e3733680ac0f69b99a95d504` | 2026-12-03T16:48:21Z | 638,584 | 48,771 |
 
 `retrieved_at_utc` is the modification time of the local file written at download. Schema hashes are SHA-256 of the parquet column names and types. The full values are in `reports/e2_margin_model_summary.json`.
 
