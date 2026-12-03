@@ -36,6 +36,10 @@ KEYS = ("model_only", "ens")
 MANIFEST_REL = "reports/pbp_closed_hashes.json"
 COMPONENT_TOL = 1e-3
 REVISION_MSG = "Upstream nflverse EPA revision detected (closed-season PBP hash mismatch)"
+SCHEMA_CHANGE_MSG = "PBP schema change detected (not an EPA revision)"
+UNPINNED_MSG = (
+    "no pinned closed-season PBP hashes yet: cannot tell an upstream revision from a regression"
+)
 
 
 def load_baseline(ref: str | None) -> tuple[dict, str]:
@@ -122,8 +126,12 @@ PBP_HASH_COLS = (
 )
 
 
-def hash_schema() -> str:
-    return hashlib.sha256("\n".join(PBP_HASH_COLS).encode()).hexdigest()[:16]
+def schema_hash(pbp: pd.DataFrame) -> str:
+    """16-char SHA-256 prefix of the actual frame schema (sorted name + dtype pairs)."""
+    payload = "\n".join(
+        f"{c}\t{t}" for c, t in sorted((str(c), str(t)) for c, t in pbp.dtypes.items())
+    )
+    return hashlib.sha256(payload.encode()).hexdigest()[:16]
 
 
 def season_pbp_hash(pbp: pd.DataFrame) -> str:
@@ -158,9 +166,9 @@ def compute_closed_hashes(raw_dir: Path, seasons) -> dict[int, dict]:
         out[int(s)] = {
             "season": int(s),
             "source": "nflverse_pbp",
-            "schema_hash": hash_schema(),
+            "schema_hash": schema_hash(df),
             "sha256": season_pbp_hash(df),
-            "retrieved_at_utc": datetime.fromtimestamp(path.stat().st_mtime, UTC).strftime(
+            "file_mtime_utc": datetime.fromtimestamp(path.stat().st_mtime, UTC).strftime(
                 "%Y-%m-%dT%H:%M:%SZ"
             ),
             "file_size": path.stat().st_size,
@@ -182,9 +190,49 @@ def build_manifest(hashes: dict[int, dict], components_sha: str, lock_sha: str, 
     }
 
 
-def compare_hashes(manifest: dict, fresh: dict[int, dict]) -> tuple[list[int], list[int]]:
-    """Return (seasons whose hash differs from the manifest, seasons not comparable)."""
+class IncompleteClosedSeasonsError(ValueError):
+    """Raised when ``--write-pbp-manifest`` would overwrite the manifest with a partial pin."""
+
+    def __init__(self, missing: list[int]):
+        self.missing = [int(s) for s in missing]
+        listed = ", ".join(map(str, self.missing))
+        super().__init__(
+            f"refusing to overwrite {MANIFEST_REL}: missing closed-season PBP files for seasons "
+            f"{listed}"
+        )
+
+
+def write_pbp_manifest(
+    path: Path,
+    hashes: dict[int, dict],
+    components_sha: str,
+    lock_sha: str,
+    note: str,
+    expected_seasons,
+) -> dict:
+    """Write the closed-season hash manifest, or refuse if any expected season is missing."""
+    missing = [int(s) for s in expected_seasons if int(s) not in hashes]
+    if missing:
+        raise IncompleteClosedSeasonsError(missing)
+    manifest = build_manifest(hashes, components_sha, lock_sha, note)
+    path.write_text(json.dumps(manifest, indent=2) + "\n")
+    return manifest
+
+
+def compare_hashes(
+    manifest: dict, fresh: dict[int, dict]
+) -> tuple[list[int], list[int], list[int]]:
+    """Return (EPA/content mismatches, schema mismatches, seasons not comparable).
+
+    A season is an EPA/content mismatch only when ``schema_hash`` matches and ``sha256``
+    differs. Schema changes are reported separately and are never labelled as EPA revisions.
+    """
     pinned = {r["season"]: r for r in manifest.get("seasons", [])}
+    schema_changed = [
+        s
+        for s, r in sorted(fresh.items())
+        if s in pinned and pinned[s]["schema_hash"] != r["schema_hash"]
+    ]
     changed = [
         s
         for s, r in sorted(fresh.items())
@@ -193,7 +241,7 @@ def compare_hashes(manifest: dict, fresh: dict[int, dict]) -> tuple[list[int], l
         and pinned[s]["sha256"] != r["sha256"]
     ]
     unchecked = sorted(set(pinned) ^ set(fresh)) if pinned else sorted(fresh)
-    return changed, unchecked
+    return changed, schema_changed, unchecked
 
 
 def full_diagnostics(
@@ -204,20 +252,23 @@ def full_diagnostics(
     worst = max((r["max_abs"] for r in rows), default=0.0)
     lines = [f"recomputed components vs cache: max difference {worst:.2e}"]
     errors: list[str] = []
+    pinned = bool((manifest or {}).get("seasons"))
+    if not pinned:
+        lines.append(UNPINNED_MSG)
     if n_match != len(cache) or worst > COMPONENT_TOL:
         lines += format_column_diffs(rows)
         if n_match != len(cache):
             lines.append(f"matched games: {n_match} of {len(cache)} in cache")
-        changed, unchecked = compare_hashes(manifest or {}, hashes)
-        pinned = bool((manifest or {}).get("seasons"))
-        if changed:
-            lines.append(f"{REVISION_MSG}: seasons {', '.join(map(str, changed))}")
-        elif pinned:
-            lines.append("closed-season PBP hashes unchanged: suspect a code regression")
-        else:
-            lines.append("no PBP hashes pinned: cannot tell an upstream revision from a regression")
-        if unchecked and pinned:
-            lines.append(f"seasons not compared: {', '.join(map(str, unchecked))}")
+        if pinned:
+            changed, schema_changed, unchecked = compare_hashes(manifest or {}, hashes)
+            if schema_changed:
+                lines.append(f"{SCHEMA_CHANGE_MSG}: seasons {', '.join(map(str, schema_changed))}")
+            if changed:
+                lines.append(f"{REVISION_MSG}: seasons {', '.join(map(str, changed))}")
+            if not schema_changed and not changed:
+                lines.append("closed-season PBP hashes unchanged: suspect a code regression")
+            if unchecked:
+                lines.append(f"seasons not compared: {', '.join(map(str, unchecked))}")
         errors.append(
             "la caché de componentes no coincide con el recálculo desde los datos; "
             "ejecuta `ensemblitz baseline --full` y revisa por qué cambió"
@@ -254,13 +305,18 @@ def main() -> int:
         hashes = compute_closed_hashes(C.RAW_DIR, closed_seasons())
         if a.write_pbp_manifest:
             note = "pinned from the local data/raw cache; verify it matches the cache vintage"
-            manifest = build_manifest(
-                hashes,
-                file_sha256(ROOT / "reports/baseline_components.parquet"),
-                file_sha256(ROOT / "uv.lock"),
-                note,
-            )
-            mp.write_text(json.dumps(manifest, indent=2) + "\n")
+            try:
+                manifest = write_pbp_manifest(
+                    mp,
+                    hashes,
+                    file_sha256(ROOT / "reports/baseline_components.parquet"),
+                    file_sha256(ROOT / "uv.lock"),
+                    note,
+                    closed_seasons(),
+                )
+            except IncompleteClosedSeasonsError as e:
+                print(str(e), file=sys.stderr)
+                return 1
             print(f"manifest written: {MANIFEST_REL} ({len(hashes)} seasons)")
         lines, full_errors = full_diagnostics(cache, fresh, manifest, hashes)
         errors.extend(full_errors)
