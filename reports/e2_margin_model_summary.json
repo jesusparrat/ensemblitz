@@ -1,0 +1,1680 @@
+{
+ "provenance": {
+  "experiment_id": "P3.0b",
+  "generated_at_utc": "2026-12-03T17:50:40Z",
+  "original_baseline_components_sha256": "b25826889c288cf0766b73ff52807c9036c845bbcbd99d27511b6dc2c50eecd6",
+  "baseline_components_untouched": true,
+  "selected_pbp_vintage": "nflverse-pbp-2015-2025-af7d6ab19259fb2a",
+  "pbp_seasons": [
+   {
+    "season": 2015,
+    "source": "nflverse-data release 'pbp' (play_by_play_2015) via nflreadpy, slimmed to download.PBP_COLS",
+    "schema_hash": "ba5748794d754f1c338f014df0bdc9b515ae37dd222a60198d4c1b6cbb209950",
+    "sha256": "8be9506f8179f16b55527c46aaa4e23243635597a2fa7da5b53b56daa4723936",
+    "retrieved_at_utc": "2026-12-03T17:41:14Z",
+    "file_size": 631716,
+    "row_count": 48122
+   },
+   {
+    "season": 2016,
+    "source": "nflverse-data release 'pbp' (play_by_play_2016) via nflreadpy, slimmed to download.PBP_COLS",
+    "schema_hash": "ba5748794d754f1c338f014df0bdc9b515ae37dd222a60198d4c1b6cbb209950",
+    "sha256": "ec5918036ae021414a18e478793352709972ab355798fde5285590e5ebf1ee03",
+    "retrieved_at_utc": "2026-12-03T17:41:14Z",
+    "file_size": 615156,
+    "row_count": 47651
+   },
+   {
+    "season": 2017,
+    "source": "nflverse-data release 'pbp' (play_by_play_2017) via nflreadpy, slimmed to download.PBP_COLS",
+    "schema_hash": "ba5748794d754f1c338f014df0bdc9b515ae37dd222a60198d4c1b6cbb209950",
+    "sha256": "4c740bda6d657b3abce4ff0176c1b15f44abf61e979eebdf1199bfeed1957cdc",
+    "retrieved_at_utc": "2026-12-03T17:41:14Z",
+    "file_size": 611853,
+    "row_count": 47245
+   },
+   {
+    "season": 2018,
+    "source": "nflverse-data release 'pbp' (play_by_play_2018) via nflreadpy, slimmed to download.PBP_COLS",
+    "schema_hash": "ba5748794d754f1c338f014df0bdc9b515ae37dd222a60198d4c1b6cbb209950",
+    "sha256": "aecf9d5e4271526ac98cc562fc02708e8d89e7ee9f63f8a4b903507812191e09",
+    "retrieved_at_utc": "2026-12-03T17:41:15Z",
+    "file_size": 608162,
+    "row_count": 47109
+   },
+   {
+    "season": 2019,
+    "source": "nflverse-data release 'pbp' (play_by_play_2019) via nflreadpy, slimmed to download.PBP_COLS",
+    "schema_hash": "ba5748794d754f1c338f014df0bdc9b515ae37dd222a60198d4c1b6cbb209950",
+    "sha256": "2670687bd6510010923fc2f654d601ccf5ceff13abe1d02791244564a7c3fe42",
+    "retrieved_at_utc": "2026-12-03T17:41:15Z",
+    "file_size": 608925,
+    "row_count": 47260
+   },
+   {
+    "season": 2020,
+    "source": "nflverse-data release 'pbp' (play_by_play_2020) via nflreadpy, slimmed to download.PBP_COLS",
+    "schema_hash": "ba5748794d754f1c338f014df0bdc9b515ae37dd222a60198d4c1b6cbb209950",
+    "sha256": "6ea6dc9cafeb57081e1315da894850f3f51698a154e98dde444c710dec0e7214",
+    "retrieved_at_utc": "2026-12-03T17:41:16Z",
+    "file_size": 612019,
+    "row_count": 47705
+   },
+   {
+    "season": 2021,
+    "source": "nflverse-data release 'pbp' (play_by_play_2021) via nflreadpy, slimmed to download.PBP_COLS",
+    "schema_hash": "ba5748794d754f1c338f014df0bdc9b515ae37dd222a60198d4c1b6cbb209950",
+    "sha256": "eb2ed0a57284e0f77190a87ce54ff776dd9321c9757caea1f3986a2565684c26",
+    "retrieved_at_utc": "2026-12-03T17:41:16Z",
+    "file_size": 642038,
+    "row_count": 49922
+   },
+   {
+    "season": 2022,
+    "source": "nflverse-data release 'pbp' (play_by_play_2022) via nflreadpy, slimmed to download.PBP_COLS",
+    "schema_hash": "ba5748794d754f1c338f014df0bdc9b515ae37dd222a60198d4c1b6cbb209950",
+    "sha256": "5036df4554101ba84ba0e18bc9df3e7369d9f6fec9e48c3a7fcc354b582bcc35",
+    "retrieved_at_utc": "2026-12-03T17:41:17Z",
+    "file_size": 635325,
+    "row_count": 49434
+   },
+   {
+    "season": 2023,
+    "source": "nflverse-data release 'pbp' (play_by_play_2023) via nflreadpy, slimmed to download.PBP_COLS",
+    "schema_hash": "ba5748794d754f1c338f014df0bdc9b515ae37dd222a60198d4c1b6cbb209950",
+    "sha256": "40639dd9677d93202d6c76b936777c40c19b17921bd5c4ba2b0118ec71b48ac5",
+    "retrieved_at_utc": "2026-12-03T17:41:17Z",
+    "file_size": 637977,
+    "row_count": 49665
+   },
+   {
+    "season": 2024,
+    "source": "nflverse-data release 'pbp' (play_by_play_2024) via nflreadpy, slimmed to download.PBP_COLS",
+    "schema_hash": "ba5748794d754f1c338f014df0bdc9b515ae37dd222a60198d4c1b6cbb209950",
+    "sha256": "06d38ba8c30357dff7182c3391abfd8f265f73e0ac1e3f121a15e14e2573c7a1",
+    "retrieved_at_utc": "2026-12-03T17:41:18Z",
+    "file_size": 634957,
+    "row_count": 49492
+   },
+   {
+    "season": 2025,
+    "source": "nflverse-data release 'pbp' (play_by_play_2025) via nflreadpy, slimmed to download.PBP_COLS",
+    "schema_hash": "ba5748794d754f1c338f014df0bdc9b515ae37dd222a60198d4c1b6cbb209950",
+    "sha256": "5dbc82e9f183c3fe5dc11cb103754c1eda5befa6e3733680ac0f69b99a95d504",
+    "retrieved_at_utc": "2026-12-03T17:41:18Z",
+    "file_size": 638584,
+    "row_count": 48771
+   }
+  ],
+  "other_inputs_sha256": {
+   "schedules": "16b4483493b0060a882ad77e5c4961f4bbe2c46b9b0ad27c529aaae9fdeb7087",
+   "schedules_history": "b81bd16f57e0f6916d6579f14cb10232606dafe529362da5686fd08f7343dfad",
+   "injuries": "560379465fb710a97c5fa937da27d2de991eac68b4cdf503f3d225596186af4c",
+   "kf_params": "dc2c3ee7f46589d37e0ca2538128d2e9b0db4fba00483db4bb4f9a672404a6bd"
+  },
+  "repository_commit_sha": "0367a8ed47e673f0b43763c271289ec482cfb213",
+  "origin_main_sha": "857fce646a50d1cb27679f97cd4e46c6b3f71d5f",
+  "src_tree_sha": "218ed79027861a1ef24217af2775d789f9cc873c",
+  "uv_lock_sha256": "8a8f898d1a905e71fe2fd9ba126da96b05b88b9d247a7dd68cb40f7f27112d5b",
+  "model_version": "0.2.0",
+  "library_versions": {
+   "nflreadpy": "0.1.5",
+   "lightgbm": "4.7.0"
+  },
+  "model_configuration": {
+   "stack_components_model_only": [
+    "elo",
+    "kf",
+    "lgbm"
+   ],
+   "stack_pool_min_games": 150,
+   "stack_prob_eps": 0.0001,
+   "walk_forward_first_season": 2017,
+   "walk_forward_warmup_season": 2016,
+   "lightgbm_params": {
+    "objective": "regression",
+    "n_estimators": 220,
+    "learning_rate": 0.03,
+    "num_leaves": 5,
+    "max_depth": 3,
+    "min_child_samples": 40,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 15.0,
+    "verbose": -1,
+    "n_jobs": 4,
+    "random_state": 7
+   },
+   "kalman_hyperparameters": "stored per season in models/kf_params.json (hash above)"
+  },
+  "feature_generation_configuration": {
+   "feature_params": {
+    "decay": 0.92,
+    "season_keep": 0.55,
+    "prior_pass": 150.0,
+    "prior_rush": 100.0,
+    "prior_sr": 150.0,
+    "qb_decay": 0.97,
+    "qb_prior": 200.0,
+    "qb_keep": 0.8
+   },
+   "gbm_feature_columns_no_market": [
+    "h_vs_a_pass",
+    "a_vs_h_pass",
+    "net_pass",
+    "h_vs_a_rush",
+    "a_vs_h_rush",
+    "net_rush",
+    "h_vs_a_sr",
+    "a_vs_h_sr",
+    "net_sr",
+    "elo_diff",
+    "elo_prob",
+    "h_qb_rate",
+    "a_qb_rate",
+    "qb_diff",
+    "h_qb_exp",
+    "a_qb_exp",
+    "h_qb_change",
+    "a_qb_change",
+    "h_rest",
+    "a_rest",
+    "rest_diff",
+    "h_bye",
+    "a_bye",
+    "a_travel_km",
+    "a_tz_shift",
+    "h_travel_km",
+    "neutral",
+    "div_game",
+    "dome",
+    "temp",
+    "wind",
+    "turf",
+    "h_out_lag",
+    "a_out_lag",
+    "week",
+    "kf_margin",
+    "kf_total"
+   ],
+   "pbp_columns": [
+    "game_id",
+    "season",
+    "week",
+    "season_type",
+    "posteam",
+    "defteam",
+    "epa",
+    "success",
+    "pass",
+    "rush",
+    "qb_dropback",
+    "qb_kneel",
+    "qb_spike",
+    "special",
+    "play_type",
+    "passer_player_id",
+    "drive",
+    "fixed_drive",
+    "fixed_drive_result",
+    "sack"
+   ],
+   "pbp_schema_hash_pbp_cols": "8b4a0377557e1fdb"
+  },
+  "reproducibility_vs_pit": "Reproducible against the selected frozen retrospective vintage: the hashes above identify the exact bytes. This is NOT historical point-in-time fidelity. nflverse play-by-play, schedules and injury files are retrospective and may have been corrected after each game; no archived point-in-time capture exists for 2015-2025, so no PIT claim is made."
+ },
+ "design": {
+  "mu": "model_only_margin from baseline.walk_forward(first=2017), market excluded",
+  "mu_mapping": "OLS result ~ a + b * mu on seasons < S (regular season, ties included)",
+  "sigma": "residual sd (ddof 2) of that mapping on seasons < S; one value per evaluated season",
+  "tie_mass": "share of regular-season ties (margin 0) in seasons 2015..S-1; unconditional P(margin = 0)",
+  "stern_normal": "raw P(M<=x) = Phi((x + 0.5 - mu') / sigma) at integer x; margin 0 replaced by tie_mass and the other bands rescaled by (1 - tie_mass) / (1 - raw P(M=0))",
+  "win_probability_unconditional": "P(M > 0) including tie mass in the denominator of 1",
+  "win_probability_conditional": "P(M > 0 | M != 0) = P(M > 0) / (1 - tie_mass); the quantity scored against ties-excluded outcomes",
+  "skellam": "home/away points lambda_h,a = (kf_total +/- model_only_margin) / 2 (Kalman total, market free), clipped at 0.5; same tie replacement as stern_normal; no fitted dispersion",
+  "band_reference": "empirical 11-band frequencies of regular-season margins in seasons 2015..S-1, additive smoothing 0.5; legacy 7 bands by the same merge",
+  "seven_from_eleven_merge": {
+   "away_15": [
+    "away_22p",
+    "away_15_21"
+   ],
+   "away_8_14": [
+    "away_8_14"
+   ],
+   "away_1_7": [
+    "away_4_7",
+    "away_1_3"
+   ],
+   "tie": [
+    "tie"
+   ],
+   "home_1_7": [
+    "home_1_3",
+    "home_4_7"
+   ],
+   "home_8_14": [
+    "home_8_14"
+   ],
+   "home_15": [
+    "home_15_21",
+    "home_22p"
+   ]
+  },
+  "seven_from_eleven_source": "docs/CONTRACT.md lines 137-155",
+  "band_metrics": "NLL = -ln p(realized band); RPS = sum over k<K of (F_pred,k - F_obs,k)^2 / (K - 1), bands ordered away_22p .. home_22p",
+  "ece": "10 equal-width probability bins"
+ },
+ "per_season_parameters": [
+  {
+   "season": 2018,
+   "mu_mapping_training_seasons": [
+    2017
+   ],
+   "mu_mapping_n_games": 260,
+   "mu_intercept": 0.5013578259970357,
+   "mu_slope": 0.8230304708070371,
+   "sigma_training_seasons": [
+    2017
+   ],
+   "sigma": 13.85501209158451,
+   "tie_mass_training_seasons": [
+    2017
+   ],
+   "tie_mass_n_games": 260,
+   "tie_mass_n_ties": 0,
+   "tie_mass": 0.0,
+   "band_reference_training_seasons": [
+    2017
+   ],
+   "band_reference_n_games": 260,
+   "band_reference_counts_11": {
+    "away_22p": 14,
+    "away_15_21": 17,
+    "away_8_14": 24,
+    "away_4_7": 30,
+    "away_1_3": 28,
+    "tie": 0,
+    "home_1_3": 27,
+    "home_4_7": 29,
+    "home_8_14": 42,
+    "home_15_21": 24,
+    "home_22p": 25
+   },
+   "band_reference_p11": [
+    0.054613935969868174,
+    0.06591337099811675,
+    0.09227871939736347,
+    0.11487758945386065,
+    0.10734463276836158,
+    0.0018832391713747645,
+    0.10357815442561205,
+    0.1111111111111111,
+    0.160075329566855,
+    0.09227871939736347,
+    0.096045197740113
+   ],
+   "band_reference_p7": [
+    0.11954459203036052,
+    0.09297912713472485,
+    0.222011385199241,
+    0.0018975332068311196,
+    0.2144212523719165,
+    0.16129032258064516,
+    0.18785578747628084
+   ]
+  },
+  {
+   "season": 2019,
+   "mu_mapping_training_seasons": [
+    2017,
+    2018
+   ],
+   "mu_mapping_n_games": 520,
+   "mu_intercept": 0.28552135448257204,
+   "mu_slope": 0.8464209102777661,
+   "sigma_training_seasons": [
+    2017,
+    2018
+   ],
+   "sigma": 13.6267604307187,
+   "tie_mass_training_seasons": [
+    2017,
+    2018
+   ],
+   "tie_mass_n_games": 520,
+   "tie_mass_n_ties": 2,
+   "tie_mass": 0.0038461538461538464,
+   "band_reference_training_seasons": [
+    2017,
+    2018
+   ],
+   "band_reference_n_games": 520,
+   "band_reference_counts_11": {
+    "away_22p": 27,
+    "away_15_21": 31,
+    "away_8_14": 53,
+    "away_4_7": 52,
+    "away_1_3": 54,
+    "tie": 2,
+    "home_1_3": 74,
+    "home_4_7": 60,
+    "home_8_14": 77,
+    "home_15_21": 42,
+    "home_22p": 48
+   },
+   "band_reference_p11": [
+    0.05233111322549953,
+    0.05994291151284491,
+    0.10180780209324453,
+    0.09990485252140818,
+    0.10371075166508087,
+    0.004757373929590866,
+    0.14176974310180782,
+    0.11512844909609896,
+    0.14747859181731685,
+    0.08087535680304472,
+    0.0922930542340628
+   ],
+   "band_reference_p7": [
+    0.11174785100286533,
+    0.10219675262655205,
+    0.2034383954154728,
+    0.004775549188156638,
+    0.25692454632282713,
+    0.14804202483285578,
+    0.1728748806112703
+   ]
+  },
+  {
+   "season": 2020,
+   "mu_mapping_training_seasons": [
+    2017,
+    2018,
+    2019
+   ],
+   "mu_mapping_n_games": 780,
+   "mu_intercept": -0.8339434469888852,
+   "mu_slope": 0.9450550993412987,
+   "sigma_training_seasons": [
+    2017,
+    2018,
+    2019
+   ],
+   "sigma": 13.550481672180341,
+   "tie_mass_training_seasons": [
+    2017,
+    2018,
+    2019
+   ],
+   "tie_mass_n_games": 780,
+   "tie_mass_n_ties": 3,
+   "tie_mass": 0.0038461538461538464,
+   "band_reference_training_seasons": [
+    2017,
+    2018,
+    2019
+   ],
+   "band_reference_n_games": 780,
+   "band_reference_counts_11": {
+    "away_22p": 44,
+    "away_15_21": 54,
+    "away_8_14": 79,
+    "away_4_7": 92,
+    "away_1_3": 74,
+    "tie": 3,
+    "home_1_3": 105,
+    "home_4_7": 94,
+    "home_8_14": 103,
+    "home_15_21": 67,
+    "home_22p": 65
+   },
+   "band_reference_p11": [
+    0.056651814131126674,
+    0.06938255887969447,
+    0.10120942075111394,
+    0.11775938892425207,
+    0.09484404837683004,
+    0.004455760661998727,
+    0.1343093570973902,
+    0.12030553787396563,
+    0.13176320814767664,
+    0.0859325270528326,
+    0.08338637810311904
+   ],
+   "band_reference_p7": [
+    0.12571793235481812,
+    0.10146777281429484,
+    0.21250797702616464,
+    0.004467134652201659,
+    0.2546266751754946,
+    0.13209955328653478,
+    0.1691129546904914
+   ]
+  },
+  {
+   "season": 2021,
+   "mu_mapping_training_seasons": [
+    2017,
+    2018,
+    2019,
+    2020
+   ],
+   "mu_mapping_n_games": 1042,
+   "mu_intercept": -1.115946341327392,
+   "mu_slope": 0.973555340840766,
+   "sigma_training_seasons": [
+    2017,
+    2018,
+    2019,
+    2020
+   ],
+   "sigma": 13.350300477038482,
+   "tie_mass_training_seasons": [
+    2017,
+    2018,
+    2019,
+    2020
+   ],
+   "tie_mass_n_games": 1042,
+   "tie_mass_n_ties": 4,
+   "tie_mass": 0.003838771593090211,
+   "band_reference_training_seasons": [
+    2017,
+    2018,
+    2019,
+    2020
+   ],
+   "band_reference_n_games": 1042,
+   "band_reference_counts_11": {
+    "away_22p": 63,
+    "away_15_21": 75,
+    "away_8_14": 103,
+    "away_4_7": 129,
+    "away_1_3": 105,
+    "tie": 4,
+    "home_1_3": 133,
+    "home_4_7": 121,
+    "home_8_14": 145,
+    "home_15_21": 82,
+    "home_22p": 82
+   },
+   "band_reference_p11": [
+    0.06062052505966587,
+    0.0720763723150358,
+    0.09880668257756563,
+    0.12362768496420047,
+    0.10071599045346062,
+    0.0042959427207637235,
+    0.12744630071599045,
+    0.11599045346062052,
+    0.13890214797136038,
+    0.07875894988066826,
+    0.07875894988066826
+   ],
+   "band_reference_p7": [
+    0.1324725011956002,
+    0.09899569583931134,
+    0.22429459588713535,
+    0.00430416068866571,
+    0.24342419894787184,
+    0.13916786226685796,
+    0.15734098517455763
+   ]
+  },
+  {
+   "season": 2022,
+   "mu_mapping_training_seasons": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021
+   ],
+   "mu_mapping_n_games": 1314,
+   "mu_intercept": -0.8645636413360288,
+   "mu_slope": 0.982209469775942,
+   "sigma_training_seasons": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021
+   ],
+   "sigma": 13.50790470601719,
+   "tie_mass_training_seasons": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021
+   ],
+   "tie_mass_n_games": 1314,
+   "tie_mass_n_ties": 5,
+   "tie_mass": 0.00380517503805175,
+   "band_reference_training_seasons": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021
+   ],
+   "band_reference_n_games": 1314,
+   "band_reference_counts_11": {
+    "away_22p": 81,
+    "away_15_21": 95,
+    "away_8_14": 134,
+    "away_4_7": 159,
+    "away_1_3": 137,
+    "tie": 5,
+    "home_1_3": 163,
+    "home_4_7": 144,
+    "home_8_14": 177,
+    "home_15_21": 105,
+    "home_22p": 114
+   },
+   "band_reference_p11": [
+    0.06176582038651004,
+    0.07237589996210686,
+    0.10193255020841228,
+    0.12087912087912088,
+    0.1042061386888973,
+    0.004168245547555892,
+    0.12391057218643425,
+    0.10951117847669571,
+    0.13452065176203107,
+    0.0799545282303903,
+    0.0867752936718454
+   ],
+   "band_reference_p7": [
+    0.13396584440227705,
+    0.10208728652751423,
+    0.22504743833017077,
+    0.004174573055028463,
+    0.2333965844402277,
+    0.1347248576850095,
+    0.1666034155597723
+   ]
+  },
+  {
+   "season": 2023,
+   "mu_mapping_training_seasons": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022
+   ],
+   "mu_mapping_n_games": 1585,
+   "mu_intercept": -0.5876864234791359,
+   "mu_slope": 0.9476388759668699,
+   "sigma_training_seasons": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022
+   ],
+   "sigma": 13.227896553820932,
+   "tie_mass_training_seasons": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022
+   ],
+   "tie_mass_n_games": 1585,
+   "tie_mass_n_ties": 7,
+   "tie_mass": 0.004416403785488959,
+   "band_reference_training_seasons": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022
+   ],
+   "band_reference_n_games": 1585,
+   "band_reference_counts_11": {
+    "away_22p": 90,
+    "away_15_21": 108,
+    "away_8_14": 163,
+    "away_4_7": 194,
+    "away_1_3": 169,
+    "tie": 7,
+    "home_1_3": 202,
+    "home_4_7": 177,
+    "home_8_14": 217,
+    "home_15_21": 126,
+    "home_22p": 132
+   },
+   "band_reference_p11": [
+    0.05690034580320654,
+    0.06821754165356805,
+    0.10279786230745049,
+    0.12228858849418422,
+    0.10657026092423766,
+    0.004715498270983967,
+    0.1273184533165671,
+    0.11160012574662057,
+    0.13674944985853504,
+    0.07953473750392959,
+    0.08330713612071676
+   ],
+   "band_reference_p7": [
+    0.1249606547056972,
+    0.10292728989612843,
+    0.22883223166509287,
+    0.004721435316336166,
+    0.23890462700661,
+    0.1369216241737488,
+    0.16273213723638652
+   ]
+  },
+  {
+   "season": 2024,
+   "mu_mapping_training_seasons": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023
+   ],
+   "mu_mapping_n_games": 1857,
+   "mu_intercept": -0.3457624905298976,
+   "mu_slope": 0.9453686233390706,
+   "sigma_training_seasons": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023
+   ],
+   "sigma": 13.281633756565162,
+   "tie_mass_training_seasons": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023
+   ],
+   "tie_mass_n_games": 1857,
+   "tie_mass_n_ties": 7,
+   "tie_mass": 0.003769520732364028,
+   "band_reference_training_seasons": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023
+   ],
+   "band_reference_n_games": 1857,
+   "band_reference_counts_11": {
+    "away_22p": 102,
+    "away_15_21": 121,
+    "away_8_14": 191,
+    "away_4_7": 224,
+    "away_1_3": 207,
+    "tie": 7,
+    "home_1_3": 232,
+    "home_4_7": 214,
+    "home_8_14": 244,
+    "home_15_21": 156,
+    "home_22p": 159
+   },
+   "band_reference_p11": [
+    0.05503355704697987,
+    0.06523489932885906,
+    0.10281879194630872,
+    0.12053691275167785,
+    0.11140939597315436,
+    0.004026845637583893,
+    0.12483221476510067,
+    0.11516778523489933,
+    0.1312751677852349,
+    0.08402684563758389,
+    0.08563758389261746
+   ],
+   "band_reference_p7": [
+    0.12012899758129535,
+    0.10292932007524859,
+    0.2319269013705993,
+    0.00403117441547971,
+    0.23998925020155873,
+    0.13141628594463853,
+    0.16957807041117978
+   ]
+  },
+  {
+   "season": 2025,
+   "mu_mapping_training_seasons": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "mu_mapping_n_games": 2129,
+   "mu_intercept": -0.35531588623666444,
+   "mu_slope": 0.9762234653707091,
+   "sigma_training_seasons": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "sigma": 13.23460540038173,
+   "tie_mass_training_seasons": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "tie_mass_n_games": 2129,
+   "tie_mass_n_ties": 7,
+   "tie_mass": 0.0032879286049788633,
+   "band_reference_training_seasons": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "band_reference_n_games": 2129,
+   "band_reference_counts_11": {
+    "away_22p": 116,
+    "away_15_21": 143,
+    "away_8_14": 211,
+    "away_4_7": 262,
+    "away_1_3": 240,
+    "tie": 7,
+    "home_1_3": 264,
+    "home_4_7": 252,
+    "home_8_14": 270,
+    "home_15_21": 178,
+    "home_22p": 186
+   },
+   "band_reference_p11": [
+    0.05457952682126962,
+    0.06722885921761537,
+    0.09908643710470837,
+    0.12297962052002812,
+    0.1126727570859686,
+    0.0035137034434293743,
+    0.12391660810494261,
+    0.11829468259545561,
+    0.1267275708596861,
+    0.08362614195361912,
+    0.08737409229327711
+   ],
+   "band_reference_p7": [
+    0.12168815943728019,
+    0.09917936694021103,
+    0.23563892145369286,
+    0.0035169988276670576,
+    0.24220398593200468,
+    0.1268464243845252,
+    0.170926143024619
+   ]
+  }
+ ],
+ "population": {
+  "win_games": 2133,
+  "win_game_ids_sha256": "6c02e4792fce8c947492fc0d0e9db839b830b12f5cc712655ec55bc4d99cd144",
+  "matches_production_scoring_frame_sha256": "6c02e4792fce8c947492fc0d0e9db839b830b12f5cc712655ec55bc4d99cd144",
+  "seasons": [
+   2018,
+   2025
+  ],
+  "forbidden_inputs_not_used": [
+   "market_margin",
+   "spread_line",
+   "market_prob",
+   "total_line",
+   "market_total"
+  ]
+ },
+ "primary_gate": {
+  "metric": "paired win-probability log loss, candidate (stern_normal, conditional on no tie) minus current_production (model_only)",
+  "bootstrap": {
+   "n_boot": 10000,
+   "seed": 20260,
+   "block_weeks": 2,
+   "stratified_by": "season",
+   "interval": "percentile 95%"
+  },
+  "rule": "PASS only if the upper bound of the 95% CI is strictly < 0.0000",
+  "mean_difference": -0.0005054561173492439,
+  "ci95": [
+   -0.003403517288011575,
+   0.0023490963784625328
+  ],
+  "share_of_reps_below_zero": 0.6306,
+  "verdict": "FAIL",
+  "exploratory_sensitivity_seasons_2019_2025": {
+   "label": "exploratory, non-gating (seasons with at least two training seasons)",
+   "n_games": 1875,
+   "mean_difference": -0.00029617945581728126,
+   "ci95": [
+    -0.0031084281224102697,
+    0.0025234940645398984
+   ],
+   "share_of_reps_below_zero": 0.5799
+  },
+  "skellam_minus_production_exploratory": {
+   "mean_difference": 0.054307041941908066,
+   "ci95": [
+    0.0389685768226081,
+    0.06976386402553257
+   ],
+   "share_of_reps_below_zero": 0.0
+  },
+  "stern_minus_skellam_exploratory": {
+   "mean_difference": -0.054812498059257315,
+   "ci95": [
+    -0.07230258848845235,
+    -0.03723962267488958
+   ],
+   "share_of_reps_below_zero": 1.0
+  }
+ },
+ "win_overall": {
+  "current_production": {
+   "n": 2133,
+   "log_loss": 0.633668692040869,
+   "brier": 0.22134121763396455,
+   "ece_10_equal_width": 0.031159083242627044,
+   "accuracy": 0.6465072667604314
+  },
+  "stern_normal": {
+   "n": 2133,
+   "log_loss": 0.6331632359235198,
+   "brier": 0.22115032228504253,
+   "ece_10_equal_width": 0.03265686018202283,
+   "accuracy": 0.653539615564932
+  },
+  "skellam": {
+   "n": 2133,
+   "log_loss": 0.687975733982777,
+   "brier": 0.234329147767607,
+   "ece_10_equal_width": 0.10704786237594158,
+   "accuracy": 0.647444913267698
+  },
+  "stern_normal_unconditional_diagnostic": {
+   "note": "P(home win) including tie mass on the home-win side only; not comparable to a ties-excluded binary score",
+   "mean_p_home_unconditional": 0.5366289573372072,
+   "mean_p_home_conditional": 0.5384267321361766
+  }
+ },
+ "win_by_season": {
+  "2018": {
+   "current_production": {
+    "n": 258,
+    "log_loss": 0.6327367673138735,
+    "brier": 0.22222792800250857,
+    "ece_10_equal_width": 0.048404503637148696,
+    "accuracy": 0.6317829457364341
+   },
+   "stern_normal": {
+    "n": 258,
+    "log_loss": 0.6307104052260886,
+    "brier": 0.22059251142054379,
+    "ece_10_equal_width": 0.03782019799461705,
+    "accuracy": 0.6434108527131783
+   },
+   "skellam": {
+    "n": 258,
+    "log_loss": 0.685857450402381,
+    "brier": 0.23716304516681042,
+    "ece_10_equal_width": 0.12932256925207986,
+    "accuracy": 0.6317829457364341
+   }
+  },
+  "2019": {
+   "current_production": {
+    "n": 259,
+    "log_loss": 0.6423783173612274,
+    "brier": 0.22484882327646685,
+    "ece_10_equal_width": 0.06624490083763701,
+    "accuracy": 0.637065637065637
+   },
+   "stern_normal": {
+    "n": 259,
+    "log_loss": 0.6395717353174445,
+    "brier": 0.22411956573538486,
+    "ece_10_equal_width": 0.07815384353909179,
+    "accuracy": 0.6525096525096525
+   },
+   "skellam": {
+    "n": 259,
+    "log_loss": 0.710896177719985,
+    "brier": 0.24108037713599167,
+    "ece_10_equal_width": 0.1411933565004587,
+    "accuracy": 0.6602316602316602
+   }
+  },
+  "2020": {
+   "current_production": {
+    "n": 261,
+    "log_loss": 0.6165987504301219,
+    "brier": 0.21280528351436598,
+    "ece_10_equal_width": 0.06311181901295164,
+    "accuracy": 0.6666666666666666
+   },
+   "stern_normal": {
+    "n": 261,
+    "log_loss": 0.6156786889108374,
+    "brier": 0.21268653995881656,
+    "ece_10_equal_width": 0.07030655112226367,
+    "accuracy": 0.6704980842911877
+   },
+   "skellam": {
+    "n": 261,
+    "log_loss": 0.6624921188463008,
+    "brier": 0.22141945435785212,
+    "ece_10_equal_width": 0.11951160898258976,
+    "accuracy": 0.6743295019157088
+   }
+  },
+  "2021": {
+   "current_production": {
+    "n": 271,
+    "log_loss": 0.6435862212507429,
+    "brier": 0.22490307580799698,
+    "ece_10_equal_width": 0.068398707355215,
+    "accuracy": 0.6346863468634686
+   },
+   "stern_normal": {
+    "n": 271,
+    "log_loss": 0.6422610525788724,
+    "brier": 0.22434964701948998,
+    "ece_10_equal_width": 0.04571665470181345,
+    "accuracy": 0.6457564575645757
+   },
+   "skellam": {
+    "n": 271,
+    "log_loss": 0.7178983162111456,
+    "brier": 0.24133646534310624,
+    "ece_10_equal_width": 0.13268190745628622,
+    "accuracy": 0.6346863468634686
+   }
+  },
+  "2022": {
+   "current_production": {
+    "n": 269,
+    "log_loss": 0.6375897656609899,
+    "brier": 0.22355469206961104,
+    "ece_10_equal_width": 0.08935155405246695,
+    "accuracy": 0.6319702602230484
+   },
+   "stern_normal": {
+    "n": 269,
+    "log_loss": 0.6397029362524004,
+    "brier": 0.22439714260820384,
+    "ece_10_equal_width": 0.06536821124219683,
+    "accuracy": 0.6431226765799256
+   },
+   "skellam": {
+    "n": 269,
+    "log_loss": 0.6815762818823441,
+    "brier": 0.235323879290455,
+    "ece_10_equal_width": 0.09825468747210647,
+    "accuracy": 0.6356877323420075
+   }
+  },
+  "2023": {
+   "current_production": {
+    "n": 272,
+    "log_loss": 0.6539989023593824,
+    "brier": 0.2305795150723712,
+    "ece_10_equal_width": 0.07384228907612332,
+    "accuracy": 0.6433823529411765
+   },
+   "stern_normal": {
+    "n": 272,
+    "log_loss": 0.6519256336036108,
+    "brier": 0.22997872698462396,
+    "ece_10_equal_width": 0.08074417275384306,
+    "accuracy": 0.6433823529411765
+   },
+   "skellam": {
+    "n": 272,
+    "log_loss": 0.7178896439844694,
+    "brier": 0.24703564783960724,
+    "ece_10_equal_width": 0.11650971022056467,
+    "accuracy": 0.6323529411764706
+   }
+  },
+  "2024": {
+   "current_production": {
+    "n": 272,
+    "log_loss": 0.6055207357897304,
+    "brier": 0.2085102977543635,
+    "ece_10_equal_width": 0.04825490705281221,
+    "accuracy": 0.6727941176470589
+   },
+   "stern_normal": {
+    "n": 272,
+    "log_loss": 0.6100804036431959,
+    "brier": 0.21046326677304525,
+    "ece_10_equal_width": 0.06669046710626449,
+    "accuracy": 0.6838235294117647
+   },
+   "skellam": {
+    "n": 272,
+    "log_loss": 0.6295019737577514,
+    "brier": 0.21274502341862783,
+    "ece_10_equal_width": 0.08904384691874748,
+    "accuracy": 0.6801470588235294
+   }
+  },
+  "2025": {
+   "current_production": {
+    "n": 271,
+    "log_loss": 0.636708935789882,
+    "brier": 0.22321259322206774,
+    "ece_10_equal_width": 0.04348353624280916,
+    "accuracy": 0.6531365313653137
+   },
+   "stern_normal": {
+    "n": 271,
+    "log_loss": 0.6349601593789242,
+    "brier": 0.22243840231293346,
+    "ece_10_equal_width": 0.04305546052526172,
+    "accuracy": 0.6457564575645757
+   },
+   "skellam": {
+    "n": 271,
+    "log_loss": 0.6977250250466173,
+    "brier": 0.2385279079346616,
+    "ece_10_equal_width": 0.14249564723625127,
+    "accuracy": 0.6309963099630996
+   }
+  }
+ },
+ "win_brier_difference_vs_production": {
+  "mean_difference": -0.00019089534892201892,
+  "ci95": [
+   -0.0013442390249147843,
+   0.0009276368777989588
+  ],
+  "share_of_reps_below_zero": 0.6215
+ },
+ "bands_secondary_non_gating": {
+  "population": {
+   "n_games": 2141,
+   "n_ties": 8,
+   "scope": "played regular-season games 2018-2025 with a mu; ties included"
+  },
+  "stern_normal": {
+   "11_band": {
+    "nll": 2.259847544382529,
+    "rps": 0.15751489252315035,
+    "reference_nll": 2.2953075493454267,
+    "reference_rps": 0.17284943494393057,
+    "nll_minus_reference": {
+     "mean_difference": -0.035460004962898174,
+     "ci95": [
+      -0.06857025586592769,
+      0.010856243639735754
+     ],
+     "share_of_reps_below_zero": 0.941
+    },
+    "rps_minus_reference": {
+     "mean_difference": -0.01533454242078023,
+     "ci95": [
+      -0.01833733653083432,
+      -0.012408775644722843
+     ],
+     "share_of_reps_below_zero": 1.0
+    },
+    "per_season": {
+     "2018": {
+      "nll": 2.43119502848662,
+      "rps": 0.15647493035700513,
+      "reference_nll": 2.3028507341872833,
+      "reference_rps": 0.16731321953145187
+     },
+     "2019": {
+      "nll": 2.2357257046942443,
+      "rps": 0.1595158538678589,
+      "reference_nll": 2.3242290738131093,
+      "reference_rps": 0.17772345190010483
+     },
+     "2020": {
+      "nll": 2.213489935738452,
+      "rps": 0.15491836551824972,
+      "reference_nll": 2.292718129864963,
+      "reference_rps": 0.17406946943125343
+     },
+     "2021": {
+      "nll": 2.240981489383997,
+      "rps": 0.16544848184276173,
+      "reference_nll": 2.3188235671128714,
+      "reference_rps": 0.18318554846195573
+     },
+     "2022": {
+      "nll": 2.2486967244346268,
+      "rps": 0.15256468993429215,
+      "reference_nll": 2.267213098616201,
+      "reference_rps": 0.161257985669351
+     },
+     "2023": {
+      "nll": 2.2484798162158044,
+      "rps": 0.1605985044326137,
+      "reference_nll": 2.282566324940379,
+      "reference_rps": 0.1712399705882382
+     },
+     "2024": {
+      "nll": 2.2220085536787195,
+      "rps": 0.1529487628888155,
+      "reference_nll": 2.284260120746225,
+      "reference_rps": 0.17323722439635736
+     },
+     "2025": {
+      "nll": 2.242953031937328,
+      "rps": 0.15757828854031494,
+      "reference_nll": 2.2912095949904017,
+      "reference_rps": 0.1747416335217137
+     }
+    }
+   },
+   "7_band": {
+    "nll": 1.7187969533544445,
+    "rps": 0.17079861124105206,
+    "reference_nll": 1.7549278459615876,
+    "reference_rps": 0.18774677797909,
+    "nll_minus_reference": {
+     "mean_difference": -0.03613089260714317,
+     "ci95": [
+      -0.06970739321305712,
+      0.010911456122719225
+     ],
+     "share_of_reps_below_zero": 0.9421
+    },
+    "rps_minus_reference": {
+     "mean_difference": -0.016948166738037937,
+     "ci95": [
+      -0.02047814064011414,
+      -0.013504056431598462
+     ],
+     "share_of_reps_below_zero": 1.0
+    },
+    "per_season": {
+     "2018": {
+      "nll": 1.9001347803635462,
+      "rps": 0.1698666984003661,
+      "reference_nll": 1.7828131146170791,
+      "reference_rps": 0.1816064331665871
+     },
+     "2019": {
+      "nll": 1.6974686692656995,
+      "rps": 0.17397573050635703,
+      "reference_nll": 1.7675701994470596,
+      "reference_rps": 0.19395514216349016
+     },
+     "2020": {
+      "nll": 1.696458137413599,
+      "rps": 0.1668385811170387,
+      "reference_nll": 1.7775294211797699,
+      "reference_rps": 0.18925028290230012
+     },
+     "2021": {
+      "nll": 1.699394450477656,
+      "rps": 0.17836849723256312,
+      "reference_nll": 1.7880050164649877,
+      "reference_rps": 0.19870543544662386
+     },
+     "2022": {
+      "nll": 1.7351259600140445,
+      "rps": 0.1665578630746906,
+      "reference_nll": 1.7568977432247328,
+      "reference_rps": 0.17608522279390487
+     },
+     "2023": {
+      "nll": 1.6969541159917558,
+      "rps": 0.17522171677230394,
+      "reference_nll": 1.7244235238045738,
+      "reference_rps": 0.1863731212743993
+     },
+     "2024": {
+      "nll": 1.647863418329683,
+      "rps": 0.1646753241996325,
+      "reference_nll": 1.710046533828807,
+      "reference_rps": 0.1874898277658067
+     },
+     "2025": {
+      "nll": 1.6832740926350702,
+      "rps": 0.17082235152137998,
+      "reference_nll": 1.7347633809901641,
+      "reference_rps": 0.18852416172589354
+     }
+    }
+   }
+  },
+  "skellam": {
+   "11_band": {
+    "nll": 2.721285851936635,
+    "rps": 0.1660025059333985,
+    "reference_nll": 2.2953075493454267,
+    "reference_rps": 0.17284943494393057,
+    "nll_minus_reference": {
+     "mean_difference": 0.4259783025912083,
+     "ci95": [
+      0.3497703299101515,
+      0.5059310314952379
+     ],
+     "share_of_reps_below_zero": 0.0
+    },
+    "rps_minus_reference": {
+     "mean_difference": -0.006846929010532074,
+     "ci95": [
+      -0.011042186084130804,
+      -0.0026455843980984603
+     ],
+     "share_of_reps_below_zero": 0.9993
+    },
+    "per_season": {
+     "2018": {
+      "nll": 2.893976540059599,
+      "rps": 0.1657276318415456,
+      "reference_nll": 2.3028507341872833,
+      "reference_rps": 0.16731321953145187
+     },
+     "2019": {
+      "nll": 2.6977624023938125,
+      "rps": 0.16962148546101113,
+      "reference_nll": 2.3242290738131093,
+      "reference_rps": 0.17772345190010483
+     },
+     "2020": {
+      "nll": 2.602924162127943,
+      "rps": 0.16347575807677897,
+      "reference_nll": 2.292718129864963,
+      "reference_rps": 0.17406946943125343
+     },
+     "2021": {
+      "nll": 2.85559423767776,
+      "rps": 0.17741392590480293,
+      "reference_nll": 2.3188235671128714,
+      "reference_rps": 0.18318554846195573
+     },
+     "2022": {
+      "nll": 2.563836958846257,
+      "rps": 0.1578283440262825,
+      "reference_nll": 2.267213098616201,
+      "reference_rps": 0.161257985669351
+     },
+     "2023": {
+      "nll": 2.7833648677451324,
+      "rps": 0.1694927141289964,
+      "reference_nll": 2.282566324940379,
+      "reference_rps": 0.1712399705882382
+     },
+     "2024": {
+      "nll": 2.6629484807167536,
+      "rps": 0.15825051198812937,
+      "reference_nll": 2.284260120746225,
+      "reference_rps": 0.17323722439635736
+     },
+     "2025": {
+      "nll": 2.711529684572089,
+      "rps": 0.1662342628953608,
+      "reference_nll": 2.2912095949904017,
+      "reference_rps": 0.1747416335217137
+     }
+    }
+   },
+   "7_band": {
+    "nll": 2.0145204694765333,
+    "rps": 0.17962762970181853,
+    "reference_nll": 1.7549278459615876,
+    "reference_rps": 0.18774677797909,
+    "nll_minus_reference": {
+     "mean_difference": 0.25959262351494566,
+     "ci95": [
+      0.1966618544002855,
+      0.32678026233094243
+     ],
+     "share_of_reps_below_zero": 0.0
+    },
+    "rps_minus_reference": {
+     "mean_difference": -0.00811914827727149,
+     "ci95": [
+      -0.012970152223375265,
+      -0.0032585240451700696
+     ],
+     "share_of_reps_below_zero": 0.9997
+    },
+    "per_season": {
+     "2018": {
+      "nll": 2.1857321397798017,
+      "rps": 0.18006880889078786,
+      "reference_nll": 1.7828131146170791,
+      "reference_rps": 0.1816064331665871
+     },
+     "2019": {
+      "nll": 2.034330070628182,
+      "rps": 0.18483430160570094,
+      "reference_nll": 1.7675701994470596,
+      "reference_rps": 0.19395514216349016
+     },
+     "2020": {
+      "nll": 1.9316519472361062,
+      "rps": 0.17444311696813514,
+      "reference_nll": 1.7775294211797699,
+      "reference_rps": 0.18925028290230012
+     },
+     "2021": {
+      "nll": 2.102793043707472,
+      "rps": 0.19097773491317027,
+      "reference_nll": 1.7880050164649877,
+      "reference_rps": 0.19870543544662386
+     },
+     "2022": {
+      "nll": 1.9325216468338586,
+      "rps": 0.17131258614771364,
+      "reference_nll": 1.7568977432247328,
+      "reference_rps": 0.17608522279390487
+     },
+     "2023": {
+      "nll": 2.051926947948788,
+      "rps": 0.18533457174201673,
+      "reference_nll": 1.7244235238045738,
+      "reference_rps": 0.1863731212743993
+     },
+     "2024": {
+      "nll": 1.9094679011173568,
+      "rps": 0.17012683831873343,
+      "reference_nll": 1.710046533828807,
+      "reference_rps": 0.1874898277658067
+     },
+     "2025": {
+      "nll": 1.9728193644886867,
+      "rps": 0.17995107183058173,
+      "reference_nll": 1.7347633809901641,
+      "reference_rps": 0.18852416172589354
+     }
+    }
+   }
+  }
+ },
+ "band_calibration_11": {
+  "stern_normal": [
+   {
+    "band": "away_22p",
+    "realized_freq": 0.05464736104624007,
+    "predicted_mean": 0.05869589681768023,
+    "reference_mean": 0.05659386319699214,
+    "predicted_over_realized": 1.0740847443303707
+   },
+   {
+    "band": "away_15_21",
+    "realized_freq": 0.06679121905651565,
+    "predicted_mean": 0.08155823965025438,
+    "reference_mean": 0.06758749168293426,
+    "predicted_over_realized": 1.2210922453929693
+   },
+   {
+    "band": "away_8_14",
+    "realized_freq": 0.09855207846800561,
+    "predicted_mean": 0.13699549676178707,
+    "reference_mean": 0.10012038460599285,
+    "predicted_over_realized": 1.3900822680899816
+   },
+   {
+    "band": "away_4_7",
+    "realized_freq": 0.12470808033629145,
+    "predicted_mean": 0.10070949554488105,
+    "reference_mean": 0.1179730780011912,
+    "predicted_over_realized": 0.8075619099685031
+   },
+   {
+    "band": "away_1_3",
+    "realized_freq": 0.11489957963568426,
+    "predicted_mean": 0.08231035944896954,
+    "reference_mean": 0.10522915003219571,
+    "predicted_over_realized": 0.7163678031717228
+   },
+   {
+    "band": "tie",
+    "realized_freq": 0.0037365716954694066,
+    "predicted_mean": 0.0033647494935708233,
+    "reference_mean": 0.00398211328485444,
+    "predicted_over_realized": 0.9004910832168916
+   },
+   {
+    "band": "home_1_3",
+    "realized_freq": 0.12844465203176086,
+    "predicted_mean": 0.08446230503296699,
+    "reference_mean": 0.12588274773315108,
+    "predicted_over_realized": 0.6575774366384812
+   },
+   {
+    "band": "home_4_7",
+    "realized_freq": 0.11676786548341897,
+    "predicted_mean": 0.10809281925672964,
+    "reference_mean": 0.1146316182803663,
+    "predicted_over_realized": 0.9257069041146326
+   },
+   {
+    "band": "home_8_14",
+    "realized_freq": 0.11957029425502101,
+    "predicted_mean": 0.15750159325086277,
+    "reference_mean": 0.13829755079086242,
+    "predicted_over_realized": 1.3172301216800673
+   },
+   {
+    "band": "home_15_21",
+    "realized_freq": 0.08220457730032694,
+    "predicted_mean": 0.10241356423914844,
+    "reference_mean": 0.08307312220635305,
+    "predicted_over_realized": 1.2458377331591866
+   },
+   {
+    "band": "home_22p",
+    "realized_freq": 0.08967772069126577,
+    "predicted_mean": 0.08389548050314904,
+    "reference_mean": 0.0866288801851065,
+    "predicted_over_realized": 0.9355219987356359
+   }
+  ],
+  "skellam": [
+   {
+    "band": "away_22p",
+    "realized_freq": 0.05464736104624007,
+    "predicted_mean": 0.004244146649144943,
+    "reference_mean": 0.05659386319699214,
+    "predicted_over_realized": 0.07766425620358397
+   },
+   {
+    "band": "away_15_21",
+    "realized_freq": 0.06679121905651565,
+    "predicted_mean": 0.02888662161941886,
+    "reference_mean": 0.06758749168293426,
+    "predicted_over_realized": 0.4324913069033271
+   },
+   {
+    "band": "away_8_14",
+    "realized_freq": 0.09855207846800561,
+    "predicted_mean": 0.11618885948319307,
+    "reference_mean": 0.10012038460599285,
+    "predicted_over_realized": 1.1789589959882292
+   },
+   {
+    "band": "away_4_7",
+    "realized_freq": 0.12470808033629145,
+    "predicted_mean": 0.13178556166268257,
+    "reference_mean": 0.1179730780011912,
+    "predicted_over_realized": 1.0567523877146194
+   },
+   {
+    "band": "away_1_3",
+    "realized_freq": 0.11489957963568426,
+    "predicted_mean": 0.12769965232737499,
+    "reference_mean": 0.10522915003219571,
+    "predicted_over_realized": 1.1114022586703654
+   },
+   {
+    "band": "tie",
+    "realized_freq": 0.0037365716954694066,
+    "predicted_mean": 0.0033647494935708233,
+    "reference_mean": 0.00398211328485444,
+    "predicted_over_realized": 0.9004910832168916
+   },
+   {
+    "band": "home_1_3",
+    "realized_freq": 0.12844465203176086,
+    "predicted_mean": 0.14137480721173973,
+    "reference_mean": 0.12588274773315108,
+    "predicted_over_realized": 1.100667135419399
+   },
+   {
+    "band": "home_4_7",
+    "realized_freq": 0.11676786548341897,
+    "predicted_mean": 0.17338439106999787,
+    "reference_mean": 0.1146316182803663,
+    "predicted_over_realized": 1.4848639251234617
+   },
+   {
+    "band": "home_8_14",
+    "realized_freq": 0.11957029425502101,
+    "predicted_mean": 0.19441135856811936,
+    "reference_mean": 0.13829755079086242,
+    "predicted_over_realized": 1.6259168698997797
+   },
+   {
+    "band": "home_15_21",
+    "realized_freq": 0.08220457730032694,
+    "predicted_mean": 0.0653542265720738,
+    "reference_mean": 0.08307312220635305,
+    "predicted_over_realized": 0.7950193130159661
+   },
+   {
+    "band": "home_22p",
+    "realized_freq": 0.08967772069126577,
+    "predicted_mean": 0.013305625342684023,
+    "reference_mean": 0.0866288801851065,
+    "predicted_over_realized": 0.14837158259732547
+   }
+  ]
+ },
+ "key_numbers": {
+  "stern": {
+   "abs_margin_3": {
+    "realized_freq": 0.14432508173750583,
+    "predicted_mean": 0.053681951112705246
+   },
+   "abs_margin_7": {
+    "realized_freq": 0.08547407753386269,
+    "predicted_mean": 0.048849195410091445
+   },
+   "abs_margin_3_or_7": {
+    "realized_freq": 0.2297991592713685,
+    "predicted_mean": 0.10253114652279668
+   },
+   "mean_raw_tie_mass_before_replacement": 0.027416735360352818
+  },
+  "skellam": {
+   "abs_margin_3": {
+    "realized_freq": 0.14432508173750583,
+    "predicted_mean": 0.0833651094604218
+   },
+   "abs_margin_7": {
+    "realized_freq": 0.08547407753386269,
+    "predicted_mean": 0.06542873679124037
+   },
+   "abs_margin_3_or_7": {
+    "realized_freq": 0.2297991592713685,
+    "predicted_mean": 0.14879384625166214
+   },
+   "mean_raw_tie_mass_before_replacement": 0.044010591656963735
+  },
+  "dispersion": {
+   "realized_margin_sd": 14.284404075838166,
+   "mean_kf_total": 45.679586491417744,
+   "skellam_sd_mean": 6.750829642983675,
+   "stern_sigma_mean": 13.450637959983212
+  },
+  "reference": {
+   "abs_margin_3": {
+    "note": "empirical reference has no per-integer resolution"
+   },
+   "abs_margin_7": {
+    "note": "empirical reference has no per-integer resolution"
+   }
+  }
+ },
+ "coherence": {
+  "tolerance": 1e-12,
+  "all_exact": true,
+  "checks": {
+   "stern_win_population": {
+    "n_games": 2133,
+    "max_abs_sum11_minus_1": 2.220446049250313e-16,
+    "max_abs_sum7_minus_1": 2.220446049250313e-16,
+    "max_abs_home_bands_minus_p_home_unconditional": 0.0,
+    "max_abs_conditional_minus_home_over_one_minus_tie": 2.220446049250313e-16,
+    "min_probability": 0.0
+   },
+   "stern_band_population": {
+    "n_games": 2141,
+    "max_abs_sum11_minus_1": 2.220446049250313e-16,
+    "max_abs_sum7_minus_1": 2.220446049250313e-16,
+    "max_abs_home_bands_minus_p_home_unconditional": 0.0,
+    "max_abs_conditional_minus_home_over_one_minus_tie": 2.220446049250313e-16,
+    "min_probability": 0.0
+   },
+   "skellam_win_population": {
+    "n_games": 2133,
+    "max_abs_sum11_minus_1": 3.3306690738754696e-16,
+    "max_abs_sum7_minus_1": 2.220446049250313e-16,
+    "max_abs_home_bands_minus_p_home_unconditional": 0.0,
+    "max_abs_conditional_minus_home_over_one_minus_tie": 3.3306690738754696e-16,
+    "min_probability": 0.0
+   },
+   "skellam_band_population": {
+    "n_games": 2141,
+    "max_abs_sum11_minus_1": 3.3306690738754696e-16,
+    "max_abs_sum7_minus_1": 2.220446049250313e-16,
+    "max_abs_home_bands_minus_p_home_unconditional": 0.0,
+    "max_abs_conditional_minus_home_over_one_minus_tie": 3.3306690738754696e-16,
+    "min_probability": 0.0
+   }
+  }
+ },
+ "diagnostic_cached_vs_fresh": {
+  "label": "informational only, not used in any paired statistic or gate",
+  "note": "production model_only restacked from the original cache alone (cache-only run) versus the fresh single-vintage arm; shows the size of the upstream vintage effect",
+  "cache_only_model_only_log_loss": 0.6343967426111006,
+  "cache_only_n_games": 2133,
+  "fresh_vintage_model_only_log_loss": 0.633668692040869
+ },
+ "walk_forward_folds_n": 162,
+ "leakage_self_check": "passed: parameters for S unchanged when results and mu from S onward are altered"
+}
