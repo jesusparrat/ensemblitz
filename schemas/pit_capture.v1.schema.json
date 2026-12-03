@@ -1,0 +1,419 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jesusparrat/ensemblitz/schemas/pit_capture.v1.schema.json",
+  "title": "ensemblitz point-in-time capture record (pit.v1)",
+  "description": "One normalized record captured before kickoff. Forward-only: 2026 week 14 onward. See docs/CONTRACT.md, section Point-in-Time Capture Contract (pit.v1).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_type",
+    "source",
+    "published_at_utc",
+    "captured_at_utc",
+    "season",
+    "week",
+    "game_id",
+    "kickoff_utc",
+    "cutoff_utc",
+    "raw_sha256",
+    "payload"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "pit.v1"
+    },
+    "record_type": {
+      "enum": [
+        "injury",
+        "starting_qb",
+        "weather"
+      ]
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "published_at_utc": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/utc_timestamp"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "captured_at_utc": {
+      "$ref": "#/$defs/utc_timestamp"
+    },
+    "season": {
+      "type": "integer",
+      "minimum": 2026
+    },
+    "week": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 22
+    },
+    "game_id": {
+      "type": "string",
+      "pattern": "^\\d{4}_\\d{2}_[A-Z]{2,3}_[A-Z]{2,3}$"
+    },
+    "kickoff_utc": {
+      "$ref": "#/$defs/utc_timestamp"
+    },
+    "cutoff_utc": {
+      "$ref": "#/$defs/utc_timestamp"
+    },
+    "raw_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "payload": {
+      "type": "object"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "season": {
+            "const": 2026
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "week": {
+            "minimum": 14
+          }
+        }
+      }
+    },
+    {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "record_type": {
+              "const": "injury"
+            },
+            "payload": {
+              "$ref": "#/$defs/injury_payload"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "record_type": {
+              "const": "starting_qb"
+            },
+            "payload": {
+              "$ref": "#/$defs/starting_qb_payload"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "record_type": {
+              "const": "weather"
+            },
+            "payload": {
+              "$ref": "#/$defs/weather_payload"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "$defs": {
+    "utc_timestamp": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+    },
+    "injury_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "team",
+        "gsis_id",
+        "player_or_unit",
+        "position",
+        "injury_status",
+        "practice_status",
+        "depth_chart_order"
+      ],
+      "properties": {
+        "team": {
+          "type": "string",
+          "pattern": "^[A-Z]{2,3}$"
+        },
+        "gsis_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^\\d{2}-\\d{7}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "player_or_unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "position": {
+          "type": "string",
+          "minLength": 1
+        },
+        "injury_status": {
+          "enum": [
+            "out",
+            "doubtful",
+            "questionable",
+            "ir",
+            "inactive",
+            null
+          ]
+        },
+        "practice_status": {
+          "enum": [
+            "DNP",
+            "LP",
+            "FP",
+            null
+          ]
+        },
+        "depth_chart_order": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "starting_qb_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "team",
+        "gsis_id",
+        "player_or_unit",
+        "position",
+        "starter_status",
+        "depth_chart_order"
+      ],
+      "properties": {
+        "team": {
+          "type": "string",
+          "pattern": "^[A-Z]{2,3}$"
+        },
+        "gsis_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^\\d{2}-\\d{7}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "player_or_unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "position": {
+          "const": "QB"
+        },
+        "starter_status": {
+          "enum": [
+            "confirmed",
+            "projected",
+            "unknown"
+          ]
+        },
+        "depth_chart_order": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "weather_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stadium_or_location",
+        "observation_type",
+        "valid_at_utc",
+        "fields",
+        "units"
+      ],
+      "properties": {
+        "stadium_or_location": {
+          "type": "string",
+          "minLength": 1
+        },
+        "observation_type": {
+          "enum": [
+            "forecast",
+            "observation"
+          ]
+        },
+        "valid_at_utc": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/utc_timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fields": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "temperature",
+            "wind_speed",
+            "wind_gusts",
+            "precipitation_probability",
+            "precipitation",
+            "roof",
+            "surface"
+          ],
+          "properties": {
+            "temperature": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "wind_speed": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "wind_gusts": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "precipitation_probability": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "precipitation": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "roof": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "surface": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        },
+        "units": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "temperature",
+            "wind_speed",
+            "wind_gusts",
+            "precipitation_probability",
+            "precipitation"
+          ],
+          "properties": {
+            "temperature": {
+              "enum": [
+                "F",
+                "C"
+              ]
+            },
+            "wind_speed": {
+              "enum": [
+                "mph",
+                "km/h"
+              ]
+            },
+            "wind_gusts": {
+              "enum": [
+                "mph",
+                "km/h"
+              ]
+            },
+            "precipitation_probability": {
+              "const": "%"
+            },
+            "precipitation": {
+              "enum": [
+                "mm",
+                "in"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

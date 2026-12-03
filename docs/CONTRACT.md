@@ -177,3 +177,118 @@ Each diagnostic layer is kept mathematically separate:
 - **`matchups`:** four descriptive pre-game unit-vs-unit comparisons (`home_pass`, `away_pass`, `home_rush`, `away_rush`) computed from `features/build.py` opponent-adjusted EPA per play (`off_epa`, higher is better offense) and opponent-adjusted EPA allowed per play (`def_epa_allowed`, lower is better defense, higher is worse defense). Each game batch updates `off[u]` with `obs - opponent_pre_def[u]` and `dfn[u]` with `obs - opponent_pre_off[u]` under exponential decay (`decay=0.92`, prior shrinkage `150` pass plays / `100` rush plays, preseason retention `0.55`). Ranks `1..32` are computed strictly before each week batch with deterministic alphabetical tie-breaking; early-season weeks carry strong shrinkage towards zero. The descriptive indicator `combined_epa = off_epa + def_epa_allowed` is positive when the matchup tilts toward the offense and negative when it tilts toward the defense; it is a descriptive comparison only, not a causal effect or predicted margin contribution.
 - **`qb_matchup`:** pre-game decayed QB EPA per dropback (`qb_rate`, `decay=0.97`, prior `200` dropbacks, preseason retention `0.80`; not opponent-adjusted), decayed dropback volume and starter-change flags. No player names are invented when absent from the source schedule.
 - **`injury_context`:** serialized contextual injury diagnostics from `impact.py` (`source: "nflverse_injuries"`, `cutoff_utc`, `included_in_model: false`, `home`, `away`). Contextual only and never included in probabilities.
+
+
+## Point-in-Time Capture Contract (pit.v1)
+
+Additive and independent of the prediction contract above. It never modifies `predictions/`, `predictions/MANIFEST.json` or `schemas/predictions.v1.schema.json`, and nothing in `predict.py`, `models/`, `site/` or the frozen snapshots reads it. Purpose: archive what was publicly known before kickoff (injury and practice reports, projected starting quarterbacks, weather) with the time it was captured, so later work can use only information that existed at that time. The capture runs as `ensemblitz pit-capture`. Wiring it into `.github/workflows/weekly.yml` is a separate change.
+
+### Paths and retention
+
+| What | Exact path | In Git |
+|---|---|---|
+| Schema | `schemas/pit_capture.v1.schema.json` | yes |
+| Normalized output | `pit/` (`pit/.gitkeep` keeps the directory) | yes, append-only, compact deterministic files |
+| Raw upstream artifacts | `data/pit_raw/` | no, excluded by `/data/` in `.gitignore` |
+| CI raw artifact retention | `retention-days: 90` on `actions/upload-artifact`, with `if-no-files-found: ignore` and `continue-on-error: true` | not applicable |
+
+Normalized files are `pit/<season>/week<WW>/<record_type>/<UTC stamp>.jsonl`, one JSON record per line with sorted keys and compact separators, for example `pit/2026/week14/weather/20261208T220000Z.jsonl`. Raw artifacts are `data/pit_raw/<season>/week<WW>/<sha256>.json`, named by the SHA-256 of their own bytes. A record points to its raw artifact through `raw_sha256`. Raw dumps are never staged or committed.
+
+### Scope: forward only
+
+Capture starts at 2026 week 14. `season >= 2026`, and `week >= 14` when `season == 2026`; later seasons start at week 1. There is no 2018 to 2025 backfill and no reconstruction of weeks 1 to 13: the sources do not publish original timestamps, so any such record would carry an invented time. The schema rejects earlier weeks, the CLI exits 2 for an explicit earlier `--season`/`--week`, and an inferred week before 2026 week 14 is a no-op that exits 0.
+
+### Envelope (all records)
+
+| Field | Type | Meaning |
+|---|---|---|
+| `schema_version` | `"pit.v1"` | Constant. |
+| `record_type` | `"injury"`, `"starting_qb"`, `"weather"` | Selects the payload. |
+| `source` | non-empty string | Upstream feed: `nflverse:injuries`, `nflverse:depth_charts`, `open-meteo:forecast`. |
+| `published_at_utc` | UTC `Z` string or `null` | When the source says it published the information. `null` when the source gives no original timestamp. It is never replaced by `captured_at_utc`. |
+| `captured_at_utc` | UTC `Z` string | When this repository retrieved it. |
+| `season`, `week` | int | As above. |
+| `game_id` | nflverse game id | For example `2026_14_BUF_KC`. |
+| `kickoff_utc` | UTC `Z` string | Kickoff from the nflverse schedule (`gameday` and `gametime`, US Eastern, converted to UTC). |
+| `cutoff_utc` | UTC `Z` string | The pre-kickoff cutoff applied. Currently equal to `kickoff_utc`. |
+| `raw_sha256` | 64 lowercase hex | SHA-256 of the raw artifact in `data/pit_raw/`. |
+| `payload` | object | Typed by `record_type`, `additionalProperties: false`. |
+
+There is no `team` in the envelope. The schema discriminates by `oneOf` on `record_type`, so mixing fields across types is rejected.
+
+### Payloads
+
+`injury` (one record per player row of the nflverse report with a report or practice status):
+
+| Field | Type |
+|---|---|
+| `team` | required team abbreviation, never null |
+| `gsis_id` | nflverse player id (`NN-NNNNNNN`) or `null` |
+| `player_or_unit` | required string |
+| `position` | required string (`QB`, `LT`, `CB`, `WR`, ...) |
+| `injury_status` | `out`, `doubtful`, `questionable`, `ir`, `inactive` or `null`. The nflverse report status maps `Out`, `Doubtful`, `Questionable`; `ir` and `inactive` are accepted by the schema and not emitted from nflverse. |
+| `practice_status` | `DNP`, `LP`, `FP` or `null` (Did Not, Limited, Full Participation in Practice) |
+| `depth_chart_order` | integer `>= 1` or `null`, the lowest depth rank of that player in the latest depth chart at or before capture, outside special teams |
+
+`starting_qb` (quarterbacks of the latest depth chart per team at or before capture):
+
+| Field | Type |
+|---|---|
+| `team` | required team abbreviation, never null |
+| `gsis_id` | nflverse player id or `null` |
+| `player_or_unit` | required string |
+| `position` | `"QB"` |
+| `starter_status` | `confirmed`, `projected`, `unknown`. Rank 1 is `projected`, other ranks are `unknown`. `confirmed` is reserved: no keyless source confirms a starter before kickoff, so it is never emitted. |
+| `depth_chart_order` | integer `>= 1` or `null` |
+
+`weather` (game and venue scoped, one record per game, **no `team` field**):
+
+| Field | Type |
+|---|---|
+| `stadium_or_location` | required string (schedule stadium name) |
+| `observation_type` | `forecast` or `observation` (only `forecast` is emitted) |
+| `valid_at_utc` | UTC `Z` string or `null`: the forecast hour nearest kickoff |
+| `fields` | `temperature`, `wind_speed`, `wind_gusts`, `precipitation_probability`, `precipitation` (number or `null`), `roof`, `surface` (string or `null`, from the nflverse schedule) |
+| `units` | `{"temperature": "F", "wind_speed": "mph", "wind_gusts": "mph", "precipitation_probability": "%", "precipitation": "mm"}` |
+
+A missing hourly value stays `null`, never `0`.
+
+### Sources, licensing and cadence
+
+No API key and no GitHub Actions secret. The Odds API is never called by this package.
+
+| Source | Data | Licence and terms | Cadence | `published_at_utc` |
+|---|---|---|---|---|
+| nflverse via `nflreadpy` (`load_schedules`, `load_injuries`, `load_depth_charts`) | Kickoff and venue, injury and practice reports, depth charts | nflverse data, CC BY 4.0 per the nflverse data repository; credit nflverse | Injury reports follow the official NFL reports (Wednesday to Friday, plus game-day status); depth charts when the upstream refresh lands | `null` for both injuries (no per-row original time) and `starting_qb` (depth chart `dt` is an upstream snapshot timestamp, preserved in the raw artifact, not a verified publication time; only snapshots with `dt` at or before `captured_at_utc` are used) |
+| Open-Meteo forecast API (`https://api.open-meteo.com/v1/forecast`) | Hourly temperature, wind, gusts, precipitation probability and amount at the stadium coordinates (`data/stadiums.py`) | Free for non-commercial use under CC BY 4.0, which requires attribution to Open-Meteo. Limits on the free tier: 10,000 calls per day, 5,000 per hour, 600 per minute. Terms: https://open-meteo.com/en/terms (read 2026-12-03) | One call per game that has not kicked off and is within 15 days. A weekly run makes at most 16 calls per capture | `null` (the response carries no model-run time) |
+
+Any public page that displays Open-Meteo values must credit Open-Meteo (https://open-meteo.com) and nflverse. This project is non-commercial. If that changes, the Open-Meteo tier must change first.
+
+### Pre-kickoff cutoff policy
+
+- A game is captured only while `captured_at_utc` is strictly before `kickoff_utc`. Games at or past kickoff are skipped and logged.
+- The validator rejects any record with `captured_at_utc` after `cutoff_utc` or `kickoff_utc`, `cutoff_utc` after `kickoff_utc`, or `published_at_utc` after `captured_at_utc`. A record that fails validation is never written.
+- Depth chart rows with a `dt` after the capture time are ignored.
+
+### Append-only storage and duplicate suppression
+
+- A run writes at most one new file per record type, named by `captured_at_utc` (colon-free UTC). Existing files are never opened for writing; a name collision fails.
+- Per game, the new records are compared with the latest stored records of that game, ignoring `captured_at_utc` and `raw_sha256`. Equal content writes nothing: unchanged upstream data adds no file under `pit/` and no raw artifact. Only games whose content changed are written.
+- Raw artifacts are written only for records that are written, content-addressed, and an existing file is left as is.
+- Injury and depth chart raw artifacts are the canonical JSON of the fetched rows of the game's two teams, all columns as received (for `starting_qb`, the full pre-cutoff depth chart snapshot of both teams before filtering to `QB`). The weather raw artifact is the Open-Meteo response body byte for byte.
+- **Empty-snapshot semantics:** PIT files are append-only positive capture snapshots, not full medical-clearance lists. When a capture yields zero normalized records for a game (e.g. no rows with a recognized injury/practice status or no depth chart snapshot yet), nothing is written for that game and the absence of a new file does **not** mean a previously listed player is healthy or active. Before any downstream consumer treats the latest stored file as current live state, absence-handling rules or an explicit empty-snapshot tombstone must be defined.
+
+### Fail-soft
+
+`ensemblitz pit-capture [--season S] [--week W] [--out DIR] [--raw-dir DIR] [--fail-soft]`. Without `--season` and `--week` it takes the current season and the first week with a game still before kickoff.
+
+- Any upstream fetch, network, timeout or parse error is isolated to its source (`schedule`, `depth_charts`, `injury`, `starting_qb`, `weather`). Nothing is written for the failed source, so no partial output reaches `pit/` (weather is all or nothing per run). The other sources still run.
+- With `--fail-soft` the upstream error is printed as `WARNING pit: <source> failed, nothing written for it: <reason>` and the command exits 0 (local storage write errors still raise). Without it, the same run exits 1.
+- A forward-only violation is a usage error: exit 2 in both modes.
+- The command is standalone. A failure in it never affects the weekly predictions, which do not depend on it.
+
+### Repo-size guardrails
+
+- Normalized records only; raw dumps stay out of Git.
+- A capture file larger than 2 MiB is refused (`MAX_FILE_BYTES`).
+- Measured on 2026 week 14 (15 games, dry run, 3 Dec 2026): `starting_qb` 47 KB and `weather` 11 KB per capture. Injury reports of 2025 week 10 had 320 rows with a status, about 0.14 MB per full capture. Duplicate suppression means a repeat run with no new information adds nothing.

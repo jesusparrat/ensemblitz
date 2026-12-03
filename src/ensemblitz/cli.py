@@ -214,5 +214,67 @@ def site(out: str = typer.Option("", help="Output directory (default site/_build
     typer.echo(f"site written to {path}")
 
 
+@app.command("pit-capture")
+def pit_capture(
+    season: int = typer.Option(0, help="0 = current season"),
+    week: int = typer.Option(0, help="0 = first week with a game still before kickoff"),
+    out: str = typer.Option("", help="Normalized output directory (default pit/)"),
+    raw_dir: str = typer.Option("", help="Raw artifact directory (default data/pit_raw/)"),
+    fail_soft: bool = typer.Option(
+        False, "--fail-soft", help="Upstream errors warn, write nothing for that source, exit 0"
+    ),
+) -> None:
+    """Point-in-time capture (pit.v1): injuries, starting QBs and weather before kickoff.
+
+    Forward-only (2026 week 14 onward). Standalone: never read by predictions or the site.
+    """
+    from pathlib import Path
+
+    from ensemblitz.data import download
+    from ensemblitz.pit import ForwardOnlyError, capture, fetch, is_forward_only
+
+    fetchers = fetch.default_fetchers()
+    season = season or download.current_season()
+    now = capture.utc_now()
+
+    def finish(failures: dict[str, str]) -> None:
+        for name, msg in sorted(failures.items()):
+            typer.echo(f"WARNING pit: {name} failed, nothing written for it: {msg}", err=True)
+        if failures and not fail_soft:
+            raise typer.Exit(1)
+
+    if not week:
+        try:
+            week = capture.infer_week(fetchers.schedule(season), season, now) or 0
+        except Exception as exc:
+            finish({"schedule": f"{type(exc).__name__}: {exc}"})
+            return
+        if not week:
+            typer.echo(f"pit: no game left before kickoff in {season}, nothing to capture")
+            return
+        if not is_forward_only(season, week):
+            typer.echo(f"pit: {season} week {week} is before 2026 week 14, nothing to capture")
+            return
+    try:
+        result = capture.run_capture(
+            season,
+            week,
+            out_dir=Path(out) if out else None,
+            raw_dir=Path(raw_dir) if raw_dir else None,
+            fetchers=fetchers,
+            now=now,
+        )
+    except ForwardOnlyError as exc:
+        typer.echo(f"error: {exc}", err=True)
+        raise typer.Exit(2) from exc
+    for path in result.written:
+        typer.echo(f"pit: wrote {path}")
+    if result.unchanged:
+        typer.echo(f"pit: unchanged, nothing written for {', '.join(sorted(result.unchanged))}")
+    if result.skipped:
+        typer.echo(f"pit: {result.skipped}")
+    finish(result.failures)
+
+
 if __name__ == "__main__":
     app()
