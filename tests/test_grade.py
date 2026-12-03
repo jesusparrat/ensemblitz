@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 from ensemblitz import grade as G
@@ -365,3 +367,94 @@ def test_grade_thursday_to_friday_picks_per_game_latest_pre_kickoff(tmp_path: Pa
     assert by_id["2026_13_AAA_BBB"]["pick"] == "BBB"
     assert by_id["2026_13_CCC_DDD"]["pick"] == "DDD"
     assert by_id["2026_13_CCC_DDD"]["headline_correct"] == 1
+
+
+def _setup_week(tmp_path: Path) -> pd.DataFrame:
+    g = _v1_game(
+        "2026_13_AAA_BBB",
+        "BBB",
+        "AAA",
+        kickoff="2026-12-04T01:15:00Z",
+        generated="2026-12-01T07:00:00Z",
+        home_prob=0.62,
+    )
+    _write_raw(
+        tmp_path,
+        "predictions/2026/week13/20261201T070000Z.json",
+        _v1_doc(2026, 13, "2026-12-01T07:00:00Z", [g]),
+    )
+    return pd.DataFrame([{"game_id": "2026_13_AAA_BBB", "result": 7.0, "total": 44.0}])
+
+
+def _week_path(tmp_path: Path) -> Path:
+    return tmp_path / "results" / "2026" / "week13.json"
+
+
+def _edit_week(tmp_path: Path, edit) -> bytes:
+    path = _week_path(tmp_path)
+    rows = json.loads(path.read_text())
+    edit(rows)
+    path.write_text(json.dumps(rows, indent=1))
+    return path.read_bytes()
+
+
+def test_ulp_jitter_and_timestamp_leave_file_untouched(tmp_path: Path) -> None:
+    sched = _setup_week(tmp_path)
+    G.run_grade(root=tmp_path, schedule=sched)
+
+    def jitter(rows: list[dict]) -> None:
+        rows[0]["ensemble_logloss"] = float(np.nextafter(rows[0]["ensemble_logloss"], 1.0))
+        rows[0]["graded_at_utc"] = "2026-12-05T08:00:00Z"
+
+    before = _edit_week(tmp_path, jitter)
+    os.utime(_week_path(tmp_path), (1_000_000_000, 1_000_000_000))
+    G.run_grade(root=tmp_path, schedule=sched)
+    assert _week_path(tmp_path).read_bytes() == before
+    assert _week_path(tmp_path).stat().st_mtime == 1_000_000_000
+
+
+def test_changed_score_and_new_game_are_written(tmp_path: Path) -> None:
+    sched = _setup_week(tmp_path)
+    G.run_grade(root=tmp_path, schedule=sched)
+    sched.loc[0, "result"] = 10.0
+    G.run_grade(root=tmp_path, schedule=sched)
+    assert json.loads(_week_path(tmp_path).read_text())[0]["result"] == 10.0
+
+    _edit_week(tmp_path, lambda rows: rows.clear())
+    G.run_grade(root=tmp_path, schedule=sched)
+    assert len(json.loads(_week_path(tmp_path).read_text())) == 1
+
+
+def test_non_ulp_float_shift_is_written(tmp_path: Path) -> None:
+    sched = _setup_week(tmp_path)
+    G.run_grade(root=tmp_path, schedule=sched)
+    good = _week_path(tmp_path).read_bytes()
+
+    def shift(rows: list[dict]) -> None:
+        rows[0]["ensemble_logloss"] += 1e-6
+
+    assert _edit_week(tmp_path, shift) != good
+    G.run_grade(root=tmp_path, schedule=sched)
+    assert _week_path(tmp_path).read_bytes() == good
+
+
+def test_fresh_week_is_created(tmp_path: Path) -> None:
+    sched = _setup_week(tmp_path)
+    assert not _week_path(tmp_path).exists()
+    G.run_grade(root=tmp_path, schedule=sched)
+    assert len(json.loads(_week_path(tmp_path).read_text())) == 1
+
+
+def test_semantic_equality_is_type_and_key_safe() -> None:
+    eq = G.semantically_equal
+    assert not eq({"a": None}, {"a": 0.0})
+    assert not eq({"a": 0.0}, {"a": None})
+    assert not eq({"a": 1.0}, {})
+    assert not eq({"a": 1.0}, {"a": 1.0, "b": 1})
+    assert not eq({"a": 1}, {"a": True})
+    assert not eq({"a": 1}, {"a": 1.0})
+    assert eq({"a": float("nan")}, {"a": float("nan")})
+    assert not eq({"a": float("nan")}, {"a": 1.0})
+    assert eq({"a": 1.0}, {"a": 1.0 + 2.2e-16})
+    assert not eq({"a": 1.0}, {"a": 1.0 + 1e-6})
+    assert eq({"a": 1, "graded_at_utc": "x"}, {"a": 1, "graded_at_utc": "y"})

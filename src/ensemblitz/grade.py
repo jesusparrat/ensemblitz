@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import math
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -178,6 +180,50 @@ def select_pre_kickoff_picks(
     return by_id
 
 
+RUN_METADATA_KEYS = frozenset({"graded_at_utc"})
+FLOAT_REL_TOL = 1e-12
+FLOAT_ABS_TOL = 1e-12
+
+
+def semantically_equal(a: object, b: object) -> bool:
+    """Exact on structure and discrete values, ``math.isclose`` on floats.
+
+    ``None`` never equals a float, a missing key never equals a present one, NaN
+    equals NaN only explicitly, and bools and ints are never confused with floats.
+    """
+    if isinstance(a, dict) and isinstance(b, dict):
+        ka = {k for k in a if k not in RUN_METADATA_KEYS}
+        kb = {k for k in b if k not in RUN_METADATA_KEYS}
+        return ka == kb and all(semantically_equal(a[k], b[k]) for k in ka)
+    if isinstance(a, (list, tuple)) and isinstance(b, (list, tuple)):
+        return len(a) == len(b) and all(semantically_equal(x, y) for x, y in zip(a, b, strict=True))
+    if a is None or b is None:
+        return a is None and b is None
+    if isinstance(a, bool) or isinstance(b, bool):
+        return isinstance(a, bool) and isinstance(b, bool) and a == b
+    if isinstance(a, float) and isinstance(b, float):
+        if math.isnan(a) or math.isnan(b):
+            return math.isnan(a) and math.isnan(b)
+        return math.isclose(a, b, rel_tol=FLOAT_REL_TOL, abs_tol=FLOAT_ABS_TOL)
+    if isinstance(a, float) or isinstance(b, float):
+        return False
+    return type(a) is type(b) and a == b
+
+
+def _write_json_if_changed(path: Path, payload: object) -> bool:
+    """Write ``payload`` unless the file already holds a semantically identical one."""
+    if path.exists():
+        try:
+            existing = json.loads(path.read_text())
+        except ValueError:
+            existing = None
+        if existing is not None and semantically_equal(payload, existing):
+            print(f"grade: {path.name} unchanged, not rewritten", file=sys.stderr)
+            return False
+    path.write_text(json.dumps(payload, indent=1))
+    return True
+
+
 def run_grade(root: Path | None = None, schedule: pd.DataFrame | None = None) -> dict:
     """Grade the latest snapshot of each game that was published strictly before kickoff."""
     resolved_root = (root or C.ROOT).resolve()
@@ -198,11 +244,11 @@ def run_grade(root: Path | None = None, schedule: pd.DataFrame | None = None) ->
         if rows:
             d = results_dir / str(season)
             d.mkdir(parents=True, exist_ok=True)
-            (d / f"week{week:02d}.json").write_text(json.dumps(rows, indent=1))
+            _write_json_if_changed(d / f"week{week:02d}.json", rows)
             graded += rows
     summary = summarize(graded)
     results_dir.mkdir(parents=True, exist_ok=True)
-    (results_dir / "summary.json").write_text(json.dumps(summary, indent=1))
+    _write_json_if_changed(results_dir / "summary.json", summary)
     (results_dir / "summary.md").write_text(summary_md(summary))
     return summary
 
