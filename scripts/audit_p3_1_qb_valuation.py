@@ -306,6 +306,13 @@ def _primary(starters: list[str]) -> str | None:
     return None
 
 
+def identifiable_qb_id(kick: object) -> str | None:
+    """Kickoff starter id only when it is a non-empty string; otherwise unknown."""
+    if isinstance(kick, str) and kick:
+        return kick
+    return None
+
+
 def qb_state_pass(sched: pd.DataFrame, qbg: pd.DataFrame, fp: FeatureParams | None = None) -> dict:
     """One chronological pass that exposes the QB rating state before every game.
 
@@ -320,6 +327,8 @@ def qb_state_pass(sched: pd.DataFrame, qbg: pd.DataFrame, fp: FeatureParams | No
     carries forward the starter of the team's most recent completed game in the same season
     (strictly earlier weeks), and on a team's first game of the season (or when no prior game in
     ``S`` exists) it uses the previous season's primary starter, or ``None`` if that is unknown.
+    If that most recent completed game in ``S`` has no identifiable starter, Regime 2 assigns
+    ``None`` rather than reusing an older starter from earlier in ``S`` or from ``S - 1``.
     """
     fp = fp or FeatureParams()
     games = sched.sort_values(["season", "week", "kickoff_utc", "game_id"]).reset_index(drop=True)
@@ -328,7 +337,7 @@ def qb_state_pass(sched: pd.DataFrame, qbg: pd.DataFrame, fp: FeatureParams | No
         by_game.setdefault(r.game_id, []).append(r)
     sw: dict[str, float] = defaultdict(float)
     swx: dict[str, float] = defaultdict(float)
-    last_qb: dict[str, str] = {}
+    last_qb: dict[str, str | None] = {}
     hist: dict[str, list[tuple[int, str]]] = {}
     last_season: dict[str, int] = {}
     rows: dict[str, list[dict]] = {"R1": [], "R2": []}
@@ -347,12 +356,15 @@ def qb_state_pass(sched: pd.DataFrame, qbg: pd.DataFrame, fp: FeatureParams | No
                 ("h", g.home_team, g.home_qb_id),
                 ("a", g.away_team, g.away_qb_id),
             ):
-                kickoff = kick if isinstance(kick, str) else None
+                kickoff = identifiable_qb_id(kick)
                 prev = last_qb.get(team)
                 first = last_season.get(team) != season
                 a1 = kickoff if kickoff else prev
                 # Regime 2: zero evaluated-game starter lookahead. Do not read kick / kickoff.
-                if last_season.get(team) == season and team in last_qb:
+                # last_season == S means the team already completed a game in S: use that game's
+                # starter, which is explicitly None when it was unidentifiable (do not fall back
+                # to an older QB). Otherwise the team has not played in S yet.
+                if last_season.get(team) == season:
                     a2 = last_qb[team]
                 else:
                     a2 = _primary([q for s, q in hist.get(team, []) if s == season - 1])
@@ -395,9 +407,12 @@ def qb_state_pass(sched: pd.DataFrame, qbg: pd.DataFrame, fp: FeatureParams | No
                     sw[q.qb_id] = sw[q.qb_id] * fp.qb_decay + q.n_db
                     swx[q.qb_id] = swx[q.qb_id] * fp.qb_decay + q.n_db * x
             for team, kick in ((g.home_team, g.home_qb_id), (g.away_team, g.away_qb_id)):
-                if isinstance(kick, str):
-                    last_qb[team] = kick
-                    hist.setdefault(team, []).append((int(season), kick))
+                starter = identifiable_qb_id(kick)
+                # Always write last_qb when last_season advances, including starter is None,
+                # so a missing kick is not silently replaced by an older QB.
+                last_qb[team] = starter
+                if starter is not None:
+                    hist.setdefault(team, []).append((int(season), starter))
                 last_season[team] = season
     return {
         "R1": pd.DataFrame(rows["R1"]),
@@ -762,6 +777,174 @@ def r2_no_lookahead_prediction_check(
     }
 
 
+def _team_game_sides(sched: pd.DataFrame) -> pd.DataFrame:
+    """One row per completed team-side, with the identifiable kickoff starter (or None)."""
+    played = sched.loc[
+        sched["played"],
+        ["game_id", "season", "week", "home_team", "away_team", "home_qb_id", "away_qb_id"],
+    ]
+    sides = []
+    for team_col, kick_col, side in (
+        ("home_team", "home_qb_id", "h"),
+        ("away_team", "away_qb_id", "a"),
+    ):
+        part = played[["game_id", "season", "week", team_col, kick_col]].rename(
+            columns={team_col: "team", kick_col: "kick"}
+        )
+        part["side"] = side
+        part["qb_id"] = part["kick"].map(identifiable_qb_id)
+        sides.append(part)
+    return pd.concat(sides, ignore_index=True)
+
+
+def count_missing_kicks(sched: pd.DataFrame) -> dict:
+    """Invariant: how many completed team-games have a missing/null kickoff starter."""
+    sides = _team_game_sides(sched)
+    missing = sides["qb_id"].isna()
+    eval_mask = (
+        sides["season"].between(C.FIRST_BACKTEST_SEASON, C.LAST_BACKTEST_SEASON)
+        & (sides["week"] <= 18)
+        & sides["game_id"].str.contains(B.REG_ID)
+    )
+    later_same_season = 0
+    for r in sides.loc[missing, ["team", "season", "week", "game_id"]].itertuples(index=False):
+        later = sides[
+            (sides["team"] == r.team)
+            & (sides["season"] == r.season)
+            & (
+                (sides["week"] > r.week)
+                | ((sides["week"] == r.week) & (sides["game_id"] > r.game_id))
+            )
+        ]
+        later_same_season += int(len(later) > 0)
+    return {
+        "dataset_completed_team_games": int(len(sides)),
+        "dataset_missing_kick": int(missing.sum()),
+        "eval_2018_2025_regular_team_games": int(eval_mask.sum()),
+        "eval_2018_2025_regular_missing_kick": int((missing & eval_mask).sum()),
+        "missing_kick_with_later_game_same_season": int(later_same_season),
+        "definition": (
+            "A team-game kick is missing when home_qb_id / away_qb_id is not a non-empty string "
+            "on a completed game. The evaluated window is 2018-2025 regular-season weeks 1-18 "
+            "(same REG_ID filter as the scoring frame). That window includes tied games "
+            "(result == 0) that the 2,133-game scoring frame drops. "
+            "missing_kick_with_later_game_same_season counts missing-kick team-games that are "
+            "followed by another completed game for that team in the same season (the case the "
+            "R2 null-kick rule changes)."
+        ),
+    }
+
+
+def _next_completed_side(sched: pd.DataFrame, team: str, season: int, week: int, game_id: str):
+    sides = _team_game_sides(sched)
+    later = sides[
+        (sides["team"] == team)
+        & (sides["season"] == season)
+        & ((sides["week"] > week) | ((sides["week"] == week) & (sides["game_id"] > game_id)))
+    ].sort_values(["week", "game_id"])
+    if later.empty:
+        raise SystemExit(f"no later completed game for {team} in {season} after {game_id}")
+    row = later.iloc[0]
+    return str(row.game_id), str(row.side)
+
+
+def r2_null_prior_kick_check(sched: pd.DataFrame, qg: pd.DataFrame) -> dict:
+    """If the previous completed game in S has a missing kick, R2 is None, not an older QB."""
+    base = qb_state_pass(sched, qg)
+    cases = []
+
+    def side_col(side: str) -> str:
+        return f"{side}_qb_id"
+
+    def r2_id(layers: dict, game_id: str, side: str):
+        row = layers["R2"].loc[layers["R2"]["game_id"] == game_id].iloc[0]
+        val = row[side_col(side)]
+        if val is None or (isinstance(val, float) and pd.isna(val)):
+            return None
+        return val
+
+    # Mid-season: null the team's prior completed game and check the next one in S.
+    mid_season, mid_week = 2023, 5
+    mid = sched[
+        (sched["season"] == mid_season) & (sched["week"] == mid_week) & sched["played"]
+    ].iloc[0]
+    mid_team, mid_kick_col = mid.home_team, "home_qb_id"
+    if identifiable_qb_id(mid[mid_kick_col]) is None:
+        raise SystemExit("mid-season fixture itself has a missing kick; pick another game")
+    next_id, next_side = _next_completed_side(sched, mid_team, mid_season, mid_week, mid.game_id)
+    older = r2_id(base, next_id, next_side)
+    if older is None:
+        raise SystemExit("mid-season baseline R2 starter is already None: vacuous check")
+    s_mid = sched.copy()
+    s_mid.loc[s_mid["game_id"] == mid.game_id, mid_kick_col] = None
+    alt_mid = qb_state_pass(s_mid, qg)
+    got_mid = r2_id(alt_mid, next_id, next_side)
+    if got_mid is not None:
+        raise SystemExit(
+            f"R2 carried {got_mid!r} into {next_id} after a null kick in {mid.game_id}; expected None"
+        )
+    if got_mid == older:
+        raise SystemExit("R2 reused the older starter after a null prior kick")
+    cases.append(
+        {
+            "label": "mid_season",
+            "nulled_game_id": str(mid.game_id),
+            "season": mid_season,
+            "week": int(mid_week),
+            "team": mid_team,
+            "next_game_id": next_id,
+            "baseline_r2_starter": older,
+            "r2_after_null_prior": got_mid,
+        }
+    )
+
+    # Season opener: null the first completed game of S; the next game must not fall back to S-1.
+    open_season = 2021
+    first = (
+        sched[(sched["season"] == open_season) & sched["played"]]
+        .sort_values(["week", "kickoff_utc", "game_id"])
+        .iloc[0]
+    )
+    open_team, open_kick_col = first.home_team, "home_qb_id"
+    next_open_id, next_open_side = _next_completed_side(
+        sched, open_team, open_season, int(first.week), first.game_id
+    )
+    older_open = r2_id(base, next_open_id, next_open_side)
+    if older_open is None:
+        raise SystemExit("season-opener baseline R2 starter is already None: vacuous check")
+    s_open = sched.copy()
+    s_open.loc[s_open["game_id"] == first.game_id, open_kick_col] = None
+    alt_open = qb_state_pass(s_open, qg)
+    got_open = r2_id(alt_open, next_open_id, next_open_side)
+    if got_open is not None:
+        raise SystemExit(
+            f"R2 carried {got_open!r} into {next_open_id} after a null opening kick in "
+            f"{first.game_id}; expected None (must not reuse the S-1 primary)"
+        )
+    cases.append(
+        {
+            "label": "season_opener",
+            "nulled_game_id": str(first.game_id),
+            "season": open_season,
+            "week": int(first.week),
+            "team": open_team,
+            "next_game_id": next_open_id,
+            "baseline_r2_starter": older_open,
+            "r2_after_null_prior": got_open,
+        }
+    )
+    return {
+        "cases": cases,
+        "r2_next_game_is_none": True,
+        "passed": True,
+        "rule": (
+            "When a team's most recent completed game in season S has a missing/null kickoff "
+            "starter, Regime 2 assigns None on the next game in S rather than carrying forward "
+            "an older QB (including the S-1 primary after a null season opener)."
+        ),
+    }
+
+
 # ------------------------------------------------------------------ statistics
 def shown_pct(x: float) -> int:
     return int(f"{x * 100:.0f}")
@@ -1072,6 +1255,9 @@ def render_parity(res: dict) -> str:
         f"| V0 equals the E2 `current_production` value bit for bit | {str(p['v0_equals_e2_current_production']).lower()} |",
         f"| cache-only MODEL_ONLY log loss (informational, other vintage) | `{p['cache_only_log_loss']!r}` |",
         f"| R2 scored team-sides whose assumed starter differs from the kickoff starter | {p['r2_team_sides_changed']} of {p['r2_team_sides_total']} |",
+        f"| completed team-games with missing/null kick (dataset) | {p['missing_kick']['dataset_missing_kick']} of {p['missing_kick']['dataset_completed_team_games']} |",
+        f"| completed team-games with missing/null kick (2018-2025 regular window) | {p['missing_kick']['eval_2018_2025_regular_missing_kick']} of {p['missing_kick']['eval_2018_2025_regular_team_games']} |",
+        f"| missing-kick team-games with a later game in the same season | {p['missing_kick']['missing_kick_with_later_game_same_season']} |",
     ]
     lc = res["leakage_checks"]
     lines += [
@@ -1099,6 +1285,14 @@ def render_parity(res: dict) -> str:
             f"Regime 2 no-lookahead prediction check (arm {r['arm']}, {r['mode']} "
             f"{r['cut'][0]} week {r['cut'][1]}): {r['week_predictions_compared']} week-W "
             f"predictions identical, passed {str(r['passed']).lower()}."
+        )
+    if lc.get("r2_null_prior_kick"):
+        r = lc["r2_null_prior_kick"]
+        labels = ", ".join(c["label"] for c in r["cases"])
+        lines.append(
+            f"Regime 2 null-prior-kick check ({labels}): next-game R2 starter is None after a "
+            f"missing kick in the previous completed game of the same season, "
+            f"passed {str(r['passed']).lower()}."
         )
     return "\n".join(lines)
 
@@ -1156,6 +1350,8 @@ def main() -> None:
 
     layer_check = layer_leakage_check(sched, tg, qg, inj)
     r2_layer_check = r2_no_lookahead_layer_check(sched, qg)
+    r2_null_kick_check = r2_null_prior_kick_check(sched, qg)
+    missing_kick = count_missing_kicks(sched)
 
     runs: dict[str, dict[str, pd.DataFrame]] = {r: {} for r in REGIMES}
     for reg in REGIMES:
@@ -1297,6 +1493,8 @@ def main() -> None:
                     "If the team has no prior completed game in S (Week 1, or a later first game "
                     "after a week-1 bye), it uses the team's primary starter from season S-1 "
                     "(most starts, ties to the most recent), or unknown/None if that is unavailable. "
+                    "If the most recent completed game in S has no identifiable starter, Regime 2 "
+                    "assigns None rather than reusing an older starter from earlier in S or S-1. "
                     "Depth charts were not used: nflverse 2018 to 2024 weekly charts carry no "
                     "timestamp and the 2025 file has timestamps but no week, so no uniform "
                     "pre-Tuesday timestamp exists."
@@ -1331,12 +1529,14 @@ def main() -> None:
             "v0_equals_e2_current_production": bool(float(ll["R1"]["V0"].mean()) == e2_ll),
             "r2_team_sides_changed": changed_sides,
             "r2_team_sides_total": total_sides,
+            "missing_kick": missing_kick,
         },
         "leakage_checks": {
             "layer": layer_check,
             "end_to_end": e2e,
             "r2_no_lookahead_layer": r2_layer_check,
             "r2_no_lookahead_predictions": r2_pred_check,
+            "r2_null_prior_kick": r2_null_kick_check,
         },
         "gate": gate,
         "slices": slices,
