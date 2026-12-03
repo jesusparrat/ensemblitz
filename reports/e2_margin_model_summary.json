@@ -1690,7 +1690,7 @@
  },
  "diagnostic_cached_vs_fresh": {
   "label": "informational only, not used in any paired statistic or gate",
-  "note": "production model_only restacked from the original cache alone (cache-only run) versus the fresh single-vintage arm; shows the size of the upstream vintage effect",
+  "note": "production model_only restacked from the original cache alone via walk_forward_model_only (cache-only run, not used in the primary gate) versus the fresh single-vintage arm; shows the size of the upstream vintage effect",
   "cache_only_model_only_log_loss": 0.6343967426111006,
   "cache_only_n_games": 2133,
   "fresh_vintage_model_only_log_loss": 0.633668692040869

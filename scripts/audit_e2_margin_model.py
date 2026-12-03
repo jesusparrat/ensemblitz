@@ -9,9 +9,12 @@ to the margin model, and those columns are dropped before the stack is fit.
 
 Single PBP vintage: the current production comparator (``model_only`` win probability) and the
 candidate are computed in the SAME market-free walk-forward on features rebuilt from the local
-nflverse files in ``data/raw``. ``reports/baseline_components.parquet`` is only hashed (and, for
-one clearly labelled diagnostic, its own stored probabilities are scored); it never feeds the
-experiment. The script never writes under ``src/``, ``reports/baseline_*`` or ``predictions/``.
+nflverse files in ``data/raw``. ``reports/baseline_components.parquet`` is hashed before and after
+the run and is never an input to the primary gate or any paired statistic. One clearly labelled,
+non-gating diagnostic restacks ``model_only`` from that cache alone with
+``walk_forward_model_only()`` (never ``B.gate_metrics`` or ``B.walk_forward``) to show the
+upstream vintage effect. The script never writes under ``src/``, ``reports/baseline_*`` or
+``predictions/``.
 
 Usage (after ``ensemblitz update`` has filled ``data/``, no other network access):
 
@@ -522,6 +525,31 @@ def first_season_parity(components: pd.DataFrame, wf: pd.DataFrame) -> dict:
     }
 
 
+def cache_only_model_only_diagnostic(fresh_log_loss: float) -> dict:
+    """Restack model_only from the original cache. Not used in the primary gate.
+
+    Drops market columns, then calls ``walk_forward_model_only``. Never calls
+    ``B.gate_metrics``, ``B.walk_forward``, or the market stack.
+    """
+    cached = drop_market_columns(B.load_cache())
+    assert_no_market_columns(cached, "cache diagnostic input")
+    wf, _ = walk_forward_model_only(cached, first=FIRST_MU_SEASON)
+    frame = scoring_frame_model_only(wf)
+    y = B.outcomes(frame)
+    scores = win_scores(frame["model_only_prob"].to_numpy(float), y)
+    return {
+        "label": "informational only, not used in any paired statistic or gate",
+        "note": (
+            "production model_only restacked from the original cache alone via "
+            "walk_forward_model_only (cache-only run, not used in the primary gate) versus the "
+            "fresh single-vintage arm; shows the size of the upstream vintage effect"
+        ),
+        "cache_only_model_only_log_loss": scores["log_loss"],
+        "cache_only_n_games": int(len(frame)),
+        "fresh_vintage_model_only_log_loss": fresh_log_loss,
+    }
+
+
 # ------------------------------------------------------------------ audit
 def band_summary(p11, p7, real11, real7, ref11, ref7, plan) -> dict:
     out = {}
@@ -789,17 +817,7 @@ def run(expect_vintage: str | None) -> dict:
 
     cache_after = sha256_file(CACHE)
     assert cache_after == cache_before == ORIGINAL_CACHE_SHA256, "baseline cache was modified"
-    cached = B.gate_metrics(B.load_cache())
-    diag_cached = {
-        "label": "informational only, not used in any paired statistic or gate",
-        "note": (
-            "production model_only restacked from the original cache alone (cache-only run) "
-            "versus the fresh single-vintage arm; shows the size of the upstream vintage effect"
-        ),
-        "cache_only_model_only_log_loss": cached["model_only"]["log_loss"],
-        "cache_only_n_games": cached["n_games"],
-        "fresh_vintage_model_only_log_loss": overall["current_production"]["log_loss"],
-    }
+    diag_cached = cache_only_model_only_diagnostic(overall["current_production"]["log_loss"])
     assert sha256_file(CACHE) == ORIGINAL_CACHE_SHA256
 
     out = {
@@ -982,7 +1000,7 @@ def render_md(r: dict) -> str:
     )
     a("### 2.2 Single vintage and its limits\n")
     a(
-        "Both `current_production` and the candidate come from one `walk_forward_model_only()` call on features rebuilt from the vintage above (market-free LightGBM plus `fit_stack` over `MODEL_COMPONENTS` only; `Ensemble` and the full market stack are never instantiated). The cached `baseline_components.parquet` was produced earlier and its PBP vintage was not recorded; mixing its predictions with fresh EPA features would put an upstream data revision inside the paired difference. The cache is hashed and never read as an input.\n"
+        "Both `current_production` and the candidate come from one `walk_forward_model_only()` call on features rebuilt from the vintage above (market-free LightGBM plus `fit_stack` over `MODEL_COMPONENTS` only; the full market stack is never instantiated). The cached `baseline_components.parquet` was produced earlier and its PBP vintage was not recorded; mixing its predictions with fresh EPA features would put an upstream data revision inside the paired difference. The cache is hashed before and after the run and is never an input to the primary gate or any paired statistic. One clearly labelled, non-gating diagnostic restacks `model_only` from the cache alone with `walk_forward_model_only()` (never `B.gate_metrics` or `B.walk_forward`) to show the size of the upstream vintage effect.\n"
     )
     a(f"**Reproducibility is not point-in-time fidelity.** {p['reproducibility_vs_pit']}\n")
     a("### 2.3 Distribution specification\n")
