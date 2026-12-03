@@ -837,7 +837,7 @@ def render_parity(res: dict) -> str:
         f"| E2 audit `current_production` log loss (same harness, other vintage id) | `{p['e2_current_production_log_loss']!r}` |",
         f"| V0 equals the E2 `current_production` value bit for bit | {str(p['v0_equals_e2_current_production']).lower()} |",
         f"| cache-only MODEL_ONLY log loss (informational, other vintage) | `{p['cache_only_log_loss']!r}` |",
-        f"| R2 games whose assumed starter differs from the kickoff starter (team-sides) | {p['r2_team_sides_changed']} of {p['r2_team_sides_total']} |",
+        f"| R2 scored team-sides whose assumed starter differs from the kickoff starter | {p['r2_team_sides_changed']} of {p['r2_team_sides_total']} |",
     ]
     lc = res["leakage_checks"]
     lines += [
@@ -973,12 +973,10 @@ def main() -> None:
     if not args.skip_e2e_leakage:
         e2e = e2e_leakage_check(sched, tg, qg, inj, runs["R2"]["C"], "C", "R2")
 
-    r2 = prep["layers"]["R2"]
+    in_frame = set(ids)
+    r1, r2 = (prep["layers"][r][prep["layers"][r]["game_id"].isin(in_frame)] for r in REGIMES)
     changed_sides = int(
-        sum(
-            (r2[f"{s}_qb_id"].to_numpy() != prep["layers"]["R1"][f"{s}_qb_id"].to_numpy()).sum()
-            for s in ("h", "a")
-        )
+        sum((r2[f"{s}_qb_id"].to_numpy() != r1[f"{s}_qb_id"].to_numpy()).sum() for s in ("h", "a"))
     )
     total_sides = int(2 * len(r2))
 
