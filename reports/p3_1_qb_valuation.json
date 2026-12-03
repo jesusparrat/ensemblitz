@@ -1,8 +1,8 @@
 {
  "provenance": {
   "experiment_id": "P3.1",
-  "generated_at_utc": "2026-12-03T22:09:31Z",
-  "repository_commit_sha": "7a0261a3aff8120cda0a7e35871e9f2103f9743f",
+  "generated_at_utc": "2026-12-03T22:36:02Z",
+  "repository_commit_sha": "a09009024419894b93f33680b4206d64e9c785f0",
   "origin_main_sha": "26ffea0667007358ce0410ad059af30eddda633a",
   "inputs_clean_at_run": true,
   "src_tree_sha": "97f93a044d03307e7fcef3c16508a7d5533657b6",
@@ -146,7 +146,7 @@
   },
   "regimes": {
    "R1": "kickoff starter (home_qb_id / away_qb_id): oracle-starter upper bound",
-   "R2": "pure prior-game carry-forward baseline with zero evaluated-game starter lookahead: home_qb_id and away_qb_id of the evaluated game are never read, not even as a candidate. If the team already has a completed game in season S in a strictly earlier week, Regime 2 uses that previous game's kickoff starter. If the team has no prior completed game in S (Week 1, or a later first game after a week-1 bye), it uses the team's primary starter from season S-1 (most starts, ties to the most recent), or unknown/None if that is unavailable. Depth charts were not used: nflverse 2018 to 2024 weekly charts carry no timestamp and the 2025 file has timestamps but no week, so no uniform pre-Tuesday timestamp exists."
+   "R2": "pure prior-game carry-forward baseline with zero evaluated-game starter lookahead: home_qb_id and away_qb_id of the evaluated game are never read, not even as a candidate. If the team already has a completed game in season S in a strictly earlier week, Regime 2 uses that previous game's kickoff starter. If the team has no prior completed game in S (Week 1, or a later first game after a week-1 bye), it uses the team's primary starter from season S-1 (most starts, ties to the most recent), or unknown/None if that is unavailable. If the most recent completed game in S has no identifiable starter, Regime 2 assigns None rather than reusing an older starter from earlier in S or S-1. Depth charts were not used: nflverse 2018 to 2024 weekly charts carry no timestamp and the 2025 file has timestamps but no week, so no uniform pre-Tuesday timestamp exists."
   },
   "replacement_pool": "starter-games of seasons < S (2016 onward; 2015 is state burn-in) whose starter had fewer than 100 pre-game effective dropbacks or was not the team's previous starter; mean EPA per dropback weighted by dropbacks",
   "continuity_features": [
@@ -359,7 +359,15 @@
   "e2_current_production_log_loss": 0.633668692040869,
   "v0_equals_e2_current_production": true,
   "r2_team_sides_changed": 518,
-  "r2_team_sides_total": 4266
+  "r2_team_sides_total": 4266,
+  "missing_kick": {
+   "dataset_completed_team_games": 6056,
+   "dataset_missing_kick": 0,
+   "eval_2018_2025_regular_team_games": 4282,
+   "eval_2018_2025_regular_missing_kick": 0,
+   "missing_kick_with_later_game_same_season": 0,
+   "definition": "A team-game kick is missing when home_qb_id / away_qb_id is not a non-empty string on a completed game. The evaluated window is 2018-2025 regular-season weeks 1-18 (same REG_ID filter as the scoring frame). That window includes tied games (result == 0) that the 2,133-game scoring frame drops. missing_kick_with_later_game_same_season counts missing-kick team-games that are followed by another completed game for that team in the same season (the case the R2 null-kick rule changes)."
+  }
  },
  "leakage_checks": {
   "layer": {
@@ -430,6 +438,33 @@
    "week_predictions_identical": true,
    "passed": true,
    "rule": "Blanking home_qb_id and away_qb_id on the evaluated week W leaves Regime 2 model_only_prob for week W bit-for-bit identical."
+  },
+  "r2_null_prior_kick": {
+   "cases": [
+    {
+     "label": "mid_season",
+     "nulled_game_id": "2023_05_CHI_WAS",
+     "season": 2023,
+     "week": 5,
+     "team": "WAS",
+     "next_game_id": "2023_06_WAS_ATL",
+     "baseline_r2_starter": "00-0037077",
+     "r2_after_null_prior": null
+    },
+    {
+     "label": "season_opener",
+     "nulled_game_id": "2021_01_DAL_TB",
+     "season": 2021,
+     "week": 1,
+     "team": "TB",
+     "next_game_id": "2021_02_ATL_TB",
+     "baseline_r2_starter": "00-0019596",
+     "r2_after_null_prior": null
+    }
+   ],
+   "r2_next_game_is_none": true,
+   "passed": true,
+   "rule": "When a team's most recent completed game in season S has a missing/null kickoff starter, Regime 2 assigns None on the next game in S rather than carrying forward an older QB (including the S-1 primary after a null season opener)."
   }
  },
  "gate": {

@@ -48,7 +48,7 @@ Definitions fixed in the script before any result was read:
 ### 2.2 Starter-identity regimes
 
 - **Regime 1 (oracle-starter upper bound).** `home_qb_id` and `away_qb_id` from the nflverse schedule, the same identity input as V0. It is certain only at kickoff, so it includes Thursday to Sunday changes a Tuesday model cannot see. The paired delta isolates the QB valuation formula.
-- **Regime 2 (prior-game carry-forward baseline).** Local depth charts cannot give a timestamped version: nflverse 2018 to 2024 weekly charts carry no timestamp and the 2025 file has timestamps but no week, so no pre-Tuesday timestamp exists across 2018 to 2025 and none was invented. The rule never consults `home_qb_id` or `away_qb_id` of the evaluated game, not even as a candidate. If the team already has a completed game in season `S` in a strictly earlier week, Regime 2 carries forward that previous game's kickoff starter. If it has no prior completed game in `S` (Week 1, or a later first game after a week-1 bye), it uses the team's primary starter from season `S - 1` (most starts, ties to the most recent), or unknown if that is unavailable. This isolates Tuesday-available continuity against Regime 1 (the oracle kickoff-starter upper bound). A self-test blanks or scrambles the evaluated week's kickoff IDs and requires Regime 2 assignments and predictions for that week to stay bit-for-bit identical; Regime 1 assignments for the same week move, so the check is not vacuous. The carry-forward baseline changes the assumed starter on 518 of the 4,266 scored team-sides. In Regime 2 the control is V0 under the same rule, so each delta is within-regime.
+- **Regime 2 (prior-game carry-forward baseline).** Local depth charts cannot give a timestamped version: nflverse 2018 to 2024 weekly charts carry no timestamp and the 2025 file has timestamps but no week, so no pre-Tuesday timestamp exists across 2018 to 2025 and none was invented. The rule never consults `home_qb_id` or `away_qb_id` of the evaluated game, not even as a candidate. If the team already has a completed game in season `S` in a strictly earlier week, Regime 2 carries forward that previous game's kickoff starter. If it has no prior completed game in `S` (Week 1, or a later first game after a week-1 bye), it uses the team's primary starter from season `S - 1` (most starts, ties to the most recent), or unknown if that is unavailable. If that most recent completed game in `S` has no identifiable starter, Regime 2 assigns unknown (`None`) rather than reusing an older starter from earlier in `S` or from `S - 1`. This isolates Tuesday-available continuity against Regime 1 (the oracle kickoff-starter upper bound). A self-test blanks or scrambles the evaluated week's kickoff IDs and requires Regime 2 assignments and predictions for that week to stay bit-for-bit identical; Regime 1 assignments for the same week move, so the check is not vacuous. A second self-test nulls the kick of a mid-season prior game and of a season opener and requires the next game's R2 starter to be `None`, not an older QB. In this vintage, 0 of 6,056 completed team-games in the loaded dataset and 0 of 4,282 in the 2018-2025 regular-season window (weeks 1-18, including 8 ties that the 2,133-game scoring frame drops) have a missing kick, so the gate numbers are unchanged by this rule. The carry-forward baseline changes the assumed starter on 518 of the 4,266 scored team-sides. In Regime 2 the control is V0 under the same rule, so each delta is within-regime.
 
 ### 2.3 Walk-forward training seasons
 
@@ -76,9 +76,9 @@ Control, every arm and both regimes run in one harness on one local PBP vintage 
 <!-- BEGIN GENERATED:provenance -->
 | item | value |
 |---|---|
-| repository_commit_sha | `7a0261a3aff8120cda0a7e35871e9f2103f9743f` |
+| repository_commit_sha | `a09009024419894b93f33680b4206d64e9c785f0` |
 | inputs_clean_at_run | true |
-| generated_at_utc | 2026-12-03T22:09:31Z |
+| generated_at_utc | 2026-12-03T22:36:02Z |
 | PBP vintage id | `nflverse-pbp-2015-2025-af7d6ab19259fb2a` |
 | E2 audit vintage id (PR #38) | `nflverse-pbp-2015-2025-af7d6ab19259fb2a` |
 | pbp_to_processed_verified | true |
@@ -126,11 +126,15 @@ Parity and leakage checks:
 | V0 equals the E2 `current_production` value bit for bit | true |
 | cache-only MODEL_ONLY log loss (informational, other vintage) | `0.6343967426111006` |
 | R2 scored team-sides whose assumed starter differs from the kickoff starter | 518 of 4266 |
+| completed team-games with missing/null kick (dataset) | 0 of 6056 |
+| completed team-games with missing/null kick (2018-2025 regular window) | 0 of 4282 |
+| missing-kick team-games with a later game in the same season | 0 |
 
 Layer leakage check (QB state, identities, priors): rows compared 10088, passed true.
 End-to-end leakage check (arm C, R2, cut 2023 week 10): 1454 earlier predictions identical, 665 later predictions moved, passed true.
 Regime 2 no-lookahead layer check (blank and scramble home_qb_id / away_qb_id on weeks [[2019, 5], [2021, 1], [2023, 10]]): 90 R2 week-W rows identical, R1 moved in 6 masked weeks, passed true.
 Regime 2 no-lookahead prediction check (arm C, blank 2023 week 10): 14 week-W predictions identical, passed true.
+Regime 2 null-prior-kick check (mid_season, season_opener): next-game R2 starter is None after a missing kick in the previous completed game of the same season, passed true.
 <!-- END GENERATED:parity -->
 
 Reading of the checks:
@@ -140,6 +144,7 @@ Reading of the checks:
 - The layer check perturbs results, starters, team EPA and QB dropbacks from three cuts on and requires that nothing before the cut moves. It was broken on purpose once, by adding the next week's dropbacks to the QB state: the check went red (`DataFrame.iloc[:, 2] (column name="h_sw") are different`).
 - The end-to-end check reruns Arm C under Regime 2 (features, Kalman, LightGBM, stack) on inputs perturbed from 2023 week 10 on: all 1,454 earlier predictions are identical and 665 later ones move, so the check is not vacuous.
 - The Regime 2 no-lookahead checks blank or scramble `home_qb_id` and `away_qb_id` on the evaluated week W. R2 starter assignments for those weeks stay bit-for-bit identical (90 rows across three cuts and two modes) while R1 assignments move; Arm C R2 predictions for 2023 week 10 stay identical after blanking that week's kickoff IDs (14 games).
+- The Regime 2 null-prior-kick check nulls the kickoff starter of a mid-season prior game (2023 week 5 WAS) and of a season opener (2021 week 1 TB). In both cases the next game's R2 starter becomes `None` rather than an older QB (including the `S-1` primary after a null opener). The invariant count is 0 missing kicks among 6,056 completed team-games in the dataset and 0 among 4,282 in the 2018-2025 regular-season window, and 0 of those have a later game in the same season.
 - Reproducibility is not point-in-time fidelity. nflverse files are retrospective and may have been corrected after each game.
 
 ## 3. Global gate results (n = 2,133)
