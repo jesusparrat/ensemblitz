@@ -68,3 +68,23 @@ def test_missing_twin_is_caught(tmp_path):
     assert any("missing English twin" in e for e in check_site.check_parity(tmp_path))
     _page(tmp_path, "en/method.html", "<p>x</p>", lang="en")
     assert check_site.check_parity(tmp_path) == []
+
+
+def test_semantic_state_tokens_are_registered_and_guarded(tmp_path):
+    registered = {(fg, bg) for fg, bg, _ in check_site.PAIRS}
+    for tok in ("hit", "miss", "warn", "mkt", "model"):
+        for bg in ("paper", "surface"):
+            assert (tok, bg) in registered
+    css = check_site.CSS.read_text()
+    broken = css.replace("--warn: #8A5200", "--warn: #F0C060", 1)
+    assert broken != css
+    errs = []
+    orig = check_site.CSS
+    bad = tmp_path / "style.css"
+    bad.write_text(broken)
+    check_site.CSS = bad
+    try:
+        errs = check_site.check_contrast()
+    finally:
+        check_site.CSS = orig
+    assert any("warn on paper" in e for e in errs)

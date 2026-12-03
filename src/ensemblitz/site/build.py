@@ -25,6 +25,7 @@ from ensemblitz import ledger as L
 from ensemblitz import news as N
 from ensemblitz import outcome_bands as OB
 from ensemblitz.data.stadiums import HOME_STADIUMS, haversine_km
+from ensemblitz.explain import DISCREPANCY_10PP_HISTORY as DISC
 from ensemblitz.site import charts, og
 from ensemblitz.site.i18n import LANGS, Lang
 from ensemblitz.site.names import TEAMS, full
@@ -61,6 +62,34 @@ MODEL_KEYS = ["market", "elo", "kf", "lgbm", "lgbm_mkt", "sim", "ens"]
 def shown_pct(x: float) -> int:
     """The whole percentage the page prints for a probability."""
     return int(f"{x * 100:.0f}")
+
+
+DISC_KEYS = frozenset({"method.market_4", "game.flag_text", "game.gap_body", "week.gap_warn"})
+
+
+def disc_fields(L: Lang) -> dict[str, str]:
+    """Display strings for the >= 10 point history, formatted only from ``DISCREPANCY_10PP_HISTORY``."""
+    d = DISC
+    count = (lambda v: f"{v:,}") if L.code == "en" else str
+    lo = lambda ci: L.pct_int(ci[0] * 100, 1)  # noqa: E731
+    hi = lambda ci: L.pct_int(ci[1] * 100, 1)  # noqa: E731
+    return {
+        "n": str(d["threshold_pp"]),
+        "n_games": count(d["n_games"]),
+        "n_total": count(d["n_total"]),
+        "share": L.pct_int(d["share_pct"], 1),
+        "model_acc": L.pct_int(d["model_only_acc"] * 100, 1),
+        "model_lo": lo(d["model_only_acc_ci95"]),
+        "model_hi": hi(d["model_only_acc_ci95"]),
+        "market_acc": L.pct_int(d["market_acc"] * 100, 1),
+        "market_lo": lo(d["market_acc_ci95"]),
+        "market_hi": hi(d["market_acc_ci95"]),
+        "model_ll": L.n(d["model_only_ll"], 3),
+        "market_ll": L.n(d["market_ll"], 3),
+        "gap": L.n(d["acc_diff_pp"], 1),
+        "gap_lo": L.n(d["acc_diff_ci95_pp"][0], 1),
+        "gap_hi": L.n(d["acc_diff_ci95_pp"][1], 1),
+    }
 
 
 def gap_pts(a: float | None, b: float | None) -> int | None:
@@ -583,10 +612,16 @@ class Site:
         }
         canonical_url = abs_url(self.base_url, dest)
         image_rel = og_image_rel or og.home_card_rel(L.code)
+        disc = disc_fields(L)
+
+        def t_disc(key: str, **kw: object) -> Markup:
+            return L.t(key, **({**disc, **kw} if key in DISC_KEYS else kw))
+
         text = self.env.get_template(tpl).render(
             L=L,
             lang=L.code,
-            t=L.t,
+            disc=disc,
+            t=t_disc,
             tx=L.text,
             n=L.n,
             signed=L.signed,

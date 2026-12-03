@@ -4,22 +4,19 @@ Short, factual status of `main`. This is the shared state entry point for agents
 
 ## Last functional merge
 
-GitHub **#29**, `fix: restore week table layout by fixing grid-template-areas`. Corrects a typo in `.game` grid-template-areas that stacked week-card content in the margin column on viewports wider than 640px.
+`feat: two-level discrepancy warning for gaps of 10 points or more` (P2a). Week cards and game pages state that the market is historically more accurate on gaps of 10 points or more, with figures read from `DISCREPANCY_10PP_HISTORY`. Adds semantic state tokens (`--hit`, `--miss`, `--warn`, `--mkt`, `--model`) with contrast pairs in `scripts/check_site.py`. No model, snapshot or ledger change.
 
 ## Last weekly publication
 
-`b80f41e` (2026-11-28T12:50:27Z), automated `weekly.yml` commit: `chore: weekly predictions and results [skip ci]`. Week 12 snapshot `predictions/2026/week12/20261128T124938Z.json`.
+`79c101f`, automated `weekly.yml` commit: `chore: weekly predictions and results [skip ci]`. Week 12 snapshot `predictions/2026/week12/20261128T124938Z.json`.
 
 ## Active phase
 
-**P0. Week-12 close audit (read-only).** Pre-close checks passed on 2026-11-28. Still pending:
-
-- Week-12 grading of the Sunday and Monday games, including the outcome-band rank. Tuesday 2026-12-01.
-- Saturday catch-up cron (GitHub #23) proven not to create empty commits. First fire Saturday 2026-12-05 (week 13).
+**P2a. Two-level discrepancy warning (UI).** The week-12 grading gate passed on 2026-12-03. Wave 1 runs in parallel on disjoint files: P2a, P2b.1 and P2b.2a. Still pending: the Saturday 2026-12-05 catch-up cron check (GitHub #23), which closes P0.
 
 ## Next authorized phases
 
-- After the Tuesday 2026-12-01 week-12 grading passes, Wave 1 may run in parallel on disjoint files: **P2a. Two-level discrepancy warning** (UI, Cursor) and **P2b.1. `kf_params` provenance audit** (Antigravity). They do not wait for the Saturday 2026-12-05 cron check, which closes P0 in parallel and blocks neither.
+- Wave 1, in parallel on disjoint files: **P2b.1. `kf_params` provenance audit** (Antigravity) next to P2a. Neither waits for the Saturday 2026-12-05 cron check.
 - **P2b.2a. PIT capture contract** may start Wednesday 2026-12-02 in parallel (disjoint files). **P2b.2b. Isolated `pit` job** follows, with `needs: predict` and `predict` left byte-identical. Both land before Thursday 2026-12-10 so PIT archives from week 14.
 - Mid-December, in parallel: **P4.1. Extend the existing track-record page** and a homepage proof strip (Cursor; official frozen record is 2026 weeks 11-12 onward only, never the 2018-2025 backtest) and **P3.0b. E2 margin-model audit** (Antigravity, offline). **P4.2. Season projection** follows P4.1 and is new scope (standings and NFL tiebreakers, or a documented simplification, before publishing playoff odds).
 - Then **P3.1. QB valuation**, **P3.2. Team unit strength**, and **P3.3. Rest/travel features** (Antigravity, same log-loss gate). **P4.3. Intra-week movement and RSS/Atom** (Cursor) once P2b.2 has at least two weeks of PIT. Email alerts are out of scope.
@@ -29,4 +26,4 @@ GitHub **#29**, `fix: restore week table layout by fixing grid-template-areas`. 
 
 `ENSEMBLITZ_GITHUB_TOKEN` is a fine-grained PAT scoped to this repo. It expires 2027-02-26. Renew it before then. It replaced the token that was due to expire on 2026-12-17.
 
-Last updated: 2026-11-28
+Last updated: 2026-12-03
