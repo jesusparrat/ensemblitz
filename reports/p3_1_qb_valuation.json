@@ -1,0 +1,1294 @@
+{
+ "provenance": {
+  "experiment_id": "P3.1",
+  "generated_at_utc": "2026-12-03T22:36:02Z",
+  "repository_commit_sha": "a09009024419894b93f33680b4206d64e9c785f0",
+  "origin_main_sha": "26ffea0667007358ce0410ad059af30eddda633a",
+  "inputs_clean_at_run": true,
+  "src_tree_sha": "97f93a044d03307e7fcef3c16508a7d5533657b6",
+  "uv_lock_sha256": "8a8f898d1a905e71fe2fd9ba126da96b05b88b9d247a7dd68cb40f7f27112d5b",
+  "model_version": "0.2.0",
+  "pbp_vintage_id": "nflverse-pbp-2015-2025-af7d6ab19259fb2a",
+  "e2_audit_vintage_id": "nflverse-pbp-2015-2025-af7d6ab19259fb2a",
+  "pbp_seasons": [
+   {
+    "season": 2015,
+    "sha256": "8be9506f8179f16b55527c46aaa4e23243635597a2fa7da5b53b56daa4723936",
+    "row_count": 48122,
+    "file_size": 631716
+   },
+   {
+    "season": 2016,
+    "sha256": "ec5918036ae021414a18e478793352709972ab355798fde5285590e5ebf1ee03",
+    "row_count": 47651,
+    "file_size": 615156
+   },
+   {
+    "season": 2017,
+    "sha256": "4c740bda6d657b3abce4ff0176c1b15f44abf61e979eebdf1199bfeed1957cdc",
+    "row_count": 47245,
+    "file_size": 611853
+   },
+   {
+    "season": 2018,
+    "sha256": "aecf9d5e4271526ac98cc562fc02708e8d89e7ee9f63f8a4b903507812191e09",
+    "row_count": 47109,
+    "file_size": 608162
+   },
+   {
+    "season": 2019,
+    "sha256": "2670687bd6510010923fc2f654d601ccf5ceff13abe1d02791244564a7c3fe42",
+    "row_count": 47260,
+    "file_size": 608925
+   },
+   {
+    "season": 2020,
+    "sha256": "6ea6dc9cafeb57081e1315da894850f3f51698a154e98dde444c710dec0e7214",
+    "row_count": 47705,
+    "file_size": 612019
+   },
+   {
+    "season": 2021,
+    "sha256": "eb2ed0a57284e0f77190a87ce54ff776dd9321c9757caea1f3986a2565684c26",
+    "row_count": 49922,
+    "file_size": 642038
+   },
+   {
+    "season": 2022,
+    "sha256": "5036df4554101ba84ba0e18bc9df3e7369d9f6fec9e48c3a7fcc354b582bcc35",
+    "row_count": 49434,
+    "file_size": 635325
+   },
+   {
+    "season": 2023,
+    "sha256": "40639dd9677d93202d6c76b936777c40c19b17921bd5c4ba2b0118ec71b48ac5",
+    "row_count": 49665,
+    "file_size": 637977
+   },
+   {
+    "season": 2024,
+    "sha256": "06d38ba8c30357dff7182c3391abfd8f265f73e0ac1e3f121a15e14e2573c7a1",
+    "row_count": 49492,
+    "file_size": 634957
+   },
+   {
+    "season": 2025,
+    "sha256": "5dbc82e9f183c3fe5dc11cb103754c1eda5befa6e3733680ac0f69b99a95d504",
+    "row_count": 48771,
+    "file_size": 638584
+   }
+  ],
+  "team_games_sha256": "8bc718456054cf8d67f6cc7d2dc4ba2d65ddebb61f80bbe7ca5a9d919e4fc8b9",
+  "qb_games_sha256": "5c4c9cd9c9e54625fb1616c29ef1e49ee3d0c5e8e7055f0381b2c1c8b04a1f93",
+  "other_inputs_sha256": {
+   "schedules": "16b4483493b0060a882ad77e5c4961f4bbe2c46b9b0ad27c529aaae9fdeb7087",
+   "injuries": "560379465fb710a97c5fa937da27d2de991eac68b4cdf503f3d225596186af4c",
+   "team_games": "8bc718456054cf8d67f6cc7d2dc4ba2d65ddebb61f80bbe7ca5a9d919e4fc8b9",
+   "qb_games": "5c4c9cd9c9e54625fb1616c29ef1e49ee3d0c5e8e7055f0381b2c1c8b04a1f93",
+   "kf_params": "dc2c3ee7f46589d37e0ca2538128d2e9b0db4fba00483db4bb4f9a672404a6bd"
+  },
+  "baseline_components_sha256": "b25826889c288cf0766b73ff52807c9036c845bbcbd99d27511b6dc2c50eecd6",
+  "baseline_components_untouched": true,
+  "library_versions": {
+   "nflreadpy": "0.1.5",
+   "lightgbm": "4.7.0"
+  },
+  "odds_api_calls": 0,
+  "reproducibility_vs_pit": "Reproducible against the frozen retrospective vintage identified by the hashes. This is not point-in-time fidelity: nflverse files are retrospective and may have been corrected.",
+  "bootstrap": {
+   "n_reps": 10000,
+   "seed": 20260,
+   "block_weeks": 2,
+   "scheme": "paired, stratified within season, contiguous 2-week blocks, percentile CI"
+  },
+  "pbp_to_processed_verified": true,
+  "pbp_to_processed_method": "In-memory rebuild of team_games and qb_games via load.aggregate_pbp on the exact raw PBP files whose SHA-256 hashes are recorded in pbp_seasons. The experiment uses those rebuilt frames. Production files under data/processed/ are not overwritten.",
+  "rebuilt_processed_file_sha256": {
+   "team_games_sha256": "8bc718456054cf8d67f6cc7d2dc4ba2d65ddebb61f80bbe7ca5a9d919e4fc8b9",
+   "qb_games_sha256": "5c4c9cd9c9e54625fb1616c29ef1e49ee3d0c5e8e7055f0381b2c1c8b04a1f93"
+  },
+  "rebuilt_processed_content_sha256": {
+   "team_games_content_sha256": "ffd44f85ef4e45d131248ffe3e76fc1d81c6195cdce2cc315980ac8958b7697f",
+   "qb_games_content_sha256": "1080567fd311743fe2cbd06038f6947cc85d78e99bc10a77c6b8acf486883b04"
+  },
+  "on_disk_processed_sha256": {
+   "team_games_sha256": "8bc718456054cf8d67f6cc7d2dc4ba2d65ddebb61f80bbe7ca5a9d919e4fc8b9",
+   "qb_games_sha256": "5c4c9cd9c9e54625fb1616c29ef1e49ee3d0c5e8e7055f0381b2c1c8b04a1f93"
+  },
+  "on_disk_processed_matched_rebuild": true
+ },
+ "design": {
+  "arms": {
+   "V0": {
+    "k": 200.0,
+    "replacement_prior": false,
+    "continuity_features": false,
+    "label": "Control (V0)"
+   },
+   "A": {
+    "k": 200.0,
+    "replacement_prior": true,
+    "continuity_features": false,
+    "label": "Arm A: replacement-level prior, k = 200"
+   },
+   "B": {
+    "k": 100.0,
+    "replacement_prior": true,
+    "continuity_features": false,
+    "label": "Arm B: replacement-level prior, k = 100"
+   },
+   "C": {
+    "k": 200.0,
+    "replacement_prior": true,
+    "continuity_features": true,
+    "label": "Arm C: Arm A + QB continuity features"
+   }
+  },
+  "regimes": {
+   "R1": "kickoff starter (home_qb_id / away_qb_id): oracle-starter upper bound",
+   "R2": "pure prior-game carry-forward baseline with zero evaluated-game starter lookahead: home_qb_id and away_qb_id of the evaluated game are never read, not even as a candidate. If the team already has a completed game in season S in a strictly earlier week, Regime 2 uses that previous game's kickoff starter. If the team has no prior completed game in S (Week 1, or a later first game after a week-1 bye), it uses the team's primary starter from season S-1 (most starts, ties to the most recent), or unknown/None if that is unavailable. If the most recent completed game in S has no identifiable starter, Regime 2 assigns None rather than reusing an older starter from earlier in S or S-1. Depth charts were not used: nflverse 2018 to 2024 weekly charts carry no timestamp and the 2025 file has timestamps but no week, so no uniform pre-Tuesday timestamp exists."
+  },
+  "replacement_pool": "starter-games of seasons < S (2016 onward; 2015 is state burn-in) whose starter had fewer than 100 pre-game effective dropbacks or was not the team's previous starter; mean EPA per dropback weighted by dropbacks",
+  "continuity_features": [
+   "h_qb_starter_changed",
+   "a_qb_starter_changed",
+   "h_qb_log_eff_dropbacks",
+   "a_qb_log_eff_dropbacks"
+  ],
+  "feature_params": {
+   "decay": 0.92,
+   "season_keep": 0.55,
+   "prior_pass": 150.0,
+   "prior_rush": 100.0,
+   "prior_sr": 150.0,
+   "qb_decay": 0.97,
+   "qb_prior": 200.0,
+   "qb_keep": 0.8
+  },
+  "lightgbm_params": {
+   "objective": "regression",
+   "n_estimators": 220,
+   "learning_rate": 0.03,
+   "num_leaves": 5,
+   "max_depth": 3,
+   "min_child_samples": 40,
+   "subsample": 0.8,
+   "subsample_freq": 1,
+   "colsample_bytree": 0.7,
+   "reg_lambda": 15.0,
+   "verbose": -1,
+   "n_jobs": 4,
+   "random_state": 7
+  },
+  "stack": "fit_stack over elo, kf, lgbm (MODEL_COMPONENTS); Ensemble never instantiated",
+  "kalman": "stored per-season hyper-parameters (models/kf_params.json), shared by every arm",
+  "gate": "paired log loss, arm minus control, same vintage, 2-week block bootstrap, 10,000 reps, seed 20260. Adoption (Regime 1) and Regime 2 survival both require (i) unadjusted 95% CI upper bound strictly below 0.0000 on n = 2,133 and (ii) Holm-Bonferroni adjusted p < 0.05 across the three pre-registered arms. Bonferroni 98.33% intervals are reported but are not the decision criterion."
+ },
+ "training_seasons": {
+  "2016": {
+   "replacement_prior": {
+    "season": 2016,
+    "training_seasons": [],
+    "n_starter_games": 0,
+    "n_dropbacks": 0.0,
+    "replacement_epa_per_dropback": 0.0
+   },
+   "lgbm_training_seasons": "2015 to 2015, plus weeks before the evaluated week of 2016",
+   "stack_pool_seasons": "weeks before the evaluated week of 2016 (pool needs 150 games)"
+  },
+  "2017": {
+   "replacement_prior": {
+    "season": 2017,
+    "training_seasons": [
+     2016
+    ],
+    "n_starter_games": 81,
+    "n_dropbacks": 2804.0,
+    "replacement_epa_per_dropback": 0.02505468718902337
+   },
+   "lgbm_training_seasons": "2015 to 2016, plus weeks before the evaluated week of 2017",
+   "stack_pool_seasons": "2016 to 2016, plus weeks before the evaluated week of 2017"
+  },
+  "2018": {
+   "replacement_prior": {
+    "season": 2018,
+    "training_seasons": [
+     2016,
+     2017
+    ],
+    "n_starter_games": 157,
+    "n_dropbacks": 5461.0,
+    "replacement_epa_per_dropback": -0.05222113591851003
+   },
+   "lgbm_training_seasons": "2015 to 2017, plus weeks before the evaluated week of 2018",
+   "stack_pool_seasons": "2016 to 2017, plus weeks before the evaluated week of 2018"
+  },
+  "2019": {
+   "replacement_prior": {
+    "season": 2019,
+    "training_seasons": [
+     2016,
+     2017,
+     2018
+    ],
+    "n_starter_games": 228,
+    "n_dropbacks": 7874.0,
+    "replacement_epa_per_dropback": -0.05707323984130106
+   },
+   "lgbm_training_seasons": "2015 to 2018, plus weeks before the evaluated week of 2019",
+   "stack_pool_seasons": "2016 to 2018, plus weeks before the evaluated week of 2019"
+  },
+  "2020": {
+   "replacement_prior": {
+    "season": 2020,
+    "training_seasons": [
+     2016,
+     2017,
+     2018,
+     2019
+    ],
+    "n_starter_games": 310,
+    "n_dropbacks": 10764.0,
+    "replacement_epa_per_dropback": -0.053621035343853415
+   },
+   "lgbm_training_seasons": "2015 to 2019, plus weeks before the evaluated week of 2020",
+   "stack_pool_seasons": "2016 to 2019, plus weeks before the evaluated week of 2020"
+  },
+  "2021": {
+   "replacement_prior": {
+    "season": 2021,
+    "training_seasons": [
+     2016,
+     2017,
+     2018,
+     2019,
+     2020
+    ],
+    "n_starter_games": 389,
+    "n_dropbacks": 13500.0,
+    "replacement_epa_per_dropback": -0.04922340119023563
+   },
+   "lgbm_training_seasons": "2015 to 2020, plus weeks before the evaluated week of 2021",
+   "stack_pool_seasons": "2016 to 2020, plus weeks before the evaluated week of 2021"
+  },
+  "2022": {
+   "replacement_prior": {
+    "season": 2022,
+    "training_seasons": [
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021
+    ],
+    "n_starter_games": 486,
+    "n_dropbacks": 16892.0,
+    "replacement_epa_per_dropback": -0.05049244569717409
+   },
+   "lgbm_training_seasons": "2015 to 2021, plus weeks before the evaluated week of 2022",
+   "stack_pool_seasons": "2016 to 2021, plus weeks before the evaluated week of 2022"
+  },
+  "2023": {
+   "replacement_prior": {
+    "season": 2023,
+    "training_seasons": [
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022
+    ],
+    "n_starter_games": 578,
+    "n_dropbacks": 19788.0,
+    "replacement_epa_per_dropback": -0.05309740558748114
+   },
+   "lgbm_training_seasons": "2015 to 2022, plus weeks before the evaluated week of 2023",
+   "stack_pool_seasons": "2016 to 2022, plus weeks before the evaluated week of 2023"
+  },
+  "2024": {
+   "replacement_prior": {
+    "season": 2024,
+    "training_seasons": [
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023
+    ],
+    "n_starter_games": 681,
+    "n_dropbacks": 23234.0,
+    "replacement_epa_per_dropback": -0.05416581579375914
+   },
+   "lgbm_training_seasons": "2015 to 2023, plus weeks before the evaluated week of 2024",
+   "stack_pool_seasons": "2016 to 2023, plus weeks before the evaluated week of 2024"
+  },
+  "2025": {
+   "replacement_prior": {
+    "season": 2025,
+    "training_seasons": [
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "n_starter_games": 762,
+    "n_dropbacks": 25824.0,
+    "replacement_epa_per_dropback": -0.05748737759027202
+   },
+   "lgbm_training_seasons": "2015 to 2024, plus weeks before the evaluated week of 2025",
+   "stack_pool_seasons": "2016 to 2024, plus weeks before the evaluated week of 2025"
+  }
+ },
+ "parity": {
+  "n": 2133,
+  "v0_r1_log_loss": 0.633668692040869,
+  "qb_columns_bit_exact": true,
+  "change_flag_matches_audit_label": true,
+  "cache_only_log_loss": 0.6343967426111006,
+  "e2_current_production_log_loss": 0.633668692040869,
+  "v0_equals_e2_current_production": true,
+  "r2_team_sides_changed": 518,
+  "r2_team_sides_total": 4266,
+  "missing_kick": {
+   "dataset_completed_team_games": 6056,
+   "dataset_missing_kick": 0,
+   "eval_2018_2025_regular_team_games": 4282,
+   "eval_2018_2025_regular_missing_kick": 0,
+   "missing_kick_with_later_game_same_season": 0,
+   "definition": "A team-game kick is missing when home_qb_id / away_qb_id is not a non-empty string on a completed game. The evaluated window is 2018-2025 regular-season weeks 1-18 (same REG_ID filter as the scoring frame). That window includes tied games (result == 0) that the 2,133-game scoring frame drops. missing_kick_with_later_game_same_season counts missing-kick team-games that are followed by another completed game for that team in the same season (the case the R2 null-kick rule changes)."
+  }
+ },
+ "leakage_checks": {
+  "layer": {
+   "cuts": [
+    [
+     2019,
+     5
+    ],
+    [
+     2021,
+     1
+    ],
+    [
+     2023,
+     10
+    ]
+   ],
+   "rows_compared": 10088,
+   "scope": "QB state, R1 and R2 starter identity, continuity flags, replacement priors",
+   "passed": true
+  },
+  "end_to_end": {
+   "arm": "C",
+   "regime": "R2",
+   "cut": [
+    2023,
+    10
+   ],
+   "earlier_predictions_compared": 1454,
+   "earlier_predictions_identical": true,
+   "later_predictions_moved": 665,
+   "passed": true
+  },
+  "r2_no_lookahead_layer": {
+   "cuts": [
+    [
+     2019,
+     5
+    ],
+    [
+     2021,
+     1
+    ],
+    [
+     2023,
+     10
+    ]
+   ],
+   "modes": [
+    "blank",
+    "scramble"
+   ],
+   "r2_week_rows_compared": 90,
+   "r2_week_assignments_identical": true,
+   "r1_week_assignments_moved": 6,
+   "passed": true,
+   "rule": "Blanking or scrambling home_qb_id and away_qb_id on the evaluated week W leaves Regime 2 starter assignments for week W bit-for-bit identical; Regime 1 assignments for week W move, so the check is not vacuous."
+  },
+  "r2_no_lookahead_predictions": {
+   "arm": "C",
+   "regime": "R2",
+   "cut": [
+    2023,
+    10
+   ],
+   "mode": "blank",
+   "week_predictions_compared": 14,
+   "week_predictions_identical": true,
+   "passed": true,
+   "rule": "Blanking home_qb_id and away_qb_id on the evaluated week W leaves Regime 2 model_only_prob for week W bit-for-bit identical."
+  },
+  "r2_null_prior_kick": {
+   "cases": [
+    {
+     "label": "mid_season",
+     "nulled_game_id": "2023_05_CHI_WAS",
+     "season": 2023,
+     "week": 5,
+     "team": "WAS",
+     "next_game_id": "2023_06_WAS_ATL",
+     "baseline_r2_starter": "00-0037077",
+     "r2_after_null_prior": null
+    },
+    {
+     "label": "season_opener",
+     "nulled_game_id": "2021_01_DAL_TB",
+     "season": 2021,
+     "week": 1,
+     "team": "TB",
+     "next_game_id": "2021_02_ATL_TB",
+     "baseline_r2_starter": "00-0019596",
+     "r2_after_null_prior": null
+    }
+   ],
+   "r2_next_game_is_none": true,
+   "passed": true,
+   "rule": "When a team's most recent completed game in season S has a missing/null kickoff starter, Regime 2 assigns None on the next game in S rather than carrying forward an older QB (including the S-1 primary after a null season opener)."
+  }
+ },
+ "gate": {
+  "R1": {
+   "n": 2133,
+   "log_loss": {
+    "V0": 0.633668692040869,
+    "A": 0.6339022159163654,
+    "B": 0.6336047482244074,
+    "C": 0.633445871712318
+   },
+   "arms": {
+    "A": {
+     "n": 2133,
+     "delta_log_loss": 0.00023352387549656424,
+     "ci95_low": -0.00029787263852742074,
+     "ci95_high": 0.0007647162934822882,
+     "ci_note": null,
+     "p_two_sided": 0.37876212378762125,
+     "bonferroni_ci95_low": -0.00040936755697870285,
+     "bonferroni_ci95_high": 0.0008677382649748973,
+     "share_of_reps_below_zero": 0.1893,
+     "unadjusted_ci_pass": false,
+     "holm_p": 1.0,
+     "holm_pass": false,
+     "passes_gate": false
+    },
+    "B": {
+     "n": 2133,
+     "delta_log_loss": -6.394381646155962e-05,
+     "ci95_low": -0.0005960177036195565,
+     "ci95_high": 0.0004541416997485832,
+     "ci_note": null,
+     "p_two_sided": 0.8317168283171683,
+     "bonferroni_ci95_low": -0.0007136858166456752,
+     "bonferroni_ci95_high": 0.0005663789060805539,
+     "share_of_reps_below_zero": 0.5842,
+     "unadjusted_ci_pass": false,
+     "holm_p": 1.0,
+     "holm_pass": false,
+     "passes_gate": false
+    },
+    "C": {
+     "n": 2133,
+     "delta_log_loss": -0.00022282032855095284,
+     "ci95_low": -0.0008893727970173645,
+     "ci95_high": 0.00046688447494297827,
+     "ci_note": null,
+     "p_two_sided": 0.5355464453554645,
+     "bonferroni_ci95_low": -0.0010166177815050252,
+     "bonferroni_ci95_high": 0.0006165131603751187,
+     "share_of_reps_below_zero": 0.7323,
+     "unadjusted_ci_pass": false,
+     "holm_p": 1.0,
+     "holm_pass": false,
+     "passes_gate": false
+    }
+   }
+  },
+  "R2": {
+   "n": 2133,
+   "log_loss": {
+    "V0": 0.637200549047861,
+    "A": 0.6370446277187807,
+    "B": 0.6369865204206823,
+    "C": 0.6369381834771274
+   },
+   "arms": {
+    "A": {
+     "n": 2133,
+     "delta_log_loss": -0.0001559213290802961,
+     "ci95_low": -0.0003546615691531672,
+     "ci95_high": 4.413470171765817e-05,
+     "ci_note": null,
+     "p_two_sided": 0.1297870212978702,
+     "bonferroni_ci95_low": -0.00040159071398402756,
+     "bonferroni_ci95_high": 8.215445397009108e-05,
+     "share_of_reps_below_zero": 0.9352,
+     "unadjusted_ci_pass": false,
+     "holm_p": 0.25717428257174285,
+     "holm_pass": false,
+     "passes_gate": false
+    },
+    "B": {
+     "n": 2133,
+     "delta_log_loss": -0.00021402862717865393,
+     "ci95_low": -0.000488451527771602,
+     "ci95_high": 6.703773753697377e-05,
+     "ci_note": null,
+     "p_two_sided": 0.12858714128587143,
+     "bonferroni_ci95_low": -0.0005465613760518292,
+     "bonferroni_ci95_high": 0.00013099601858541603,
+     "share_of_reps_below_zero": 0.9358,
+     "unadjusted_ci_pass": false,
+     "holm_p": 0.25717428257174285,
+     "holm_pass": false,
+     "passes_gate": false
+    },
+    "C": {
+     "n": 2133,
+     "delta_log_loss": -0.0002623655707336598,
+     "ci95_low": -0.0005560018555196643,
+     "ci95_high": 4.306752883389085e-05,
+     "ci_note": null,
+     "p_two_sided": 0.08559144085591441,
+     "bonferroni_ci95_low": -0.0006191620939905363,
+     "bonferroni_ci95_high": 0.00011605118263055139,
+     "share_of_reps_below_zero": 0.9573,
+     "unadjusted_ci_pass": false,
+     "holm_p": 0.25677432256774324,
+     "holm_pass": false,
+     "passes_gate": false
+    }
+   }
+  },
+  "R2_vs_oracle_control": {
+   "V0": {
+    "n": 2133,
+    "delta_log_loss": 0.0035318570069920122,
+    "ci95_low": 0.0020034785211530087,
+    "ci95_high": 0.00513534183996531,
+    "ci_note": null
+   },
+   "A": {
+    "n": 2133,
+    "delta_log_loss": 0.003375935677911716,
+    "ci95_low": 0.0018292145796108864,
+    "ci95_high": 0.004970523400260201,
+    "ci_note": null
+   },
+   "B": {
+    "n": 2133,
+    "delta_log_loss": 0.0033178283798133584,
+    "ci95_low": 0.0017364345405261282,
+    "ci95_high": 0.004945072413203859,
+    "ci_note": null
+   },
+   "C": {
+    "n": 2133,
+    "delta_log_loss": 0.0032694914362583526,
+    "ci95_low": 0.0018240942263316243,
+    "ci95_high": 0.004755810191097005,
+    "ci_note": null
+   }
+  }
+ },
+ "slices": {
+  "R1": {
+   "all_games": {
+    "V0_log_loss": 0.633668692040869,
+    "A": {
+     "n": 2133,
+     "delta_log_loss": 0.00023352387549656424,
+     "ci95_low": -0.00029787263852742074,
+     "ci95_high": 0.0007647162934822882,
+     "ci_note": null,
+     "arm_log_loss": 0.6339022159163654
+    },
+    "B": {
+     "n": 2133,
+     "delta_log_loss": -6.394381646155962e-05,
+     "ci95_low": -0.0005960177036195565,
+     "ci95_high": 0.0004541416997485832,
+     "ci_note": null,
+     "arm_log_loss": 0.6336047482244074
+    },
+    "C": {
+     "n": 2133,
+     "delta_log_loss": -0.00022282032855095284,
+     "ci95_low": -0.0008893727970173645,
+     "ci95_high": 0.00046688447494297827,
+     "ci_note": null,
+     "arm_log_loss": 0.633445871712318
+    }
+   },
+   "qb_change_games": {
+    "V0_log_loss": 0.6434556056658136,
+    "A": {
+     "n": 467,
+     "delta_log_loss": -0.0012365329692105309,
+     "ci95_low": -0.002596746838216521,
+     "ci95_high": 0.00014180360468648925,
+     "ci_note": null,
+     "arm_log_loss": 0.642219072696603
+    },
+    "B": {
+     "n": 467,
+     "delta_log_loss": -0.001438270433803766,
+     "ci95_low": -0.002793496449311571,
+     "ci95_high": -5.588508500244787e-05,
+     "ci_note": null,
+     "arm_log_loss": 0.6420173352320099
+    },
+    "C": {
+     "n": 467,
+     "delta_log_loss": -0.0015144466880508242,
+     "ci95_low": -0.0032743300170503795,
+     "ci95_high": 0.0003099512701178674,
+     "ci_note": null,
+     "arm_log_loss": 0.6419411589777627
+    }
+   },
+   "qb_change_and_gap_ge_10pp": {
+    "V0_log_loss": 0.6872030123726769,
+    "A": {
+     "n": 181,
+     "delta_log_loss": -0.0022659527774193935,
+     "ci95_low": -0.004732830240132631,
+     "ci95_high": 0.00022192508592283348,
+     "ci_note": null,
+     "arm_log_loss": 0.6849370595952576
+    },
+    "B": {
+     "n": 181,
+     "delta_log_loss": -0.0030564606347452993,
+     "ci95_low": -0.0053945003876439,
+     "ci95_high": -0.000829151278178238,
+     "ci_note": null,
+     "arm_log_loss": 0.6841465517379317
+    },
+    "C": {
+     "n": 181,
+     "delta_log_loss": -0.0040431093062376616,
+     "ci95_low": -0.007355986949744588,
+     "ci95_high": -0.0006808292478033096,
+     "ci_note": null,
+     "arm_log_loss": 0.6831599030664393
+    }
+   },
+   "stable_qb_games": {
+    "V0_log_loss": 0.6309253014869379,
+    "A": {
+     "n": 1666,
+     "delta_log_loss": 0.0006455986332866083,
+     "ci95_low": 0.00010713175406798633,
+     "ci95_high": 0.0012110496630137713,
+     "ci_note": null,
+     "arm_log_loss": 0.6315709001202244
+    },
+    "B": {
+     "n": 1666,
+     "delta_log_loss": 0.00032129659788346463,
+     "ci95_low": -0.0002348661708115744,
+     "ci95_high": 0.000880693165693933,
+     "ci_note": null,
+     "arm_log_loss": 0.6312465980848213
+    },
+    "C": {
+     "n": 1666,
+     "delta_log_loss": 0.00013923820079264867,
+     "ci95_low": -0.0005505208251248005,
+     "ci95_high": 0.0008399386898373153,
+     "ci_note": null,
+     "arm_log_loss": 0.6310645396877304
+    }
+   },
+   "gap_ge_10pp_all": {
+    "V0_log_loss": 0.6749996615970362,
+    "A": {
+     "n": 490,
+     "delta_log_loss": -0.0005138466470097008,
+     "ci95_low": -0.0017824142100857513,
+     "ci95_high": 0.0007353560695952673,
+     "ci_note": null,
+     "arm_log_loss": 0.6744858149500265
+    },
+    "B": {
+     "n": 490,
+     "delta_log_loss": -0.0009170961815322898,
+     "ci95_low": -0.0020894561822302057,
+     "ci95_high": 0.0002014591008645807,
+     "ci_note": null,
+     "arm_log_loss": 0.6740825654155039
+    },
+    "C": {
+     "n": 490,
+     "delta_log_loss": -0.001713915566447201,
+     "ci95_low": -0.0034460902664047695,
+     "ci95_high": 3.266310878341914e-05,
+     "ci_note": null,
+     "arm_log_loss": 0.673285746030589
+    }
+   }
+  },
+  "R2": {
+   "all_games": {
+    "V0_log_loss": 0.637200549047861,
+    "A": {
+     "n": 2133,
+     "delta_log_loss": -0.0001559213290802961,
+     "ci95_low": -0.0003546615691531672,
+     "ci95_high": 4.413470171765817e-05,
+     "ci_note": null,
+     "arm_log_loss": 0.6370446277187807
+    },
+    "B": {
+     "n": 2133,
+     "delta_log_loss": -0.00021402862717865393,
+     "ci95_low": -0.000488451527771602,
+     "ci95_high": 6.703773753697377e-05,
+     "ci_note": null,
+     "arm_log_loss": 0.6369865204206823
+    },
+    "C": {
+     "n": 2133,
+     "delta_log_loss": -0.0002623655707336598,
+     "ci95_low": -0.0005560018555196643,
+     "ci95_high": 4.306752883389085e-05,
+     "ci_note": null,
+     "arm_log_loss": 0.6369381834771274
+    }
+   },
+   "qb_change_games": {
+    "V0_log_loss": 0.6533391530160961,
+    "A": {
+     "n": 467,
+     "delta_log_loss": -0.0003052373319839778,
+     "ci95_low": -0.0007247960693586068,
+     "ci95_high": 9.192003099077871e-05,
+     "ci_note": null,
+     "arm_log_loss": 0.6530339156841122
+    },
+    "B": {
+     "n": 467,
+     "delta_log_loss": -0.0002548292514363273,
+     "ci95_low": -0.0008752546392134168,
+     "ci95_high": 0.00031198497035495374,
+     "ci_note": null,
+     "arm_log_loss": 0.6530843237646599
+    },
+    "C": {
+     "n": 467,
+     "delta_log_loss": -0.0008228011644999084,
+     "ci95_low": -0.0013495006593981585,
+     "ci95_high": -0.00029015755543218574,
+     "ci_note": null,
+     "arm_log_loss": 0.6525163518515962
+    }
+   },
+   "qb_change_and_gap_ge_10pp": {
+    "V0_log_loss": 0.7067451181937915,
+    "A": {
+     "n": 181,
+     "delta_log_loss": -0.00034987035406869153,
+     "ci95_low": -0.00097514690212728,
+     "ci95_high": 0.00030449489700075676,
+     "ci_note": null,
+     "arm_log_loss": 0.7063952478397227
+    },
+    "B": {
+     "n": 181,
+     "delta_log_loss": -0.00025919366113144246,
+     "ci95_low": -0.0012222700764684094,
+     "ci95_high": 0.0007372422094795118,
+     "ci_note": null,
+     "arm_log_loss": 0.70648592453266
+    },
+    "C": {
+     "n": 181,
+     "delta_log_loss": -0.000248390008539926,
+     "ci95_low": -0.0010747452181921408,
+     "ci95_high": 0.0005751758149000588,
+     "ci_note": null,
+     "arm_log_loss": 0.7064967281852516
+    }
+   },
+   "stable_qb_games": {
+    "V0_log_loss": 0.6326767026774133,
+    "A": {
+     "n": 1666,
+     "delta_log_loss": -0.00011406624303226532,
+     "ci95_low": -0.0003518620767088128,
+     "ci95_high": 0.00011965252770832154,
+     "ci_note": null,
+     "arm_log_loss": 0.6325626364343809
+    },
+    "B": {
+     "n": 1666,
+     "delta_log_loss": -0.00020259171749778147,
+     "ci95_low": -0.0004883762751843473,
+     "ci95_high": 9.216816618123543e-05,
+     "ci_note": null,
+     "arm_log_loss": 0.6324741109599156
+    },
+    "C": {
+     "n": 1666,
+     "delta_log_loss": -0.00010526867860350486,
+     "ci95_low": -0.00043747935707330734,
+     "ci95_high": 0.00023324643565428044,
+     "ci_note": null,
+     "arm_log_loss": 0.6325714339988099
+    }
+   },
+   "gap_ge_10pp_all": {
+    "V0_log_loss": 0.6831351782363896,
+    "A": {
+     "n": 490,
+     "delta_log_loss": -0.00012306922136239552,
+     "ci95_low": -0.0005332097290134882,
+     "ci95_high": 0.00027385331881128386,
+     "ci_note": null,
+     "arm_log_loss": 0.6830121090150273
+    },
+    "B": {
+     "n": 490,
+     "delta_log_loss": 3.419400485104825e-05,
+     "ci95_low": -0.0005937064095093005,
+     "ci95_high": 0.0006444074607093696,
+     "ci_note": null,
+     "arm_log_loss": 0.6831693722412405
+    },
+    "C": {
+     "n": 490,
+     "delta_log_loss": -0.00014224662035865014,
+     "ci95_low": -0.0007305427084084655,
+     "ci95_high": 0.0004429530556369799,
+     "ci_note": null,
+     "arm_log_loss": 0.6829929316160309
+    }
+   }
+  }
+ },
+ "seasons": {
+  "R1": {
+   "2018": {
+    "A": {
+     "n": 258,
+     "delta_log_loss": -0.00013819801294762265,
+     "ci95_low": -0.0007283407151240116,
+     "ci95_high": 0.00048611047428443567,
+     "ci_note": null
+    },
+    "B": {
+     "n": 258,
+     "delta_log_loss": -6.666959308541915e-05,
+     "ci95_low": -0.0011356409218958214,
+     "ci95_high": 0.0009815607000498508,
+     "ci_note": null
+    },
+    "C": {
+     "n": 258,
+     "delta_log_loss": 0.0005362075555980937,
+     "ci95_low": -0.000875066306933332,
+     "ci95_high": 0.0021475882499055543,
+     "ci_note": null
+    }
+   },
+   "2019": {
+    "A": {
+     "n": 259,
+     "delta_log_loss": 0.0010261121248487956,
+     "ci95_low": 0.00014151862078201787,
+     "ci95_high": 0.002161158927353195,
+     "ci_note": null
+    },
+    "B": {
+     "n": 259,
+     "delta_log_loss": -0.00012354925004295344,
+     "ci95_low": -0.001240017308477438,
+     "ci95_high": 0.0008133363823537524,
+     "ci_note": null
+    },
+    "C": {
+     "n": 259,
+     "delta_log_loss": 0.0008322271891864266,
+     "ci95_low": -3.7660543817431376e-05,
+     "ci95_high": 0.0015724395485878205,
+     "ci_note": null
+    }
+   },
+   "2020": {
+    "A": {
+     "n": 261,
+     "delta_log_loss": -0.00010115147741559333,
+     "ci95_low": -0.0012262618872535445,
+     "ci95_high": 0.0008900121254298458,
+     "ci_note": null
+    },
+    "B": {
+     "n": 261,
+     "delta_log_loss": -0.0001760003740527238,
+     "ci95_low": -0.0022014869322399514,
+     "ci95_high": 0.0015174085905745646,
+     "ci_note": null
+    },
+    "C": {
+     "n": 261,
+     "delta_log_loss": -5.2610800834620765e-05,
+     "ci95_low": -0.0010110900945897814,
+     "ci95_high": 0.0010019860597564004,
+     "ci_note": null
+    }
+   },
+   "2021": {
+    "A": {
+     "n": 271,
+     "delta_log_loss": -0.00012744233953606015,
+     "ci95_low": -0.0013959739073440168,
+     "ci95_high": 0.0012561347933208416,
+     "ci_note": null
+    },
+    "B": {
+     "n": 271,
+     "delta_log_loss": 0.0003215346516663533,
+     "ci95_low": -0.0010048586379742023,
+     "ci95_high": 0.001573726805141912,
+     "ci_note": null
+    },
+    "C": {
+     "n": 271,
+     "delta_log_loss": -0.0004959396033809581,
+     "ci95_low": -0.0027239623751675796,
+     "ci95_high": 0.0017834533693457623,
+     "ci_note": null
+    }
+   },
+   "2022": {
+    "A": {
+     "n": 269,
+     "delta_log_loss": -0.0011744827878951902,
+     "ci95_low": -0.002799871516300352,
+     "ci95_high": 0.0005160853757463072,
+     "ci_note": null
+    },
+    "B": {
+     "n": 269,
+     "delta_log_loss": -0.0006587083484370491,
+     "ci95_low": -0.0022954146412711048,
+     "ci95_high": 0.0011002083003546232,
+     "ci_note": null
+    },
+    "C": {
+     "n": 269,
+     "delta_log_loss": -0.001918416952944272,
+     "ci95_low": -0.004096886022476577,
+     "ci95_high": 0.00047489884736879597,
+     "ci_note": null
+    }
+   },
+   "2023": {
+    "A": {
+     "n": 272,
+     "delta_log_loss": 0.0016531607810536407,
+     "ci95_low": 0.000142904215290882,
+     "ci95_high": 0.0032141591627104283,
+     "ci_note": null
+    },
+    "B": {
+     "n": 272,
+     "delta_log_loss": 8.198607991385462e-05,
+     "ci95_low": -0.001393700009031275,
+     "ci95_high": 0.0017334169738809344,
+     "ci_note": null
+    },
+    "C": {
+     "n": 272,
+     "delta_log_loss": -0.00015484299000562978,
+     "ci95_low": -0.002426469813779778,
+     "ci95_high": 0.00187949121698651,
+     "ci_note": null
+    }
+   },
+   "2024": {
+    "A": {
+     "n": 272,
+     "delta_log_loss": 0.0016580699669279265,
+     "ci95_low": -0.0003207029087969943,
+     "ci95_high": 0.0037613693100369172,
+     "ci_note": null
+    },
+    "B": {
+     "n": 272,
+     "delta_log_loss": 0.0008243624547266418,
+     "ci95_low": -0.0005986720606465333,
+     "ci95_high": 0.002264124525914117,
+     "ci_note": null
+    },
+    "C": {
+     "n": 272,
+     "delta_log_loss": 0.000755363606769577,
+     "ci95_low": -0.0019419403364832545,
+     "ci95_high": 0.003514183737486127,
+     "ci_note": null
+    }
+   },
+   "2025": {
+    "A": {
+     "n": 271,
+     "delta_log_loss": -0.0009438487470428709,
+     "ci95_low": -0.003015002123121066,
+     "ci95_high": 0.0009373880505932314,
+     "ci_note": null
+    },
+    "B": {
+     "n": 271,
+     "delta_log_loss": -0.0007296169682723735,
+     "ci95_low": -0.0022818468555426976,
+     "ci95_high": 0.0010288066085876618,
+     "ci_note": null
+    },
+    "C": {
+     "n": 271,
+     "delta_log_loss": -0.001211514937367099,
+     "ci95_low": -0.0027676052134271516,
+     "ci95_high": 0.0005008227423574203,
+     "ci_note": null
+    }
+   }
+  },
+  "R2": {
+   "2018": {
+    "A": {
+     "n": 258,
+     "delta_log_loss": -0.0001856416744618298,
+     "ci95_low": -0.0004903145154094224,
+     "ci95_high": -5.589666469577127e-07,
+     "ci_note": null
+    },
+    "B": {
+     "n": 258,
+     "delta_log_loss": -0.00013223235114863245,
+     "ci95_low": -0.0003317581159289945,
+     "ci95_high": -3.6759365192421886e-07,
+     "ci_note": null
+    },
+    "C": {
+     "n": 258,
+     "delta_log_loss": -0.00013907974006222663,
+     "ci95_low": -0.0003533058651749071,
+     "ci95_high": 5.627799898379616e-07,
+     "ci_note": null
+    }
+   },
+   "2019": {
+    "A": {
+     "n": 259,
+     "delta_log_loss": 1.032777527777245e-06,
+     "ci95_low": -1.097334817504177e-06,
+     "ci95_high": 3.3226701664675338e-06,
+     "ci_note": null
+    },
+    "B": {
+     "n": 259,
+     "delta_log_loss": 3.666525071144096e-06,
+     "ci95_low": -2.305407372380917e-07,
+     "ci95_high": 8.132306469652429e-06,
+     "ci_note": null
+    },
+    "C": {
+     "n": 259,
+     "delta_log_loss": 2.643875654560735e-06,
+     "ci95_low": -7.543099464053444e-07,
+     "ci95_high": 6.6001778834712555e-06,
+     "ci_note": null
+    }
+   },
+   "2020": {
+    "A": {
+     "n": 261,
+     "delta_log_loss": -0.00012480693827675974,
+     "ci95_low": -0.00041674595948204074,
+     "ci95_high": 5.9779504374785947e-05,
+     "ci_note": null
+    },
+    "B": {
+     "n": 261,
+     "delta_log_loss": -0.0004307390983853146,
+     "ci95_low": -0.0009841822793166652,
+     "ci95_high": -2.141811880877913e-05,
+     "ci_note": null
+    },
+    "C": {
+     "n": 261,
+     "delta_log_loss": -0.0005499366333848633,
+     "ci95_low": -0.001254462712919759,
+     "ci95_high": -9.352251864102576e-07,
+     "ci_note": null
+    }
+   },
+   "2021": {
+    "A": {
+     "n": 271,
+     "delta_log_loss": -0.00018675486012217015,
+     "ci95_low": -0.0009891487515563675,
+     "ci95_high": 0.0004759159948499266,
+     "ci_note": null
+    },
+    "B": {
+     "n": 271,
+     "delta_log_loss": -0.0006161227946367756,
+     "ci95_low": -0.002325829105806103,
+     "ci95_high": 0.0010480637139610976,
+     "ci_note": null
+    },
+    "C": {
+     "n": 271,
+     "delta_log_loss": -0.0005649805608706522,
+     "ci95_low": -0.0013457760750998323,
+     "ci95_high": 0.0002404328671246137,
+     "ci_note": null
+    }
+   },
+   "2022": {
+    "A": {
+     "n": 269,
+     "delta_log_loss": 3.0815330326592104e-05,
+     "ci95_low": -0.0006143431142603782,
+     "ci95_high": 0.0007925818110038131,
+     "ci_note": null
+    },
+    "B": {
+     "n": 269,
+     "delta_log_loss": 0.00024173382667268132,
+     "ci95_low": -0.0001606707877136363,
+     "ci95_high": 0.0007986323996423509,
+     "ci_note": null
+    },
+    "C": {
+     "n": 269,
+     "delta_log_loss": -2.5079512832229832e-05,
+     "ci95_low": -0.0009090266385854937,
+     "ci95_high": 0.0010240089680726232,
+     "ci_note": null
+    }
+   },
+   "2023": {
+    "A": {
+     "n": 272,
+     "delta_log_loss": -0.0003017287256767198,
+     "ci95_low": -0.0011531948231186845,
+     "ci95_high": 0.0005115150419806507,
+     "ci_note": null
+    },
+    "B": {
+     "n": 272,
+     "delta_log_loss": -0.00026326918050233254,
+     "ci95_low": -0.000829356869352733,
+     "ci95_high": 0.0002989203244149045,
+     "ci_note": null
+    },
+    "C": {
+     "n": 272,
+     "delta_log_loss": 9.9285728724156e-06,
+     "ci95_low": -0.001106057983901133,
+     "ci95_high": 0.001112425094289978,
+     "ci_note": null
+    }
+   },
+   "2024": {
+    "A": {
+     "n": 272,
+     "delta_log_loss": -0.00023861839003497625,
+     "ci95_low": -0.0008450760970209777,
+     "ci95_high": 0.0003173709442788549,
+     "ci_note": null
+    },
+    "B": {
+     "n": 272,
+     "delta_log_loss": -0.000330479421265146,
+     "ci95_low": -0.0010889256265949013,
+     "ci95_high": 0.000407885945628026,
+     "ci_note": null
+    },
+    "C": {
+     "n": 272,
+     "delta_log_loss": -0.00024370097492508347,
+     "ci95_low": -0.0009141854067718586,
+     "ci95_high": 0.0004841514750232381,
+     "ci_note": null
+    }
+   },
+   "2025": {
+    "A": {
+     "n": 271,
+     "delta_log_loss": -0.0002327744010986841,
+     "ci95_low": -0.0007261897908736412,
+     "ci95_high": 0.0003449823369985902,
+     "ci_note": null
+    },
+    "B": {
+     "n": 271,
+     "delta_log_loss": -0.0001752448075210768,
+     "ci95_low": -0.000843155229838925,
+     "ci95_high": 0.0005507899259388778,
+     "ci_note": null
+    },
+    "C": {
+     "n": 271,
+     "delta_log_loss": -0.0005810047144419986,
+     "ci95_low": -0.0017948444334613598,
+     "ci95_high": 0.0007472094957673617,
+     "ci_note": null
+    }
+   }
+  }
+ },
+ "verdict": {
+  "arms": {
+   "A": {
+    "gate_r1_pass": false,
+    "survives_r2": false,
+    "holm_p_r1": 1.0
+   },
+   "B": {
+    "gate_r1_pass": false,
+    "survives_r2": false,
+    "holm_p_r1": 1.0
+   },
+   "C": {
+    "gate_r1_pass": false,
+    "survives_r2": false,
+    "holm_p_r1": 1.0
+   }
+  },
+  "arms_passing_both": [],
+  "recommendation": "NO-GO",
+  "rule": "GO for a follow-up src/ PR only for an arm that passes the Regime 1 adoption gate and survives Regime 2; otherwise NO-GO and nothing is wired. The Regime 1 gate requires, on n = 2,133: (i) the upper bound of the unadjusted 95% CI strictly below 0.0000, and (ii) the Holm-Bonferroni adjusted p-value strictly below 0.05 across the three pre-registered arms. Regime 2 survival uses the same two conditions on the within-regime (R2 arm minus R2 control) delta.",
+  "gate_conditions": {
+   "n": 2133,
+   "unadjusted_95ci_upper_bound_strictly_below": 0.0,
+   "holm_bonferroni_alpha": 0.05,
+   "n_arms": 3,
+   "regime_2_survival": "same conditions on the within-regime R2 delta"
+  }
+ },
+ "command": "python scripts/audit_p3_1_qb_valuation.py"
+}
