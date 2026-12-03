@@ -1277,10 +1277,28 @@ def _record_repo(tmp_path: Path) -> Path:
             "2026_12_ARI_KC", "KC", "ARI", -3.0, outcome_band="home_1_3", outcome_band_rank=2
         ),
         _graded_row("2026_12_BUF_MIA", "MIA", "BUF", 3.0, market_correct=None, market_logloss=None),
-        # a 2019 backtest-era game with no frozen 2026 pick must never enter the official record
+        # a 2019 result mixed into a 2026 file, with no matching 2019 snapshot
         _graded_row("2019_05_AAA_BBB", "BBB", "AAA", 14.0, season=2019, week=5),
     ]
     (root / "results/2026/week12.json").write_text(json.dumps(rows))
+    # Frozen 2019 snapshot + matching graded result (later timestamp than the 2026 week).
+    # Must never enter the official record, weeks, sources, or the proof strip.
+    (root / "predictions/2019").mkdir(parents=True)
+    (root / "results/2019").mkdir(parents=True)
+    hist_game = _v1_game(
+        "2019_05_SEA_GB", "GB", "SEA", "2019-10-06T17:00:00Z", "2019-10-05T12:00:00Z", 0.91
+    )
+    hist_doc = {
+        "schema_version": "1",
+        "season": 2019,
+        "week": 5,
+        "generated_at_utc": "2026-12-03T23:00:00Z",
+        "games": [hist_game],
+    }
+    (root / "predictions/2019/week05.json").write_text(json.dumps(hist_doc))
+    (root / "results/2019/week05.json").write_text(
+        json.dumps([_graded_row("2019_05_SEA_GB", "GB", "SEA", 42.0, season=2019, week=5)])
+    )
     return root
 
 
@@ -1308,9 +1326,97 @@ def test_proof_strip_and_track_record_use_only_the_official_graded_2026_picks(tm
         (_text(out, "en/history.html"), "2 of 3"),
     ):
         assert "2019_05" not in page and "2133" not in page and "2,133" not in page
+        assert "SEA" not in page and " at GB" not in page and " en GB" not in page
+        assert "2026-12-03 23:00:00" not in page
+        assert "nflverse_line" in page
         assert cov in page
         assert "2/3" in page  # official 2 hits over 3 picks
         assert "1/2" in page  # market 1 hit over its own 2 covered picks, never 1/3
+    es_h, en_h = _text(out, "historial.html"), _text(out, "en/history.html")
+    assert "n = 1" in es_h and "n = 1" in en_h
+    assert "n/d" not in en_h
+    assert "n/a" in en_h
+    assert "grade.py" in es_h and "grade.py" in en_h
+    assert "casas de apuestas" in es_h and "sportsbook consensus" in en_h
+    # later-dated 2019 snapshot must not become the proof-strip headline
+    for page in (es, en):
+        strip = _section(page, "proof")
+        assert "2019" not in strip and "SEA" not in strip and "GB" not in strip
+
+
+def test_history_drops_a_frozen_historical_prediction_and_its_matching_result():
+    from ensemblitz.site.build import _history, _proof
+
+    hist_id = "2019_05_SEA_GB"
+    rows = [
+        _graded_row("2026_12_A1_H1", "H1", "A1", 7.0),
+        _graded_row(hist_id, "GB", "SEA", 42.0, season=2019, week=5),
+    ]
+    inputs = _history_inputs(rows)
+    inputs["preds"][(2019, 5)] = {
+        "season": 2019,
+        "week": 5,
+        "generated_at_utc": "2026-12-03T23:00:00Z",
+        "games": [
+            _v1_game(hist_id, "GB", "SEA", "2019-10-06T17:00:00Z", "2019-10-05T12:00:00Z", 0.91)
+        ],
+    }
+    h = _history(inputs)
+    ids = [r["game_id"] for r in h["rows"]]
+    assert ids == ["2026_12_A1_H1"]
+    assert all(r["season"] == 2026 for r in h["rows"])
+    assert h["sources"]["official"] == {"ok": 1, "n": 1}
+    assert h["coverage"]["official"] == 1
+    assert [w["season"] for w in h["weeks"]] == [2026]
+    assert hist_id not in ids
+    proof = _proof(inputs, h)
+    assert proof is not None
+    assert proof["n"] == 1 and proof["ok"] == 1
+    assert proof["snapshot"]["season"] == 2026
+    assert proof["snapshot"]["week"] == 12
+
+
+# Real graded games that predate outcome bands (week 11, all 13; week 12 Thu/Fri, first 5).
+WEEK11_PRE_BAND_IDS = (
+    "2026_11_IND_HOU",
+    "2026_11_ARI_KC",
+    "2026_11_BAL_CAR",
+    "2026_11_JAX_NYG",
+    "2026_11_MIA_BUF",
+    "2026_11_NO_CHI",
+    "2026_11_TB_DET",
+    "2026_11_TEN_DAL",
+    "2026_11_NYJ_LAC",
+    "2026_11_LV_DEN",
+    "2026_11_PIT_PHI",
+    "2026_11_MIN_SF",
+    "2026_11_CIN_WAS",
+)
+WEEK12_THU_FRI_PRE_BAND_IDS = (
+    "2026_12_GB_LA",
+    "2026_12_CHI_DET",
+    "2026_12_PHI_DAL",
+    "2026_12_KC_BUF",
+    "2026_12_DEN_PIT",
+)
+
+
+def test_real_pre_band_week11_and_week12_thu_fri_ids_have_no_invented_band():
+    from ensemblitz.site.build import _history, load_inputs
+
+    repo = Path(__file__).resolve().parents[1]
+    week11 = json.loads((repo / "results/2026/week11.json").read_text())
+    week12 = json.loads((repo / "results/2026/week12.json").read_text())
+    assert [r["game_id"] for r in week11] == list(WEEK11_PRE_BAND_IDS)
+    assert [r["game_id"] for r in week12[:5]] == list(WEEK12_THU_FRI_PRE_BAND_IDS)
+    pre_ids = WEEK11_PRE_BAND_IDS + WEEK12_THU_FRI_PRE_BAND_IDS
+    for row in list(week11) + week12[:5]:
+        assert not row.get("outcome_band_rank")
+    hist = _history(load_inputs(repo))
+    by_id = {r["game_id"]: r for r in hist["rows"]}
+    for gid in pre_ids:
+        assert gid in by_id
+        assert by_id[gid]["band_rank"] is None
 
 
 def test_pre_band_games_render_n_d_without_inventing_band_metrics_or_em_dashes(tmp_path):

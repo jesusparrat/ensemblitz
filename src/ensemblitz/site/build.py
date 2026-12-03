@@ -56,6 +56,8 @@ ROUTES = {
     },
 }
 MODEL_KEYS = ["market", "elo", "kf", "lgbm", "lgbm_mkt", "sim", "ens"]
+# Official published record: only this season may enter the track record or proof strip.
+OFFICIAL_RECORD_SEASON = 2026
 
 
 # ---------------------------------------------------------------- number helpers
@@ -459,16 +461,40 @@ def _calibration(rows: list[dict]) -> list[dict]:
     return bins
 
 
+def _is_official_season(value: object) -> bool:
+    """True when ``value`` is the official live season (2026)."""
+    try:
+        return int(value) == OFFICIAL_RECORD_SEASON
+    except (TypeError, ValueError):
+        return False
+
+
+def _official_preds(inputs: dict) -> dict:
+    """Prediction weeks whose document (or key) season is the official live season."""
+    out = {}
+    for key, doc in inputs["preds"].items():
+        season = doc.get("season", key[0] if isinstance(key, tuple) else None)
+        if _is_official_season(season):
+            out[key] = doc
+    return out
+
+
 def _history(inputs: dict) -> dict:
     """Official frozen record: graded 2026 picks, each against the number saved before kickoff.
 
     Only games with a frozen prediction and a graded result enter. Each source keeps its own
     denominator (``coverage``): a source that did not cover every pick is divided by the picks it
-    covered, never by the number of official picks.
+    covered, never by the number of official picks. Predictions and results are both filtered
+    to ``season == 2026`` so a historical snapshot in ``predictions/`` cannot enter the record.
     """
-    by_id = {g["game_id"]: g for d in inputs["preds"].values() for g in d["games"]}
+    official = _official_preds(inputs)
+    by_id = {g["game_id"]: g for d in official.values() for g in d["games"]}
     rows = sorted(
-        (r for r in inputs["graded"] if r["game_id"] in by_id and r["result"] != 0),
+        (
+            r
+            for r in inputs["graded"]
+            if r["game_id"] in by_id and r["result"] != 0 and _is_official_season(r.get("season"))
+        ),
         key=lambda r: by_id[r["game_id"]]["kickoff_utc"],
     )
     out = []
@@ -567,7 +593,7 @@ def _history(inputs: dict) -> dict:
                 else (d["games"] or [{}])[0].get("headline") or "ensemble"
             ),
         }
-        for k, d in sorted(inputs["preds"].items(), reverse=True)
+        for k, d in sorted(official.items(), reverse=True)
     ]
     return {
         "rows": out,
@@ -585,11 +611,12 @@ def _history(inputs: dict) -> dict:
 
 def _proof(inputs: dict, hist: dict) -> dict | None:
     """Homepage proof strip: official 2026 record and the latest snapshot, from ``hist`` only."""
-    if not hist["rows"]:
+    official = _official_preds(inputs)
+    if not hist["rows"] or not official:
         return None
     latest_key = max(
-        inputs["preds"],
-        key=lambda k: inputs["preds"][k].get("generated_at_utc") or "",
+        official,
+        key=lambda k: official[k].get("generated_at_utc") or "",
     )
     doc = inputs["preds"][latest_key]
     meta = inputs["pred_meta"].get(latest_key, {})

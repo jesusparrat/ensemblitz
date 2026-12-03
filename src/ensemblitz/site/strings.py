@@ -388,6 +388,11 @@ ES: dict[str, str] = {
     "hist.official_h": "Registro oficial 2026",
     "hist.scope": "Solo cuentan los picks guardados antes del saque y calificados contra el resultado real de 2026. Los backtests de 2018 a 2025 no entran en ninguna cifra de esta página.",
     "hist.cov_note": "El mercado cubrió {m} de {n} partidos. Su acierto se calcula sobre esos {m}, no sobre los {n}.",
+    "hist.market_note": (
+        "El mercado de este registro es la línea nflverse_line de la instantánea que califica "
+        "grade.py, no el consenso de casas de apuestas. Son fuentes distintas; que no coincidan "
+        "no es un error de datos."
+    ),
     "hist.weekly_h": "Resumen por jornada",
     "hist.w_games": "Partidos",
     "hist.w_acc": "Acierto del modelo",
@@ -397,7 +402,9 @@ ES: dict[str, str] = {
     "hist.w_band": "Banda en el top 3",
     "hist.w_total": "Total 2026",
     "hist.w_with_mkt": "{n} ({m} con mercado)",
+    "hist.w_band_v": "{hits}/{n} ({pct}; n = {n})",
     "hist.weekly_note": "Log loss menor es mejor. Modelo y mercado se comparan sobre los mismos partidos; una diferencia negativa significa que el modelo midió mejor. Los picks guardados antes de que existieran las bandas de margen muestran n/d.",
+    "hist.band_note": "La tasa top-3 de bandas se calcula sobre n = {n} partidos con banda disponible, no sobre el total de picks oficiales.",
     "hist.cal_h": "Fiabilidad de las probabilidades",
     "hist.cal_lede": "Cada partido calificado cae en un tramo según la probabilidad que dio el modelo a su pick. Se compara esa probabilidad con la frecuencia con la que el pick ganó.",
     "hist.cal_aria": "Probabilidad prevista y frecuencia observada por tramo",
@@ -1088,6 +1095,11 @@ EN: dict[str, str] = {
     "hist.official_h": "2026 official record",
     "hist.scope": "Only picks saved before kickoff and graded against the real 2026 result count. The 2018-2025 backtests do not enter any figure on this page.",
     "hist.cov_note": "The market covered {m} of {n} games. Its hit rate is computed over those {m}, not over the {n}.",
+    "hist.market_note": (
+        "The market benchmark in this record is the nflverse_line from the snapshot scored by "
+        "grade.py, not sportsbook consensus. They are different sources; a difference between "
+        "them is not a data error."
+    ),
     "hist.weekly_h": "Weekly summary",
     "hist.w_games": "Games",
     "hist.w_acc": "Model accuracy",
@@ -1097,7 +1109,9 @@ EN: dict[str, str] = {
     "hist.w_band": "Top-3 band hit",
     "hist.w_total": "2026 total",
     "hist.w_with_mkt": "{n} ({m} with market)",
-    "hist.weekly_note": "Lower log loss is better. Model and market are compared over the same games; a negative difference means the model scored better. Picks saved before margin bands existed show n/d.",
+    "hist.w_band_v": "{hits}/{n} ({pct}; n = {n})",
+    "hist.weekly_note": "Lower log loss is better. Model and market are compared over the same games; a negative difference means the model scored better. Picks saved before margin bands existed show n/a.",
+    "hist.band_note": "The top-3 band hit rate is computed over n = {n} games that have a margin band, not over every official pick.",
     "hist.cal_h": "Reliability of the probabilities",
     "hist.cal_lede": "Each graded game falls in a bin by the probability the model gave its pick. That probability is compared with how often the pick won.",
     "hist.cal_aria": "Predicted probability and observed rate by bin",
