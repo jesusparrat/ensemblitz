@@ -753,7 +753,7 @@ def render_md(r: dict) -> str:
     )
     a("### 2.2 Single vintage and its limits\n")
     a(
-        "Both `current_production` and the candidate come from one `baseline.walk_forward()` call on features rebuilt from the vintage above. The cached `baseline_components.parquet` was produced from an earlier, unrecorded nflverse download; mixing its predictions with fresh EPA features would put an upstream data revision inside the paired difference. The cache is hashed and never read as an input.\n"
+        "Both `current_production` and the candidate come from one `baseline.walk_forward()` call on features rebuilt from the vintage above. The cached `baseline_components.parquet` was produced earlier and its PBP vintage was not recorded; mixing its predictions with fresh EPA features would put an upstream data revision inside the paired difference. The cache is hashed and never read as an input.\n"
     )
     a(f"**Reproducibility is not point-in-time fidelity.** {p['reproducibility_vs_pit']}\n")
     a("### 2.3 Distribution specification\n")
@@ -905,7 +905,19 @@ def render_md(r: dict) -> str:
 
     a("\n## 6. Reproducible command and recommendation\n")
     a(
-        "```bash\nuv run --frozen ensemblitz update   # fills data/ (nflverse only; no Odds API)\nuv run --frozen python scripts/audit_e2_margin_model.py --expect-vintage "
+        "Fill `data/` with nflverse files for 2015-2025 only (schedules, PBP, injuries, pre-2015 history; "
+        "no Odds API), then run the audit. `ensemblitz update` would also fetch 2026 and change the schedules file, so use:\n\n"
+        "```bash\n"
+        "uv run --frozen python - <<'PY'\n"
+        "from ensemblitz.data import download, load\n"
+        "seasons = list(range(2015, 2026))\n"
+        "download.update_schedules(seasons)\n"
+        "download.update_pbp(seasons)\n"
+        "download.update_injuries(seasons)\n"
+        "download.update_history()\n"
+        "load.build_processed()\n"
+        "PY\n"
+        "uv run --frozen python scripts/audit_e2_margin_model.py --expect-vintage "
         + p["selected_pbp_vintage"]
         + "\n```\n"
     )
