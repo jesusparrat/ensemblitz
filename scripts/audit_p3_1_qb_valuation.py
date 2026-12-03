@@ -12,11 +12,12 @@ Closed menu (no sweep, no un-registered arm):
 * ``C``   Arm A plus ``qb_starter_changed`` and ``qb_log_eff_dropbacks`` in the LightGBM features.
 
 Two starter-identity regimes: ``R1`` the kickoff starter (oracle upper bound, the identity the
-production features use) and ``R2`` a deterministic Tuesday-plausible proxy (no late-week injury
-lookahead). The control and every arm are built in the same harness, from one local PBP vintage, and
-scored with the ``walk_forward_model_only`` pattern of PR #38 and PR #40: the market stack is never
-instantiated and no ``spread_line`` or ``market_*`` column reaches a model. ``market_prob`` is read
-from the committed cache only to label the >= 10 pp discrepancy slice, never as an input.
+production features use) and ``R2`` a pure prior-game carry-forward baseline that never consults
+``home_qb_id`` / ``away_qb_id`` of the evaluated game, not even as a candidate. The control and
+every arm are built in the same harness, from one local PBP vintage, and scored with the
+``walk_forward_model_only`` pattern of PR #38 and PR #40: the market stack is never instantiated
+and no ``spread_line`` or ``market_*`` column reaches a model. ``market_prob`` is read from the
+committed cache only to label the >= 10 pp discrepancy slice, never as an input.
 
 Usage:
   python scripts/audit_p3_1_qb_valuation.py [--no-write] [--allow-dirty] [--skip-e2e-leakage]
@@ -32,6 +33,7 @@ import math
 import re
 import subprocess
 import sys
+import tempfile
 from collections import defaultdict
 from datetime import UTC, datetime
 from pathlib import Path
@@ -68,8 +70,9 @@ EVAL_SEASONS = list(range(C.FIRST_BACKTEST_SEASON, C.LAST_BACKTEST_SEASON + 1))
 FIRST_MU_SEASON = C.FIRST_BACKTEST_SEASON - 1
 BURN_IN_SEASON = C.FIRST_SEASON  # QB state starts empty in 2015: used for state only
 LOW_SAMPLE_EFF_DROPBACKS = 100.0
-RELIEF_DROPBACKS = 10  # R2: a replacement who threw this many dropbacks last game is observable
 GAP_PTS = 10
+R2_LOOKAHEAD_CUTS = ((2019, 5), (2021, 1), (2023, 10))
+R2_PRED_CUT = (2023, 10)
 MARKET_SIDE_COLS = [
     "spread_line",
     "total_line",
@@ -156,6 +159,90 @@ def vintage_id(manifest: list[dict]) -> str:
     return f"nflverse-pbp-{PBP_SEASONS[0]}-{PBP_SEASONS[-1]}-{digest}"
 
 
+def frame_content_sha256(df: pd.DataFrame) -> str:
+    """Stable SHA-256 of a DataFrame, independent of Parquet metadata or row order."""
+    cols = list(sorted(df.columns))
+    canonical = df.reindex(cols, axis=1).sort_values(cols).reset_index(drop=True)
+    return hashlib.sha256(canonical.to_csv(index=False).encode()).hexdigest()
+
+
+def rebuild_processed_from_manifest(manifest: list[dict]) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Aggregate team_games and qb_games from the exact raw PBP files in ``manifest``."""
+    tgs, qgs = [], []
+    for m in manifest:
+        path = C.RAW_DIR / f"pbp_{m['season']}.parquet"
+        digest = sha256_file(path)
+        if digest != m["sha256"]:
+            raise SystemExit(f"PBP file {path} hash {digest} != manifest {m['sha256']}")
+        tg, qg = load.aggregate_pbp(pd.read_parquet(path))
+        tgs.append(tg)
+        qgs.append(qg)
+    return pd.concat(tgs, ignore_index=True), pd.concat(qgs, ignore_index=True)
+
+
+def load_processed_with_lineage(
+    manifest: list[dict],
+) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
+    """Rebuild processed tables from the hashed raw PBP and record the verified lineage.
+
+    The experiment uses the in-memory rebuild. Nothing under ``data/processed/`` is written.
+    If on-disk Parquet files are present they are compared to the rebuild and their hashes
+    are recorded; a mismatch does not replace the rebuilt frames.
+    """
+    rebuilt_tg, rebuilt_qg = rebuild_processed_from_manifest(manifest)
+    with tempfile.TemporaryDirectory() as td:
+        td_path = Path(td)
+        rt, rq = td_path / "team_games.parquet", td_path / "qb_games.parquet"
+        rebuilt_tg.to_parquet(rt, index=False)
+        rebuilt_qg.to_parquet(rq, index=False)
+        rebuilt_file = {
+            "team_games_sha256": sha256_file(rt),
+            "qb_games_sha256": sha256_file(rq),
+        }
+    content = {
+        "team_games_content_sha256": frame_content_sha256(rebuilt_tg),
+        "qb_games_content_sha256": frame_content_sha256(rebuilt_qg),
+    }
+    disk_file: dict[str, str | None] = {}
+    matched = True
+    for name, rebuilt in (("team_games", rebuilt_tg), ("qb_games", rebuilt_qg)):
+        p = C.PROC_DIR / f"{name}.parquet"
+        if not p.is_file():
+            matched = False
+            disk_file[f"{name}_sha256"] = None
+            continue
+        disk_file[f"{name}_sha256"] = sha256_file(p)
+        disk = pd.read_parquet(p)
+        cols = list(sorted(rebuilt.columns))
+        try:
+            pd.testing.assert_frame_equal(
+                rebuilt.reindex(cols, axis=1).sort_values(cols).reset_index(drop=True),
+                disk.reindex(cols, axis=1).sort_values(cols).reset_index(drop=True),
+                check_dtype=True,
+                check_exact=True,
+            )
+        except (AssertionError, ValueError):
+            matched = False
+    if not matched:
+        raise SystemExit(
+            "on-disk team_games/qb_games do not match a fresh aggregate_pbp rebuild from the "
+            "hashed raw PBP files; refusing to run on an unverified processed cache"
+        )
+    lineage = {
+        "pbp_to_processed_verified": True,
+        "pbp_to_processed_method": (
+            "In-memory rebuild of team_games and qb_games via load.aggregate_pbp on the exact "
+            "raw PBP files whose SHA-256 hashes are recorded in pbp_seasons. The experiment uses "
+            "those rebuilt frames. Production files under data/processed/ are not overwritten."
+        ),
+        "rebuilt_processed_file_sha256": rebuilt_file,
+        "rebuilt_processed_content_sha256": content,
+        "on_disk_processed_sha256": disk_file,
+        "on_disk_processed_matched_rebuild": True,
+    }
+    return rebuilt_tg, rebuilt_qg, lineage
+
+
 def provenance(allow_dirty: bool) -> dict:
     dirty = dirty_inputs()
     if dirty and not allow_dirty:
@@ -165,9 +252,11 @@ def provenance(allow_dirty: bool) -> dict:
 
     manifest = pbp_manifest()
     paths = input_paths()
-    for name, p in paths.items():
-        if not p.is_file():
-            raise SystemExit(f"missing {name}: {p}")
+    required = ("schedules", "injuries", "kf_params")
+    for name in required:
+        if not paths[name].is_file():
+            raise SystemExit(f"missing {name}: {paths[name]}")
+    present = {k: p for k, p in paths.items() if p.is_file()}
     return {
         "experiment_id": EXPERIMENT_ID,
         "generated_at_utc": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -180,9 +269,11 @@ def provenance(allow_dirty: bool) -> dict:
         "pbp_vintage_id": vintage_id(manifest),
         "e2_audit_vintage_id": E2_VINTAGE,
         "pbp_seasons": manifest,
-        "team_games_sha256": sha256_file(paths["team_games"]),
-        "qb_games_sha256": sha256_file(paths["qb_games"]),
-        "other_inputs_sha256": {k: sha256_file(p) for k, p in paths.items()},
+        "team_games_sha256": sha256_file(present["team_games"])
+        if "team_games" in present
+        else None,
+        "qb_games_sha256": sha256_file(present["qb_games"]) if "qb_games" in present else None,
+        "other_inputs_sha256": {k: sha256_file(p) for k, p in present.items()},
         "baseline_components_sha256": sha256_file(CACHE),
         "baseline_components_untouched": sha256_file(CACHE) == ORIGINAL_CACHE_SHA256,
         "library_versions": {"nflreadpy": nflreadpy.__version__, "lightgbm": lightgbm.__version__},
@@ -223,8 +314,12 @@ def qb_state_pass(sched: pd.DataFrame, qbg: pd.DataFrame, fp: FeatureParams | No
     float operations so regime R1 with k = 200 and prior mean 0 reproduces the production columns
     bit for bit (asserted in ``main``). For each game and side it records, under both starter
     regimes, the starter id, the pre-game decayed dropbacks ``sw`` and decayed EPA sum ``swx``, the
-    production change flag and the continuity flag of Arm C. Nothing from the evaluated game or
-    later is read: the only input about the evaluated game is the schedule's kickoff starter.
+    production change flag and the continuity flag of Arm C. Regime 1 reads the schedule's kickoff
+    starter of the evaluated game (the production identity, an oracle upper bound). Regime 2 never
+    consults ``home_qb_id`` or ``away_qb_id`` of the evaluated game, not even as a candidate: it
+    carries forward the starter of the team's most recent completed game in the same season
+    (strictly earlier weeks), and on a team's first game of the season (or when no prior game in
+    ``S`` exists) it uses the previous season's primary starter, or ``None`` if that is unknown.
     """
     fp = fp or FeatureParams()
     games = sched.sort_values(["season", "week", "kickoff_utc", "game_id"]).reset_index(drop=True)
@@ -235,7 +330,6 @@ def qb_state_pass(sched: pd.DataFrame, qbg: pd.DataFrame, fp: FeatureParams | No
     swx: dict[str, float] = defaultdict(float)
     last_qb: dict[str, str] = {}
     hist: dict[str, list[tuple[int, str]]] = {}
-    prev_db: dict[str, dict[str, float]] = {}
     last_season: dict[str, int] = {}
     rows: dict[str, list[dict]] = {"R1": [], "R2": []}
     obs: list[dict] = []
@@ -257,12 +351,11 @@ def qb_state_pass(sched: pd.DataFrame, qbg: pd.DataFrame, fp: FeatureParams | No
                 prev = last_qb.get(team)
                 first = last_season.get(team) != season
                 a1 = kickoff if kickoff else prev
-                if first or kickoff is None or kickoff == prev:
-                    a2 = a1
-                elif prev_db.get(team, {}).get(kickoff, 0.0) >= RELIEF_DROPBACKS:
-                    a2 = kickoff
+                # Regime 2: zero evaluated-game starter lookahead. Do not read kick / kickoff.
+                if last_season.get(team) == season and team in last_qb:
+                    a2 = last_qb[team]
                 else:
-                    a2 = prev
+                    a2 = _primary([q for s, q in hist.get(team, []) if s == season - 1])
                 for reg, a in (("R1", a1), ("R2", a2)):
                     if first:
                         primary = _primary([q for s, q in hist.get(team, []) if s == season - 1])
@@ -306,9 +399,6 @@ def qb_state_pass(sched: pd.DataFrame, qbg: pd.DataFrame, fp: FeatureParams | No
                     last_qb[team] = kick
                     hist.setdefault(team, []).append((int(season), kick))
                 last_season[team] = season
-                prev_db[team] = {
-                    q.qb_id: float(q.n_db) for q in by_game.get(g.game_id, []) if q.team == team
-                }
     return {
         "R1": pd.DataFrame(rows["R1"]),
         "R2": pd.DataFrame(rows["R2"]),
@@ -553,6 +643,125 @@ def e2e_leakage_check(sched, tg, qg, inj, a: pd.DataFrame, arm: str, regime: str
     }
 
 
+def _week_ids(sched: pd.DataFrame, season: int, week: int) -> list:
+    m = (sched["season"] == season) & (sched["week"] == week)
+    ids = sched.loc[m, "game_id"].tolist()
+    if not ids:
+        raise SystemExit(f"no games in {season} week {week}")
+    return ids
+
+
+def _mask_week_starters(sched: pd.DataFrame, season: int, week: int, mode: str) -> pd.DataFrame:
+    """Blank or scramble kickoff starter IDs on week W only. Other weeks are untouched."""
+    s2 = sched.copy()
+    m = (s2["season"] == season) & (s2["week"] == week)
+    if not bool(m.any()):
+        raise SystemExit(f"no games in {season} week {week} to mask")
+    if mode == "blank":
+        s2.loc[m, "home_qb_id"] = None
+        s2.loc[m, "away_qb_id"] = None
+    elif mode == "scramble":
+        rng = np.random.default_rng(SEED + 1000 * int(season) + int(week))
+        orig_h = s2.loc[m, "home_qb_id"].to_numpy()
+        orig_a = s2.loc[m, "away_qb_id"].to_numpy()
+        rolled_h = np.roll(orig_h, 1)
+        rolled_a = np.roll(orig_a, 1)
+        if np.array_equal(rolled_h, orig_h) and np.array_equal(rolled_a, orig_a):
+            rolled_h = np.array(["__scrambled_qb__"] * len(orig_h), dtype=object)
+        s2.loc[m, "home_qb_id"] = rolled_h
+        s2.loc[m, "away_qb_id"] = rolled_a
+        del rng
+    else:
+        raise SystemExit(f"unknown mask mode {mode}")
+    return s2
+
+
+def r2_no_lookahead_layer_check(sched: pd.DataFrame, qg: pd.DataFrame) -> dict:
+    """R2 week-W starter assignments must not move if week W kickoff IDs are blanked or scrambled."""
+    base = qb_state_pass(sched, qg)
+    n_compared = 0
+    r1_moved = 0
+    for season, week in R2_LOOKAHEAD_CUTS:
+        ids = _week_ids(sched, season, week)
+        b2 = (
+            base["R2"][base["R2"]["game_id"].isin(ids)]
+            .sort_values("game_id")
+            .reset_index(drop=True)
+        )
+        b1 = (
+            base["R1"][base["R1"]["game_id"].isin(ids)]
+            .sort_values("game_id")
+            .reset_index(drop=True)
+        )
+        for mode in ("blank", "scramble"):
+            alt = qb_state_pass(_mask_week_starters(sched, season, week, mode), qg)
+            a2 = (
+                alt["R2"][alt["R2"]["game_id"].isin(ids)]
+                .sort_values("game_id")
+                .reset_index(drop=True)
+            )
+            a1 = (
+                alt["R1"][alt["R1"]["game_id"].isin(ids)]
+                .sort_values("game_id")
+                .reset_index(drop=True)
+            )
+            pd.testing.assert_frame_equal(b2, a2)
+            n_compared += len(b2)
+            if b1.equals(a1):
+                raise SystemExit(
+                    f"R1 starters for {season} week {week} did not move after {mode} of "
+                    "kickoff IDs: the lookahead self-test would be vacuous"
+                )
+            r1_moved += 1
+    return {
+        "cuts": [list(c) for c in R2_LOOKAHEAD_CUTS],
+        "modes": ["blank", "scramble"],
+        "r2_week_rows_compared": int(n_compared),
+        "r2_week_assignments_identical": True,
+        "r1_week_assignments_moved": int(r1_moved),
+        "passed": True,
+        "rule": (
+            "Blanking or scrambling home_qb_id and away_qb_id on the evaluated week W leaves "
+            "Regime 2 starter assignments for week W bit-for-bit identical; Regime 1 assignments "
+            "for week W move, so the check is not vacuous."
+        ),
+    }
+
+
+def r2_no_lookahead_prediction_check(
+    sched: pd.DataFrame,
+    tg: pd.DataFrame,
+    qg: pd.DataFrame,
+    inj: pd.DataFrame,
+    ref: pd.DataFrame,
+    arm: str,
+) -> dict:
+    """R2 predictions for week W must not move if week W kickoff IDs are blanked."""
+    season, week = R2_PRED_CUT
+    prep_alt = prepare(_mask_week_starters(sched, season, week, "blank"), tg, qg, inj)
+    alt = run_variant(prep_alt, arm, "R2")
+    ids = ref.loc[(ref["season"] == season) & (ref["week"] == week), "game_id"]
+    pa = ref.set_index("game_id").loc[ids, "model_only_prob"].to_numpy()
+    pb = alt.set_index("game_id").loc[ids, "model_only_prob"].to_numpy()
+    if not np.array_equal(pa, pb):
+        raise SystemExit(
+            "R2 predictions for the blanked week moved: evaluated-game starter lookahead"
+        )
+    return {
+        "arm": arm,
+        "regime": "R2",
+        "cut": [season, week],
+        "mode": "blank",
+        "week_predictions_compared": int(len(ids)),
+        "week_predictions_identical": True,
+        "passed": True,
+        "rule": (
+            "Blanking home_qb_id and away_qb_id on the evaluated week W leaves Regime 2 "
+            "model_only_prob for week W bit-for-bit identical."
+        ),
+    }
+
+
 # ------------------------------------------------------------------ statistics
 def shown_pct(x: float) -> int:
     return int(f"{x * 100:.0f}")
@@ -597,8 +806,24 @@ def gate_row(diff: np.ndarray, d: pd.DataFrame) -> dict:
         float(np.percentile(draws, 100 * (1 - ALPHA / 2 / len(CANDIDATES)))),
     )
     r["share_of_reps_below_zero"] = float(np.mean(draws < 0))
-    r["passes_gate"] = bool(r["ci95_high"] is not None and r["ci95_high"] < 0.0)
+    r["unadjusted_ci_pass"] = bool(r["ci95_high"] is not None and r["ci95_high"] < 0.0)
     return r
+
+
+def apply_multiplicity_gate(arms: dict[str, dict]) -> dict[str, dict]:
+    """Set Holm-adjusted p-values and the adoption-gate flag on every pre-registered arm.
+
+    ``passes_gate`` is True only when both conditions hold: the unadjusted 95% CI upper bound
+    is strictly below 0.0000, and the Holm-Bonferroni adjusted p-value is strictly below 0.05
+    across the three pre-registered arms. The same rule is used for Regime 1 adoption and for
+    Regime 2 survival.
+    """
+    hp = holm({a: arms[a]["p_two_sided"] for a in CANDIDATES})
+    for a in CANDIDATES:
+        arms[a]["holm_p"] = hp[a]
+        arms[a]["holm_pass"] = bool(hp[a] < ALPHA)
+        arms[a]["passes_gate"] = bool(arms[a]["unadjusted_ci_pass"] and arms[a]["holm_pass"])
+    return arms
 
 
 def holm(p: dict[str, float]) -> dict[str, float]:
@@ -699,8 +924,15 @@ def render_provenance(res: dict) -> str:
         f"| inputs_clean_at_run | {str(p['inputs_clean_at_run']).lower()} |",
         f"| generated_at_utc | {p['generated_at_utc']} |",
         f"| PBP vintage id | `{p['pbp_vintage_id']}` |",
-        f"| team_games SHA-256 | `{p['team_games_sha256']}` |",
-        f"| qb_games SHA-256 | `{p['qb_games_sha256']}` |",
+        f"| E2 audit vintage id (PR #38) | `{p['e2_audit_vintage_id']}` |",
+        f"| pbp_to_processed_verified | {str(p['pbp_to_processed_verified']).lower()} |",
+        f"| on-disk processed matched rebuild | {str(p['on_disk_processed_matched_rebuild']).lower()} |",
+        f"| team_games SHA-256 (on-disk) | `{p['team_games_sha256']}` |",
+        f"| qb_games SHA-256 (on-disk) | `{p['qb_games_sha256']}` |",
+        f"| team_games SHA-256 (rebuilt Parquet) | `{p['rebuilt_processed_file_sha256']['team_games_sha256']}` |",
+        f"| qb_games SHA-256 (rebuilt Parquet) | `{p['rebuilt_processed_file_sha256']['qb_games_sha256']}` |",
+        f"| team_games content SHA-256 (rebuild used in run) | `{p['rebuilt_processed_content_sha256']['team_games_content_sha256']}` |",
+        f"| qb_games content SHA-256 (rebuild used in run) | `{p['rebuilt_processed_content_sha256']['qb_games_content_sha256']}` |",
         f"| baseline_components.parquet SHA-256 | `{p['baseline_components_sha256']}` |",
         f"| baseline_components.parquet untouched | {str(p['baseline_components_untouched']).lower()} |",
         f"| src tree SHA | `{p['src_tree_sha']}` |",
@@ -738,14 +970,14 @@ def render_gate(res: dict) -> str:
     parts = []
     for reg, title in (
         ("R1", "Regime 1: kickoff starter (oracle-starter upper bound), GATING"),
-        ("R2", "Regime 2: Tuesday-plausible proxy, within-regime control, stress test"),
+        ("R2", "Regime 2: prior-game carry-forward baseline, within-regime control, stress test"),
     ):
         g = res["gate"][reg]
         parts += [
             f"**{title}** (n = {g['n']})",
             "",
-            "| arm | log loss | delta vs control | 95% CI | p (two-sided) | Holm p | Bonferroni 98.33% CI | upper bound < 0 |",
-            "|---|---:|---:|---|---:|---:|---|---|",
+            "| arm | log loss | delta vs control | 95% CI | p (two-sided) | Holm p | Bonferroni 98.33% CI | unadjusted 95% CI < 0 | Holm p < 0.05 | passes gate |",
+            "|---|---:|---:|---|---:|---:|---|---|---|---|",
             f"| {ARM_LABELS['V0']} | {g['log_loss']['V0']:.4f} | 0 | | | | | |",
         ]
         for a in CANDIDATES:
@@ -754,6 +986,8 @@ def render_gate(res: dict) -> str:
                 f"| {ARM_LABELS[a]} | {g['log_loss'][a]:.4f} | {r['delta_log_loss']:+.4f} | "
                 f"{ci_txt(r)} | {r['p_two_sided']:.4f} | {r['holm_p']:.4f} | "
                 f"[{r['bonferroni_ci95_low']:+.4f}, {r['bonferroni_ci95_high']:+.4f}] | "
+                f"{'PASS' if r['unadjusted_ci_pass'] else 'FAIL'} | "
+                f"{'PASS' if r['holm_pass'] else 'FAIL'} | "
                 f"{'PASS' if r['passes_gate'] else 'FAIL'} |"
             )
         parts.append("")
@@ -851,6 +1085,21 @@ def render_parity(res: dict) -> str:
             f"{e['earlier_predictions_compared']} earlier predictions identical, "
             f"{e['later_predictions_moved']} later predictions moved, passed {str(e['passed']).lower()}."
         )
+    if lc.get("r2_no_lookahead_layer"):
+        r = lc["r2_no_lookahead_layer"]
+        lines.append(
+            "Regime 2 no-lookahead layer check (blank and scramble home_qb_id / away_qb_id on "
+            f"weeks {r['cuts']}): {r['r2_week_rows_compared']} R2 week-W rows identical, "
+            f"R1 moved in {r['r1_week_assignments_moved']} masked weeks, "
+            f"passed {str(r['passed']).lower()}."
+        )
+    if lc.get("r2_no_lookahead_predictions"):
+        r = lc["r2_no_lookahead_predictions"]
+        lines.append(
+            f"Regime 2 no-lookahead prediction check (arm {r['arm']}, {r['mode']} "
+            f"{r['cut'][0]} week {r['cut'][1]}): {r['week_predictions_compared']} week-W "
+            f"predictions identical, passed {str(r['passed']).lower()}."
+        )
     return "\n".join(lines)
 
 
@@ -870,7 +1119,8 @@ def main() -> None:
 
     sched = load.load_schedules()
     sched = sched[sched["season"] >= C.FIRST_SEASON]
-    tg, qg = load.load_team_games()
+    tg, qg, lineage = load_processed_with_lineage(prov["pbp_seasons"])
+    prov.update(lineage)
     inj = load.load_injury_counts()
     prep = prepare(sched, tg, qg, inj)
 
@@ -905,6 +1155,7 @@ def main() -> None:
         raise SystemExit("qb_starter_changed (R1) differs from the error-audit change label")
 
     layer_check = layer_leakage_check(sched, tg, qg, inj)
+    r2_layer_check = r2_no_lookahead_layer_check(sched, qg)
 
     runs: dict[str, dict[str, pd.DataFrame]] = {r: {} for r in REGIMES}
     for reg in REGIMES:
@@ -929,10 +1180,9 @@ def main() -> None:
     # Global gate.
     gate: dict = {}
     for reg in REGIMES:
-        arms = {a: gate_row(ll[reg][a] - ll[reg]["V0"], ref) for a in CANDIDATES}
-        hp = holm({a: arms[a]["p_two_sided"] for a in CANDIDATES})
-        for a in CANDIDATES:
-            arms[a]["holm_p"] = hp[a]
+        arms = apply_multiplicity_gate(
+            {a: gate_row(ll[reg][a] - ll[reg]["V0"], ref) for a in CANDIDATES}
+        )
         gate[reg] = {
             "n": len(ref),
             "log_loss": {a: float(ll[reg][a].mean()) for a in ARMS},
@@ -970,8 +1220,10 @@ def main() -> None:
             }
 
     e2e = None
+    r2_pred_check = None
     if not args.skip_e2e_leakage:
         e2e = e2e_leakage_check(sched, tg, qg, inj, runs["R2"]["C"], "C", "R2")
+        r2_pred_check = r2_no_lookahead_prediction_check(sched, tg, qg, inj, runs["R2"]["C"], "C")
 
     in_frame = set(ids)
     r1, r2 = (prep["layers"][r][prep["layers"][r]["game_id"].isin(in_frame)] for r in REGIMES)
@@ -994,10 +1246,20 @@ def main() -> None:
         "arms_passing_both": go,
         "recommendation": "GO" if go else "NO-GO",
         "rule": (
-            "GO for a follow-up src/ PR only for an arm whose Regime 1 gate passes (upper bound of "
-            "the 95% CI strictly below 0.0000 on n = 2,133) and whose Regime 2 within-regime delta "
-            "also has an upper bound strictly below 0.0000; otherwise NO-GO and nothing is wired."
+            "GO for a follow-up src/ PR only for an arm that passes the Regime 1 adoption gate and "
+            "survives Regime 2; otherwise NO-GO and nothing is wired. The Regime 1 gate requires, "
+            "on n = 2,133: (i) the upper bound of the unadjusted 95% CI strictly below 0.0000, and "
+            "(ii) the Holm-Bonferroni adjusted p-value strictly below 0.05 across the three "
+            "pre-registered arms. Regime 2 survival uses the same two conditions on the "
+            "within-regime (R2 arm minus R2 control) delta."
         ),
+        "gate_conditions": {
+            "n": EXPECTED_N,
+            "unadjusted_95ci_upper_bound_strictly_below": 0.0,
+            "holm_bonferroni_alpha": ALPHA,
+            "n_arms": len(CANDIDATES),
+            "regime_2_survival": "same conditions on the within-regime R2 delta",
+        },
     }
 
     if sha256_file(CACHE) != cache_before:
@@ -1028,13 +1290,16 @@ def main() -> None:
             "regimes": {
                 "R1": "kickoff starter (home_qb_id / away_qb_id): oracle-starter upper bound",
                 "R2": (
-                    "deterministic Tuesday-plausible proxy: the first team game of a season uses "
-                    "the kickoff starter; later, a kickoff starter that differs from the previous "
-                    "game's starter is accepted only if he threw at least "
-                    f"{RELIEF_DROPBACKS} dropbacks for that team in the previous game, otherwise "
-                    "the previous game's starter is kept. Depth charts were not used: "
-                    "nflverse 2018 to 2024 weekly charts carry no timestamp and the 2025 file has "
-                    "timestamps but no week, so no uniform pre-Tuesday timestamp exists."
+                    "pure prior-game carry-forward baseline with zero evaluated-game starter "
+                    "lookahead: home_qb_id and away_qb_id of the evaluated game are never read, "
+                    "not even as a candidate. If the team already has a completed game in season S "
+                    "in a strictly earlier week, Regime 2 uses that previous game's kickoff starter. "
+                    "If the team has no prior completed game in S (Week 1, or a later first game "
+                    "after a week-1 bye), it uses the team's primary starter from season S-1 "
+                    "(most starts, ties to the most recent), or unknown/None if that is unavailable. "
+                    "Depth charts were not used: nflverse 2018 to 2024 weekly charts carry no "
+                    "timestamp and the 2025 file has timestamps but no week, so no uniform "
+                    "pre-Tuesday timestamp exists."
                 ),
             },
             "replacement_pool": (
@@ -1047,7 +1312,13 @@ def main() -> None:
             "lightgbm_params": gbm.PARAMS,
             "stack": "fit_stack over elo, kf, lgbm (MODEL_COMPONENTS); Ensemble never instantiated",
             "kalman": "stored per-season hyper-parameters (models/kf_params.json), shared by every arm",
-            "gate": "paired log loss, arm minus control, same vintage, 2-week block bootstrap, 10,000 reps, seed 20260; pass only if the upper 95% bound is strictly below 0.0000",
+            "gate": (
+                "paired log loss, arm minus control, same vintage, 2-week block bootstrap, 10,000 "
+                "reps, seed 20260. Adoption (Regime 1) and Regime 2 survival both require "
+                "(i) unadjusted 95% CI upper bound strictly below 0.0000 on n = 2,133 and "
+                "(ii) Holm-Bonferroni adjusted p < 0.05 across the three pre-registered arms. "
+                "Bonferroni 98.33% intervals are reported but are not the decision criterion."
+            ),
         },
         "training_seasons": train,
         "parity": {
@@ -1061,7 +1332,12 @@ def main() -> None:
             "r2_team_sides_changed": changed_sides,
             "r2_team_sides_total": total_sides,
         },
-        "leakage_checks": {"layer": layer_check, "end_to_end": e2e},
+        "leakage_checks": {
+            "layer": layer_check,
+            "end_to_end": e2e,
+            "r2_no_lookahead_layer": r2_layer_check,
+            "r2_no_lookahead_predictions": r2_pred_check,
+        },
         "gate": gate,
         "slices": slices,
         "seasons": seasons,
