@@ -23,6 +23,7 @@ Secondary, non-gating (band probabilities cannot be paired against historical pr
 - Other input `schedules_history` SHA-256: `b81bd16f57e0f6916d6579f14cb10232606dafe529362da5686fd08f7343dfad`.
 - Other input `injuries` SHA-256: `560379465fb710a97c5fa937da27d2de991eac68b4cdf503f3d225596186af4c`.
 - Other input `kf_params` SHA-256: `dc2c3ee7f46589d37e0ca2538128d2e9b0db4fba00483db4bb4f9a672404a6bd`.
+- Processed `team_games.parquet` / `qb_games.parquet`: Not recorded in the original 2026-12-03 run. The script now hashes data/processed/team_games.parquet and data/processed/qb_games.parquet at runtime and writes team_games_sha256 / qb_games_sha256. This follow-up does not invent those hashes: the Dec 3 processed files were not available on the machine that applied the review fixes.
 
 | Season | Source | Schema hash | SHA-256 | Retrieved (UTC) | File size | Rows |
 |---|---|---|---|---|---|---|
@@ -42,35 +43,39 @@ Secondary, non-gating (band probabilities cannot be paired against historical pr
 
 Model configuration (full detail in the JSON):
 
-- Production `model_only` stack over ['elo', 'kf', 'lgbm'], minimum pool 150 games, probability clip 0.0001, `walk_forward(first=2017)`, warm-up season 2016.
+- Production `model_only` stack over ['elo', 'kf', 'lgbm'], minimum pool 150 games, probability clip 0.0001, `walk_forward_model_only(first=2017)` (no Ensemble, no ALL_COMPONENTS), warm-up season 2016.
 - LightGBM parameters: `{'objective': 'regression', 'n_estimators': 220, 'learning_rate': 0.03, 'num_leaves': 5, 'max_depth': 3, 'min_child_samples': 40, 'subsample': 0.8, 'subsample_freq': 1, 'colsample_bytree': 0.7, 'reg_lambda': 15.0, 'verbose': -1, 'n_jobs': 4, 'random_state': 7}`. Kalman hyper-parameters: stored per season in `models/kf_params.json`.
 - Feature generation: `FeatureParams` {'decay': 0.92, 'season_keep': 0.55, 'prior_pass': 150.0, 'prior_rush': 100.0, 'prior_sr': 150.0, 'qb_decay': 0.97, 'qb_prior': 200.0, 'qb_keep': 0.8}; 37 market-free GBM feature columns; PBP columns `download.PBP_COLS` (hash `8b4a0377557e1fdb`).
 
 ### 2.2 Single vintage and its limits
 
-Both `current_production` and the candidate come from one `baseline.walk_forward()` call on features rebuilt from the vintage above. The cached `baseline_components.parquet` was produced earlier and its PBP vintage was not recorded; mixing its predictions with fresh EPA features would put an upstream data revision inside the paired difference. The cache is hashed and never read as an input.
+Both `current_production` and the candidate come from one `walk_forward_model_only()` call on features rebuilt from the vintage above (market-free LightGBM plus `fit_stack` over `MODEL_COMPONENTS` only; `Ensemble` and the full market stack are never instantiated). The cached `baseline_components.parquet` was produced earlier and its PBP vintage was not recorded; mixing its predictions with fresh EPA features would put an upstream data revision inside the paired difference. The cache is hashed and never read as an input.
 
 **Reproducibility is not point-in-time fidelity.** Reproducible against the selected frozen retrospective vintage: the hashes above identify the exact bytes. This is NOT historical point-in-time fidelity. nflverse play-by-play, schedules and injury files are retrospective and may have been corrected after each game; no archived point-in-time capture exists for 2015-2025, so no PIT claim is made.
 
 ### 2.3 Distribution specification
 
-- **mu**: model_only_margin from baseline.walk_forward(first=2017), market excluded.
+- **mu**: model_only_margin from walk_forward_model_only(first=2017), fit_stack over MODEL_COMPONENTS only; the ALL_COMPONENTS market stack is never instantiated.
 - **mu_mapping**: OLS result ~ a + b * mu on seasons < S (regular season, ties included).
 - **sigma**: residual sd (ddof 2) of that mapping on seasons < S; one value per evaluated season.
-- **tie_mass**: share of regular-season ties (margin 0) in seasons 2015..S-1; unconditional P(margin = 0).
+- **tie_mass**: share of regular-season ties (margin 0) in seasons 2017..S-1; unconditional P(margin = 0).
 - **stern_normal**: raw P(M<=x) = Phi((x + 0.5 - mu') / sigma) at integer x; margin 0 replaced by tie_mass and the other bands rescaled by (1 - tie_mass) / (1 - raw P(M=0)).
 - **win_probability_unconditional**: P(M > 0) including tie mass in the denominator of 1.
 - **win_probability_conditional**: P(M > 0 | M != 0) = P(M > 0) / (1 - tie_mass); the quantity scored against ties-excluded outcomes.
 - **skellam**: home/away points lambda_h,a = (kf_total +/- model_only_margin) / 2 (Kalman total, market free), clipped at 0.5; same tie replacement as stern_normal; no fitted dispersion.
-- **band_reference**: empirical 11-band frequencies of regular-season margins in seasons 2015..S-1, additive smoothing 0.5; legacy 7 bands by the same merge.
+- **band_reference**: empirical 11-band frequencies of regular-season margins in seasons 2017..S-1, additive smoothing 0.5; legacy 7 bands by the same merge.
 - **band_metrics**: NLL = -ln p(realized band); RPS = sum over k<K of (F_pred,k - F_obs,k)^2 / (K - 1), bands ordered away_22p .. home_22p.
 - **ece**: 10 equal-width probability bins.
 
 The 7-from-11 merge follows `docs/CONTRACT.md:137-155`: `away_15` = `away_22p` + `away_15_21`; `away_1_7` = `away_4_7` + `away_1_3`; `home_1_7` = `home_1_3` + `home_4_7`; `home_15` = `home_15_21` + `home_22p`; `away_8_14`, `tie` and `home_8_14` are unchanged. The script asserts the merge against `outcome_bands.band_for_margin` with the stored seven-band ids for every realized margin.
 
-Forbidden as `mu` or as any margin-model input: `market_margin`, `spread_line`, `market_prob`, `total_line`, `market_total`. The market columns exist in the frame only because the production stack inside `walk_forward` needs them for the full-ensemble comparison columns; `model_only_margin` does not use them, and the script reads only `model_only_margin`, `model_only_prob`, `kf_total` (Skellam only), `result` and identifiers.
+Forbidden as `mu` or as any margin-model input: `market_margin`, `spread_line`, `market_prob`, `total_line`, `market_total`. Those columns, and `lgbm_mkt_*`, are dropped after feature generation and are never passed to the stack. The script reads only `model_only_margin`, `model_only_prob`, `kf_total` (Skellam only), `result` and identifiers.
 
-Out-of-sample mu exists from 2017 because `walk_forward(first=2017)` is used so season 2018 has a training season. Production values for 2018 and later do not depend on `first`.
+src/ensemblitz/margin.py is not used: it estimates a key-number tilt w(|k|) on earlier games with the closing spread as the expected margin, which is a market-anchored route. E2 uses a market-free Stern normal (and an exploratory Skellam) with walk-forward sigma and tie_mass only.
+
+The primary gate scores 2133 regular-season games from 2018-2025; 2017 is used only as the first training season for 2018 and is excluded from the scored population.
+
+`walk_forward_model_only(first=2017)` and `first=2018` were compared on 2018-2025: `model_only_prob` and `model_only_margin` are bit-identical (zero cross-fold state leak: 2018-2025 current_production does not depend on whether 2017 folds are scored).
 
 ### 2.4 Training seasons for every evaluated season S
 
@@ -89,7 +94,7 @@ Every fit for season S uses seasons strictly below S; no global residual calibra
 
 ## 3. Primary gate results: win probability
 
-Population: 2133 regular-season games 2018-2025, ties excluded (SHA-256 of game ids `6c02e4792fce8c947492fc0d0e9db839b830b12f5cc712655ec55bc4d99cd144`, equal to the production scoring frame: True).
+Population: 2133 regular-season games 2018-2025, ties excluded, 2017 strictly excluded (SHA-256 of game ids `6c02e4792fce8c947492fc0d0e9db839b830b12f5cc712655ec55bc4d99cd144`, equal to the production scoring frame: True).
 
 | Source | Log loss | Brier | ECE | Accuracy |
 |---|---|---|---|---|

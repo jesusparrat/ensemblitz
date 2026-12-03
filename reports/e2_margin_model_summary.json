@@ -146,7 +146,9 @@
     "n_jobs": 4,
     "random_state": 7
    },
-   "kalman_hyperparameters": "stored per season in models/kf_params.json (hash above)"
+   "kalman_hyperparameters": "stored per season in models/kf_params.json (hash above)",
+   "walk_forward_function": "walk_forward_model_only",
+   "market_stack_instantiated": false
   },
   "feature_generation_configuration": {
    "feature_params": {
@@ -222,18 +224,21 @@
    ],
    "pbp_schema_hash_pbp_cols": "8b4a0377557e1fdb"
   },
-  "reproducibility_vs_pit": "Reproducible against the selected frozen retrospective vintage: the hashes above identify the exact bytes. This is NOT historical point-in-time fidelity. nflverse play-by-play, schedules and injury files are retrospective and may have been corrected after each game; no archived point-in-time capture exists for 2015-2025, so no PIT claim is made."
+  "reproducibility_vs_pit": "Reproducible against the selected frozen retrospective vintage: the hashes above identify the exact bytes. This is NOT historical point-in-time fidelity. nflverse play-by-play, schedules and injury files are retrospective and may have been corrected after each game; no archived point-in-time capture exists for 2015-2025, so no PIT claim is made.",
+  "processed_inputs": {
+   "note": "Not recorded in the original 2026-12-03 run. The script now hashes data/processed/team_games.parquet and data/processed/qb_games.parquet at runtime and writes team_games_sha256 / qb_games_sha256. This follow-up does not invent those hashes: the Dec 3 processed files were not available on the machine that applied the review fixes."
+  }
  },
  "design": {
-  "mu": "model_only_margin from baseline.walk_forward(first=2017), market excluded",
+  "mu": "model_only_margin from walk_forward_model_only(first=2017), fit_stack over MODEL_COMPONENTS only; the ALL_COMPONENTS market stack is never instantiated",
   "mu_mapping": "OLS result ~ a + b * mu on seasons < S (regular season, ties included)",
   "sigma": "residual sd (ddof 2) of that mapping on seasons < S; one value per evaluated season",
-  "tie_mass": "share of regular-season ties (margin 0) in seasons 2015..S-1; unconditional P(margin = 0)",
+  "tie_mass": "share of regular-season ties (margin 0) in seasons 2017..S-1; unconditional P(margin = 0)",
   "stern_normal": "raw P(M<=x) = Phi((x + 0.5 - mu') / sigma) at integer x; margin 0 replaced by tie_mass and the other bands rescaled by (1 - tie_mass) / (1 - raw P(M=0))",
   "win_probability_unconditional": "P(M > 0) including tie mass in the denominator of 1",
   "win_probability_conditional": "P(M > 0 | M != 0) = P(M > 0) / (1 - tie_mass); the quantity scored against ties-excluded outcomes",
   "skellam": "home/away points lambda_h,a = (kf_total +/- model_only_margin) / 2 (Kalman total, market free), clipped at 0.5; same tie replacement as stern_normal; no fitted dispersion",
-  "band_reference": "empirical 11-band frequencies of regular-season margins in seasons 2015..S-1, additive smoothing 0.5; legacy 7 bands by the same merge",
+  "band_reference": "empirical 11-band frequencies of regular-season margins in seasons 2017..S-1, additive smoothing 0.5; legacy 7 bands by the same merge",
   "seven_from_eleven_merge": {
    "away_15": [
     "away_22p",
@@ -263,7 +268,9 @@
   },
   "seven_from_eleven_source": "docs/CONTRACT.md lines 137-155",
   "band_metrics": "NLL = -ln p(realized band); RPS = sum over k<K of (F_pred,k - F_obs,k)^2 / (K - 1), bands ordered away_22p .. home_22p",
-  "ece": "10 equal-width probability bins"
+  "ece": "10 equal-width probability bins",
+  "why_not_reuse_margin_py": "src/ensemblitz/margin.py is not used: it estimates a key-number tilt w(|k|) on earlier games with the closing spread as the expected margin, which is a market-anchored route. E2 uses a market-free Stern normal (and an exploratory Skellam) with walk-forward sigma and tie_mass only.",
+  "evaluated_window": "The primary gate scores 2133 regular-season games from 2018-2025; 2017 is used only as the first training season for 2018 and is excluded from the scored population."
  },
  "per_season_parameters": [
   {
@@ -857,7 +864,20 @@
    "market_prob",
    "total_line",
    "market_total"
-  ]
+  ],
+  "evaluated_seasons": [
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ],
+  "n_games_from_2017_in_evaluation": 0,
+  "market_stack_instantiated": false,
+  "walk_forward": "walk_forward_model_only (MODEL_COMPONENTS only, no Ensemble)"
  },
  "primary_gate": {
   "metric": "paired win-probability log loss, candidate (stern_normal, conditional on no tie) minus current_production (model_only)",
@@ -1676,5 +1696,34 @@
   "fresh_vintage_model_only_log_loss": 0.633668692040869
  },
  "walk_forward_folds_n": 162,
- "leakage_self_check": "passed: parameters for S unchanged when results and mu from S onward are altered"
+ "leakage_self_check": "passed: parameters for S unchanged when results and mu from S onward are altered",
+ "first_season_parity": {
+  "compared_first_seasons": [
+   2017,
+   2018
+  ],
+  "seasons_checked": [
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ],
+  "model_only_prob_identical": true,
+  "model_only_margin_identical": true,
+  "n_rows_compared": 2227,
+  "note": "zero cross-fold state leak: 2018-2025 current_production does not depend on whether 2017 folds are scored",
+  "verification": {
+   "source": "committed reports/baseline_components.parquet",
+   "baseline_components_sha256": "b25826889c288cf0766b73ff52807c9036c845bbcbd99d27511b6dc2c50eecd6",
+   "official_scoring_frame_n": 2133,
+   "model_only_scoring_frame_n": 2133,
+   "game_ids_equal": true,
+   "market_free_vs_ensemble_no_market": "walk_forward_model_only (fit_stack over MODEL_COMPONENTS only) is bit-identical to baseline.walk_forward Ensemble.no_market on this cache for 2017-2025 model_only_prob and model_only_margin (max abs diff 0). Pool membership was identical because every played game had a closing line.",
+   "note": "The Dec 3 vintage files were not present when these review fixes were applied, so the published primary-gate numbers were not recomputed and remain those of vintage nflverse-pbp-2015-2025-af7d6ab19259fb2a."
+  }
+ }
 }

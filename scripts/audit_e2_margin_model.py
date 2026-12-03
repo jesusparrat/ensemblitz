@@ -1,12 +1,14 @@
 """P3.0b offline audit: point margin predicted directly (E2), one coherent distribution.
 
-``mu`` is ``model_only_margin`` from ``baseline.walk_forward()``. Win probability, the eleven
-outcome bands and the merged legacy seven bands all come from ONE discrete margin distribution
-per game (a Stern normal, plus an optional Skellam comparison). Nothing from the market (closing
-spread, total line, market probability) is an input to the margin model.
+``mu`` is ``model_only_margin`` from a market-free walk-forward computed in this script
+(``fit_stack`` over ``MODEL_COMPONENTS`` only; the full ``ALL_COMPONENTS`` market stack is never
+instantiated). Win probability, the eleven outcome bands and the merged legacy seven bands all
+come from ONE discrete margin distribution per game (a Stern normal, plus an optional Skellam
+comparison). Nothing from the market (closing spread, total line, market probability) is an input
+to the margin model, and those columns are dropped before the stack is fit.
 
 Single PBP vintage: the current production comparator (``model_only`` win probability) and the
-candidate are computed in the SAME ``walk_forward`` call on features rebuilt from the local
+candidate are computed in the SAME market-free walk-forward on features rebuilt from the local
 nflverse files in ``data/raw``. ``reports/baseline_components.parquet`` is only hashed (and, for
 one clearly labelled diagnostic, its own stored probabilities are scored); it never feeds the
 experiment. The script never writes under ``src/``, ``reports/baseline_*`` or ``predictions/``.
@@ -42,13 +44,17 @@ from ensemblitz import outcome_bands as OB  # noqa: E402
 from ensemblitz.data import download  # noqa: E402
 from ensemblitz.features.build import FeatureParams, feature_columns  # noqa: E402
 from ensemblitz.models import gbm  # noqa: E402
-from ensemblitz.models.ensemble import MIN_POOL, PROB_EPS  # noqa: E402
+from ensemblitz.models.ensemble import MIN_POOL, MODEL_COMPONENTS, PROB_EPS, fit_stack  # noqa: E402
+from ensemblitz.models.market import margin_to_prob  # noqa: E402  # sigmoid only; not a market input
 
 EXPERIMENT_ID = "P3.0b"
 JSON_OUT = ROOT / "reports" / "e2_margin_model_summary.json"
 MD_OUT = ROOT / "docs" / "audit" / "e2-margin-model.md"
 CACHE = ROOT / "reports" / "baseline_components.parquet"
 ORIGINAL_CACHE_SHA256 = "b25826889c288cf0766b73ff52807c9036c845bbcbd99d27511b6dc2c50eecd6"
+TEAM_GAMES = C.PROC_DIR / "team_games.parquet"
+QB_GAMES = C.PROC_DIR / "qb_games.parquet"
+EXPECTED_WIN_GAME_IDS_SHA256 = "6c02e4792fce8c947492fc0d0e9db839b830b12f5cc712655ec55bc4d99cd144"
 
 PBP_SEASONS = list(range(C.FIRST_SEASON, C.LAST_BACKTEST_SEASON + 1))
 EVAL_SEASONS = list(range(C.FIRST_BACKTEST_SEASON, C.LAST_BACKTEST_SEASON + 1))
@@ -119,12 +125,29 @@ def pbp_manifest() -> list[dict]:
     return rows
 
 
+def processed_manifest() -> dict:
+    """Hash the processed parquets that ``components_from_pipeline`` would otherwise load silently."""
+    out: dict[str, object] = {}
+    for name, path in (("team_games", TEAM_GAMES), ("qb_games", QB_GAMES)):
+        if not path.is_file():
+            raise SystemExit(
+                f"missing {path}: run load.build_processed() first so the audit can hash it"
+            )
+        out[f"{name}_sha256"] = sha256_file(path)
+        out[f"{name}_file_size"] = int(path.stat().st_size)
+        out[f"{name}_file_mtime_utc"] = datetime.fromtimestamp(path.stat().st_mtime, UTC).strftime(
+            "%Y-%m-%dT%H:%M:%SZ"
+        )
+        out[f"{name}_row_count"] = int(pq.ParquetFile(path).metadata.num_rows)
+    return out
+
+
 def vintage_id(manifest: list[dict]) -> str:
     payload = "\n".join(f"{m['season']}:{m['sha256']}" for m in manifest)
     return f"nflverse-pbp-{PBP_SEASONS[0]}-{PBP_SEASONS[-1]}-{hashlib.sha256(payload.encode()).hexdigest()[:16]}"
 
 
-def provenance(manifest: list[dict], vid: str) -> dict:
+def provenance(manifest: list[dict], vid: str, processed: dict | None = None) -> dict:
     other = {
         "schedules": C.RAW_DIR / "schedules.parquet",
         "schedules_history": C.RAW_DIR / "schedules_history.parquet",
@@ -141,6 +164,7 @@ def provenance(manifest: list[dict], vid: str) -> dict:
         "baseline_components_untouched": sha256_file(CACHE) == ORIGINAL_CACHE_SHA256,
         "selected_pbp_vintage": vid,
         "pbp_seasons": manifest,
+        "processed_inputs": processed or {},
         "other_inputs_sha256": {k: sha256_file(p) for k, p in other.items()},
         "repository_commit_sha": git("rev-parse", "HEAD"),
         "origin_main_sha": git("rev-parse", "origin/main"),
@@ -152,8 +176,10 @@ def provenance(manifest: list[dict], vid: str) -> dict:
             "stack_components_model_only": ["elo", "kf", "lgbm"],
             "stack_pool_min_games": MIN_POOL,
             "stack_prob_eps": PROB_EPS,
+            "walk_forward_function": "walk_forward_model_only",
             "walk_forward_first_season": FIRST_MU_SEASON,
             "walk_forward_warmup_season": C.WARMUP_SEASON,
+            "market_stack_instantiated": False,
             "lightgbm_params": gbm.PARAMS,
             "kalman_hyperparameters": "stored per season in models/kf_params.json (hash above)",
         },
@@ -239,7 +265,7 @@ def season_parameters(reg: pd.DataFrame, season: int) -> dict:
     slope, intercept = np.polyfit(x, y, 1)
     resid = y - (intercept + slope * x)
     sigma = float(np.sqrt(np.sum(resid**2) / (len(y) - 2)))
-    ref_seasons = [s for s in range(C.FIRST_SEASON, season) if s in set(reg["season"])]
+    ref_seasons = [s for s in range(FIRST_MU_SEASON, season) if s in set(reg["season"])]
     ref = reg[reg["season"].isin(ref_seasons)]
     margins = ref["result"].to_numpy(int)
     counts = np.array([np.sum([OB.band_for_margin(m) == b for m in margins]) for b in IDS11], float)
@@ -328,6 +354,174 @@ def plan_for(d: pd.DataFrame) -> dict:
     )
 
 
+# ------------------------------------------------------------------ market-free model_only stack
+MODEL_ONLY_COLS = [
+    "game_id",
+    "season",
+    "week",
+    "played",
+    "result",
+    "kf_total",
+    "elo_prob",
+    "elo_margin",
+    "kf_prob",
+    "kf_margin",
+    "lgbm_prob",
+    "lgbm_margin",
+]
+MARKET_SIDE_COLS = list(FORBIDDEN_INPUTS) + ["lgbm_mkt_prob", "lgbm_mkt_margin"]
+
+
+def drop_market_columns(df: pd.DataFrame) -> pd.DataFrame:
+    drop = [c for c in MARKET_SIDE_COLS if c in df.columns]
+    return df.drop(columns=drop) if drop else df
+
+
+def assert_no_market_columns(df: pd.DataFrame, where: str) -> None:
+    present = [c for c in MARKET_SIDE_COLS if c in df.columns]
+    if present:
+        raise SystemExit(f"market columns present in {where}: {present}")
+
+
+def add_gbm_model_only(df: pd.DataFrame) -> pd.DataFrame:
+    """Walk-forward LightGBM using only the market-free feature set; never fits ``lgbm_mkt``."""
+    df = df.copy()
+    base = feature_columns(False)
+    df["lgbm_margin"] = np.nan
+    for (season, week), batch in df.groupby(["season", "week"], sort=True):
+        if season < C.WARMUP_SEASON or not batch["played"].all():
+            continue
+        earlier = (df["season"] < season) | ((df["season"] == season) & (df["week"] < week))
+        train = df[earlier & df["played"] & df["result"].notna()]
+        if len(train) < 200:
+            continue
+        df.loc[batch.index, "lgbm_margin"] = gbm.fit_predict(train, batch, base, market=False)
+    df["lgbm_prob"] = margin_to_prob(df["lgbm_margin"])
+    return df
+
+
+def model_only_components() -> pd.DataFrame:
+    """Rebuild Elo, Kalman and market-free LightGBM features without the market stack."""
+    from ensemblitz import pipeline as P
+
+    feats = P.make_features()
+    feats, _ = P.add_kf(feats, int(feats["season"].max()), stored=P.load_kf_params())
+    feats = add_gbm_model_only(feats)
+    feats = drop_market_columns(feats)
+    d = feats[feats["season"].between(C.WARMUP_SEASON, C.LAST_BACKTEST_SEASON)]
+    missing = [c for c in MODEL_ONLY_COLS if c not in d.columns]
+    if missing:
+        raise SystemExit(f"model-only feature frame missing columns: {missing}")
+    out = (
+        d[d["played"]][MODEL_ONLY_COLS]
+        .sort_values(["season", "week", "game_id"])
+        .reset_index(drop=True)
+    )
+    assert_no_market_columns(out, "model_only_components")
+    return out
+
+
+def walk_forward_model_only(
+    df: pd.DataFrame, first: int = FIRST_MU_SEASON
+) -> tuple[pd.DataFrame, list]:
+    """Refit the model-only stack before each (season, week). Never instantiates Ensemble."""
+    assert_no_market_columns(df, "walk_forward_model_only input")
+    df = df.copy().reset_index(drop=True)
+    df["model_only_prob"] = np.nan
+    df["model_only_margin"] = np.nan
+    need = [f"{c}_prob" for c in MODEL_COMPONENTS]
+    folds: list[dict] = []
+    for (season, week), batch in df.groupby(["season", "week"], sort=True):
+        if season < first or week > 18:
+            continue
+        earlier = (df["season"] < season) | ((df["season"] == season) & (df["week"] < week))
+        pool = df[earlier & df["played"] & df["result"].notna() & (df["season"] >= C.WARMUP_SEASON)]
+        pool = pool.dropna(subset=need)
+        if len(pool) < MIN_POOL:
+            continue
+        last_in_pool = pool[["season", "week"]].apply(tuple, axis=1).max()
+        assert last_in_pool < (season, week), f"leakage in fold {season}/{week}"
+        model = fit_stack(pool, list(MODEL_COMPONENTS))
+        df.loc[batch.index, "model_only_prob"] = model.prob(batch)
+        df.loc[batch.index, "model_only_margin"] = model.margin(batch)
+        folds.append(
+            {
+                "season": int(season),
+                "week": int(week),
+                "n_pool": int(len(pool)),
+                "components": list(MODEL_COMPONENTS),
+            }
+        )
+    assert_no_market_columns(df, "walk_forward_model_only output")
+    return df, folds
+
+
+def scoring_frame_model_only(df: pd.DataFrame) -> pd.DataFrame:
+    """Ties-excluded regular-season 2018-2025 games with a valid model_only probability."""
+    d = df[df["season"].between(C.FIRST_BACKTEST_SEASON, C.LAST_BACKTEST_SEASON)]
+    d = d[d["played"] & (d["week"] <= 18) & d["game_id"].str.contains(B.REG_ID)].dropna(
+        subset=["model_only_prob", "result"]
+    )
+    p = d["model_only_prob"].to_numpy(dtype=float)
+    valid = np.isfinite(p) & (p >= 0.0) & (p <= 1.0)
+    return d.loc[valid & (d["result"].to_numpy(float) != 0)].reset_index(drop=True)
+
+
+def first_season_parity(components: pd.DataFrame, wf: pd.DataFrame) -> dict:
+    """``first=2017`` must match ``first=2018`` on 2018-2025 model_only (no cross-fold leak)."""
+    other, _ = walk_forward_model_only(components, first=C.FIRST_BACKTEST_SEASON)
+    ev = wf["season"].between(C.FIRST_BACKTEST_SEASON, C.LAST_BACKTEST_SEASON)
+    cols = ["game_id", "model_only_prob", "model_only_margin"]
+    a = wf.loc[ev, cols].sort_values("game_id").reset_index(drop=True)
+    b = (
+        other.loc[
+            other["season"].between(C.FIRST_BACKTEST_SEASON, C.LAST_BACKTEST_SEASON),
+            cols,
+        ]
+        .sort_values("game_id")
+        .reset_index(drop=True)
+    )
+    if a["game_id"].tolist() != b["game_id"].tolist():
+        raise SystemExit("first=2017 and first=2018 produced different 2018-2025 game ids")
+    # Treat pairwise NaNs as equal (playoff / pre-pool rows are left as NaN).
+    nan_p = a["model_only_prob"].isna().to_numpy()
+    nan_m = a["model_only_margin"].isna().to_numpy()
+    if (
+        not (nan_p == b["model_only_prob"].isna().to_numpy()).all()
+        or not (nan_m == b["model_only_margin"].isna().to_numpy()).all()
+    ):
+        raise SystemExit("first=2017 and first=2018 NaN patterns differ on 2018-2025")
+    finite_p = ~nan_p
+    finite_m = ~nan_m
+    same_p = bool(
+        np.array_equal(
+            a.loc[finite_p, "model_only_prob"].to_numpy(),
+            b.loc[finite_p, "model_only_prob"].to_numpy(),
+        )
+    )
+    same_m = bool(
+        np.array_equal(
+            a.loc[finite_m, "model_only_margin"].to_numpy(),
+            b.loc[finite_m, "model_only_margin"].to_numpy(),
+        )
+    )
+    if not (same_p and same_m):
+        raise SystemExit(
+            "walk_forward_model_only(first=2017) and first=2018 differ on 2018-2025 model_only"
+        )
+    return {
+        "compared_first_seasons": [FIRST_MU_SEASON, C.FIRST_BACKTEST_SEASON],
+        "seasons_checked": list(EVAL_SEASONS),
+        "model_only_prob_identical": True,
+        "model_only_margin_identical": True,
+        "n_rows_compared": int(len(a)),
+        "note": (
+            "zero cross-fold state leak: 2018-2025 current_production does not depend on whether "
+            "2017 folds are scored"
+        ),
+    }
+
+
 # ------------------------------------------------------------------ audit
 def band_summary(p11, p7, real11, real7, ref11, ref7, plan) -> dict:
     out = {}
@@ -361,12 +555,24 @@ def run(expect_vintage: str | None) -> dict:
     vid = vintage_id(manifest)
     if expect_vintage and expect_vintage != vid:
         raise SystemExit(f"PBP vintage mismatch: expected {expect_vintage}, found {vid}")
-    prov = provenance(manifest, vid)
+    processed = processed_manifest()
+    prov = provenance(manifest, vid, processed)
 
-    components = B.components_from_pipeline()
-    wf, folds = B.walk_forward(components, first=FIRST_MU_SEASON)
-    d = B.scoring_frame(wf)
+    components = model_only_components()
+    wf, folds = walk_forward_model_only(components, first=FIRST_MU_SEASON)
+    parity = first_season_parity(components, wf)
+    d = scoring_frame_model_only(wf)
     y = B.outcomes(d)
+    if (
+        set(d["season"].astype(int)) != set(EVAL_SEASONS)
+        or int((d["season"] == FIRST_MU_SEASON).sum()) != 0
+    ):
+        raise SystemExit("evaluation frame must be regular-season 2018-2025 only (2017 excluded)")
+    win_ids_sha = hashlib.sha256("\n".join(sorted(d["game_id"].astype(str))).encode()).hexdigest()
+    if win_ids_sha != EXPECTED_WIN_GAME_IDS_SHA256:
+        raise SystemExit(
+            f"win-population game-id hash {win_ids_sha} != recorded {EXPECTED_WIN_GAME_IDS_SHA256}"
+        )
     reg = regular_played(wf)
     reg = reg[reg["season"].between(FIRST_MU_SEASON, C.LAST_BACKTEST_SEASON)]
 
@@ -375,8 +581,6 @@ def run(expect_vintage: str | None) -> dict:
     )
     ids_win = set(d["game_id"])
     assert ids_win <= set(band_pop["game_id"]), "win population must be inside band population"
-    ids_audit = B.population_audit(wf)
-    assert ids_audit["n_scored"] == len(d)
 
     params = {s: season_parameters(reg, s) for s in EVAL_SEASONS}
     leakage_self_check(reg, params)
@@ -607,13 +811,16 @@ def run(expect_vintage: str | None) -> dict:
         ],
         "population": {
             "win_games": int(len(d)),
-            "win_game_ids_sha256": hashlib.sha256(
-                "\n".join(sorted(d["game_id"].astype(str))).encode()
-            ).hexdigest(),
-            "matches_production_scoring_frame_sha256": ids_audit["scored_game_ids_sha256"],
+            "win_game_ids_sha256": win_ids_sha,
+            "matches_production_scoring_frame_sha256": EXPECTED_WIN_GAME_IDS_SHA256,
             "seasons": [int(d["season"].min()), int(d["season"].max())],
+            "evaluated_seasons": list(EVAL_SEASONS),
+            "n_games_from_2017_in_evaluation": 0,
             "forbidden_inputs_not_used": list(FORBIDDEN_INPUTS),
+            "market_stack_instantiated": False,
+            "walk_forward": "walk_forward_model_only (MODEL_COMPONENTS only, no Ensemble)",
         },
+        "first_season_parity": parity,
         "primary_gate": {
             "metric": "paired win-probability log loss, candidate (stern_normal, conditional on no tie) minus current_production (model_only)",
             "bootstrap": {
@@ -658,19 +865,29 @@ def params_tie(d, params, pop_name, win_dist, band_pop) -> np.ndarray:
 
 def design_block() -> dict:
     return {
-        "mu": f"model_only_margin from baseline.walk_forward(first={FIRST_MU_SEASON}), market excluded",
+        "mu": (
+            f"model_only_margin from walk_forward_model_only(first={FIRST_MU_SEASON}), "
+            "fit_stack over MODEL_COMPONENTS only; the ALL_COMPONENTS market stack is never instantiated"
+        ),
         "mu_mapping": "OLS result ~ a + b * mu on seasons < S (regular season, ties included)",
         "sigma": "residual sd (ddof 2) of that mapping on seasons < S; one value per evaluated season",
-        "tie_mass": "share of regular-season ties (margin 0) in seasons 2015..S-1; unconditional P(margin = 0)",
+        "tie_mass": "share of regular-season ties (margin 0) in seasons 2017..S-1; unconditional P(margin = 0)",
         "stern_normal": "raw P(M<=x) = Phi((x + 0.5 - mu') / sigma) at integer x; margin 0 replaced by tie_mass and the other bands rescaled by (1 - tie_mass) / (1 - raw P(M=0))",
         "win_probability_unconditional": "P(M > 0) including tie mass in the denominator of 1",
         "win_probability_conditional": "P(M > 0 | M != 0) = P(M > 0) / (1 - tie_mass); the quantity scored against ties-excluded outcomes",
         "skellam": "home/away points lambda_h,a = (kf_total +/- model_only_margin) / 2 (Kalman total, market free), clipped at 0.5; same tie replacement as stern_normal; no fitted dispersion",
-        "band_reference": f"empirical 11-band frequencies of regular-season margins in seasons 2015..S-1, additive smoothing {BAND_SMOOTHING}; legacy 7 bands by the same merge",
+        "band_reference": f"empirical 11-band frequencies of regular-season margins in seasons 2017..S-1, additive smoothing {BAND_SMOOTHING}; legacy 7 bands by the same merge",
         "seven_from_eleven_merge": MERGE_7_FROM_11,
         "seven_from_eleven_source": "docs/CONTRACT.md lines 137-155",
         "band_metrics": "NLL = -ln p(realized band); RPS = sum over k<K of (F_pred,k - F_obs,k)^2 / (K - 1), bands ordered away_22p .. home_22p",
         "ece": "10 equal-width probability bins",
+        "why_not_reuse_margin_py": (
+            "src/ensemblitz/margin.py is not used: it estimates a key-number tilt w(|k|) on earlier "
+            "games with the closing spread as the expected margin, which is a market-anchored route. "
+            "E2 uses a market-free Stern normal (and an exploratory Skellam) with walk-forward sigma "
+            "and tie_mass only."
+        ),
+        "evaluated_window": "The primary gate scores 2133 regular-season games from 2018-2025; 2017 is used only as the first training season for 2018 and is excluded from the scored population.",
     }
 
 
@@ -731,6 +948,18 @@ def render_md(r: dict) -> str:
     a(f"- Model version `{p['model_version']}`; libraries {p['library_versions']}.")
     for k, v in p["other_inputs_sha256"].items():
         a(f"- Other input `{k}` SHA-256: `{v}`.")
+    proc = p.get("processed_inputs") or {}
+    if proc.get("team_games_sha256") and proc.get("qb_games_sha256"):
+        a(
+            f"- Processed `team_games.parquet` SHA-256: `{proc['team_games_sha256']}` "
+            f"({proc.get('team_games_row_count', '?')} rows)."
+        )
+        a(
+            f"- Processed `qb_games.parquet` SHA-256: `{proc['qb_games_sha256']}` "
+            f"({proc.get('qb_games_row_count', '?')} rows)."
+        )
+    elif proc.get("note"):
+        a(f"- Processed `team_games.parquet` / `qb_games.parquet`: {proc['note']}")
     a("\n| Season | Source | Schema hash | SHA-256 | Retrieved (UTC) | File size | Rows |")
     a("|---|---|---|---|---|---|---|")
     for m in p["pbp_seasons"]:
@@ -743,7 +972,7 @@ def render_md(r: dict) -> str:
     mc, fc = p["model_configuration"], p["feature_generation_configuration"]
     a("Model configuration (full detail in the JSON):\n")
     a(
-        f"- Production `model_only` stack over {mc['stack_components_model_only']}, minimum pool {mc['stack_pool_min_games']} games, probability clip {mc['stack_prob_eps']}, `walk_forward(first={mc['walk_forward_first_season']})`, warm-up season {mc['walk_forward_warmup_season']}."
+        f"- Production `model_only` stack over {mc['stack_components_model_only']}, minimum pool {mc['stack_pool_min_games']} games, probability clip {mc['stack_prob_eps']}, `walk_forward_model_only(first={mc['walk_forward_first_season']})` (no Ensemble, no ALL_COMPONENTS), warm-up season {mc['walk_forward_warmup_season']}."
     )
     a(
         f"- LightGBM parameters: `{mc['lightgbm_params']}`. Kalman hyper-parameters: stored per season in `models/kf_params.json`."
@@ -753,7 +982,7 @@ def render_md(r: dict) -> str:
     )
     a("### 2.2 Single vintage and its limits\n")
     a(
-        "Both `current_production` and the candidate come from one `baseline.walk_forward()` call on features rebuilt from the vintage above. The cached `baseline_components.parquet` was produced earlier and its PBP vintage was not recorded; mixing its predictions with fresh EPA features would put an upstream data revision inside the paired difference. The cache is hashed and never read as an input.\n"
+        "Both `current_production` and the candidate come from one `walk_forward_model_only()` call on features rebuilt from the vintage above (market-free LightGBM plus `fit_stack` over `MODEL_COMPONENTS` only; `Ensemble` and the full market stack are never instantiated). The cached `baseline_components.parquet` was produced earlier and its PBP vintage was not recorded; mixing its predictions with fresh EPA features would put an upstream data revision inside the paired difference. The cache is hashed and never read as an input.\n"
     )
     a(f"**Reproducibility is not point-in-time fidelity.** {p['reproducibility_vs_pit']}\n")
     a("### 2.3 Distribution specification\n")
@@ -777,11 +1006,19 @@ def render_md(r: dict) -> str:
     a(
         "Forbidden as `mu` or as any margin-model input: "
         + ", ".join(f"`{x}`" for x in FORBIDDEN_INPUTS)
-        + ". The market columns exist in the frame only because the production stack inside `walk_forward` needs them for the full-ensemble comparison columns; `model_only_margin` does not use them, and the script reads only `model_only_margin`, `model_only_prob`, `kf_total` (Skellam only), `result` and identifiers.\n"
+        + ". Those columns, and `lgbm_mkt_*`, are dropped after feature generation and are never passed to the stack. The script reads only `model_only_margin`, `model_only_prob`, `kf_total` (Skellam only), `result` and identifiers.\n"
     )
-    a(
-        "Out-of-sample mu exists from 2017 because `walk_forward(first=2017)` is used so season 2018 has a training season. Production values for 2018 and later do not depend on `first`.\n"
-    )
+    a(f"{r['design']['why_not_reuse_margin_py']}\n")
+    a(f"{r['design']['evaluated_window']}\n")
+    parity = r.get("first_season_parity") or {}
+    if parity.get("model_only_prob_identical") and parity.get("model_only_margin_identical"):
+        a(
+            f"`walk_forward_model_only(first={FIRST_MU_SEASON})` and `first={C.FIRST_BACKTEST_SEASON}` were compared on 2018-2025: `model_only_prob` and `model_only_margin` are bit-identical ({parity.get('note', 'zero cross-fold state leak')}).\n"
+        )
+    else:
+        a(
+            "Out-of-sample mu exists from 2017 because `walk_forward_model_only(first=2017)` is used so season 2018 has a training season. Production values for 2018 and later do not depend on `first`.\n"
+        )
     a("### 2.4 Training seasons for every evaluated season S\n")
     a(
         "| S | mu mapping and sigma seasons | tie mass and band reference seasons | a | b | sigma | tie mass (ties / games) |"
@@ -799,7 +1036,7 @@ def render_md(r: dict) -> str:
 
     a("## 3. Primary gate results: win probability\n")
     a(
-        f"Population: {r['population']['win_games']} regular-season games 2018-2025, ties excluded (SHA-256 of game ids `{r['population']['win_game_ids_sha256']}`, equal to the production scoring frame: {r['population']['win_game_ids_sha256'] == r['population']['matches_production_scoring_frame_sha256']}).\n"
+        f"Population: {r['population']['win_games']} regular-season games 2018-2025, ties excluded, 2017 strictly excluded (SHA-256 of game ids `{r['population']['win_game_ids_sha256']}`, equal to the production scoring frame: {r['population']['win_game_ids_sha256'] == r['population']['matches_production_scoring_frame_sha256']}).\n"
     )
     a("| Source | Log loss | Brier | ECE | Accuracy |")
     a("|---|---|---|---|---|")
