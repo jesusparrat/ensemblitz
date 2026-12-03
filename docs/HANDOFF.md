@@ -4,7 +4,7 @@ Short, factual status of `main`. This is the shared state entry point for agents
 
 ## Last functional merge
 
-GitHub **#39**, `feat(site): season projection Monte Carlo, Playoffs page and playoff-leverage strip`.
+GitHub **#41**, `feat(site): Matchup Card v1 on the game page (n and league-mean shrinkage per metric)`. Wave P4 is complete; `grade.py` no longer rewrites a graded week whose only change is float jitter within 1e-12 (or a run timestamp).
 
 ## Maintenance
 
