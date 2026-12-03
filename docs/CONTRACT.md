@@ -259,7 +259,7 @@ No API key and no GitHub Actions secret. The Odds API is never called by this pa
 
 | Source | Data | Licence and terms | Cadence | `published_at_utc` |
 |---|---|---|---|---|
-| nflverse via `nflreadpy` (`load_schedules`, `load_injuries`, `load_depth_charts`) | Kickoff and venue, injury and practice reports, depth charts | nflverse data, CC BY 4.0 per the nflverse data repository; credit nflverse | Injury reports follow the official NFL reports (Wednesday to Friday, plus game-day status); depth charts when the upstream refresh lands | `null` for injuries (no per-row original time in the feed). For `starting_qb`, the depth chart's own `dt` timestamp, and only snapshots with `dt` at or before `captured_at_utc` are used |
+| nflverse via `nflreadpy` (`load_schedules`, `load_injuries`, `load_depth_charts`) | Kickoff and venue, injury and practice reports, depth charts | nflverse data, CC BY 4.0 per the nflverse data repository; credit nflverse | Injury reports follow the official NFL reports (Wednesday to Friday, plus game-day status); depth charts when the upstream refresh lands | `null` for both injuries (no per-row original time) and `starting_qb` (depth chart `dt` is an upstream snapshot timestamp, preserved in the raw artifact, not a verified publication time; only snapshots with `dt` at or before `captured_at_utc` are used) |
 | Open-Meteo forecast API (`https://api.open-meteo.com/v1/forecast`) | Hourly temperature, wind, gusts, precipitation probability and amount at the stadium coordinates (`data/stadiums.py`) | Free for non-commercial use under CC BY 4.0, which requires attribution to Open-Meteo. Limits on the free tier: 10,000 calls per day, 5,000 per hour, 600 per minute. Terms: https://open-meteo.com/en/terms (read 2026-12-03) | One call per game that has not kicked off and is within 15 days. A weekly run makes at most 16 calls per capture | `null` (the response carries no model-run time) |
 
 Any public page that displays Open-Meteo values must credit Open-Meteo (https://open-meteo.com) and nflverse. This project is non-commercial. If that changes, the Open-Meteo tier must change first.
@@ -275,14 +275,15 @@ Any public page that displays Open-Meteo values must credit Open-Meteo (https://
 - A run writes at most one new file per record type, named by `captured_at_utc` (colon-free UTC). Existing files are never opened for writing; a name collision fails.
 - Per game, the new records are compared with the latest stored records of that game, ignoring `captured_at_utc` and `raw_sha256`. Equal content writes nothing: unchanged upstream data adds no file under `pit/` and no raw artifact. Only games whose content changed are written.
 - Raw artifacts are written only for records that are written, content-addressed, and an existing file is left as is.
-- Injury and depth chart raw artifacts are the canonical JSON of the fetched rows of the game's two teams, all columns as received. The weather raw artifact is the Open-Meteo response body byte for byte.
+- Injury and depth chart raw artifacts are the canonical JSON of the fetched rows of the game's two teams, all columns as received (for `starting_qb`, the full pre-cutoff depth chart snapshot of both teams before filtering to `QB`). The weather raw artifact is the Open-Meteo response body byte for byte.
+- **Empty-snapshot semantics:** PIT files are append-only positive capture snapshots, not full medical-clearance lists. When a capture yields zero normalized records for a game (e.g. no rows with a recognized injury/practice status or no depth chart snapshot yet), nothing is written for that game and the absence of a new file does **not** mean a previously listed player is healthy or active. Before any downstream consumer treats the latest stored file as current live state, absence-handling rules or an explicit empty-snapshot tombstone must be defined.
 
 ### Fail-soft
 
 `ensemblitz pit-capture [--season S] [--week W] [--out DIR] [--raw-dir DIR] [--fail-soft]`. Without `--season` and `--week` it takes the current season and the first week with a game still before kickoff.
 
 - Any upstream fetch, network, timeout or parse error is isolated to its source (`schedule`, `depth_charts`, `injury`, `starting_qb`, `weather`). Nothing is written for the failed source, so no partial output reaches `pit/` (weather is all or nothing per run). The other sources still run.
-- With `--fail-soft` the error is printed as `WARNING pit: <source> failed, nothing written for it: <reason>` and the command exits 0. Without it, the same run exits 1.
+- With `--fail-soft` the upstream error is printed as `WARNING pit: <source> failed, nothing written for it: <reason>` and the command exits 0 (local storage write errors still raise). Without it, the same run exits 1.
 - A forward-only violation is a usage error: exit 2 in both modes.
 - The command is standalone. A failure in it never affects the weekly predictions, which do not depend on it.
 

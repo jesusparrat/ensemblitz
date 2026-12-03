@@ -169,11 +169,6 @@ def depth_snapshot(depth: pd.DataFrame, teams: tuple[str, ...], captured: dateti
     return df[df["_dt"] == newest]
 
 
-def _published(snapshot: pd.DataFrame, team: str) -> str | None:
-    rows = snapshot[snapshot["team"] == team]
-    return fmt_utc(rows["_dt"].max().to_pydatetime()) if not rows.empty else None
-
-
 def normalize_injuries(
     game: Game,
     injuries: pd.DataFrame,
@@ -220,13 +215,13 @@ def normalize_starting_qb(
     snap = depth_snapshot(depth, game.teams, captured)
     if snap.empty:
         return [], b""
-    snap = snap[snap["pos_abb"] == "QB"]
-    if snap.empty:
+    qbs = snap[snap["pos_abb"] == "QB"]
+    if qbs.empty:
         return [], b""
     raw = raw_rows_bytes(snap.drop(columns=["_dt"]))
     sha = sha256_hex(raw)
     records = []
-    for r in snap.to_dict("records"):
+    for r in qbs.to_dict("records"):
         rank = _clean(r.get("pos_rank"))
         order = int(rank) if rank is not None and int(rank) >= 1 else None
         payload = {
@@ -242,7 +237,7 @@ def normalize_starting_qb(
                 game,
                 "starting_qb",
                 K.SOURCE_DEPTH,
-                fmt_utc(r["_dt"].to_pydatetime()),
+                None,
                 captured,
                 sha,
                 payload,

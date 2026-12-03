@@ -87,7 +87,7 @@ def test_raw_sha256_is_the_hash_of_the_raw_bytes():
 
 
 def test_starting_qb_uses_latest_snapshot_before_capture_only():
-    records, _ = N.normalize_starting_qb(game(), depth_df(), NOW)
+    records, raw = N.normalize_starting_qb(game(), depth_df(), NOW)
     names = {r["payload"]["player_or_unit"]: r for r in records}
     assert set(names) == {"Patrick Mahomes", "Backup QB", "Josh Allen"}
     assert "Future QB" not in names and "Old Starter" not in names
@@ -95,9 +95,12 @@ def test_starting_qb_uses_latest_snapshot_before_capture_only():
     assert names["Backup QB"]["payload"]["starter_status"] == "unknown"
     assert names["Backup QB"]["payload"]["depth_chart_order"] == 2
     assert all(r["payload"]["position"] == "QB" for r in records)
-    assert names["Josh Allen"]["published_at_utc"] == "2026-12-08T07:00:00Z"
-    assert names["Josh Allen"]["published_at_utc"] != names["Josh Allen"]["captured_at_utc"]
+    assert all(r["published_at_utc"] is None for r in records)
     assert all(validate_record(r) == [] for r in records)
+    raw_rows = json.loads(raw)
+    raw_names = {r["player_name"] for r in raw_rows}
+    assert {"Patrick Mahomes", "Backup QB", "Left Tackle", "Josh Allen", "Out Player"} == raw_names
+    assert all(r["dt"] == "2026-12-08T07:00:00Z" for r in raw_rows)
 
 
 def test_starting_qb_empty_when_depth_chart_has_no_snapshot_yet():

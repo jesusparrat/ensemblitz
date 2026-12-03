@@ -118,32 +118,45 @@ def schema_errors(record: object) -> list[str]:
     return _errors(record, schema, schema, "$")
 
 
+def _try_parse_utc(value: str, path: str, out: list[str]) -> datetime | None:
+    try:
+        return parse_utc(value)
+    except ValueError:
+        out.append(f"{path}: invalid UTC timestamp {value!r}")
+        return None
+
+
 def semantic_errors(record: dict) -> list[str]:
     """Temporal and identity rules. Assumes the record is structurally valid."""
     out: list[str] = []
-    captured = parse_utc(record["captured_at_utc"])
-    kickoff = parse_utc(record["kickoff_utc"])
-    cutoff = parse_utc(record["cutoff_utc"])
-    if cutoff > kickoff:
+    captured = _try_parse_utc(record["captured_at_utc"], "$.captured_at_utc", out)
+    kickoff = _try_parse_utc(record["kickoff_utc"], "$.kickoff_utc", out)
+    cutoff = _try_parse_utc(record["cutoff_utc"], "$.cutoff_utc", out)
+    if cutoff is not None and kickoff is not None and cutoff > kickoff:
         out.append("$: cutoff_utc is later than kickoff_utc")
-    if captured > cutoff:
+    if captured is not None and cutoff is not None and captured > cutoff:
         out.append("$: captured_at_utc is after cutoff_utc, not a valid pre-kickoff capture")
-    if captured > kickoff:
+    if captured is not None and kickoff is not None and captured > kickoff:
         out.append("$: captured_at_utc is after kickoff_utc, not a valid pre-kickoff capture")
     published = record["published_at_utc"]
-    if published is not None and parse_utc(published) > captured:
-        out.append("$: published_at_utc is after captured_at_utc")
+    if published is not None:
+        pub_dt = _try_parse_utc(published, "$.published_at_utc", out)
+        if pub_dt is not None and captured is not None and pub_dt > captured:
+            out.append("$: published_at_utc is after captured_at_utc")
     season, week = record["season"], record["week"]
     if not record["game_id"].startswith(f"{season}_{week:02d}_"):
         out.append(f"$: game_id {record['game_id']} does not match season {season} week {week}")
     payload = record["payload"]
     if record["record_type"] == "weather":
         valid_at = payload["valid_at_utc"]
-        if (
-            valid_at is not None
-            and abs((parse_utc(valid_at) - kickoff).total_seconds()) > 12 * 3600
-        ):
-            out.append("$.payload: valid_at_utc is more than 12 hours from kickoff")
+        if valid_at is not None:
+            valid_dt = _try_parse_utc(valid_at, "$.payload.valid_at_utc", out)
+            if (
+                valid_dt is not None
+                and kickoff is not None
+                and abs((valid_dt - kickoff).total_seconds()) > 12 * 3600
+            ):
+                out.append("$.payload: valid_at_utc is more than 12 hours from kickoff")
     elif payload["team"] not in record["game_id"].split("_")[2:]:
         out.append("$.payload: team is not one of the two teams of game_id")
     return out

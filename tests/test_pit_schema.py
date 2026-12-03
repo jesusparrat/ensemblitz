@@ -223,3 +223,18 @@ def test_validate_does_not_mutate_input():
     before = copy.deepcopy(rec)
     validate_record(rec)
     assert rec == before
+
+
+@pytest.mark.parametrize(
+    "bad_ts",
+    ["2026-99-99T99:99:99Z", "2026-02-30T12:00:00Z", "2026-12-08T25:00:00Z"],
+)
+def test_impossible_timestamps_return_validation_errors(bad_ts):
+    for field in ("captured_at_utc", "kickoff_utc", "cutoff_utc", "published_at_utc"):
+        rec = injury_record()
+        rec[field] = bad_ts
+        errors = validate_record(rec)
+        assert any("invalid UTC timestamp" in e for e in errors), (field, bad_ts, errors)
+    rec = weather_record(valid_at_utc=bad_ts)
+    errors = validate_record(rec)
+    assert any("invalid UTC timestamp" in e for e in errors), (bad_ts, errors)
