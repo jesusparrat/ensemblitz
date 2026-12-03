@@ -2,19 +2,19 @@
 
 Record of what is on `main`, what stays out of production, and the approved work after that. Phase labels such as PR 1a or PR7 are planning names. GitHub pull request numbers are a different sequence. This file does not change the model, the site, or any published probability.
 
-Checked against `git log origin/main` on 2026-11-28, with `origin/main` at `8f9f9f5`. Figures below are copied from the cited file in this repository. A figure with no file here is marked **reported**.
+Checked against `git log origin/main` on 2026-12-03, with `origin/main` at `79c101f`. Figures below are copied from the cited file in this repository. A figure with no file here is marked **reported**. Line citations in this revision were re-verified on that tip.
 
 ## Tip of main vs the last functional change
 
-`HEAD` of `origin/main` (`8f9f9f5`, 2026-11-28) is the last functional change: squash-merged as GitHub **#29**, `fix: restore week table layout by fixing grid-template-areas (#29)`.
+The last functional change on `origin/main` remains GitHub **#29** (`8f9f9f5`, 2026-11-28), `fix: restore week table layout by fixing grid-template-areas (#29)`.
 
-The last weekly publication under it is `b80f41e` (2026-11-28), an automated weekly commit: `chore: weekly predictions and results [skip ci]`. Between that weekly commit and #29 are documentation merges **#26**, **#27** and **#28**. Weekly commits refresh `predictions/` and results. They are not feature merges.
+`HEAD` of `origin/main` is `79c101f` (2026-12-02), an automated weekly commit: `chore: weekly predictions and results [skip ci]`. Directly under it is documentation merge **#30** (`50f94bf`, 2026-11-28), `docs: re-lock roadmap after Neon and Astra planning review`. Weekly commits refresh `predictions/` and results. They are not feature merges.
 
-Earlier weekly commits with the same subject are `c62262b` (2026-11-28), directly under #25, and `3cd857e` (2026-11-28), between GitHub **#22** (`8b6f2f3`) and GitHub **#23** (`95f0ad9`).
+Earlier weekly commits with the same subject are `b80f41e` (2026-11-28), between **#25** and **#26**; `c62262b` (2026-11-28), directly under #25; and `3cd857e` (2026-11-28), between GitHub **#22** (`8b6f2f3`) and GitHub **#23** (`95f0ad9`).
 
 ## Merged work
 
-Dates are the committer dates of the commits on `main`. Pull requests **#9** through **#20** are merge commits. **#22** through **#29** are squash commits on `main`. Issue **#21** is the bug **#22** closes (`Fixes #21` in `8b6f2f3`). It is not a merged pull request in this log.
+Dates are the committer dates of the commits on `main`. Pull requests **#9** through **#20** are merge commits. **#22** through **#30** are squash commits on `main`. Issue **#21** is the bug **#22** closes (`Fixes #21` in `8b6f2f3`). It is not a merged pull request in this log.
 
 | Plan label | GitHub | Commit on `main` | Date | What the commit records |
 |---|---|---|---|---|
@@ -38,6 +38,7 @@ Dates are the committer dates of the commits on `main`. Pull requests **#9** thr
 | (shared handoff) | [#27](https://github.com/jesusparrat/ensemblitz/pull/27) | `2574fba` | 2026-11-28 | Add `docs/HANDOFF.md` as the shared state entry point for agents |
 | (handoff merge-safe) | [#28](https://github.com/jesusparrat/ensemblitz/pull/28) | `6463d93` | 2026-11-28 | Make `HANDOFF.md` merge-safe; start P2 after the Tuesday week-12 grading, not the Saturday cron |
 | (week table layout) | [#29](https://github.com/jesusparrat/ensemblitz/pull/29) | `8f9f9f5` | 2026-11-28 | Restore week-card layout by fixing `.game` `grid-template-areas` |
+| (roadmap re-lock) | [#30](https://github.com/jesusparrat/ensemblitz/pull/30) | `50f94bf` | 2026-11-28 | Re-lock the roadmap after the 2026-11-28 Neon and Astra planning review |
 
 There is no GitHub pull request **#21** in `git log origin/main`. The only `#21` hit is `Fixes #21` inside the **#22** commit.
 
@@ -73,9 +74,14 @@ Hard limits, unchanged:
 - Model changes are adopted only through the paired log-loss gate: the upper bound of the 95% CI of the paired log-loss difference must lie strictly below 0 (2-week block bootstrap, 10000 reps, seed 20260).
 - Merges happen only on Jesús's explicit order, whether he or Grok Bot clicks merge.
 
+Operating principles, confirmed 2026-12-03:
+
+- The timestamped PIT odds archive and the immutable frozen `predictions/` history are the project's moat. **P2b.2** must not slip past its hard deadline of Thursday 2026-12-10 (week 14 kickoff).
+- Editorial, anti-"AI slop" UI craft: pure HTML/CSS, no animated backgrounds. Cadence stays human-gated: small bounded PRs, Jesús's approval before launching an agent or merging, no extra spend, and no automated nightly audit routine.
+
 ## Approved forward plan
 
-These items are the re-locked plan after the Neon and Astra planning review of 2026-11-28. They are not commits on `main` unless the merged table above already lists them. Wave 1 (P2a, P2b.1) stays as previously locked. Later phases are reordered so the public track record and season projection can land in December, in parallel with P3 research, because Cursor (site) and Antigravity (offline scripts and audit docs) touch disjoint files. `git log origin/main` has no `kf_params` provenance audit commit and no week-14 capture schema commit. The finer margin bands shipped in **#25**. The P1 documentation sync shipped in **#26**. The earlier P4 label (product proposal after weeks 13 to 18, sometimes called PR7) is replaced by the P4.1-P4.4 sequence below. GitHub **#7** remains the earlier web v2 merge (`aff600c`, 2026-11-18) and is unrelated.
+These items are the re-locked plan after the Neon and Astra planning reviews of 2026-11-28 and 2026-12-03. They are not commits on `main` unless the merged table above already lists them. Wave 1 (P2a, P2b.1) stays as previously locked, with the P2a token and `check_site.py` constraints below. Later phases are reordered so the public track record and season projection can land in December, in parallel with P3 research, because Cursor (site) and Antigravity (offline scripts and audit docs) touch disjoint files. `git log origin/main` has no `kf_params` provenance audit commit and no week-14 capture schema commit. The finer margin bands shipped in **#25**. The P1 documentation sync shipped in **#26**. The earlier P4 label (product proposal after weeks 13 to 18, sometimes called PR7) is replaced by the P4.1-P4.4 sequence below, with P4.2 split into P4.2a and P4.2b. GitHub **#7** remains the earlier web v2 merge (`aff600c`, 2026-11-18) and is unrelated.
 
 ### P0. Week-12 close audit (read-only)
 
@@ -83,9 +89,11 @@ Read the published week-12 snapshots and grades. Do not rewrite a frozen pick. E
 
 Pre-close checks passed on 2026-11-28: main state, per-game freeze hashes, MANIFEST continuity from `d19d692`, Sigstore attestations, histograms, and band coverage.
 
-Still PENDING until executed:
+On 2026-12-02, `79c101f` published `predictions/2026/week13/` and expanded `results/2026/week12.json` to 16 games, 11 of them with `outcome_band_rank`. Formal P0 close (integrity, Sigstore, and band-rank review) remains the Wave 1 gate until Jesús confirms it.
 
-- (a) Week-12 grading of the Sunday and Monday games, including the outcome-band rank. Scheduled Tuesday 2026-12-01. This is the Wave 1 gate.
+Still the Wave 1 gate until that confirmation:
+
+- (a) Week-12 grading of the Sunday and Monday games, including the outcome-band rank. Scheduled Tuesday 2026-12-01; the 2026-12-02 weekly commit is now on `main`, pending formal close.
 - (b) Saturday catch-up cron (GitHub #23) proven not to create empty commits. First fire Saturday 2026-12-05 (week 13). Runs in parallel and does not block Wave 1.
 
 Visible after P0-a: graded week-12 results and verified 11-band outcomes.
@@ -94,14 +102,16 @@ Visible after P0-a: graded week-12 results and verified 11-band outcomes.
 
 | Phase | Executor | Timing / dependency | Objective and hard gate | Visible on the site after this phase |
 |---|---|---|---|---|
-| P0 | Grok Bot | Tue 2026-12-01 (gate) + Sat 2026-12-05 (parallel) | Week-12 grading (including 11 bands), `verify_integrity.py`, Sigstore verify. Saturday cron must produce 0 empty commits. | Graded week-12 results and verified 11-band outcomes. |
-| P2a | Cursor | Wave 1, after P0-a, parallel with P2b.1 | Bilingual >=10 pp honest warning, reading `explain.py::DISCREPANCY_10PP_HISTORY` and reusing `site/strings.py`. 375 px density audit (screenshots in the PR if a headless browser is too heavy for CI). | Compact warning on >=10 pp week cards and a full historical disclosure block on game pages. |
+| P0 | Grok Bot | Tue 2026-12-01 (gate) + Sat 2026-12-05 (parallel) | Week-12 grading (including 11 bands), `verify_integrity.py`, Sigstore verify. Saturday cron must produce 0 empty commits. Formal close still needs Jesús's confirmation after the 2026-12-02 weekly commit. | Graded week-12 results and verified 11-band outcomes. |
+| P2a | Cursor | Wave 1, after P0-a, parallel with P2b.1 | Bilingual >=10 percentage-point honest warning, reading `explain.py::DISCREPANCY_10PP_HISTORY` and reusing `site/strings.py`. Extend existing `:root` tokens in `style.css` and register new contrast pairs in `scripts/check_site.py` `PAIRS`. 375 px density audit (screenshots in the PR if a headless browser is too heavy for CI). No literal `pp` on `week.html`. | Compact warning on >=10-point week cards (plain words, no literal `pp`) and a full historical disclosure block on game pages. |
 | P2b.1 | Antigravity | Wave 1, after P0-a, parallel with P2a | Read-only temporal provenance audit of `models/kf_params.json` (2015-2026), `git log --follow -p` per file. Docs only (no site build). Zero Odds API calls. | Nothing (internal `docs/audit/kf-params-provenance.md` only). |
 | P2b.2a | Antigravity | May start Wed 2026-12-02 in parallel with Wave 1 (disjoint files) | Additive `pit.v1` contract: `schemas/pit_capture.v1.schema.json`, `src/ensemblitz/pit/`, CLI `--fail-soft`, `pit/.gitkeep`, raw under `data/pit_raw/`, `retention-days: 90` in `docs/CONTRACT.md`. `team` by `record_type` (not on weather). Keyless sources only (nflverse + Open-Meteo). Do not touch workflows. | Nothing (offline contract and CLI; zero production coupling). |
 | P2b.2b | Antigravity | After P2b.2a; both land before Thu 2026-12-10 | Isolated `pit` job in `weekly.yml` with `needs: predict` and `predict` left byte-identical. `--fail-soft`, `timeout-minutes`, `upload-artifact` with `continue-on-error: true` and `retention-days: 90`, its own `git diff --cached --quiet` guard, and fetch + rebase + push (1 retry). | Nothing on the site. Live PIT archives start from week 14. |
-| P4.1 | Cursor | Mid-December, parallel with P3.0b | Extend the existing history page; add a homepage proof strip. Official frozen record only. | Extended history page and a compact above-the-fold proof strip on the homepage. |
-| P3.0b (E2) | Antigravity | After Wave 1, offline, parallel with P4.1 | Unified margin distribution audit (Stern normal primary, Skellam optional). See constraints below. | Nothing. A separate `src/` PR only if the win log-loss gate passes. |
-| P4.2 | Cursor | After P4.1 | Season projection (playoff and division odds) by game-level Monte Carlo of the remaining 2026 schedule, plus playoff-leverage tags. New scope: see constraints below. | Season projection page and playoff-leverage tags on week cards, only after tiebreakers are implemented and tested or a documented simplification is scoped. |
+| P2c | Antigravity | Post-week 14, strictly after P2b.2, gated on an architecture/contract design review | Late-news pre-kickoff dual freeze (~60-75 min before kickoff). Two independent tracks (`Tuesday Early` and `Pre-kickoff`) graded by `(game_id, track)`. See constraints below. | Dual-track grades and a pre-kickoff freeze once the contract lands. |
+| P4.1 | Cursor | Mid-December, parallel with P3.0b | Extend the existing history page; add a homepage proof strip. Official frozen record only. Broader pure HTML/CSS patterns (segmented controls, clean tables and bars) live here, not in P2a. | Extended history page and a compact above-the-fold proof strip on the homepage. |
+| P3.0b (E2) | Antigravity | After Wave 1 and after the open component-cache diagnosis, offline, parallel with P4.1 | Unified margin distribution audit (Stern normal primary, Skellam optional). See constraints below. | Nothing. A separate `src/` PR only if the win log-loss gate passes. |
+| P4.2a | Cursor | After P4.1 | Season projection (playoff and division odds) by game-level Monte Carlo of the remaining 2026 schedule, plus playoff-leverage tags. New scope: see constraints below. | Season projection page and playoff-leverage tags on week cards, only after tiebreakers are implemented and tested or a documented simplification is scoped. |
+| P4.2b | Cursor | After P4.1, alongside P4.2a only if write scopes stay disjoint | Per-game matchup card on `game.html`. Display/explanation only, with sample size `n` and league-mean shrinkage. v1 is limited to already-ingested metrics. See constraints below. | Unit-vs-unit matchup card on the game detail page, v1 metrics only. |
 | P3.1 | Antigravity | After P3.0b, offline | Player valuation, QB only first. Same paired log-loss gate. A preregistered hypotheses document comes before any fit. | Nothing unless the gate passes and a follow-up `src/` PR merges. |
 | P3.2 | Antigravity | After P3.1, offline | Team unit strength: EPA/play by unit, walk-forward learned weights, one unit family at a time, same gate. See data limits below. | Nothing unless the gate passes. Optional unit-matchup breakdown on game pages if promoted. |
 | P3.3 | Antigravity | After P3.2, offline | Rest days, short weeks and travel as candidate features, same gate. Audit marginal value and specification of features that already exist; do not rebuild them. | Nothing unless the gate passes. |
@@ -113,15 +123,27 @@ Visible after P0-a: graded week-12 results and verified 11-band outcomes.
 
 **P2a. Two-level discrepancy warning.** Editorial only, for a printed gap of 10 percentage points or more. It does not change any probability. Historical backing, verified in `src/ensemblitz/explain.py` (`DISCREPANCY_10PP_HISTORY`) and the English method string in `src/ensemblitz/site/strings.py`: 506 of 2133 decided 2018-2025 games, model-only accuracy 59.9%, market accuracy 65.8%, accuracy gap −5.9 percentage points, 95% CI [−11.5, −0.4]. The code comment records a stratified 2-week block bootstrap (10000 reps, seed 20260, 72 blocks). There is no separate report file for this row.
 
+P2a also folds in semantic CSS design tokens by extending the existing `:root` tokens in `src/ensemblitz/site/static/style.css:7-25` (`--paper`, `--surface`, `--ink`, `--ink-2`, `--ink-3`, `--rule`, `--flag`, `--on-flag`) and the existing `.sig` / `.sig-swatch` pattern at `style.css:110-111`, rather than adding a parallel palette. New foreground/background contrast pairs must be registered in `PAIRS` in `scripts/check_site.py:25-36`. All `check_site.py` guards in `check_css_rules` (`scripts/check_site.py:162-213`) apply: no beige or purple tokens, no pills (no `.chipf`, no `border-radius >= 20px`), no `font-size` below 13px, and no new font family. Contrast must meet WCAG AA for every registered pair, and color is never used alone. The compact week-card warning on `week.html` must not contain the literal string `pp`: the week-page jargon ban in `scripts/check_site.py:38-59` includes `\bpp\b` (lines 42 and 51). Use plain words (for example "10 points" / "10-point gap"). Broader pure HTML/CSS patterns (segmented controls, clean tables and bars) belong to **P4.1**, not P2a.
+
 **P2b.2 contract shape** (approved, not a schema file on `main` today). One envelope for raw captures. Common fields: `schema_version`, `record_type`, `source`, `published_at_utc` (nullable), `captured_at_utc`, `game_id`, `team`, `raw_sha256`, `kickoff_utc`, `cutoff_utc`. Typed payloads for injuries, QB starter and weather. Injury and roster payloads include `gsis_id`, `position`, `injury_status`, `practice_status` and `depth_chart_order`. Raw dumps are GitHub Actions artifacts. They are not committed under git.
 
-**P4.1. Extend the existing track-record page.** The site already loads frozen predictions and graded results and builds history by joining each result to the prediction saved before kickoff (`src/ensemblitz/site/build.py:79-110`, `:369-390`). The history routes are `historial.html` and `en/history.html` (`site/build.py:39-54`). Grading includes only picks published strictly before kickoff (`src/ensemblitz/grade.py:88-90`, `:181-183`). P4.1 extends that page (weekly log loss, accuracy, reliability diagram, clearer coverage) and adds a homepage proof strip (verified frozen record, last Sigstore-verified snapshot, link to the history page). It does not create a second track-record page.
+**P2c. Late-news pre-kickoff dual freeze.** Post-week 14, and strictly separate from P2b.2. Implementation is gated on an explicit architecture/contract design review covering:
 
-The official frozen record in the versioned tree at `8f9f9f5` is 2026 weeks 11 and 12 only: the tracked week directories under `predictions/2026/` and `results/2026/` are `week11` and `week12` (`docs/CONTRACT.md:125` describes those retained snapshots). Later weeks will extend that official record as they are published. The 2018-2025 backtest must never be presented as an official track record. If it is shown at all, it must be labelled as a backtest.
+- Two independent tracks, `Tuesday Early` and `Pre-kickoff` (~60-75 min before kickoff), graded separately by `(game_id, track)`.
+- An explicit schema version or extension. `schemas/predictions.v1.schema.json` enforces `additionalProperties: false` at the root (`:7`) and on nested objects, so new track fields cannot be slipped in without a schema change.
+- `predictions/MANIFEST.json` stays unchanged in role: append-only artifact SHA-256 hashes only, with no track metadata (`docs/CONTRACT.md:126`).
+- Dedicated live-status provenance fields. Do not reuse `h_out_lag` (lagged prior-week injury counts at `src/ensemblitz/features/build.py:175-177`, `:191`) and do not label a status `official` without an official source.
+- A slate-batched Odds API policy. Do not poll every 15-30 minutes with the current client: `src/ensemblitz/odds/client.py` is locally throttled (`MIN_HOURS_BETWEEN_CALLS = 6` at `:28`, `:64-81`) and writes its cache under `data/odds/` (`:30-31`, `:111-114`), but `/data/` is gitignored (`.gitignore:184`) and is not cached in Actions, so a fresh runner would not see that throttle. Plus concurrency and rebase handling for the weekly push.
 
-**P3.0b (E2). Unified margin-model audit.** Offline. Stern normal is the primary candidate; Skellam is optional. `mu` must come from `model_only_margin` produced by `baseline.walk_forward()` (`src/ensemblitz/baseline.py:150-158`, `:179`), which fits each fold without that week or later and excludes the market. Explicitly forbidden as `mu` or as any input: `market_margin`, `spread_line`, `market_prob`, or any field derived from closing lines (`baseline.py:1-8`, `:41-45`). The methodology section and the summary JSON must show, per evaluated season S, the training seasons used for the `mu` mapping, sigma and tie mass, so the < S cutoff is verifiable. Primary gate: win-probability log loss (95% CI upper bound < 0, 2-week block bootstrap, 10000 reps, seed 20260). Secondary, non-gating: 11-band and 7-band NLL/RPS (`docs/CONTRACT.md:137-155`).
+**P4.1. Extend the existing track-record page.** The site already loads frozen predictions and graded results and builds history by joining each result to the prediction saved before kickoff (`src/ensemblitz/site/build.py:79-110`, `:369-390`). The history routes are `historial.html` and `en/history.html` (`site/build.py:39-54`). Grading includes only picks published strictly before kickoff (`src/ensemblitz/grade.py:88-90`, `:181-183`). P4.1 extends that page (weekly log loss, accuracy, reliability diagram, clearer coverage) and adds a homepage proof strip (verified frozen record, last Sigstore-verified snapshot, link to the history page). It does not create a second track-record page. Broader pure HTML/CSS patterns (segmented controls, clean tables and bars), still with zero JS/React dependencies and no animated backgrounds, belong here rather than in P2a.
 
-**P4.2. Season projection.** New scope. A schedule is available (`src/ensemblitz/data/load.py:38-39`). The existing simulator produces individual-game results and probabilities (`src/ensemblitz/backtest.py:32-50`). There is no standings module and no division or conference tiebreaker logic in the Python tree. Playoff odds must not be published until those rules are implemented and tested, or a documented simplification is explicitly scoped.
+The official frozen record in the versioned tree at `79c101f` covers 2026 weeks 11-13 under `predictions/2026/` (`week11`, `week12`, and `week13`). Graded results under `results/2026/` are `week11.json` and `week12.json` (16 week-12 games). `docs/CONTRACT.md:125` describes the retained historical week-11 and week-12 snapshot files. Later weeks will extend that official record as they are published. The 2018-2025 backtest must never be presented as an official track record. If it is shown at all, it must be labelled as a backtest.
+
+**P3.0b (E2). Unified margin-model audit.** Offline, and only after the open component-cache diagnosis below. Stern normal is the primary candidate; Skellam is optional. `mu` must come from `model_only_margin` produced by `baseline.walk_forward()` (`src/ensemblitz/baseline.py:150-158`, `:179`), which fits each fold without that week or later and excludes the market. Explicitly forbidden as `mu` or as any input: `market_margin`, `spread_line`, `market_prob`, or any field derived from closing lines (`baseline.py:1-8`, `:41-45`). The methodology section and the summary JSON must show, per evaluated season S, the training seasons used for the `mu` mapping, sigma and tie mass, so the < S cutoff is verifiable. Primary gate: win-probability log loss (95% CI upper bound < 0, 2-week block bootstrap, 10000 reps, seed 20260). Secondary, non-gating: 11-band and 7-band NLL/RPS (`docs/CONTRACT.md:137-155`).
+
+**P4.2a. Season projection.** New scope. A schedule is available (`src/ensemblitz/data/load.py:38-39`). The existing simulator produces individual-game results and probabilities (`src/ensemblitz/backtest.py:32-50`). There is no standings module and no division or conference tiebreaker logic in the Python tree. Playoff odds must not be published until those rules are implemented and tested, or a documented simplification is explicitly scoped.
+
+**P4.2b. Per-game matchup card.** A display and explanation layer on `game.html` only. Every shown metric includes sample size `n` and shrinkage toward the league mean. It is never a model input unless a component later passes the paired log-loss gate in P3.1 or P3.2. Scope of v1 is strictly the metrics already ingested: pass EPA, rush EPA, success rate, offensive and defensive ratings, and QB EPA/dropback (`src/ensemblitz/data/load.py:45`, `:56-66`, `:87`; `src/ensemblitz/features/build.py:120-125`, `:140-144`, `:208-223`; `src/ensemblitz/explain.py:173-225`). Pressure, explosives, third down, red zone, full turnovers, pace, and coverage shell are out of v1 until a prior data-source, coverage, and license audit.
 
 **P3.2. Team unit strengths.** Play-level `epa` is already ingested from cached `pbp_*.parquet` files (`src/ensemblitz/data/load.py:42-108`). The local cache is not part of the versioned tree; an environment without those files would need a download, not a new data source. Current aggregation drops special-teams plays and keeps only `pass` or `rush` (`load.py:52-53`, `:60-68`). Special teams and a specific pass-rush metric need extended aggregation with validated definitions.
 
@@ -134,11 +156,17 @@ The official frozen record in the versioned tree at `8f9f9f5` is 2026 weeks 11 a
 
 **Dropped permanently: E3 recalibration.** Isotonic regression (`mo_iso`) was rejected in `docs/audit/pr5b-calibration-experiment.md`: paired log-loss difference +0.0206, 2-week 95% CI [+0.00827, +0.03508]. Conformal methods do not produce a scored point probability.
 
+### Open maintenance item (before P3.0b)
+
+The 2026-11-30 `Baseline full recompute` Actions run `46507357607` on `50f94bf` failed with a maximum component-cache difference of 5.61 against the `1e-3` (0.001) threshold in `scripts/check_baseline.py:73`, while all four performance metrics (`model_only` and `ens` log loss and Brier; `scripts/check_baseline.py:30`, `:84-90`) remained within cap.
+
+The root cause is **unconfirmed**. Do not assume nflverse EPA drift; the mismatch could be `market_margin`, `spread_line`, or another margin column. This does not block Wave 1 (`P2a`, `P2b.1`) or `P2b.2`. It must be diagnosed before `P3.0b` with a read-only diagnostic that logs `game_id`, column, cached versus recomputed value, and source. Do not regenerate the cache blindly.
+
 ### UX direction (P4)
 
 - The homepage leads with proof, not a wall of numbers: a compact strip above the fold for the verified frozen record, the last Sigstore-verified snapshot, and a link to the history page. The 2018-2025 backtest must not appear there as if it were the official record.
-- Progressive disclosure on the week slate: week cards stay scannable (matchup, win %, expected margin, and the honest >=10 pp warning when it triggers). Heavy diagnostics (11 outcome bands, unit EPA comparisons, intra-week movement timelines, verification hashes) move to the game detail page.
-- Once P4.2 lands, highlight or filter the top playoff-leverage games and strong-discrepancy games rather than presenting 16 identical rows.
+- Progressive disclosure on the week slate: week cards stay scannable (matchup, win %, expected margin, and the honest >=10-point warning when it triggers). Heavy diagnostics (11 outcome bands, unit EPA comparisons, intra-week movement timelines, verification hashes) move to the game detail page.
+- Once P4.2a lands, highlight or filter the top playoff-leverage games and strong-discrepancy games rather than presenting 16 identical rows.
 
 ### Open review item
 
@@ -151,7 +179,7 @@ Jesús is the sole decision maker. Merges happen only on Jesús's explicit order
 - Neon orchestrates the roadmap and writes one closed prompt per phase.
 - Astra audits commits, workflows and statistics independently.
 - Grok Bot and Cursor do fast execution near the repo (P0 checks, P2a UI, P4 site work).
-- Antigravity runs self-contained branches with heavy tests (P2b.1, P2b.2, P3 experiments).
+- Antigravity runs self-contained branches with heavy tests (P2b.1, P2b.2, P2c, P3 experiments).
 
 Rules:
 
