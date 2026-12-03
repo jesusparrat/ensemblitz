@@ -316,6 +316,7 @@ def _game(
         "diff": diff,
         "flag": diff is not None and abs(diff) >= FLAG_PP,
         "ens_win": ens,
+        "ens_margin": g["ensemble"].get("margin_home"),
         "comps": {k: side(v) for k, v in comps.items()},
         "market": market_view,
         "why": _why(g, home, away, pick_home, abs(margin_d)),
@@ -395,17 +396,85 @@ def game_charts(g: dict, L: Lang) -> dict[str, str]:
 
 
 # ---------------------------------------------------------------- history
+SOURCE_COMPONENT = {
+    "model_only": "ensemble_model_only",
+    "market": "market",
+    "ensemble": "ensemble",
+}
+HEADLINE_LOGLOSS = {"model_only": "ensemble_model_only_logloss", "ensemble": "ensemble_logloss"}
+CALIB_EDGES = (0.0, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0001)
+CALIB_MIN_BIN = 10  # a bin with fewer graded games than this carries the small-sample caveat
+
+
+def _band_rank(raw: object) -> int | str | None:
+    """Rank the grader stored for the final-margin band: 1 to 3, ``"out"``, or ``None`` pre-bands."""
+    if raw is None:
+        return None
+    if isinstance(raw, (int, float)) and not isinstance(raw, bool):
+        return int(raw)
+    text = str(raw)
+    if text.isdigit():
+        return int(text)
+    return "out" if text == OB.OUTSIDE else None
+
+
+def _mean(xs: list[float]) -> float | None:
+    return sum(xs) / len(xs) if xs else None
+
+
+def _ll_gap(model: float | None, market: float | None) -> float | None:
+    """Model minus market log loss from the two values the page prints (3 decimals)."""
+    return None if model is None or market is None else round(round(model, 3) - round(market, 3), 3)
+
+
+def _ll_summary(rows: list[dict]) -> dict:
+    """Log loss of the headline and of the market over the games that have both numbers."""
+    both = [r for r in rows if r["ll"] is not None and r["mkt_ll"] is not None]
+    model = _mean([r["ll"] for r in both])
+    market = _mean([r["mkt_ll"] for r in both])
+    return {"n": len(both), "model": model, "market": market, "gap": _ll_gap(model, market)}
+
+
+def _calibration(rows: list[dict]) -> list[dict]:
+    """Reliability bins of the headline pick probability against how often that pick won.
+
+    Every graded game falls in exactly one bin, so the bin counts add up to the graded total.
+    """
+    bins = []
+    for lo, hi in zip(CALIB_EDGES, CALIB_EDGES[1:], strict=False):
+        sel = [r for r in rows if lo <= r["p"] < hi]
+        bins.append(
+            {
+                "lo": int(round(lo * 100)),
+                "hi": min(int(round(hi * 100)) - 1, 100) if hi <= 1 else 100,
+                "n": len(sel),
+                "ok": sum(int(r["ok"]) for r in sel),
+                "pred": _mean([r["p"] for r in sel]),
+                "obs": (sum(int(r["ok"]) for r in sel) / len(sel)) if sel else None,
+                "small": 0 < len(sel) < CALIB_MIN_BIN,
+            }
+        )
+    if bins and bins[0]["n"] == 0:
+        bins = bins[1:]
+    return bins
+
+
 def _history(inputs: dict) -> dict:
-    """Graded picks, each against the number that was the headline when it was saved."""
+    """Official frozen record: graded 2026 picks, each against the number saved before kickoff.
+
+    Only games with a frozen prediction and a graded result enter. Each source keeps its own
+    denominator (``coverage``): a source that did not cover every pick is divided by the picks it
+    covered, never by the number of official picks.
+    """
     by_id = {g["game_id"]: g for d in inputs["preds"].values() for g in d["games"]}
     rows = sorted(
         (r for r in inputs["graded"] if r["game_id"] in by_id and r["result"] != 0),
         key=lambda r: by_id[r["game_id"]]["kickoff_utc"],
     )
     out = []
-    series = {"official": [], "market": []}
-    ok_n = mk_n = 0
-    sources = {"official": [0, 0], "model_only": [0, 0], "market": [0, 0], "ensemble": [0, 0]}
+    keys = ("official", "market", "model_only", "ensemble")
+    series: dict[str, list[float | None]] = {k: [] for k in keys}
+    sources = {k: [0, 0] for k in keys}
     kinds = {}
     for meta in inputs.get("pred_meta", {}).values():
         kinds.update(meta.get("headline_kinds") or {})
@@ -430,43 +499,60 @@ def _history(inputs: dict) -> dict:
                 if (headline == "model_only" and mo)
                 else p["home_win_prob"]["ensemble"]
             )
+        pick_home = r["pick"] == r["home_team"]
+        mkt_home = (contract_io.market_quote(p, "nflverse_line") or {}).get("home_win_prob")
+        mkt_covered = r.get("market_correct") is not None
         out.append(
             {
                 **r,
                 "headline": headline,
-                "p": ph if r["pick"] == r["home_team"] else 1 - ph,
+                "p": ph if pick_home else 1 - ph,
+                "mkt_p": (
+                    None
+                    if mkt_home is None or not mkt_covered
+                    else (mkt_home if pick_home else 1 - mkt_home)
+                ),
+                "ll": r.get(HEADLINE_LOGLOSS.get(headline, "")),
+                "mkt_ll": r.get("market_logloss") if mkt_covered else None,
                 "ok": bool(ok),
                 "saved_at": p.get("generated_at_utc") or p.get("generated_at"),
                 "kick_utc": p["kickoff_utc"],
                 "home_pts": int(round((r["total"] + r["result"]) / 2)),
                 "away_pts": int(round((r["total"] - r["result"]) / 2)),
+                "band_rank": _band_rank(r.get("outcome_band_rank")),
             }
         )
-        n = len(out)
-        ok_n += int(ok)
-        series["official"].append(ok_n / n)
         sources["official"][0] += int(ok)
         sources["official"][1] += 1
-        for key, comp in (
-            ("model_only", "ensemble_model_only"),
-            ("market", "market"),
-            ("ensemble", "ensemble"),
-        ):
+        for key, comp in SOURCE_COMPONENT.items():
             v = r.get(f"{comp}_correct")
             if v is not None:
                 sources[key][0] += int(v)
                 sources[key][1] += 1
-        mv = r.get("market_correct")
-        if mv is not None:
-            mk_n += int(mv)
-        series["market"].append(mk_n / n)
+        for k in keys:
+            ok_k, n_k = sources[k]
+            series[k].append(ok_k / n_k if n_k else None)
     weeks: dict[tuple, dict] = {}
+    by_week: dict[tuple, list[dict]] = {}
     for r in out:
-        w = weeks.setdefault(
-            (r["season"], r["week"]), {"season": r["season"], "week": r["week"], "n": 0, "ok": 0}
-        )
+        wk = (r["season"], r["week"])
+        by_week.setdefault(wk, []).append(r)
+        w = weeks.setdefault(wk, {"season": r["season"], "week": r["week"], "n": 0, "ok": 0})
         w["n"] += 1
         w["ok"] += int(r["ok"])
+    for wk, w in weeks.items():
+        wr = by_week[wk]
+        ll = _ll_summary(wr)
+        banded = [r for r in wr if r["band_rank"] is not None]
+        w.update(
+            {
+                "mkt_n": sum(1 for r in wr if r["mkt_ll"] is not None),
+                "ll": ll,
+                "band_n": len(banded),
+                "band_top3": sum(1 for r in banded if r["band_rank"] != "out"),
+            }
+        )
+    banded_all = [r for r in out if r["band_rank"] is not None]
     saved = [
         {
             "season": k[0],
@@ -486,10 +572,68 @@ def _history(inputs: dict) -> dict:
     return {
         "rows": out,
         "sources": {k: {"ok": v[0], "n": v[1]} for k, v in sources.items()},
+        "coverage": {k: v[1] for k, v in sources.items()},
         "series": series,
         "weeks": list(weeks.values()),
+        "ll": _ll_summary(out),
+        "band_n": len(banded_all),
+        "band_top3": sum(1 for r in banded_all if r["band_rank"] != "out"),
+        "calibration": _calibration(out),
         "saved": saved,
     }
+
+
+def _proof(inputs: dict, hist: dict) -> dict | None:
+    """Homepage proof strip: official 2026 record and the latest snapshot, from ``hist`` only."""
+    if not hist["rows"]:
+        return None
+    latest_key = max(
+        inputs["preds"],
+        key=lambda k: inputs["preds"][k].get("generated_at_utc") or "",
+    )
+    doc = inputs["preds"][latest_key]
+    meta = inputs["pred_meta"].get(latest_key, {})
+    manifest = inputs.get("manifest")
+    artifacts = manifest.get("artifacts") if isinstance(manifest, dict) else None
+    path = meta.get("path")
+    sha = artifacts.get(path) if isinstance(artifacts, dict) and path else None
+    return {
+        "ok": hist["sources"]["official"]["ok"],
+        "n": hist["sources"]["official"]["n"],
+        "market": hist["sources"]["market"],
+        "ll": hist["ll"],
+        "snapshot": {
+            "week": latest_key[1],
+            "season": latest_key[0],
+            "utc": doc.get("generated_at_utc"),
+            "sha256": sha,
+            "n_games": len(doc["games"]),
+        },
+    }
+
+
+def _history_chart(hist: dict, L: Lang) -> str:
+    """Running accuracy lines. Rows before every plotted source has a pick are left out."""
+    plotted = {
+        L.text("hist.series_official"): hist["series"]["official"],
+        L.text("hist.series_market"): hist["series"]["market"],
+    }
+    first = max(
+        (
+            next((i for i, v in enumerate(vals) if v is not None), len(vals))
+            for vals in plotted.values()
+        ),
+        default=0,
+    )
+    trimmed = {name: vals[first:] for name, vals in plotted.items()}
+    if min(len(v) for v in trimmed.values()) < 2:
+        return ""
+    return charts.running_lines(trimmed, L.text("hist.chart_aria"))
+
+
+def utc_stamp(s: str | None) -> str:
+    """Exact UTC instant as stored, the same in both languages: ``2026-12-02 03:43:49 UTC``."""
+    return "" if not s else s.replace("T", " ").removesuffix("Z") + " UTC"
 
 
 # ---------------------------------------------------------------- SEO & analytics helpers
@@ -632,6 +776,7 @@ class Site:
             spread_txt=L.spread_line,
             margin_rng=L.margin_range,
             stamp=L.stamp,
+            utc=utc_stamp,
             full=full,
             shown=shown_pct,
             why_text=lambda g: why_text(L, g),
@@ -750,6 +895,7 @@ class Site:
         self, L: Lang, week_pages: dict, news_by_week: dict, current: tuple | None, hist: dict
     ) -> None:
         inputs = self.inputs
+        proof = _proof(inputs, hist)
         for key, games in week_pages.items():
             for g in games:
                 g["kick"] = L.kick(g["kick_utc"])
@@ -769,6 +915,7 @@ class Site:
                 "is_current": key == current,
                 "legacy": any(g["legacy"] for g in games),
                 "team_options": TEAM_OPTIONS,
+                "proof": proof,
             }
             week_img = og.week_card_rel(key[0], key[1], L.code)
             self.render(
@@ -834,15 +981,8 @@ class Site:
             )
         hist_ctx = {
             "hist": hist,
-            "chart": charts.running_lines(
-                {
-                    L.text("hist.series_official"): hist["series"]["official"],
-                    L.text("hist.series_market"): hist["series"]["market"],
-                },
-                L.text("hist.chart_aria"),
-            )
-            if len(hist["rows"]) >= 2
-            else "",
+            "chart": _history_chart(hist, L),
+            "calib_min": CALIB_MIN_BIN,
             "kick": lambda s: L.kick(s),
         }
         self.render(
