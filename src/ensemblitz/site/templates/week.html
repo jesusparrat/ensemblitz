@@ -14,7 +14,33 @@
     {% if nxt %}<div><b data-kick="{{ nxt.kick_utc }}">{{ nxt.kick.time }}</b><span data-kick-label="{{ tx('week.read_next_live', away=nxt.away, home=nxt.home) }}">{{ nxt.kick.day }}, {{ t('week.read_next', away=nxt.away, home=nxt.home) }}</span></div>
     {% elif graded %}<div><b>{{ graded|selectattr('final.ok')|list|length }}/{{ graded|length }}</b><span>{{ t('week.read_hits') }}</span></div>{% endif %}
   </div>
-</div></section>
+</div>
+{% if proof and page_kind == 'home' %}
+<div class="wrap">
+<section class="proof" aria-labelledby="proof-h">
+  <h2 id="proof-h">{{ t('hist.official_h') }}</h2>
+  <div class="proof-grid">
+    <div class="proof-cell">
+      <b class="num">{% if proof.ll.n %}{{ n(proof.ll.model, 3) }}{% else %}{{ t('na') }}{% endif %}</b>
+      <span class="proof-label">{{ t('proof.ll_label') }}</span>
+      {% if proof.ll.n %}<span class="proof-sub">{{ t('proof.ll_sub', mkt=n(proof.ll.market, 3), gap=signed(proof.ll.gap, 3), n=proof.ll.n) }}</span>{% endif %}
+    </div>
+    <div class="proof-cell">
+      <b class="num">{{ proof.ok }}-{{ proof.n - proof.ok }}</b>
+      <span class="proof-label">{{ t('proof.rec_label') }}</span>
+      <span class="proof-sub">{{ t('proof.rec_sub', pct=pct(proof.ok / proof.n), n=proof.n, mok=proof.market.ok, mlost=proof.market.n - proof.market.ok, mn=proof.market.n, mpct=pct(proof.market.ok / proof.market.n) if proof.market.n else t('na')) }}</span>
+    </div>
+    <div class="proof-cell">
+      <b class="num">{{ proof.snapshot.week }}</b>
+      <span class="proof-label">{{ t('proof.snap_label') }}</span>
+      <span class="proof-sub">{% if proof.snapshot.sha256 %}{{ t('proof.snap_sub', utc=utc(proof.snapshot.utc), sha=proof.snapshot.sha256[:12]) }}{% else %}{{ t('proof.snap_sub_nosha', utc=utc(proof.snapshot.utc)) }}{% endif %} {{ t('proof.snap_scope') }}</span>
+    </div>
+  </div>
+  <p class="proof-links"><a href="{{ u('history') }}">{{ t('proof.link_hist') }}</a> <a href="{{ u('verify') }}">{{ t('proof.link_verify') }}</a></p>
+</section>
+</div>
+{% endif %}
+</section>
 {% endblock %}
 {% block content %}
 

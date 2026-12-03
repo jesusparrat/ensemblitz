@@ -43,6 +43,8 @@ PAIRS = [
     ("on-flag", "flag", 4.5),
     ("flag", "paper", 3.0),  # dark theme only, a mark without text
     ("cell-off", "paper", 1.0),  # decorative; the value is always in text
+    ("model", "cell-off", 3.0),  # reliability observed bar (non-text)
+    ("ink", "cell-off", 3.0),  # reliability predicted tick (non-text)
 ]
 
 # Words that belong on the method page, never on a week page.
