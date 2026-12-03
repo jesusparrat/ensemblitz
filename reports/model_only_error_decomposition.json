@@ -1,0 +1,1502 @@
+{
+ "provenance": {
+  "experiment_id": "P3.1-pre",
+  "generated_at_utc": "2026-12-03T20:40:29Z",
+  "repository_commit_sha": "592d239b19972d81a22904bc149b4e2fdd1035b9",
+  "origin_main_sha": "e3e042f73228bfdfcaed956565a02e64fcdb09ca",
+  "inputs_clean_at_run": true,
+  "src_tree_sha": "d818d10d283ed4b447a1626346f874060e49a453",
+  "model_only_vintage": {
+   "source": "reports/baseline_components.parquet restacked with walk_forward_model_only",
+   "baseline_components_sha256": "b25826889c288cf0766b73ff52807c9036c845bbcbd99d27511b6dc2c50eecd6",
+   "baseline_components_untouched": true
+  },
+  "label_metadata_vintage": {
+   "role": "slice labels only (QB ids, rest, division flag, QB dropbacks); never a model input",
+   "source": "nflverse schedules and play-by-play via nflreadpy, local cache under data/",
+   "nflreadpy_version": "0.1.5",
+   "tables_sha256": {
+    "schedules": "4e783724402194e2fbfafffce0d630001a8bd6aeff119c32990175e97913ca50",
+    "team_games": "e8918a5a8dc273606ebef7e0ccfc5d613952a8872089a3c5ff1f93329ffb6195",
+    "qb_games": "7fdd4c30df311e12b28dd4f5c06a78ef39cc38d0c3fc2c6660fbd79430dd2594"
+   },
+   "pbp_season_sha256": {
+    "2015": "bb6d6f4f8dfd52d8506fda36c1c4438ac00f950c55dbb201ae7b17ad8cacf223",
+    "2016": "84835098ab83f7b1d3edaf04678c1c1d3a6a3a4e2a5add08c7a11685a9816f36",
+    "2017": "ada7f6f4f31e5e7d245aab1241eb245117c84e5f1f6448ecbd54d7d1e5d78b69",
+    "2018": "4bd22f7ff5ae590a56f4f795864f06184a3f796659a58b2e0fb15adb0417bb27",
+    "2019": "91fd15f56849f9468ad5116a10f004b68ace23f12f353f222cda6dd1ace2e21a",
+    "2020": "852ef0b1031cdda84871853e2c602c5436b106b6e93c77682fa31b7ca859049c",
+    "2021": "a7ba0997f7a758eab62a02e0d39dd69e647c5d9609238b9e5f93905079cfddf0",
+    "2022": "de59c7849620cbe59eabe3c0c187071b91f9eb31c49bba6ea4218705dfb2afed",
+    "2023": "496694bcfc38cfa99771aac101d3759921ad6e9d5a8c69857ec229e93124b242",
+    "2024": "41294bfa104a93247784837851cd6ff42cf7e5ba4a0ec3c9c6e94857cd450904",
+    "2025": "27f759af4d70aa61a50bb558675cf196ab96c77792a186fe196754987e41589e"
+   },
+   "pbp_vintage_id": "nflverse-pbp-2015-2025-3800339b6ad915fc",
+   "note": "The nflverse PBP behind the committed parquet is unpinned (reports/pbp_closed_hashes.json). This PBP is a later retrospective download used only for dropback counts, so it is kept apart from the parquet parity number."
+  },
+  "uv_lock_sha256": "8a8f898d1a905e71fe2fd9ba126da96b05b88b9d247a7dd68cb40f7f27112d5b",
+  "model_version": "0.2.0",
+  "bootstrap": {
+   "n_reps": 10000,
+   "seed": 20260,
+   "block_weeks": 2,
+   "scheme": "stratified within season, contiguous 2-week blocks, paired differences"
+  },
+  "definitions": {
+   "delta_log_loss": "mean(ll_model_only - ll_market); positive means MODEL_ONLY loses",
+   "share_of_total_excess_ll": "sum_slice(ll_model - ll_market) / sum_frame(ll_model - ll_market)",
+   "concentration_ratio": "share_of_total_excess_ll / share_of_games",
+   "low_sample_dropbacks_lt": 100,
+   "short_week_rest_days_lte": 5,
+   "incoming_less_experienced": "QB change where the new starter has fewer prior dropbacks (2015 onward, earlier games only) than the previous starter it replaces"
+  }
+ },
+ "parity": {
+  "model_only_log_loss": 0.6343967426111006,
+  "expected": 0.6343967426111006,
+  "bit_exact": true,
+  "market_log_loss": 0.609681478773615,
+  "n": 2133,
+  "walk_forward_function": "walk_forward_model_only (market columns dropped before the stack; no Ensemble)",
+  "frame_note": "the 2,133-game baseline frame keeps weeks <= 18 with a regular-season-style game id, so it contains the 2018-2020 wild-card games played in 'week 18'; see 1_overall.postseason_rows_in_frame"
+ },
+ "pregame_label_self_check": {
+  "cuts": [
+   [
+    2019,
+    5
+   ],
+   [
+    2021,
+    1
+   ],
+   [
+    2023,
+    10
+   ]
+  ],
+  "rows_compared": 5044,
+  "passed": true
+ },
+ "total_excess_ll": 52.717657765356705,
+ "slices": {
+  "1_overall": {
+   "overall": {
+    "all_2018_2025": {
+     "n": 2133,
+     "share_of_games": 1.0,
+     "model_only_log_loss": 0.6343967426111006,
+     "market_log_loss": 0.609681478773615,
+     "delta_log_loss": 0.02471526383748556,
+     "ci_95_low": 0.017308422153700945,
+     "ci_95_high": 0.03241810106499277,
+     "ci_note": null,
+     "model_only_acc": 0.6479137365213314,
+     "market_acc": 0.6643225503984997,
+     "excess_ll_sum": 52.717657765356705,
+     "share_of_total_excess_ll": 1.0,
+     "concentration_ratio": 1.0
+    },
+    "regular_season_only": {
+     "n": 2119,
+     "share_of_games": 0.9934364744491326,
+     "model_only_log_loss": 0.6335107746251689,
+     "market_log_loss": 0.6087238388610883,
+     "delta_log_loss": 0.024786935764080552,
+     "ci_95_low": 0.017318419952094252,
+     "ci_95_high": 0.032543114477119404,
+     "ci_note": null,
+     "model_only_acc": 0.6493629070316187,
+     "market_acc": 0.6658801321378008,
+     "excess_ll_sum": 52.52351688408669,
+     "share_of_total_excess_ll": 0.9963173462270626,
+     "concentration_ratio": 1.0028999053809933
+    },
+    "postseason_rows_in_frame": {
+     "n": 14,
+     "share_of_games": 0.006563525550867323,
+     "model_only_log_loss": 0.7684943256246273,
+     "market_log_loss": 0.7546271198196255,
+     "delta_log_loss": 0.013867205805001764,
+     "ci_95_low": null,
+     "ci_95_high": null,
+     "ci_note": "undefined: the slice has one 2-week block per season, so the block bootstrap has no variance",
+     "model_only_acc": 0.42857142857142855,
+     "market_acc": 0.42857142857142855,
+     "excess_ll_sum": 0.19414088127002468,
+     "share_of_total_excess_ll": 0.0036826537729376125,
+     "concentration_ratio": 0.561078606976852
+    }
+   },
+   "by_season": {
+    "2018": {
+     "n": 258,
+     "share_of_games": 0.1209563994374121,
+     "model_only_log_loss": 0.6317814582794996,
+     "market_log_loss": 0.6150328129583233,
+     "delta_log_loss": 0.016748645321176293,
+     "ci_95_low": 0.005910227609775106,
+     "ci_95_high": 0.028411104832685753,
+     "ci_note": null,
+     "model_only_acc": 0.6356589147286822,
+     "market_acc": 0.6627906976744186,
+     "excess_ll_sum": 4.321150492863484,
+     "share_of_total_excess_ll": 0.08196780122699454,
+     "concentration_ratio": 0.6776640310743386
+    },
+    "2019": {
+     "n": 259,
+     "share_of_games": 0.12142522269104547,
+     "model_only_log_loss": 0.6432735379622044,
+     "market_log_loss": 0.6188573506580578,
+     "delta_log_loss": 0.024416187304146603,
+     "ci_95_low": -0.005174514197255177,
+     "ci_95_high": 0.05301867348941025,
+     "ci_note": null,
+     "model_only_acc": 0.6486486486486487,
+     "market_acc": 0.637065637065637,
+     "excess_ll_sum": 6.32379251177397,
+     "share_of_total_excess_ll": 0.1199558701928832,
+     "concentration_ratio": 0.9878991162989185
+    },
+    "2020": {
+     "n": 261,
+     "share_of_games": 0.12236286919831224,
+     "model_only_log_loss": 0.6174442378107835,
+     "market_log_loss": 0.5891485525821392,
+     "delta_log_loss": 0.028295685228644365,
+     "ci_95_low": 0.007933883245680284,
+     "ci_95_high": 0.04996011999161266,
+     "ci_note": null,
+     "model_only_acc": 0.6666666666666666,
+     "market_acc": 0.6781609195402298,
+     "excess_ll_sum": 7.38517384467618,
+     "share_of_total_excess_ll": 0.14008918752701738,
+     "concentration_ratio": 1.1448668084104523
+    },
+    "2021": {
+     "n": 271,
+     "share_of_games": 0.12705110173464604,
+     "model_only_log_loss": 0.6459213462296844,
+     "market_log_loss": 0.6215598343513407,
+     "delta_log_loss": 0.024361511878343744,
+     "ci_95_low": -0.002470670603452498,
+     "ci_95_high": 0.044748725044383354,
+     "ci_note": null,
+     "model_only_acc": 0.6309963099630996,
+     "market_acc": 0.6236162361623616,
+     "excess_ll_sum": 6.601969719031154,
+     "share_of_total_excess_ll": 0.1252326070406266,
+     "concentration_ratio": 0.9856869033861866
+    },
+    "2022": {
+     "n": 269,
+     "share_of_games": 0.12611345522737927,
+     "model_only_log_loss": 0.6379316318242013,
+     "market_log_loss": 0.6085460268644316,
+     "delta_log_loss": 0.02938560495976965,
+     "ci_95_low": 0.006507200511455856,
+     "ci_95_high": 0.052592023438566615,
+     "ci_note": null,
+     "model_only_acc": 0.6282527881040892,
+     "market_acc": 0.6579925650557621,
+     "excess_ll_sum": 7.904727734178035,
+     "share_of_total_excess_ll": 0.14994459293623263,
+     "concentration_ratio": 1.188965861460908
+    },
+    "2023": {
+     "n": 272,
+     "share_of_games": 0.1275199249882794,
+     "model_only_log_loss": 0.6538490774082834,
+     "market_log_loss": 0.627348797217123,
+     "delta_log_loss": 0.026500280191160255,
+     "ci_95_low": 0.018722932390789395,
+     "ci_95_high": 0.03441212594744064,
+     "ci_note": null,
+     "model_only_acc": 0.6507352941176471,
+     "market_acc": 0.6838235294117647,
+     "excess_ll_sum": 7.208076211995589,
+     "share_of_total_excess_ll": 0.1367298267324077,
+     "concentration_ratio": 1.0722232368390647
+    },
+    "2024": {
+     "n": 272,
+     "share_of_games": 0.1275199249882794,
+     "model_only_log_loss": 0.6062054389675976,
+     "market_log_loss": 0.5874888995056521,
+     "delta_log_loss": 0.018716539461945444,
+     "ci_95_low": -0.005822100053664147,
+     "ci_95_high": 0.04575124990220269,
+     "ci_note": null,
+     "model_only_acc": 0.6764705882352942,
+     "market_acc": 0.7132352941176471,
+     "excess_ll_sum": 5.090898733649161,
+     "share_of_total_excess_ll": 0.09656913735258235,
+     "concentration_ratio": 0.7572866543127139
+    },
+    "2025": {
+     "n": 271,
+     "share_of_games": 0.12705110173464604,
+     "model_only_log_loss": 0.6384676055695462,
+     "market_log_loss": 0.6093832198972614,
+     "delta_log_loss": 0.029084385672284635,
+     "ci_95_low": 0.011737051536116136,
+     "ci_95_high": 0.04905430086164261,
+     "ci_note": null,
+     "model_only_acc": 0.6457564575645757,
+     "market_acc": 0.6568265682656826,
+     "excess_ll_sum": 7.881868517189136,
+     "share_of_total_excess_ll": 0.14951097699125565,
+     "concentration_ratio": 1.1767782801562667
+    }
+   }
+  },
+  "2_season_timing": {
+   "weeks_1_4": {
+    "n": 503,
+    "share_of_games": 0.23581809657759026,
+    "model_only_log_loss": 0.6496284394775267,
+    "market_log_loss": 0.6295928188433766,
+    "delta_log_loss": 0.020035620634150014,
+    "ci_95_low": 0.012265701670675241,
+    "ci_95_high": 0.027907974627998097,
+    "ci_note": null,
+    "model_only_acc": 0.6123260437375746,
+    "market_acc": 0.6302186878727635,
+    "excess_ll_sum": 10.077917178977458,
+    "share_of_total_excess_ll": 0.19116777197943227,
+    "concentration_ratio": 0.810657768652344
+   },
+   "weeks_5_12": {
+    "n": 916,
+    "share_of_games": 0.42944210032817626,
+    "model_only_log_loss": 0.6274928943319986,
+    "market_log_loss": 0.610808866252757,
+    "delta_log_loss": 0.016684028079241697,
+    "ci_95_low": 0.005876984685708873,
+    "ci_95_high": 0.026878960617906577,
+    "ci_note": null,
+    "model_only_acc": 0.665938864628821,
+    "market_acc": 0.6703056768558951,
+    "excess_ll_sum": 15.282569720585393,
+    "share_of_total_excess_ll": 0.2898947026176171,
+    "concentration_ratio": 0.6750495640648223
+   },
+   "weeks_13_18": {
+    "n": 714,
+    "share_of_games": 0.33473980309423346,
+    "model_only_log_loss": 0.6325233273447772,
+    "market_log_loss": 0.5942079619865225,
+    "delta_log_loss": 0.03831536535825471,
+    "ci_95_low": 0.024587524431865185,
+    "ci_95_high": 0.05184042558381757,
+    "ci_note": null,
+    "model_only_acc": 0.6498599439775911,
+    "market_acc": 0.680672268907563,
+    "excess_ll_sum": 27.35717086579386,
+    "share_of_total_excess_ll": 0.5189375254029508,
+    "concentration_ratio": 1.5502713468970506
+   }
+  },
+  "3_favorite_magnitude": {
+   "by_model_only_probability": {
+    "coin_flip_50_60": {
+     "n": 778,
+     "share_of_games": 0.3647444913267698,
+     "model_only_log_loss": 0.6850589482060465,
+     "market_log_loss": 0.664644892741211,
+     "delta_log_loss": 0.02041405546483547,
+     "ci_95_low": 0.005454258974747427,
+     "ci_95_high": 0.03508576539682398,
+     "ci_note": null,
+     "model_only_acc": 0.5578406169665809,
+     "market_acc": 0.5938303341902313,
+     "excess_ll_sum": 15.882135151641995,
+     "share_of_total_excess_ll": 0.30126784506118376,
+     "concentration_ratio": 0.8259695546471787,
+     "calibration": {
+      "bin_defined_by": "model_only",
+      "n": 778,
+      "predicted_mean_fav_side": 0.551925128229805,
+      "other_source_mean_same_side": 0.5501957625899422,
+      "observed_fav_win_rate": 0.5578406169665809,
+      "overconfidence_pp": -0.5915488736775942,
+      "overconfidence_pp_ci95": [
+       -3.5403317809540082,
+       2.4372553022899406
+      ]
+     },
+     "model_and_market_pick_different_team": 226
+    },
+    "moderate_60_75": {
+     "n": 959,
+     "share_of_games": 0.44960150023441164,
+     "model_only_log_loss": 0.6311249512678127,
+     "market_log_loss": 0.6040339730976411,
+     "delta_log_loss": 0.02709097817017169,
+     "ci_95_low": 0.016396621266477684,
+     "ci_95_high": 0.03742940191924476,
+     "ci_note": null,
+     "model_only_acc": 0.6725755995828988,
+     "market_acc": 0.6777893639207507,
+     "excess_ll_sum": 25.98024806519465,
+     "share_of_total_excess_ll": 0.4928187094508496,
+     "concentration_ratio": 1.0961233652332243,
+     "calibration": {
+      "bin_defined_by": "model_only",
+      "n": 959,
+      "predicted_mean_fav_side": 0.6676825770578982,
+      "other_source_mean_same_side": 0.6622479403063801,
+      "observed_fav_win_rate": 0.6725755995828988,
+      "overconfidence_pp": -0.48930225250005677,
+      "overconfidence_pp_ci95": [
+       -3.2877453814426354,
+       2.250227365161094
+      ]
+     },
+     "model_and_market_pick_different_team": 56
+    },
+    "heavy_75_plus": {
+     "n": 396,
+     "share_of_games": 0.18565400843881857,
+     "model_only_log_loss": 0.5427867727761136,
+     "market_log_loss": 0.515374463310154,
+     "delta_log_loss": 0.027412309465959756,
+     "ci_95_low": 0.010424420901847746,
+     "ci_95_high": 0.04438425707031627,
+     "ci_note": null,
+     "model_only_acc": 0.7651515151515151,
+     "market_acc": 0.7702020202020202,
+     "excess_ll_sum": 10.855274548520063,
+     "share_of_total_excess_ll": 0.20591344548796672,
+     "concentration_ratio": 1.1091246950147298,
+     "calibration": {
+      "bin_defined_by": "model_only",
+      "n": 396,
+      "predicted_mean_fav_side": 0.8086334090751328,
+      "other_source_mean_same_side": 0.7870905027513425,
+      "observed_fav_win_rate": 0.7651515151515151,
+      "overconfidence_pp": 4.348189392361768,
+      "overconfidence_pp_ci95": [
+       0.6089401766086198,
+       8.06298193037751
+      ]
+     },
+     "model_and_market_pick_different_team": 4
+    }
+   },
+   "by_market_probability": {
+    "coin_flip_50_60": {
+     "n": 670,
+     "share_of_games": 0.3141115799343647,
+     "model_only_log_loss": 0.7017195947058787,
+     "market_log_loss": 0.6805256643963907,
+     "delta_log_loss": 0.021193930309488063,
+     "ci_95_low": 0.009922417539092673,
+     "ci_95_high": 0.03247477351643602,
+     "ci_note": null,
+     "model_only_acc": 0.5238805970149254,
+     "market_acc": 0.5626865671641791,
+     "excess_ll_sum": 14.199933307357004,
+     "share_of_total_excess_ll": 0.2693581981688204,
+     "concentration_ratio": 0.8575239353643193,
+     "calibration": {
+      "bin_defined_by": "market",
+      "n": 670,
+      "predicted_mean_fav_side": 0.5550009022129337,
+      "other_source_mean_same_side": 0.5366840749105465,
+      "observed_fav_win_rate": 0.5552238805970149,
+      "overconfidence_pp": -0.022297838408114057,
+      "overconfidence_pp_ci95": [
+       -3.167954908934904,
+       3.124403873343092
+      ]
+     },
+     "model_and_market_pick_different_team": 213
+    },
+    "moderate_60_75": {
+     "n": 993,
+     "share_of_games": 0.46554149085794655,
+     "model_only_log_loss": 0.6581634407846793,
+     "market_log_loss": 0.6336986334654557,
+     "delta_log_loss": 0.024464807319223524,
+     "ci_95_low": 0.010262132580404185,
+     "ci_95_high": 0.03838891716127564,
+     "ci_note": null,
+     "model_only_acc": 0.6515609264853978,
+     "market_acc": 0.6576032225579054,
+     "excess_ll_sum": 24.29355366798896,
+     "share_of_total_excess_ll": 0.4608238434286702,
+     "concentration_ratio": 0.9898663222893792,
+     "calibration": {
+      "bin_defined_by": "market",
+      "n": 993,
+      "predicted_mean_fav_side": 0.6699248552945817,
+      "other_source_mean_same_side": 0.6376009079339273,
+      "observed_fav_win_rate": 0.6576032225579054,
+      "overconfidence_pp": 1.2321632736676302,
+      "overconfidence_pp_ci95": [
+       -1.2158154136959984,
+       3.669590250305714
+      ]
+     },
+     "model_and_market_pick_different_team": 68
+    },
+    "heavy_75_plus": {
+     "n": 470,
+     "share_of_games": 0.2203469292076887,
+     "model_only_log_loss": 0.48821239752628115,
+     "market_log_loss": 0.45794820435604555,
+     "delta_log_loss": 0.030264193170235636,
+     "ci_95_low": 0.014432052552039023,
+     "ci_95_high": 0.046202441932993964,
+     "ci_note": null,
+     "model_only_acc": 0.8170212765957446,
+     "market_acc": 0.823404255319149,
+     "excess_ll_sum": 14.22417079001075,
+     "share_of_total_excess_ll": 0.26981795840250955,
+     "concentration_ratio": 1.2245142665373465,
+     "calibration": {
+      "bin_defined_by": "market",
+      "n": 470,
+      "predicted_mean_fav_side": 0.8092973241784102,
+      "other_source_mean_same_side": 0.7652956894263941,
+      "observed_fav_win_rate": 0.823404255319149,
+      "overconfidence_pp": -1.4106931140738799,
+      "overconfidence_pp_ci95": [
+       -5.181332295359594,
+       2.3453573416080924
+      ]
+     },
+     "model_and_market_pick_different_team": 5
+    }
+   }
+  },
+  "4_game_context": {
+   "divisional": {
+    "n": 767,
+    "share_of_games": 0.3595874355368026,
+    "model_only_log_loss": 0.6393420298266388,
+    "market_log_loss": 0.6026274089269765,
+    "delta_log_loss": 0.0367146208996622,
+    "ci_95_low": 0.022752710170512943,
+    "ci_95_high": 0.04979051433760903,
+    "ci_note": null,
+    "model_only_acc": 0.636245110821382,
+    "market_acc": 0.6675358539765319,
+    "excess_ll_sum": 28.160114230040907,
+    "share_of_total_excess_ll": 0.5341685390382853,
+    "concentration_ratio": 1.4855039032185953
+   },
+   "non_divisional": {
+    "n": 1366,
+    "share_of_games": 0.6404125644631974,
+    "model_only_log_loss": 0.6316199964219953,
+    "market_log_loss": 0.6136422925162005,
+    "delta_log_loss": 0.017977703905794878,
+    "ci_95_low": 0.00960343401018453,
+    "ci_95_high": 0.02664912996215731,
+    "ci_note": null,
+    "model_only_acc": 0.6544655929721815,
+    "market_acc": 0.6625183016105417,
+    "excess_ll_sum": 24.5575435353158,
+    "share_of_total_excess_ll": 0.4658314609617148,
+    "concentration_ratio": 0.727392757123966
+   },
+   "home_favorite_by_model_only": {
+    "n": 1330,
+    "share_of_games": 0.6235349273323957,
+    "model_only_log_loss": 0.6228864753487772,
+    "market_log_loss": 0.6068913429013367,
+    "delta_log_loss": 0.015995132447440344,
+    "ci_95_low": 0.006600529713986866,
+    "ci_95_high": 0.025675916031159568,
+    "ci_note": null,
+    "model_only_acc": 0.649624060150376,
+    "market_acc": 0.6571428571428571,
+    "excess_ll_sum": 21.27352615509566,
+    "share_of_total_excess_ll": 0.4035370131537883,
+    "concentration_ratio": 0.6471762774864891
+   },
+   "road_favorite_by_model_only": {
+    "n": 803,
+    "share_of_games": 0.3764650726676043,
+    "model_only_log_loss": 0.6534610707043635,
+    "market_log_loss": 0.6143027498945739,
+    "delta_log_loss": 0.0391583208097896,
+    "ci_95_low": 0.02787739017044872,
+    "ci_95_high": 0.05080210068758583,
+    "ci_note": null,
+    "model_only_acc": 0.6450809464508095,
+    "market_acc": 0.676214196762142,
+    "excess_ll_sum": 31.44413161026105,
+    "share_of_total_excess_ll": 0.5964629868462118,
+    "concentration_ratio": 1.5843780210995888
+   },
+   "home_favorite_by_market": {
+    "n": 1302,
+    "share_of_games": 0.6104078762306611,
+    "model_only_log_loss": 0.6197872186479063,
+    "market_log_loss": 0.603140259488461,
+    "delta_log_loss": 0.01664695915944549,
+    "ci_95_low": 0.008297700121645775,
+    "ci_95_high": 0.024987550556205343,
+    "ci_note": null,
+    "model_only_acc": 0.6466973886328725,
+    "market_acc": 0.6682027649769585,
+    "excess_ll_sum": 21.67434082559803,
+    "share_of_total_excess_ll": 0.41114005713359436,
+    "concentration_ratio": 0.6735497249354506
+   },
+   "road_favorite_by_market": {
+    "n": 831,
+    "share_of_games": 0.38959212376933894,
+    "model_only_log_loss": 0.6572867548855638,
+    "market_log_loss": 0.6199301761373583,
+    "delta_log_loss": 0.037356578748205395,
+    "ci_95_low": 0.0232858959164762,
+    "ci_95_high": 0.05155285185706312,
+    "ci_note": null,
+    "model_only_acc": 0.6498194945848376,
+    "market_acc": 0.6582430806257521,
+    "excess_ll_sum": 31.043316939758682,
+    "share_of_total_excess_ll": 0.5888599428664058,
+    "concentration_ratio": 1.5114780482960812
+   },
+   "short_week_either_team": {
+    "n": 138,
+    "share_of_games": 0.06469760900140648,
+    "model_only_log_loss": 0.6319191708606491,
+    "market_log_loss": 0.597691378172573,
+    "delta_log_loss": 0.03422779268807612,
+    "ci_95_low": 0.0035551118066344356,
+    "ci_95_high": 0.06617645591858434,
+    "ci_note": null,
+    "model_only_acc": 0.6231884057971014,
+    "market_acc": 0.6956521739130435,
+    "excess_ll_sum": 4.723435390954505,
+    "share_of_total_excess_ll": 0.08959873391906459,
+    "concentration_ratio": 1.3848847786185852
+   },
+   "no_short_week": {
+    "n": 1995,
+    "share_of_games": 0.9353023909985936,
+    "model_only_log_loss": 0.6345681235141393,
+    "market_log_loss": 0.6105108691911307,
+    "delta_log_loss": 0.024057254323008623,
+    "ci_95_low": 0.016265124356185292,
+    "ci_95_high": 0.032125073256806115,
+    "ci_note": null,
+    "model_only_acc": 0.649624060150376,
+    "market_acc": 0.6621553884711779,
+    "excess_ll_sum": 47.994222374402206,
+    "share_of_total_excess_ll": 0.9104012660809355,
+    "concentration_ratio": 0.9733763912534513
+   },
+   "home_rest_advantage_2d_plus": {
+    "n": 226,
+    "share_of_games": 0.10595405532114392,
+    "model_only_log_loss": 0.6096666729989368,
+    "market_log_loss": 0.5891038786432832,
+    "delta_log_loss": 0.020562794355653606,
+    "ci_95_low": 0.0009125061258028932,
+    "ci_95_high": 0.03964406240515908,
+    "ci_note": null,
+    "model_only_acc": 0.6637168141592921,
+    "market_acc": 0.6858407079646017,
+    "excess_ll_sum": 4.647191524377715,
+    "share_of_total_excess_ll": 0.08815246582202305,
+    "concentration_ratio": 0.8319876530901557
+   },
+   "even_rest_within_1d": {
+    "n": 1651,
+    "share_of_games": 0.7740271917487107,
+    "model_only_log_loss": 0.6381016932323129,
+    "market_log_loss": 0.6119756321823466,
+    "delta_log_loss": 0.026126061049966374,
+    "ci_95_low": 0.018543558934667633,
+    "ci_95_high": 0.03385277651744224,
+    "ci_note": null,
+    "model_only_acc": 0.6432465172622653,
+    "market_acc": 0.6620230163537251,
+    "excess_ll_sum": 43.13412679349448,
+    "share_of_total_excess_ll": 0.8182102282594197,
+    "concentration_ratio": 1.05708202112498
+   },
+   "away_rest_advantage_2d_plus": {
+    "n": 256,
+    "share_of_games": 0.12001875293014534,
+    "model_only_log_loss": 0.6323347201764414,
+    "market_log_loss": 0.6130521442097051,
+    "delta_log_loss": 0.019282575966736375,
+    "ci_95_low": -0.003135885753921922,
+    "ci_95_high": 0.042585899470063,
+    "ci_note": null,
+    "model_only_acc": 0.6640625,
+    "market_acc": 0.66015625,
+    "excess_ll_sum": 4.936339447484512,
+    "share_of_total_excess_ll": 0.09363730591855726,
+    "concentration_ratio": 0.780188959079229
+   }
+  },
+  "5_discrepancy": {
+   "gap_ge_10pp_printed_integers": {
+    "n": 506,
+    "share_of_games": 0.2372245663384904,
+    "model_only_log_loss": 0.6731632803131757,
+    "market_log_loss": 0.6068839636704154,
+    "delta_log_loss": 0.06627931664276024,
+    "ci_95_low": 0.038231241125986075,
+    "ci_95_high": 0.09492524515843288,
+    "ci_note": null,
+    "model_only_acc": 0.5988142292490118,
+    "market_acc": 0.6600790513833992,
+    "excess_ll_sum": 33.537334221236684,
+    "share_of_total_excess_ll": 0.6361688975354226,
+    "concentration_ratio": 2.6817159257767913
+   },
+   "gap_lt_10pp_printed_integers": {
+    "n": 1627,
+    "share_of_games": 0.7627754336615096,
+    "model_only_log_loss": 0.6223402779047392,
+    "market_log_loss": 0.6105515111290046,
+    "delta_log_loss": 0.011788766775734498,
+    "ci_95_low": 0.006956977060665262,
+    "ci_95_high": 0.016908089577990667,
+    "ci_note": null,
+    "model_only_acc": 0.6631837738168408,
+    "market_acc": 0.6656422864167179,
+    "excess_ll_sum": 19.18032354412003,
+    "share_of_total_excess_ll": 0.36383110246457756,
+    "concentration_ratio": 0.4769832461935734
+   },
+   "gap_ge_10pp_unrounded_sensitivity": {
+    "n": 455,
+    "share_of_games": 0.213314580403188,
+    "model_only_log_loss": 0.6826301848295996,
+    "market_log_loss": 0.6103097113686041,
+    "delta_log_loss": 0.07232047346099546,
+    "ci_95_low": 0.04117904108482816,
+    "ci_95_high": 0.1033239439462101,
+    "ci_note": null,
+    "model_only_acc": 0.6,
+    "market_acc": 0.6571428571428571,
+    "excess_ll_sum": 32.90581542475294,
+    "share_of_total_excess_ll": 0.6241896324608132,
+    "concentration_ratio": 2.9261461231624497
+   },
+   "model_only_and_market_pick_different_team": {
+    "n": 286,
+    "share_of_games": 0.13408345053914675,
+    "model_only_log_loss": 0.7245680844812808,
+    "market_log_loss": 0.6838604258611467,
+    "delta_log_loss": 0.04070765862013414,
+    "ci_95_low": 0.0011750697443267096,
+    "ci_95_high": 0.08192117845424295,
+    "ci_note": null,
+    "model_only_acc": 0.44755244755244755,
+    "market_acc": 0.5594405594405595,
+    "excess_ll_sum": 11.642390365358363,
+    "share_of_total_excess_ll": 0.22084422675184054,
+    "concentration_ratio": 1.647065509306559
+   },
+   "model_only_and_market_pick_same_team": {
+    "n": 1847,
+    "share_of_games": 0.8659165494608533,
+    "model_only_log_loss": 0.6204340984449546,
+    "market_log_loss": 0.5981951881038617,
+    "delta_log_loss": 0.022238910341092773,
+    "ci_95_low": 0.015662179902556094,
+    "ci_95_high": 0.02908238424893606,
+    "ci_note": null,
+    "model_only_acc": 0.678938819707634,
+    "market_acc": 0.6805630752571737,
+    "excess_ll_sum": 41.07526739999835,
+    "share_of_total_excess_ll": 0.7791557732481597,
+    "concentration_ratio": 0.8998046910332023
+   },
+   "cross_check_vs_DISCREPANCY_10PP_HISTORY": {
+    "rule": "gap_pts convention of site/build.py: difference of the two printed integer percentages on the model_only pick side",
+    "n_games": {
+     "here": 506,
+     "history": 506,
+     "match": true
+    },
+    "share_pct": {
+     "here": 23.7,
+     "history": 23.7
+    },
+    "model_only_acc": {
+     "here": 0.599,
+     "history": 0.599
+    },
+    "market_acc": {
+     "here": 0.66,
+     "history": 0.658
+    },
+    "model_only_ll": {
+     "here": 0.6732,
+     "history": 0.6732
+    },
+    "market_ll": {
+     "here": 0.6069,
+     "history": 0.6069
+    },
+    "ll_diff_ci95_here": [
+     0.0382,
+     0.0949
+    ],
+    "ll_diff_ci95_history": [
+     0.0382,
+     0.0949
+    ],
+    "opposite_winner_n": {
+     "here": 192,
+     "history": 192
+    },
+    "note": "history CI comes from a different bootstrap seeding path, so only the point values are expected to match"
+   }
+  },
+  "6_qb_p31_deep_dive": {
+   "label_coverage": {
+    "starter_change_known": 2133,
+    "dropbacks_known": 2133,
+    "n": 2133
+   },
+   "qb_starter_change_either_team": {
+    "n": 467,
+    "share_of_games": 0.21894045944678855,
+    "model_only_log_loss": 0.6440932128469957,
+    "market_log_loss": 0.5958025178591914,
+    "delta_log_loss": 0.048290694987804375,
+    "ci_95_low": 0.021919049489896654,
+    "ci_95_high": 0.07546492428618701,
+    "ci_note": null,
+    "model_only_acc": 0.6552462526766595,
+    "market_acc": 0.6745182012847966,
+    "excess_ll_sum": 22.551754559304644,
+    "share_of_total_excess_ll": 0.4277836974412107,
+    "concentration_ratio": 1.9538814274991487
+   },
+   "qb_starter_change_home_only": {
+    "n": 214,
+    "share_of_games": 0.10032817627754337,
+    "model_only_log_loss": 0.6968302476092094,
+    "market_log_loss": 0.6254081807042889,
+    "delta_log_loss": 0.0714220669049205,
+    "ci_95_low": 0.036615867715704596,
+    "ci_95_high": 0.10785275822861705,
+    "ci_note": null,
+    "model_only_acc": 0.602803738317757,
+    "market_acc": 0.6448598130841121,
+    "excess_ll_sum": 15.28432231765299,
+    "share_of_total_excess_ll": 0.2899279475898311,
+    "concentration_ratio": 2.889795851444438
+   },
+   "qb_starter_change_away_only": {
+    "n": 202,
+    "share_of_games": 0.0947022972339428,
+    "model_only_log_loss": 0.5907135804196851,
+    "market_log_loss": 0.564640484615762,
+    "delta_log_loss": 0.026073095803923033,
+    "ci_95_low": -0.003026589876923641,
+    "ci_95_high": 0.0552540592827607,
+    "ci_note": null,
+    "model_only_acc": 0.6881188118811881,
+    "market_acc": 0.698019801980198,
+    "excess_ll_sum": 5.2667653523924525,
+    "share_of_total_excess_ll": 0.09990514707300778,
+    "concentration_ratio": 1.0549390034986417
+   },
+   "qb_starter_change_both_teams": {
+    "n": 51,
+    "share_of_games": 0.02390998593530239,
+    "model_only_log_loss": 0.6342296895372506,
+    "market_log_loss": 0.5950009270027564,
+    "delta_log_loss": 0.03922876253449412,
+    "ci_95_low": -0.027501819852935896,
+    "ci_95_high": 0.10604246126039248,
+    "ci_note": null,
+    "model_only_acc": 0.7450980392156863,
+    "market_acc": 0.7058823529411765,
+    "excess_ll_sum": 2.0006668892592003,
+    "share_of_total_excess_ll": 0.03795060277837181,
+    "concentration_ratio": 1.587228151495433
+   },
+   "qb_starter_change_on_model_only_favorite": {
+    "n": 197,
+    "share_of_games": 0.0923581809657759,
+    "model_only_log_loss": 0.7060595723216283,
+    "market_log_loss": 0.653490946919408,
+    "delta_log_loss": 0.05256862540222026,
+    "ci_95_low": 0.003586290157617864,
+    "ci_95_high": 0.10272395797235795,
+    "ci_note": null,
+    "model_only_acc": 0.5736040609137056,
+    "market_acc": 0.6040609137055838,
+    "excess_ll_sum": 10.356019204237391,
+    "share_of_total_excess_ll": 0.1964430827016527,
+    "concentration_ratio": 2.1269700274244934
+   },
+   "stable_qb_matchup": {
+    "n": 1666,
+    "share_of_games": 0.7810595405532115,
+    "model_only_log_loss": 0.6316787044357327,
+    "market_log_loss": 0.6135719197982463,
+    "delta_log_loss": 0.018106784637486235,
+    "ci_95_low": 0.010661154373448436,
+    "ci_95_high": 0.025535705380429072,
+    "ci_note": null,
+    "model_only_acc": 0.6458583433373349,
+    "market_acc": 0.6614645858343338,
+    "excess_ll_sum": 30.165903206052068,
+    "share_of_total_excess_ll": 0.5722163025587894,
+    "concentration_ratio": 0.7326154702028198
+   },
+   "qb_change_week_1_new_starter_vs_prior_season_primary": {
+    "n": 77,
+    "share_of_games": 0.03609939052977028,
+    "model_only_log_loss": 0.6153294559699579,
+    "market_log_loss": 0.6381261197463386,
+    "delta_log_loss": -0.022796663776380763,
+    "ci_95_low": null,
+    "ci_95_high": null,
+    "ci_note": "undefined: the slice has one 2-week block per season, so the block bootstrap has no variance",
+    "model_only_acc": 0.6493506493506493,
+    "market_acc": 0.6493506493506493,
+    "excess_ll_sum": -1.7553431107813189,
+    "share_of_total_excess_ll": -0.03329706184205397,
+    "concentration_ratio": -0.9223718559623522
+   },
+   "qb_change_weeks_2_plus": {
+    "n": 390,
+    "share_of_games": 0.1828410689170183,
+    "model_only_log_loss": 0.6497722109996417,
+    "market_log_loss": 0.5874463195378827,
+    "delta_log_loss": 0.062325891461758876,
+    "ci_95_low": 0.03503422932784636,
+    "ci_95_high": 0.08926222588829837,
+    "ci_note": null,
+    "model_only_acc": 0.6564102564102564,
+    "market_acc": 0.6794871794871795,
+    "excess_ll_sum": 24.307097670085962,
+    "share_of_total_excess_ll": 0.46108075928326464,
+    "concentration_ratio": 2.5217570757723164
+   },
+   "low_sample_qb_lt_100_prior_dropbacks": {
+    "n": 265,
+    "share_of_games": 0.12423816221284575,
+    "model_only_log_loss": 0.627839129463869,
+    "market_log_loss": 0.5816780165828657,
+    "delta_log_loss": 0.046161112881003205,
+    "ci_95_low": 0.018441170298278246,
+    "ci_95_high": 0.07467604680174354,
+    "ci_note": null,
+    "model_only_acc": 0.6754716981132075,
+    "market_acc": 0.6867924528301886,
+    "excess_ll_sum": 12.23269491346585,
+    "share_of_total_excess_ll": 0.23204169972635882,
+    "concentration_ratio": 1.8677167755332957
+   },
+   "established_qbs_both_ge_100_prior_dropbacks": {
+    "n": 1868,
+    "share_of_games": 0.8757618377871542,
+    "model_only_log_loss": 0.6353270249901244,
+    "market_log_loss": 0.613654132671125,
+    "delta_log_loss": 0.021672892318999392,
+    "ci_95_low": 0.014702141622839327,
+    "ci_95_high": 0.028809953946608246,
+    "ci_note": null,
+    "model_only_acc": 0.6440042826552462,
+    "market_acc": 0.661134903640257,
+    "excess_ll_sum": 40.48496285189086,
+    "share_of_total_excess_ll": 0.7679583002736413,
+    "concentration_ratio": 0.8769031340919041
+   },
+   "min_prior_dropbacks_100_to_499": {
+    "n": 550,
+    "share_of_games": 0.2578527894983591,
+    "model_only_log_loss": 0.6051070377859649,
+    "market_log_loss": 0.5756198782002216,
+    "delta_log_loss": 0.029487159585743276,
+    "ci_95_low": 0.01643770159785857,
+    "ci_95_high": 0.042565604768477185,
+    "ci_note": null,
+    "model_only_acc": 0.68,
+    "market_acc": 0.7072727272727273,
+    "excess_ll_sum": 16.217937772158802,
+    "share_of_total_excess_ll": 0.30763767700651495,
+    "concentration_ratio": 1.1930748455543572
+   },
+   "min_prior_dropbacks_500_plus": {
+    "n": 1318,
+    "share_of_games": 0.6179090482887951,
+    "model_only_log_loss": 0.6479377935502819,
+    "market_log_loss": 0.6295257866612591,
+    "delta_log_loss": 0.018412006889022805,
+    "ci_95_low": 0.00979635946268853,
+    "ci_95_high": 0.027240442208908346,
+    "ci_note": null,
+    "model_only_acc": 0.6289833080424886,
+    "market_acc": 0.6418816388467374,
+    "excess_ll_sum": 24.267025079732058,
+    "share_of_total_excess_ll": 0.46032062326712625,
+    "concentration_ratio": 0.744965014741108
+   },
+   "qb_change_incoming_less_experienced": {
+    "n": 297,
+    "share_of_games": 0.13924050632911392,
+    "model_only_log_loss": 0.6370524256205422,
+    "market_log_loss": 0.5688276295691427,
+    "delta_log_loss": 0.06822479605139954,
+    "ci_95_low": 0.03124762412802719,
+    "ci_95_high": 0.1067591954003772,
+    "ci_note": null,
+    "model_only_acc": 0.6767676767676768,
+    "market_acc": 0.696969696969697,
+    "excess_ll_sum": 20.262764427265665,
+    "share_of_total_excess_ll": 0.38436389790787134,
+    "concentration_ratio": 2.7604316304292578
+   },
+   "qb_change_incoming_not_less_experienced": {
+    "n": 170,
+    "share_of_games": 0.07969995311767464,
+    "model_only_log_loss": 0.6563938822955645,
+    "market_log_loss": 0.6429292344600411,
+    "delta_log_loss": 0.013464647835523385,
+    "ci_95_low": -0.017562251768731777,
+    "ci_95_high": 0.04541998012852214,
+    "ci_note": null,
+    "model_only_acc": 0.6176470588235294,
+    "market_acc": 0.6352941176470588,
+    "excess_ll_sum": 2.2889901320389754,
+    "share_of_total_excess_ll": 0.04341979953333929,
+    "concentration_ratio": 0.544790778850663
+   },
+   "qb_change_or_low_sample": {
+    "n": 591,
+    "share_of_games": 0.2770745428973277,
+    "model_only_log_loss": 0.6385945908971732,
+    "market_log_loss": 0.5997085090238468,
+    "delta_log_loss": 0.03888608187332647,
+    "ci_95_low": 0.017715073950622384,
+    "ci_95_high": 0.061190811481986775,
+    "ci_note": null,
+    "model_only_acc": 0.6514382402707276,
+    "market_acc": 0.6717428087986463,
+    "excess_ll_sum": 22.981674387135943,
+    "share_of_total_excess_ll": 0.435938836460187,
+    "concentration_ratio": 1.5733630087471724
+   },
+   "qb_change_and_low_sample": {
+    "n": 141,
+    "share_of_games": 0.06610407876230662,
+    "model_only_log_loss": 0.6365921736683892,
+    "market_log_loss": 0.5528845489475768,
+    "delta_log_loss": 0.08370762472081239,
+    "ci_95_low": 0.03685681317879619,
+    "ci_95_high": 0.12961635744949257,
+    "ci_note": null,
+    "model_only_acc": 0.7092198581560284,
+    "market_acc": 0.7092198581560284,
+    "excess_ll_sum": 11.802775085634547,
+    "share_of_total_excess_ll": 0.22388656070738247,
+    "concentration_ratio": 3.3868796736797644
+   },
+   "neither_qb_change_nor_low_sample": {
+    "n": 1542,
+    "share_of_games": 0.7229254571026723,
+    "model_only_log_loss": 0.6327878396687732,
+    "market_log_loss": 0.61350380375553,
+    "delta_log_loss": 0.019284035913243038,
+    "ci_95_low": 0.01173323787482285,
+    "ci_95_high": 0.02695802715294016,
+    "ci_note": null,
+    "model_only_acc": 0.6465629053177692,
+    "market_acc": 0.6614785992217899,
+    "excess_ll_sum": 29.735983378220762,
+    "share_of_total_excess_ll": 0.5640611635398131,
+    "concentration_ratio": 0.7802480297214145
+   },
+   "overlap_with_gap_ge_10pp": {
+    "gap_ge_10pp_and_qb_change": {
+     "n": 183,
+     "share_of_games": 0.08579465541490858,
+     "model_only_log_loss": 0.6886209043607654,
+     "market_log_loss": 0.5824087391773249,
+     "delta_log_loss": 0.10621216518344039,
+     "ci_95_low": 0.04488748328523572,
+     "ci_95_high": 0.1658019797906377,
+     "ci_note": null,
+     "model_only_acc": 0.5956284153005464,
+     "market_acc": 0.6721311475409836,
+     "excess_ll_sum": 19.43682622856959,
+     "share_of_total_excess_ll": 0.36869669580317466,
+     "concentration_ratio": 4.297431978951757
+    },
+    "gap_ge_10pp_and_stable_qb": {
+     "n": 323,
+     "share_of_games": 0.15142991092358182,
+     "model_only_log_loss": 0.6644055552335815,
+     "market_log_loss": 0.6207507317268722,
+     "delta_log_loss": 0.04365482350670927,
+     "ci_95_low": 0.012278804878857172,
+     "ci_95_high": 0.07600139708894904,
+     "ci_note": null,
+     "model_only_acc": 0.6006191950464397,
+     "market_acc": 0.653250773993808,
+     "excess_ll_sum": 14.100507992667094,
+     "share_of_total_excess_ll": 0.2674722017322479,
+     "concentration_ratio": 1.7663102362070735
+    },
+    "gap_lt_10pp_and_qb_change": {
+     "n": 284,
+     "share_of_games": 0.13314580403187998,
+     "model_only_log_loss": 0.6154010735969258,
+     "market_log_loss": 0.6044330160943376,
+     "delta_log_loss": 0.01096805750258822,
+     "ci_95_low": -0.0008678701200100732,
+     "ci_95_high": 0.022857226017947957,
+     "ci_note": null,
+     "model_only_acc": 0.6936619718309859,
+     "market_acc": 0.676056338028169,
+     "excess_ll_sum": 3.114928330735055,
+     "share_of_total_excess_ll": 0.059087001638036034,
+     "concentration_ratio": 0.4437766707532777
+    },
+    "gap_lt_10pp_and_stable_qb": {
+     "n": 1343,
+     "share_of_games": 0.6296296296296297,
+     "model_only_log_loss": 0.6238076896868829,
+     "market_log_loss": 0.6118453700938933,
+     "delta_log_loss": 0.011962319592989556,
+     "ci_95_low": 0.006309965162047404,
+     "ci_95_high": 0.01783130362948437,
+     "ci_note": null,
+     "model_only_acc": 0.6567386448250186,
+     "market_acc": 0.663440059568131,
+     "excess_ll_sum": 16.065395213384974,
+     "share_of_total_excess_ll": 0.3047441008265415,
+     "concentration_ratio": 0.48400533660686007
+    },
+    "gap_ge_10pp_and_low_sample": {
+     "n": 98,
+     "share_of_games": 0.04594467885607126,
+     "model_only_log_loss": 0.6599874007502271,
+     "market_log_loss": 0.5520709883700397,
+     "delta_log_loss": 0.10791641238018765,
+     "ci_95_low": 0.041945397931781835,
+     "ci_95_high": 0.17401660604065028,
+     "ci_note": null,
+     "model_only_acc": 0.6836734693877551,
+     "market_acc": 0.7040816326530612,
+     "excess_ll_sum": 10.57580841325839,
+     "share_of_total_excess_ll": 0.2006122589954719,
+     "concentration_ratio": 4.366387228952465
+    },
+    "gap_ge_10pp_games": 506,
+    "share_of_gap_ge_10pp_games_with_qb_change": 0.3616600790513834,
+    "share_of_qb_change_games_with_gap_ge_10pp": 0.39186295503211993,
+    "share_of_all_games_with_gap_ge_10pp": 0.2372245663384904
+   },
+   "excess_ll_concentration": {
+    "total_excess_ll": 52.717657765356705,
+    "excess_in_qb_change": 22.551754559304644,
+    "excess_in_low_sample": 12.23269491346585,
+    "excess_in_qb_change_or_low_sample": 22.981674387135943,
+    "excess_in_gap_ge_10pp": 33.537334221236684,
+    "excess_in_gap_ge_10pp_and_qb_change": 19.43682622856959,
+    "excess_in_stable_established_qb_games": 29.735983378220762,
+    "frame_delta_ll_if_qb_change_excess_were_zero": 0.014142476889850942
+   },
+   "affected_team_when_only_one_incoming_qb_is_less_experienced": {
+    "n": 279,
+    "model_only_mean_win_prob_of_affected_team": 0.43327073401583255,
+    "market_mean_win_prob_of_affected_team": 0.3587087895581235,
+    "observed_win_rate_of_affected_team": 0.35125448028673834,
+    "model_only_minus_observed_pp": 8.20162537290942,
+    "market_minus_observed_pp": 0.7454309271385184,
+    "model_only_minus_market_pp": 7.456194445770903
+   },
+   "timing_by_qb_change": {
+    "weeks_1_4_qb_change": {
+     "n": 127,
+     "share_of_games": 0.059540553211439286,
+     "model_only_log_loss": 0.6202178013496549,
+     "market_log_loss": 0.6146277749266982,
+     "delta_log_loss": 0.005590026422956692,
+     "ci_95_low": -0.030336537240430728,
+     "ci_95_high": 0.052653538474868235,
+     "ci_note": null,
+     "model_only_acc": 0.6535433070866141,
+     "market_acc": 0.6614173228346457,
+     "excess_ll_sum": 0.7099333557154999,
+     "share_of_total_excess_ll": 0.013466708989146916,
+     "concentration_ratio": 0.22617708877047538
+    },
+    "weeks_1_4_stable_qb": {
+     "n": 376,
+     "share_of_games": 0.17627754336615095,
+     "model_only_log_loss": 0.6595623518239088,
+     "market_log_loss": 0.6346475012301269,
+     "delta_log_loss": 0.0249148505937818,
+     "ci_95_low": 0.01805109173282792,
+     "ci_95_high": 0.0324858033292057,
+     "ci_note": null,
+     "model_only_acc": 0.598404255319149,
+     "market_acc": 0.6196808510638298,
+     "excess_ll_sum": 9.367983823261957,
+     "share_of_total_excess_ll": 0.17770106299028535,
+     "concentration_ratio": 1.008075445101805
+    },
+    "weeks_5_12_qb_change": {
+     "n": 164,
+     "share_of_games": 0.07688701359587435,
+     "model_only_log_loss": 0.6417151649192485,
+     "market_log_loss": 0.6222748621197479,
+     "delta_log_loss": 0.019440302799500583,
+     "ci_95_low": -0.012119691110471429,
+     "ci_95_high": 0.05147245432687048,
+     "ci_note": null,
+     "model_only_acc": 0.6829268292682927,
+     "market_acc": 0.6524390243902439,
+     "excess_ll_sum": 3.1882096591180957,
+     "share_of_total_excess_ll": 0.06047707341833424,
+     "concentration_ratio": 0.7865707170811399
+    },
+    "weeks_5_12_stable_qb": {
+     "n": 752,
+     "share_of_games": 0.3525550867323019,
+     "model_only_log_loss": 0.6243912289379707,
+     "market_log_loss": 0.6083083033243174,
+     "delta_log_loss": 0.016082925613653317,
+     "ci_95_low": 0.00562553614253524,
+     "ci_95_high": 0.02616844870587264,
+     "ci_note": null,
+     "model_only_acc": 0.6622340425531915,
+     "market_acc": 0.6742021276595744,
+     "excess_ll_sum": 12.094360061467295,
+     "share_of_total_excess_ll": 0.2294176291992828,
+     "concentration_ratio": 0.6507284615453062
+    },
+    "weeks_13_18_qb_change": {
+     "n": 176,
+     "share_of_games": 0.08251289263947492,
+     "model_only_log_loss": 0.6635374010305913,
+     "market_log_loss": 0.5575509718006422,
+     "delta_log_loss": 0.10598642922994914,
+     "ci_95_low": 0.0638276575295163,
+     "ci_95_high": 0.1457012749093337,
+     "ci_note": null,
+     "model_only_acc": 0.6306818181818182,
+     "market_acc": 0.7045454545454546,
+     "excess_ll_sum": 18.653611544471048,
+     "share_of_total_excess_ll": 0.3538399150337295,
+     "concentration_ratio": 4.288298515721278
+    },
+    "weeks_13_18_stable_qb": {
+     "n": 538,
+     "share_of_games": 0.25222691045475853,
+     "model_only_log_loss": 0.6223774593732097,
+     "market_log_loss": 0.6061998398168477,
+     "delta_log_loss": 0.016177619556362106,
+     "ci_95_low": 0.003397587718419075,
+     "ci_95_high": 0.028333029428877134,
+     "ci_note": null,
+     "model_only_acc": 0.6561338289962825,
+     "market_acc": 0.6728624535315985,
+     "excess_ll_sum": 8.703559321322814,
+     "share_of_total_excess_ll": 0.16509761036922127,
+     "concentration_ratio": 0.6545598567240688
+    }
+   },
+   "road_favorite_by_model_only_by_qb_change": {
+    "road_favorite_and_qb_change": {
+     "n": 177,
+     "share_of_games": 0.0829817158931083,
+     "model_only_log_loss": 0.6705813432625592,
+     "market_log_loss": 0.6086760477198468,
+     "delta_log_loss": 0.06190529554271248,
+     "ci_95_low": 0.023329550776934074,
+     "ci_95_high": 0.10206938921615105,
+     "ci_note": null,
+     "model_only_acc": 0.655367231638418,
+     "market_acc": 0.6666666666666666,
+     "excess_ll_sum": 10.957237311060108,
+     "share_of_total_excess_ll": 0.20784757471263515,
+     "concentration_ratio": 2.504739417299722
+    },
+    "road_favorite_and_stable_qb": {
+     "n": 626,
+     "share_of_games": 0.293483356774496,
+     "model_only_log_loss": 0.6486203546615509,
+     "market_log_loss": 0.6158936864519649,
+     "delta_log_loss": 0.03272666820958617,
+     "ci_95_low": 0.021056371731102447,
+     "ci_95_high": 0.04407481678848161,
+     "ci_note": null,
+     "model_only_acc": 0.6421725239616614,
+     "market_acc": 0.6789137380191693,
+     "excess_ll_sum": 20.48689429920094,
+     "share_of_total_excess_ll": 0.3886154121335766,
+     "concentration_ratio": 1.3241480416628097
+    },
+    "home_favorite_and_qb_change": {
+     "n": 290,
+     "share_of_games": 0.13595874355368026,
+     "model_only_log_loss": 0.6279263194554274,
+     "market_log_loss": 0.5879452254959636,
+     "delta_log_loss": 0.039981093959463906,
+     "ci_95_low": 0.0076930373224596655,
+     "ci_95_high": 0.07304548370258927,
+     "ci_note": null,
+     "model_only_acc": 0.6551724137931034,
+     "market_acc": 0.6793103448275862,
+     "excess_ll_sum": 11.594517248244532,
+     "share_of_total_excess_ll": 0.21993612272857546,
+     "concentration_ratio": 1.6176681026898327
+    },
+    "home_favorite_and_stable_qb": {
+     "n": 1040,
+     "share_of_games": 0.4875761837787154,
+     "model_only_log_loss": 0.6214811342036535,
+     "market_log_loss": 0.6121743948701428,
+     "delta_log_loss": 0.009306739333510696,
+     "ci_95_low": 0.00027490744886564123,
+     "ci_95_high": 0.018387638991178033,
+     "ci_note": null,
+     "model_only_acc": 0.6480769230769231,
+     "market_acc": 0.6509615384615385,
+     "excess_ll_sum": 9.679008906851124,
+     "share_of_total_excess_ll": 0.18360089042521277,
+     "concentration_ratio": 0.37655836468940274
+    }
+   },
+   "feature_builder_flag_vs_this_audit_flag": {
+    "note": "feature builder flags change versus the last starter of any earlier game, across seasons",
+    "n_team_sides_compared": 4266,
+    "agree": 4231
+   }
+  }
+ },
+ "ranked_leaks": [
+  {
+   "slice": "5_discrepancy/gap_ge_10pp_printed_integers",
+   "n": 506,
+   "delta_log_loss": 0.06627931664276024,
+   "ci_95": [
+    0.038231241125986075,
+    0.09492524515843288
+   ],
+   "ci_excludes_zero": true,
+   "share_of_total_excess_ll": 0.6361688975354226,
+   "share_of_games": 0.2372245663384904,
+   "concentration_ratio": 2.6817159257767913
+  },
+  {
+   "slice": "4_game_context/road_favorite_by_model_only",
+   "n": 803,
+   "delta_log_loss": 0.0391583208097896,
+   "ci_95": [
+    0.02787739017044872,
+    0.05080210068758583
+   ],
+   "ci_excludes_zero": true,
+   "share_of_total_excess_ll": 0.5964629868462118,
+   "share_of_games": 0.3764650726676043,
+   "concentration_ratio": 1.5843780210995888
+  },
+  {
+   "slice": "4_game_context/divisional",
+   "n": 767,
+   "delta_log_loss": 0.0367146208996622,
+   "ci_95": [
+    0.022752710170512943,
+    0.04979051433760903
+   ],
+   "ci_excludes_zero": true,
+   "share_of_total_excess_ll": 0.5341685390382853,
+   "share_of_games": 0.3595874355368026,
+   "concentration_ratio": 1.4855039032185953
+  },
+  {
+   "slice": "2_season_timing/weeks_13_18",
+   "n": 714,
+   "delta_log_loss": 0.03831536535825471,
+   "ci_95": [
+    0.024587524431865185,
+    0.05184042558381757
+   ],
+   "ci_excludes_zero": true,
+   "share_of_total_excess_ll": 0.5189375254029508,
+   "share_of_games": 0.33473980309423346,
+   "concentration_ratio": 1.5502713468970506
+  },
+  {
+   "slice": "3_favorite_magnitude/by_model_only_probability/moderate_60_75",
+   "n": 959,
+   "delta_log_loss": 0.02709097817017169,
+   "ci_95": [
+    0.016396621266477684,
+    0.03742940191924476
+   ],
+   "ci_excludes_zero": true,
+   "share_of_total_excess_ll": 0.4928187094508496,
+   "share_of_games": 0.44960150023441164,
+   "concentration_ratio": 1.0961233652332243
+  },
+  {
+   "slice": "6_qb_p31_deep_dive/qb_starter_change_either_team",
+   "n": 467,
+   "delta_log_loss": 0.048290694987804375,
+   "ci_95": [
+    0.021919049489896654,
+    0.07546492428618701
+   ],
+   "ci_excludes_zero": true,
+   "share_of_total_excess_ll": 0.4277836974412107,
+   "share_of_games": 0.21894045944678855,
+   "concentration_ratio": 1.9538814274991487
+  },
+  {
+   "slice": "6_qb_p31_deep_dive/qb_change_incoming_less_experienced",
+   "n": 297,
+   "delta_log_loss": 0.06822479605139954,
+   "ci_95": [
+    0.03124762412802719,
+    0.1067591954003772
+   ],
+   "ci_excludes_zero": true,
+   "share_of_total_excess_ll": 0.38436389790787134,
+   "share_of_games": 0.13924050632911392,
+   "concentration_ratio": 2.7604316304292578
+  },
+  {
+   "slice": "6_qb_p31_deep_dive/overlap_with_gap_ge_10pp/gap_ge_10pp_and_qb_change",
+   "n": 183,
+   "delta_log_loss": 0.10621216518344039,
+   "ci_95": [
+    0.04488748328523572,
+    0.1658019797906377
+   ],
+   "ci_excludes_zero": true,
+   "share_of_total_excess_ll": 0.36869669580317466,
+   "share_of_games": 0.08579465541490858,
+   "concentration_ratio": 4.297431978951757
+  },
+  {
+   "slice": "3_favorite_magnitude/by_model_only_probability/coin_flip_50_60",
+   "n": 778,
+   "delta_log_loss": 0.02041405546483547,
+   "ci_95": [
+    0.005454258974747427,
+    0.03508576539682398
+   ],
+   "ci_excludes_zero": true,
+   "share_of_total_excess_ll": 0.30126784506118376,
+   "share_of_games": 0.3647444913267698,
+   "concentration_ratio": 0.8259695546471787
+  },
+  {
+   "slice": "2_season_timing/weeks_5_12",
+   "n": 916,
+   "delta_log_loss": 0.016684028079241697,
+   "ci_95": [
+    0.005876984685708873,
+    0.026878960617906577
+   ],
+   "ci_excludes_zero": true,
+   "share_of_total_excess_ll": 0.2898947026176171,
+   "share_of_games": 0.42944210032817626,
+   "concentration_ratio": 0.6750495640648223
+  },
+  {
+   "slice": "6_qb_p31_deep_dive/low_sample_qb_lt_100_prior_dropbacks",
+   "n": 265,
+   "delta_log_loss": 0.046161112881003205,
+   "ci_95": [
+    0.018441170298278246,
+    0.07467604680174354
+   ],
+   "ci_excludes_zero": true,
+   "share_of_total_excess_ll": 0.23204169972635882,
+   "share_of_games": 0.12423816221284575,
+   "concentration_ratio": 1.8677167755332957
+  },
+  {
+   "slice": "6_qb_p31_deep_dive/qb_change_and_low_sample",
+   "n": 141,
+   "delta_log_loss": 0.08370762472081239,
+   "ci_95": [
+    0.03685681317879619,
+    0.12961635744949257
+   ],
+   "ci_excludes_zero": true,
+   "share_of_total_excess_ll": 0.22388656070738247,
+   "share_of_games": 0.06610407876230662,
+   "concentration_ratio": 3.3868796736797644
+  },
+  {
+   "slice": "5_discrepancy/model_only_and_market_pick_different_team",
+   "n": 286,
+   "delta_log_loss": 0.04070765862013414,
+   "ci_95": [
+    0.0011750697443267096,
+    0.08192117845424295
+   ],
+   "ci_excludes_zero": true,
+   "share_of_total_excess_ll": 0.22084422675184054,
+   "share_of_games": 0.13408345053914675,
+   "concentration_ratio": 1.647065509306559
+  },
+  {
+   "slice": "3_favorite_magnitude/by_model_only_probability/heavy_75_plus",
+   "n": 396,
+   "delta_log_loss": 0.027412309465959756,
+   "ci_95": [
+    0.010424420901847746,
+    0.04438425707031627
+   ],
+   "ci_excludes_zero": true,
+   "share_of_total_excess_ll": 0.20591344548796672,
+   "share_of_games": 0.18565400843881857,
+   "concentration_ratio": 1.1091246950147298
+  },
+  {
+   "slice": "2_season_timing/weeks_1_4",
+   "n": 503,
+   "delta_log_loss": 0.020035620634150014,
+   "ci_95": [
+    0.012265701670675241,
+    0.027907974627998097
+   ],
+   "ci_excludes_zero": true,
+   "share_of_total_excess_ll": 0.19116777197943227,
+   "share_of_games": 0.23581809657759026,
+   "concentration_ratio": 0.810657768652344
+  },
+  {
+   "slice": "4_game_context/short_week_either_team",
+   "n": 138,
+   "delta_log_loss": 0.03422779268807612,
+   "ci_95": [
+    0.0035551118066344356,
+    0.06617645591858434
+   ],
+   "ci_excludes_zero": true,
+   "share_of_total_excess_ll": 0.08959873391906459,
+   "share_of_games": 0.06469760900140648,
+   "concentration_ratio": 1.3848847786185852
+  }
+ ],
+ "qb_pipeline_constants": {
+  "qb_rate_decay_per_update": 0.97,
+  "qb_rate_prior_pseudo_dropbacks": 200.0,
+  "qb_rate_prior_mean_epa_per_dropback": 0.0,
+  "qb_season_keep": 0.8,
+  "note": "values read from FeatureParams; see the report for file:line citations"
+ },
+ "command": "python scripts/audit_model_only_errors.py"
+}
