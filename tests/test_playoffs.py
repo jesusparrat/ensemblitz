@@ -43,21 +43,114 @@ def test_packaged_schedule_is_a_full_17_game_season(schedule):
     assert {g["week"] for g in schedule} == set(range(1, 19))
 
 
-def test_packaged_scores_match_published_results(schedule):
-    by_id = {g["id"]: g for g in schedule}
-    checked = 0
-    for p in sorted((ROOT / "results" / "2026").glob("week*.json")):
+def _has_scores(g: dict) -> bool:
+    return g.get("home_score") is not None and g.get("away_score") is not None
+
+
+def _check_record(g: dict, r: dict) -> str:
+    """Compare one published result record with its fixture game.
+
+    Returns "unplayed" for a record with neither result nor total and "matched" for a
+    complete record equal to the fixture scores. A partial record (only one of result or
+    total) is a data error and fails with the game id.
+    """
+    gid = r.get("game_id")
+    result, total = r.get("result"), r.get("total")
+    if result is None and total is None:
+        return "unplayed"
+    if result is None or total is None:
+        raise AssertionError(
+            f"{gid}: partial result record (result={result!r}, total={total!r}); "
+            "both must be present or both absent"
+        )
+    if not _has_scores(g):
+        return "overlay"  # newer than the packaged scores: apply_results supplies them
+    assert g["home_score"] - g["away_score"] == result, f"{gid}: margin differs from result"
+    assert g["home_score"] + g["away_score"] == total, f"{gid}: total differs from result"
+    return "matched"
+
+
+def _overlay_matches(schedule, results_dir) -> int:
+    """Every complete record, packaged or not, must end up equal to the overlaid scores."""
+    by_id = {g["id"]: g for g in PO.apply_results(schedule, results_dir)}
+    n = 0
+    for p in sorted(results_dir.glob("*/week*.json")):
         for r in json.loads(p.read_text(encoding="utf-8")):
-            g = by_id[r["game_id"]]
-            if g["home_score"] is None and g["away_score"] is None:
-                continue
-            assert g["home_score"] is not None and g["away_score"] is not None
             if r.get("result") is None or r.get("total") is None:
                 continue
-            assert g["home_score"] - g["away_score"] == r["result"]
-            assert g["home_score"] + g["away_score"] == r["total"]
-            checked += 1
-    assert checked > 0
+            g = by_id[r["game_id"]]
+            assert _has_scores(g), r["game_id"]
+            assert g["home_score"] - g["away_score"] == r["result"], r["game_id"]
+            assert g["home_score"] + g["away_score"] == r["total"], r["game_id"]
+            n += 1
+    return n
+
+
+def test_packaged_scores_match_published_results(schedule):
+    by_id = {g["id"]: g for g in schedule}
+    states = []
+    for p in sorted((ROOT / "results" / "2026").glob("week*.json")):
+        for r in json.loads(p.read_text(encoding="utf-8")):
+            states.append(_check_record(by_id[r["game_id"]], r))
+    assert "matched" in states
+    complete = sum(x in ("matched", "overlay") for x in states)
+    assert _overlay_matches(schedule, ROOT / "results") == complete
+
+
+def test_partial_result_record_fails_with_the_game_id(schedule):
+    g = next(x for x in schedule if _has_scores(x))
+    for rec in (
+        {"game_id": g["id"], "result": 3.0, "total": None},
+        {"game_id": g["id"], "result": None, "total": 41.0},
+        {"game_id": g["id"], "total": 41.0},
+    ):
+        with pytest.raises(AssertionError, match=f"{g['id']}: partial result record"):
+            _check_record(g, rec)
+
+
+def test_complete_record_matches_exactly_and_overlay_leaves_input_untouched(schedule, tmp_path):
+    g = next(x for x in schedule if _has_scores(x))
+    rec = {
+        "game_id": g["id"],
+        "result": float(g["home_score"] - g["away_score"]),
+        "total": float(g["home_score"] + g["away_score"]),
+    }
+    assert _check_record(g, rec) == "matched"
+    with pytest.raises(AssertionError, match="margin differs"):
+        _check_record(g, dict(rec, result=rec["result"] + 1))
+    pending = next(x for x in schedule if not _has_scores(x))
+    (tmp_path / "2026").mkdir()
+    (tmp_path / "2026" / "week99.json").write_text(
+        json.dumps([{"game_id": pending["id"], "result": 7.0, "total": 41.0}])
+    )
+    before = [dict(x) for x in schedule]
+    out = PO.apply_results(schedule, tmp_path)
+    got = next(x for x in out if x["id"] == pending["id"])
+    assert (got["home_score"], got["away_score"]) == (24, 17)
+    assert schedule == before and not _has_scores(pending)
+    assert all(a is not b for a, b in zip(out, schedule, strict=True))
+
+
+def test_unplayed_record_does_not_overwrite_the_fixture_and_stays_unplayed(schedule, tmp_path):
+    pending = next(x for x in schedule if not _has_scores(x))
+    played = next(x for x in schedule if _has_scores(x))
+    recs = [
+        {"game_id": pending["id"], "result": None, "total": None},
+        {"game_id": played["id"], "result": None, "total": None},
+    ]
+    assert [_check_record(pending, recs[0]), _check_record(played, recs[1])] == [
+        "unplayed",
+        "unplayed",
+    ]
+    (tmp_path / "2026").mkdir()
+    (tmp_path / "2026" / "week99.json").write_text(json.dumps(recs))
+    out = {x["id"]: x for x in PO.apply_results(schedule, tmp_path)}
+    assert not _has_scores(out[pending["id"]])
+    kept = out[played["id"]]
+    assert (kept["home_score"], kept["away_score"]) == (played["home_score"], played["away_score"])
+    probs, cutoff, _, _ = PO.game_probabilities(list(out.values()), {}, 2026)
+    assert pending["id"] in probs and played["id"] not in probs
+    assert cutoff <= pending["week"]
 
 
 def test_results_override_the_packaged_scores(schedule, tmp_path):
@@ -514,23 +607,31 @@ def test_playing_the_cutoff_week_advances_the_snapshot_and_rolls_elo(schedule, t
     assert all(probs[g["id"]] != 0.321 for g in later)
 
 
-def test_published_projection_uses_the_frozen_week_13_probabilities():
+def test_published_projection_uses_the_frozen_probabilities_of_the_pending_games():
     from ensemblitz.site.build import load_inputs
 
     inputs = load_inputs(ROOT)
     games = PO.apply_results(PO.load_schedule(), ROOT / "results")
-    cutoff = min(g["week"] for g in games if not PO._played(g))
+    unplayed = [g for g in games if not _has_scores(g)]
+    cutoff = min(g["week"] for g in unplayed)
+    pending_week = {g["id"] for g in unplayed if g["week"] == cutoff}
     doc = inputs["preds"][(2026, cutoff)]
-    doc_ids = {g["game_id"] for g in doc["games"]}
-    played_ids = {g["id"] for g in games if g["week"] == cutoff and PO._played(g)}
-    pending_ids = doc_ids - played_ids
-    probs, cw, n_frozen, _ = PO.game_probabilities(games, inputs["preds"], 2026)
+    snapshot = {
+        g["game_id"]
+        for g in doc["games"]
+        if (g.get("headline") or {}).get("home_win_prob") is not None
+    }
+    frozen_ids = snapshot & pending_week
+    played_ids = {g["id"] for g in games if g["week"] == cutoff and _has_scores(g)}
+    probs, cw, n_frozen, n_rating = PO.game_probabilities(games, inputs["preds"], 2026)
     proj = PO.build_projection(ROOT, inputs["preds"])
     assert cw == cutoff and proj.cutoff_week == cutoff
-    assert pending_ids and n_frozen == len(pending_ids) and proj.frozen_games == len(pending_ids)
-    assert {x["id"] for x in proj.leverage} == pending_ids
-    assert played_ids.isdisjoint(probs)
-    assert played_ids.isdisjoint({x["id"] for x in proj.leverage})
+    assert frozen_ids and n_frozen == len(frozen_ids) and proj.frozen_games == len(frozen_ids)
+    assert proj.rating_games == n_rating
+    assert proj.remaining_games == proj.frozen_games + proj.rating_games == len(unplayed)
+    leverage_ids = {x["id"] for x in proj.leverage}
+    assert leverage_ids <= pending_week
+    assert played_ids.isdisjoint(probs) and played_ids.isdisjoint(leverage_ids)
 
 
 def _rated_doc(week: int, gid: str, home: str, away: str, rh: float, ra: float) -> dict:
