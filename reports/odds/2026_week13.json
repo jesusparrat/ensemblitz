@@ -4,8 +4,8 @@
  "market_source": "The Odds API",
  "market_type": "h2h",
  "consensus_method": "unweighted mean of per-operator Shin no-vig probabilities",
- "odds_fetched_at": "2026-12-05T03:15:34Z",
- "predictions_generated_at": "2026-12-05T03:15:36Z",
+ "odds_fetched_at": "2026-12-05T16:56:44Z",
+ "predictions_generated_at": "2026-12-05T16:56:45Z",
  "games": [
   {
    "game_id": "2026_13_CIN_CLE",
@@ -13,8 +13,8 @@
    "away": "CIN",
    "kickoff_utc": "2026-12-06T18:00:00Z",
    "model_only_home_prob": 0.2671,
-   "consensus_home_prob_shin": 0.2398,
-   "gap_model_only": 0.0273,
+   "consensus_home_prob_shin": 0.2412,
+   "gap_model_only": 0.0259,
    "n_books": 41,
    "flag_large_disagreement": false
   },
@@ -24,8 +24,8 @@
    "away": "DET",
    "kickoff_utc": "2026-12-06T18:00:00Z",
    "model_only_home_prob": 0.2379,
-   "consensus_home_prob_shin": 0.26,
-   "gap_model_only": -0.0221,
+   "consensus_home_prob_shin": 0.2603,
+   "gap_model_only": -0.0224,
    "n_books": 41,
    "flag_large_disagreement": false
   },
@@ -35,8 +35,8 @@
    "away": "GB",
    "kickoff_utc": "2026-12-06T18:00:00Z",
    "model_only_home_prob": 0.3108,
-   "consensus_home_prob_shin": 0.2861,
-   "gap_model_only": 0.0247,
+   "consensus_home_prob_shin": 0.287,
+   "gap_model_only": 0.0238,
    "n_books": 40,
    "flag_large_disagreement": false
   },
@@ -46,8 +46,8 @@
    "away": "JAX",
    "kickoff_utc": "2026-12-06T18:00:00Z",
    "model_only_home_prob": 0.5193,
-   "consensus_home_prob_shin": 0.6032,
-   "gap_model_only": -0.0839,
+   "consensus_home_prob_shin": 0.6048,
+   "gap_model_only": -0.0855,
    "n_books": 41,
    "flag_large_disagreement": true,
    "likely_reasons": [
@@ -60,9 +60,9 @@
    "away": "LAC",
    "kickoff_utc": "2026-12-06T18:00:00Z",
    "model_only_home_prob": 0.7336,
-   "consensus_home_prob_shin": 0.7266,
-   "gap_model_only": 0.007,
-   "n_books": 41,
+   "consensus_home_prob_shin": 0.7214,
+   "gap_model_only": 0.0122,
+   "n_books": 40,
    "flag_large_disagreement": false
   },
   {
@@ -71,9 +71,9 @@
    "away": "SF",
    "kickoff_utc": "2026-12-06T18:00:00Z",
    "model_only_home_prob": 0.2578,
-   "consensus_home_prob_shin": 0.2744,
-   "gap_model_only": -0.0166,
-   "n_books": 37,
+   "consensus_home_prob_shin": 0.2728,
+   "gap_model_only": -0.015,
+   "n_books": 36,
    "flag_large_disagreement": false
   },
   {
@@ -96,8 +96,8 @@
    "away": "MIA",
    "kickoff_utc": "2026-12-06T21:05:00Z",
    "model_only_home_prob": 0.8625,
-   "consensus_home_prob_shin": 0.926,
-   "gap_model_only": -0.0635,
+   "consensus_home_prob_shin": 0.9263,
+   "gap_model_only": -0.0638,
    "n_books": 40,
    "flag_large_disagreement": true,
    "likely_reasons": [
@@ -110,8 +110,8 @@
    "away": "PHI",
    "kickoff_utc": "2026-12-06T21:05:00Z",
    "model_only_home_prob": 0.3945,
-   "consensus_home_prob_shin": 0.3485,
-   "gap_model_only": 0.046,
+   "consensus_home_prob_shin": 0.3474,
+   "gap_model_only": 0.0471,
    "n_books": 41,
    "flag_large_disagreement": false
   },
@@ -121,8 +121,8 @@
    "away": "BUF",
    "kickoff_utc": "2026-12-06T21:25:00Z",
    "model_only_home_prob": 0.2519,
-   "consensus_home_prob_shin": 0.1908,
-   "gap_model_only": 0.0611,
+   "consensus_home_prob_shin": 0.1927,
+   "gap_model_only": 0.0592,
    "n_books": 40,
    "flag_large_disagreement": true,
    "likely_reasons": [
@@ -136,8 +136,8 @@
    "away": "CAR",
    "kickoff_utc": "2026-12-06T21:25:00Z",
    "model_only_home_prob": 0.6846,
-   "consensus_home_prob_shin": 0.7446,
-   "gap_model_only": -0.06,
+   "consensus_home_prob_shin": 0.7453,
+   "gap_model_only": -0.0607,
    "n_books": 40,
    "flag_large_disagreement": true,
    "likely_reasons": [
@@ -150,8 +150,8 @@
    "away": "HOU",
    "kickoff_utc": "2026-12-07T01:20:00Z",
    "model_only_home_prob": 0.5752,
-   "consensus_home_prob_shin": 0.4497,
-   "gap_model_only": 0.1255,
+   "consensus_home_prob_shin": 0.451,
+   "gap_model_only": 0.1242,
    "n_books": 40,
    "flag_large_disagreement": true,
    "likely_reasons": [
@@ -164,8 +164,8 @@
    "away": "DAL",
    "kickoff_utc": "2026-12-08T01:15:00Z",
    "model_only_home_prob": 0.7269,
-   "consensus_home_prob_shin": 0.732,
-   "gap_model_only": -0.0051,
+   "consensus_home_prob_shin": 0.7324,
+   "gap_model_only": -0.0055,
    "n_books": 38,
    "flag_large_disagreement": false
   }
