@@ -45,11 +45,19 @@ def test_packaged_schedule_is_a_full_17_game_season(schedule):
 
 def test_packaged_scores_match_published_results(schedule):
     by_id = {g["id"]: g for g in schedule}
+    checked = 0
     for p in sorted((ROOT / "results" / "2026").glob("week*.json")):
-        for r in json.loads(p.read_text()):
+        for r in json.loads(p.read_text(encoding="utf-8")):
             g = by_id[r["game_id"]]
+            if g["home_score"] is None and g["away_score"] is None:
+                continue
+            assert g["home_score"] is not None and g["away_score"] is not None
+            if r.get("result") is None or r.get("total") is None:
+                continue
             assert g["home_score"] - g["away_score"] == r["result"]
             assert g["home_score"] + g["away_score"] == r["total"]
+            checked += 1
+    assert checked > 0
 
 
 def test_results_override_the_packaged_scores(schedule, tmp_path):
@@ -510,10 +518,19 @@ def test_published_projection_uses_the_frozen_week_13_probabilities():
     from ensemblitz.site.build import load_inputs
 
     inputs = load_inputs(ROOT)
-    doc = inputs["preds"][(2026, 13)]
+    games = PO.apply_results(PO.load_schedule(), ROOT / "results")
+    cutoff = min(g["week"] for g in games if not PO._played(g))
+    doc = inputs["preds"][(2026, cutoff)]
+    doc_ids = {g["game_id"] for g in doc["games"]}
+    played_ids = {g["id"] for g in games if g["week"] == cutoff and PO._played(g)}
+    pending_ids = doc_ids - played_ids
+    probs, cw, n_frozen, _ = PO.game_probabilities(games, inputs["preds"], 2026)
     proj = PO.build_projection(ROOT, inputs["preds"])
-    assert proj.cutoff_week == 13 and proj.frozen_games == len(doc["games"])
-    assert {x["id"] for x in proj.leverage} == {g["game_id"] for g in doc["games"]}
+    assert cw == cutoff and proj.cutoff_week == cutoff
+    assert pending_ids and n_frozen == len(pending_ids) and proj.frozen_games == len(pending_ids)
+    assert {x["id"] for x in proj.leverage} == pending_ids
+    assert played_ids.isdisjoint(probs)
+    assert played_ids.isdisjoint({x["id"] for x in proj.leverage})
 
 
 def _rated_doc(week: int, gid: str, home: str, away: str, rh: float, ra: float) -> dict:

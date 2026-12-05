@@ -1598,7 +1598,10 @@ def test_finished_season_omits_the_leverage_strip_and_renders_playoffs(tmp_path)
     for week, rows in by_week.items():
         dest = work / "results" / "2026" / f"week{week}.json"
         dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_text(json.dumps(rows))
+        existing = json.loads(dest.read_text(encoding="utf-8")) if dest.exists() else []
+        seen = {r["game_id"] for r in existing}
+        merged = existing + [r for r in rows if r["game_id"] not in seen]
+        dest.write_text(json.dumps(merged), encoding="utf-8")
 
     inputs = load_inputs(work)
     proj = PO.build_projection(work, inputs["preds"])
