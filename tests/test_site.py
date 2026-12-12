@@ -1556,11 +1556,12 @@ def test_week_page_leverage_strip_matches_the_projection_and_has_no_jargon(tmp_p
 
     root = Path(__file__).resolve().parents[1]
     inputs = load_inputs(root)
-    if (2026, 13) not in inputs["preds"]:
-        pytest.skip("week 13 snapshot not published in this checkout")
     proj = PO.build_projection(root, inputs["preds"])
+    cutoff = proj.cutoff_week
+    if cutoff is None or not proj.leverage:
+        pytest.skip("no open week with leverage games in this checkout")
     out = build_site(root=root, out=tmp_path / "_build")
-    for page, week in (("jornada/13.html", "es"), ("en/week/13.html", "en")):
+    for page, week in ((f"jornada/{cutoff}.html", "es"), (f"en/week/{cutoff}.html", "en")):
         html = _text(out, page)
         assert 'class="lev"' in html
         assert html.count("<li><a href=") >= 1
@@ -1570,7 +1571,7 @@ def test_week_page_leverage_strip_matches_the_projection_and_has_no_jargon(tmp_p
         assert len(re.findall(r'href="[^"]*(?:partido|game)/', strip)) <= 3
         top = proj.leverage[0]
         assert top["home"] in strip and top["away"] in strip
-    assert 'class="lev"' not in _text(out, "jornada/12.html")
+    assert 'class="lev"' not in _text(out, f"jornada/{cutoff - 1}.html")
 
 
 def test_finished_season_omits_the_leverage_strip_and_renders_playoffs(tmp_path):
@@ -1582,11 +1583,10 @@ def test_finished_season_omits_the_leverage_strip_and_renders_playoffs(tmp_path)
     from ensemblitz.site.build import _leverage_view, load_inputs
 
     src = Path(__file__).resolve().parents[1]
-    games = PO.apply_results(PO.load_schedule(), src / "results")
-    remaining = [g for g in games if g["home_score"] is None]
+    remaining = [g for g in PO.load_schedule() if g["home_score"] is None]
     work = tmp_path / "repo"
     work.mkdir()
-    for name in ("predictions", "models", "reports", "results"):
+    for name in ("predictions", "models", "reports"):
         if (src / name).exists():
             shutil.copytree(src / name, work / name)
     by_week = defaultdict(list)
@@ -1598,7 +1598,7 @@ def test_finished_season_omits_the_leverage_strip_and_renders_playoffs(tmp_path)
     for week, rows in by_week.items():
         dest = work / "results" / "2026" / f"week{week}.json"
         dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_text(json.dumps(rows))
+        dest.write_text(json.dumps(rows), encoding="utf-8")
 
     inputs = load_inputs(work)
     proj = PO.build_projection(work, inputs["preds"])
@@ -1622,3 +1622,47 @@ def test_finished_season_omits_the_leverage_strip_and_renders_playoffs(tmp_path)
     assert not re.search(r"<script\b(?![^>]*\bsrc=)", es)
     assert "<canvas" not in es
     assert re.search(r">0</b>|<b>0</b>", es)
+
+
+def test_partial_week_fixture_keeps_played_game_out_of_the_projection(tmp_path):
+    """Self-contained mid-week state: one game of the open week played, the rest pending."""
+    from ensemblitz import playoffs as PO
+    from ensemblitz.site.build import load_inputs
+
+    unplayed = [g for g in PO.load_schedule() if g["home_score"] is None]
+    week = min(g["week"] for g in unplayed)
+    open_week = [g for g in unplayed if g["week"] == week]
+    assert len(open_week) >= 2
+    played, rest = open_week[0], open_week[1:]
+    pred_dir = tmp_path / "predictions" / "2026"
+    pred_dir.mkdir(parents=True)
+    games = [
+        dict(_game(g["id"], g["home"], g["away"], "2099-12-01T18:00:00Z"), week=week)
+        for g in open_week
+    ]
+    doc = {"season": 2026, "week": week, "generated_at": "2026-11-17T20:00:00Z", "games": games}
+    (pred_dir / f"week{week}.json").write_text(json.dumps(doc), encoding="utf-8")
+    res_dir = tmp_path / "results" / "2026"
+    res_dir.mkdir(parents=True)
+    (res_dir / f"week{week}.json").write_text(
+        json.dumps([{"game_id": played["id"], "result": 7.0, "total": 41.0}]), encoding="utf-8"
+    )
+
+    inputs = load_inputs(tmp_path)
+    proj = PO.build_projection(tmp_path, inputs["preds"])
+    rest_ids = {g["id"] for g in rest}
+    assert proj.cutoff_week == week
+    assert proj.remaining_games == len(unplayed) - 1
+    assert proj.frozen_games == len(rest) and proj.rating_games == len(unplayed) - 1 - len(rest)
+    assert {x["id"] for x in proj.leverage} <= rest_ids
+    assert played["id"] not in {x["id"] for x in proj.leverage}
+
+    out = build_site(root=tmp_path, out=tmp_path / "_build")
+    for page in (f"jornada/{week}.html", f"en/week/{week}.html"):
+        html = _text(out, page)
+        strip = (
+            html[html.index('class="lev"') : html.index('class="tools"')]
+            if 'class="lev"' in html
+            else ""
+        )
+        assert played["id"] not in strip, page
