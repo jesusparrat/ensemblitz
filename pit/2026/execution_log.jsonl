@@ -1,0 +1,4 @@
+{"artifact_path":null,"attempted_at_utc":"2026-12-12T23:55:44Z","error":null,"fail_soft":true,"game_id":"2026_14_MIN_NE","reason":"attempt timestamp is at or after kickoff","season":2026,"sha256":null,"source":"kickoff","status":"post_kickoff","week":14}
+{"artifact_path":null,"attempted_at_utc":"2026-12-12T23:55:44Z","error":null,"fail_soft":true,"game_id":null,"reason":null,"season":2026,"sha256":null,"source":"injury","status":"unchanged","week":14}
+{"artifact_path":null,"attempted_at_utc":"2026-12-12T23:55:44Z","error":null,"fail_soft":true,"game_id":null,"reason":null,"season":2026,"sha256":null,"source":"starting_qb","status":"unchanged","week":14}
+{"artifact_path":"2026/week14/weather/20261212T235544Z.jsonl","attempted_at_utc":"2026-12-12T23:55:44Z","error":null,"fail_soft":true,"game_id":null,"reason":null,"season":2026,"sha256":"c5680440263ed5d9a7ce4f8e8a5b9e5c225c0872cd1e6051532bc66d7977cfc0","source":"weather","status":"written","week":14}
