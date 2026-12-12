@@ -1556,11 +1556,12 @@ def test_week_page_leverage_strip_matches_the_projection_and_has_no_jargon(tmp_p
 
     root = Path(__file__).resolve().parents[1]
     inputs = load_inputs(root)
-    if (2026, 13) not in inputs["preds"]:
-        pytest.skip("week 13 snapshot not published in this checkout")
     proj = PO.build_projection(root, inputs["preds"])
+    cutoff = proj.cutoff_week
+    if cutoff is None or not proj.leverage:
+        pytest.skip("no open week with leverage games in this checkout")
     out = build_site(root=root, out=tmp_path / "_build")
-    for page, week in (("jornada/13.html", "es"), ("en/week/13.html", "en")):
+    for page, week in ((f"jornada/{cutoff}.html", "es"), (f"en/week/{cutoff}.html", "en")):
         html = _text(out, page)
         assert 'class="lev"' in html
         assert html.count("<li><a href=") >= 1
@@ -1570,7 +1571,7 @@ def test_week_page_leverage_strip_matches_the_projection_and_has_no_jargon(tmp_p
         assert len(re.findall(r'href="[^"]*(?:partido|game)/', strip)) <= 3
         top = proj.leverage[0]
         assert top["home"] in strip and top["away"] in strip
-    assert 'class="lev"' not in _text(out, "jornada/12.html")
+    assert 'class="lev"' not in _text(out, f"jornada/{cutoff - 1}.html")
 
 
 def test_finished_season_omits_the_leverage_strip_and_renders_playoffs(tmp_path):
