@@ -85,8 +85,15 @@ ES: dict[str, str] = {
     "day.night": "{night}",
     "notes.aria": "Notas",
     "notes.saved": "Picks guardados el {when}.",
-    "notes.market_books": "«Mercado» es el consenso agregado de The Odds API (sin margen).",
-    "notes.market_nflverse": "«Mercado» es la línea pre-partido de nflverse (sin margen).",
+    "notes.market_books": (
+        "«Mercado» en esta página es el consenso previo al partido (The Odds API, sin margen). "
+        "El historial usa otra referencia: la línea guardada con cada pick."
+    ),
+    "notes.market_nflverse": (
+        "«Mercado» en esta página es la línea previa al partido de nflverse, sin margen, porque "
+        "esta jornada no tiene consenso previo al partido. El historial usa la línea guardada "
+        "con cada pick."
+    ),
     "notes.method": "Cómo lo medimos.",
     "notes.disclaimer": "Es un ejercicio de estadística, no una recomendación de apuesta.",
     # card
@@ -410,9 +417,12 @@ ES: dict[str, str] = {
     "hist.col_kind": "Tipo de pick",
     "hist.empty": "Todavía no hay partidos terminados con pick guardado. Aquí aparecerán el día después de cada partido.",
     "hist.saved_h": "Picks guardados",
-    "hist.saved_lede": "Cada jornada, con el momento exacto en que se guardó y el del primer saque.",
+    "hist.saved_lede": (
+        "Cada jornada. «Primer guardado» es la publicación más antigua anterior al primer saque. "
+        "«Calificación» es el momento del archivo de resultados, y no es la hora del pick."
+    ),
     "hist.col_week": "Jornada",
-    "hist.col_saved": "Guardado",
+    "hist.col_saved": "Primer guardado",
     "hist.col_first": "Primer saque",
     "hist.col_n": "Partidos",
     "hist.col_headline": "Número principal",
@@ -421,21 +431,21 @@ ES: dict[str, str] = {
     "hist.scope": "Solo cuentan los picks guardados antes del saque y calificados contra el resultado real de 2026. Los backtests de 2018 a 2025 no entran en ninguna cifra de esta página.",
     "hist.cov_note": "El mercado cubrió {m} de {n} partidos. Su acierto se calcula sobre esos {m}, no sobre los {n}.",
     "hist.market_note": (
-        "El mercado de este registro es la línea nflverse_line de la instantánea que califica "
-        "grade.py, no el consenso de casas de apuestas. Son fuentes distintas; que no coincidan "
-        "no es un error de datos."
+        "El mercado de este registro es la línea de nflverse guardada con el pick, antes del "
+        "partido. No es el consenso previo al partido de la página de la jornada. Son fuentes "
+        "distintas; que no coincidan no es un error de datos."
     ),
     "hist.weekly_h": "Resumen por jornada",
     "hist.w_games": "Partidos",
     "hist.w_acc": "Acierto del modelo",
-    "hist.w_ll": "Log loss del modelo",
+    "hist.w_ll": "Log loss del modelo solo",
     "hist.w_mll": "Log loss del mercado",
     "hist.w_gap": "Diferencia de log loss",
     "hist.w_band": "Banda en el top 3",
     "hist.w_total": "Total 2026",
     "hist.w_with_mkt": "{n} ({m} con mercado)",
     "hist.w_band_v": "{hits}/{n} ({pct}; n = {n})",
-    "hist.weekly_note": "Log loss menor es mejor. Modelo y mercado se comparan sobre los mismos partidos; una diferencia negativa significa que el modelo midió mejor. Los picks guardados antes de que existieran las bandas de margen muestran n/d.",
+    "hist.weekly_note": "Log loss menor es mejor. El modelo solo y el mercado se comparan sobre los mismos partidos; una diferencia negativa significa que el modelo midió mejor. Los picks guardados antes de que existieran las bandas de margen muestran n/d.",
     "hist.band_note": "La tasa top-3 de bandas se calcula sobre n = {n} partidos con banda disponible, no sobre el total de picks oficiales.",
     "hist.cal_h": "Fiabilidad de las probabilidades",
     "hist.cal_lede": "Cada partido calificado cae en un tramo según la probabilidad que dio el modelo a su pick. Se compara esa probabilidad con la frecuencia con la que el pick ganó.",
@@ -449,8 +459,14 @@ ES: dict[str, str] = {
     "hist.cal_small": "Pocos partidos",
     "hist.cal_caveat": "Muestra pequeña: {n} partidos calificados en total y hasta {top} en el tramo más lleno. Un tramo con menos de {min} partidos no permite sacar conclusiones; las diferencias de esta tabla son ruido hasta que crezca la muestra.",
     "hist.ledger_h": "Registro completo de picks",
-    "hist.ledger_lede": "Cada partido calificado de 2026, con el instante UTC en que se guardó su pick. El mercado es la probabilidad de la línea previa al partido guardada en la misma instantánea, sobre el mismo equipo que el pick.",
-    "hist.col_frozen": "Guardado (UTC)",
+    "hist.ledger_lede": (
+        "Cada partido calificado de 2026. «Primer guardado» es la publicación más antigua del "
+        "pick anterior al saque. «Calificación» es el momento en que se escribió el resultado "
+        "y no sustituye a esa hora. El mercado es la probabilidad de la línea guardada con el "
+        "pick, sobre el mismo equipo."
+    ),
+    "hist.col_frozen": "Primer guardado (UTC)",
+    "hist.col_graded": "Calificación (UTC)",
     "hist.col_model": "Modelo",
     "hist.col_mkt": "Mercado",
     "hist.col_ll": "Log loss",
@@ -461,7 +477,7 @@ ES: dict[str, str] = {
     "hist.backtest_body": "Ese backtest está separado de este registro y no suma a ninguna cifra de arriba.",
     "hist.backtest_link": "Ver el método",
     "proof.aria": "Registro oficial 2026",
-    "proof.ll_label": "Log loss 2026, modelo y mercado",
+    "proof.ll_label": "Log loss 2026 del modelo solo",
     "proof.ll_sub": "Mercado {mkt}. Diferencia {gap}, menor es mejor. {n} partidos calificados.",
     "proof.rec_label": "Aciertos y fallos del pick oficial",
     "proof.rec_sub": "{pct} de acierto en {n} partidos. Mercado: {mok}-{mlost} en {mn} partidos ({mpct}).",
@@ -797,9 +813,26 @@ ES: dict[str, str] = {
     "po.col_wins": "Victorias esperadas",
     "po.method_h": "Cómo se calcula",
     "po.method_1": (
-        "Cada uno de los {games} partidos que faltan se simula {sims} veces (semilla {seed}). "
-        "Los resultados hasta la jornada {through} están fijados."
+        "Cada uno de los {games} partidos que faltan se simula {sims} veces (semilla {seed})."
     ),
+    "po.cov_through": (
+        "Los resultados hasta la jornada {through} están fijados ({played} partidos con resultado)."
+    ),
+    "po.cov_partial_one": (
+        "Los resultados hasta la jornada {through} están fijados, y también 1 partido ya jugado "
+        "de la jornada {week} ({played} partidos con resultado)."
+    ),
+    "po.cov_partial": (
+        "Los resultados hasta la jornada {through} están fijados, y también {n} partidos ya "
+        "jugados de la jornada {week} ({played} partidos con resultado)."
+    ),
+    "po.cov_open_one": (
+        "Hay 1 partido ya jugado de la jornada {week} ({played} partidos con resultado)."
+    ),
+    "po.cov_open": (
+        "Hay {n} partidos ya jugados de la jornada {week} ({played} partidos con resultado)."
+    ),
+    "po.cov_complete": "La temporada regular está completa: los {played} resultados están fijados.",
     "po.method_2_frozen": (
         "La jornada {week} usa los picks guardados el {when}: la misma probabilidad del modelo "
         "que muestra la página de la jornada. Las jornadas posteriores son proyecciones previas "
@@ -912,8 +945,14 @@ EN: dict[str, str] = {
     "day.night": "{night}",
     "notes.aria": "Notes",
     "notes.saved": "Picks saved {when}.",
-    "notes.market_books": '"Market" is the aggregate consensus from The Odds API (margin removed).',
-    "notes.market_nflverse": '"Market" is the pre-game nflverse line (margin removed).',
+    "notes.market_books": (
+        '"Market" on this page is the pre-game consensus (The Odds API, margin removed). '
+        "The record uses a different reference: the line saved with each pick."
+    ),
+    "notes.market_nflverse": (
+        '"Market" on this page is the pre-game nflverse line, margin removed, because this week '
+        "has no pre-game consensus. The record uses the line saved with each pick."
+    ),
     "notes.method": "How we measure it.",
     "notes.disclaimer": "This is a statistics exercise, not betting advice.",
     "card.at": "at",
@@ -1225,9 +1264,12 @@ EN: dict[str, str] = {
     "hist.col_kind": "Pick type",
     "hist.empty": "No finished games with a saved pick yet. They will appear here the day after each game.",
     "hist.saved_h": "Saved picks",
-    "hist.saved_lede": "Every week, with the exact time it was saved and the first kickoff.",
+    "hist.saved_lede": (
+        'Every week. "First save" is the earliest publication before the first kickoff. '
+        '"Grading" is the time of the results file, and it is not the pick time.'
+    ),
     "hist.col_week": "Week",
-    "hist.col_saved": "Saved",
+    "hist.col_saved": "First save",
     "hist.col_first": "First kickoff",
     "hist.col_n": "Games",
     "hist.col_headline": "Headline number",
@@ -1236,21 +1278,21 @@ EN: dict[str, str] = {
     "hist.scope": "Only picks saved before kickoff and graded against the real 2026 result count. The 2018-2025 backtests do not enter any figure on this page.",
     "hist.cov_note": "The market covered {m} of {n} games. Its hit rate is computed over those {m}, not over the {n}.",
     "hist.market_note": (
-        "The market benchmark in this record is the nflverse_line from the snapshot scored by "
-        "grade.py, not sportsbook consensus. They are different sources; a difference between "
-        "them is not a data error."
+        "The market in this record is the nflverse line saved with the pick, before the game. "
+        "It is not the pre-game consensus on the week page. They are different sources; a "
+        "difference between them is not a data error."
     ),
     "hist.weekly_h": "Weekly summary",
     "hist.w_games": "Games",
     "hist.w_acc": "Model accuracy",
-    "hist.w_ll": "Model log loss",
+    "hist.w_ll": "Model-alone log loss",
     "hist.w_mll": "Market log loss",
     "hist.w_gap": "Log loss difference",
     "hist.w_band": "Top-3 band hit",
     "hist.w_total": "2026 total",
     "hist.w_with_mkt": "{n} ({m} with market)",
     "hist.w_band_v": "{hits}/{n} ({pct}; n = {n})",
-    "hist.weekly_note": "Lower log loss is better. Model and market are compared over the same games; a negative difference means the model scored better. Picks saved before margin bands existed show n/a.",
+    "hist.weekly_note": "Lower log loss is better. The model alone and the market are compared over the same games; a negative difference means the model scored better. Picks saved before margin bands existed show n/a.",
     "hist.band_note": "The top-3 band hit rate is computed over n = {n} games that have a margin band, not over every official pick.",
     "hist.cal_h": "Reliability of the probabilities",
     "hist.cal_lede": "Each graded game falls in a bin by the probability the model gave its pick. That probability is compared with how often the pick won.",
@@ -1264,8 +1306,13 @@ EN: dict[str, str] = {
     "hist.cal_small": "Few games",
     "hist.cal_caveat": "Small sample: {n} graded games in total and up to {top} in the fullest bin. A bin with fewer than {min} games supports no conclusion; the differences in this table are noise until the sample grows.",
     "hist.ledger_h": "Full pick ledger",
-    "hist.ledger_lede": "Every graded 2026 game, with the UTC instant its pick was saved. The market is the pre-game line probability stored in the same snapshot, on the same team as the pick.",
-    "hist.col_frozen": "Saved (UTC)",
+    "hist.ledger_lede": (
+        'Every graded 2026 game. "First save" is the earliest publication of the pick before '
+        'kickoff. "Grading" is when the result was written and does not replace that time. '
+        "The market is the probability of the line saved with the pick, on the same team."
+    ),
+    "hist.col_frozen": "First save (UTC)",
+    "hist.col_graded": "Grading (UTC)",
     "hist.col_model": "Model",
     "hist.col_mkt": "Market",
     "hist.col_ll": "Log loss",
@@ -1276,7 +1323,7 @@ EN: dict[str, str] = {
     "hist.backtest_body": "That backtest is kept apart from this record and adds to no figure above.",
     "hist.backtest_link": "See the method",
     "proof.aria": "2026 official record",
-    "proof.ll_label": "2026 log loss, model and market",
+    "proof.ll_label": "2026 log loss, model alone",
     "proof.ll_sub": "Market {mkt}. Difference {gap}, lower is better. {n} graded games.",
     "proof.rec_label": "Official pick record, hits and misses",
     "proof.rec_sub": "{pct} accuracy over {n} games. Market: {mok}-{mlost} over {mn} games ({mpct}).",
@@ -1599,10 +1646,21 @@ EN: dict[str, str] = {
     "po.col_seed1": "Top seed",
     "po.col_wins": "Expected wins",
     "po.method_h": "How it is calculated",
-    "po.method_1": (
-        "Each of the {games} games still to play is simulated {sims} times (seed {seed}). "
-        "Results through week {through} are locked."
+    "po.method_1": "Each of the {games} games still to play is simulated {sims} times (seed {seed}).",
+    "po.cov_through": "Results through week {through} are locked ({played} games with a result).",
+    "po.cov_partial_one": (
+        "Results through week {through} are locked, and so is 1 game already played in week "
+        "{week} ({played} games with a result)."
     ),
+    "po.cov_partial": (
+        "Results through week {through} are locked, and so are {n} games already played in "
+        "week {week} ({played} games with a result)."
+    ),
+    "po.cov_open_one": "1 game already played in week {week} has a result ({played} games with a result).",
+    "po.cov_open": (
+        "{n} games already played in week {week} have a result ({played} games with a result)."
+    ),
+    "po.cov_complete": "The regular season is complete: all {played} results are locked.",
     "po.method_2_frozen": (
         "Week {week} uses the picks saved {when}: the same model probability the week page "
         "shows. Later weeks are pre-freeze projections: they come from each team's Elo "

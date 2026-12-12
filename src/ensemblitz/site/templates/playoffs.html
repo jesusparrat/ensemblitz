@@ -35,7 +35,7 @@
 <section class="proj-method" aria-labelledby="pm">
 <h2 id="pm">{{ t('po.method_h') }}</h2>
 <ul class="rules">
-  <li>{{ t('po.method_1', games=games_left, sims=sims, seed=proj.seed, through=(proj.cutoff_week - 1) if proj.cutoff_week else 18) }}</li>
+  <li>{{ t('po.method_1', games=games_left, sims=sims, seed=proj.seed) }} {% if coverage.kind == 'complete' %}{{ t('po.cov_complete', played=coverage.played_n) }}{% elif coverage.partial_n and coverage.through %}{% if coverage.partial_n == 1 %}{{ t('po.cov_partial_one', through=coverage.through, week=coverage.partial_week, played=coverage.played_n) }}{% else %}{{ t('po.cov_partial', through=coverage.through, week=coverage.partial_week, n=coverage.partial_n, played=coverage.played_n) }}{% endif %}{% elif coverage.partial_n %}{% if coverage.partial_n == 1 %}{{ t('po.cov_open_one', week=coverage.partial_week, played=coverage.played_n) }}{% else %}{{ t('po.cov_open', week=coverage.partial_week, n=coverage.partial_n, played=coverage.played_n) }}{% endif %}{% elif coverage.through %}{{ t('po.cov_through', through=coverage.through, played=coverage.played_n) }}{% endif %}</li>
   {% if proj.cutoff_week %}<li>{% if frozen_at %}{{ t('po.method_2_frozen', week=proj.cutoff_week, when=stamp(frozen_at)) }}{% else %}{{ t('po.method_2_open', week=proj.cutoff_week) }}{% endif %}</li>{% endif %}
   <li>{{ t('po.method_3', sims=sims) }}</li>
   <li>{{ t('po.method_4') }}</li>

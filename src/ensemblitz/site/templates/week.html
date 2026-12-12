@@ -128,7 +128,7 @@
 
 <section class="notes" aria-label="{{ tx('notes.aria') }}">
   <div>
-    <p>{{ t('notes.saved', when=stamp(meta.generated_at)) }}{% if has_market_books %} {{ t('notes.market_books') }}{% else %} {{ t('notes.market_nflverse') }}{% endif %} <a href="{{ u('method') }}">{{ t('notes.method') }}</a></p>
+    <p>{% if first_published %}{{ t('notes.saved', when=stamp(first_published)) }} {% endif %}{% if has_market_books %}{{ t('notes.market_books') }}{% else %}{{ t('notes.market_nflverse') }}{% endif %} <a href="{{ u('method') }}">{{ t('notes.method') }}</a></p>
   </div>
   <div><p>{{ t('notes.disclaimer') }}</p></div>
 </section>

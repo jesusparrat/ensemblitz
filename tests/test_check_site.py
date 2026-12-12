@@ -96,7 +96,8 @@ def _playoffs_body(extra="", method=True):
     )
     note = (
         '<section class="proj-method"><p>10,000 simulations, seed 20260. '
-        "The net points step is replaced by a draw.</p></section>"
+        "The net points step is replaced by a draw. Results are locked. "
+        "Los resultados están fijados.</p></section>"
         if method
         else ""
     )
@@ -131,3 +132,32 @@ def test_playoff_pages_reject_scripts_canvas_and_official_tiebreak_claims(tmp_pa
 def test_playoff_pages_need_the_method_note(tmp_path):
     _both_playoff_pages(tmp_path, method=False)
     assert any("method note" in e for e in check_site.check_playoffs(tmp_path))
+
+
+def test_record_and_week_pages_reject_internal_ids_and_the_mixed_log_loss_label(tmp_path):
+    es = (
+        "<h2>Resumen por jornada</h2><p>Log loss del modelo solo</p>"
+        "<p>línea de nflverse guardada con el pick</p>"
+    )
+    en = (
+        "<h2>Weekly summary</h2><p>Model-alone log loss</p><p>nflverse line saved with the pick</p>"
+    )
+    _page(tmp_path, "historial.html", es)
+    _page(tmp_path, "en/history.html", en, lang="en")
+    _page(tmp_path, "jornada/14.html", "<p>consenso previo al partido</p>")
+    _page(tmp_path, "en/week/14.html", "<p>pre-game consensus</p>", lang="en")
+    assert check_site.check_data_truth(tmp_path) == []
+    _page(tmp_path, "historial.html", es + "<p>nflverse_line grade.py</p>")
+    errs = " ".join(check_site.check_data_truth(tmp_path))
+    assert "nflverse_line" in errs
+    _page(
+        tmp_path,
+        "en/history.html",
+        "<h2>Weekly summary</h2><p>2026 log loss, model and market</p>",
+        lang="en",
+    )
+    errs = " ".join(check_site.check_data_truth(tmp_path))
+    assert "log loss labeled as model and market" in errs
+    _page(tmp_path, "jornada/14.html", "<p>nflverse_line</p>")
+    errs = " ".join(check_site.check_data_truth(tmp_path))
+    assert "jornada/14.html" in errs and "nflverse_line" in errs
