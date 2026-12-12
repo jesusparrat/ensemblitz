@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import json
 import logging
-import sys
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
@@ -81,18 +80,16 @@ def run_capture(
     fetchers: fetch.Fetchers | None = None,
     now: datetime | None = None,
     record_types: tuple[str, ...] = K.RECORD_TYPES,
-    fail_soft: bool | None = None,
+    fail_soft: bool = False,
 ) -> CaptureResult:
     """Capture every requested record type for games that have not kicked off.
 
     A source that fails to fetch or normalize is recorded in ``failures`` and writes nothing,
     so a partial source never reaches ``pit/``. The other sources still run. Each attempt is
-    appended to ``<out_dir>/<season>/execution_log.jsonl``. ``cli.py`` does not forward
-    ``--fail-soft``; when ``fail_soft`` is omitted the flag is read from ``sys.argv``.
+    appended to ``<out_dir>/<season>/execution_log.jsonl``. ``fail_soft`` is stored on each
+    log line; it does not change which sources run.
     """
     assert_forward_only(season, week)
-    if fail_soft is None:
-        fail_soft = "--fail-soft" in sys.argv
     out_dir = out_dir or K.PIT_DIR
     raw_dir = raw_dir or K.RAW_DIR
     fetchers = fetchers or fetch.default_fetchers()

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import ast
 import hashlib
+import json
 import subprocess
 from pathlib import Path
 
@@ -79,6 +80,29 @@ def test_without_fail_soft_the_same_error_exits_non_zero(tmp_path, wire):
     assert res.exit_code == 1
     assert "WARNING pit: injury failed" in res.output
     assert not any("/injury/" in f for f in files(tmp_path / "pit"))
+
+
+def _injury_log(root: Path) -> dict:
+    path = root / "pit" / "2026" / "execution_log.jsonl"
+    rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+    return next(row for row in rows if row["source"] == "injury")
+
+
+def test_cli_records_fail_soft_on_the_failed_log_line(tmp_path, wire):
+    wire(FakeFetchers(injuries=TimeoutError("nflverse timed out")))
+    soft = run(tmp_path / "soft", "--fail-soft")
+    assert soft.exit_code == 0, soft.output
+    soft_row = _injury_log(tmp_path / "soft")
+    assert soft_row["status"] == "failed"
+    assert soft_row["fail_soft"] is True
+    assert "nflverse timed out" in soft_row["error"]
+
+    hard = run(tmp_path / "hard")
+    assert hard.exit_code == 1, hard.output
+    hard_row = _injury_log(tmp_path / "hard")
+    assert hard_row["status"] == "failed"
+    assert hard_row["fail_soft"] is False
+    assert "nflverse timed out" in hard_row["error"]
 
 
 def test_weather_failure_writes_no_partial_weather_output(tmp_path, wire):

@@ -263,6 +263,7 @@ def pit_capture(
             raw_dir=Path(raw_dir) if raw_dir else None,
             fetchers=fetchers,
             now=now,
+            fail_soft=fail_soft,
         )
     except ForwardOnlyError as exc:
         typer.echo(f"error: {exc}", err=True)

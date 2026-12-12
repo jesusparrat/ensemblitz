@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import hashlib
 import json
-import sys
 from datetime import timedelta
 from pathlib import Path
 
@@ -202,18 +201,3 @@ def test_default_log_path_resolves_inside_the_pit_root(tmp_path, monkeypatch):
     assert log.is_file()
     assert log.is_relative_to(pit)
     assert not REPO_LOG.exists()
-
-
-def test_omitted_fail_soft_follows_process_argv_and_explicit_argument_wins(tmp_path, monkeypatch):
-    monkeypatch.setattr(sys, "argv", ["ensemblitz", "pit-capture", "--fail-soft"])
-    _, pit = _run(tmp_path, fetchers=FakeFetchers(injuries=TimeoutError("nflverse timed out")))
-    injury = next(row for row in _rows(pit) if row["source"] == "injury")
-    assert injury["status"] == "failed" and injury["fail_soft"] is True
-
-    _, other = _run(
-        tmp_path / "explicit",
-        fail_soft=False,
-        fetchers=FakeFetchers(injuries=TimeoutError("nflverse timed out")),
-    )
-    forced = next(row for row in _rows(other) if row["source"] == "injury")
-    assert forced["status"] == "failed" and forced["fail_soft"] is False
