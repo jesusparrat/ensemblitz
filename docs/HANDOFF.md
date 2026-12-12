@@ -25,6 +25,10 @@ Ordered with entry and exit gates in `docs/ROADMAP.md`:
 2. **Priority 2 - PIT consumers:** per-attempt outcomes are appended to `pit/<season>/execution_log.jsonl` (`written`, `unchanged`, `failed`, `unavailable`, `skipped`, `post_kickoff`). `P4.3` still waits on `>= 2` clean PIT weeks and a verified multi-snapshot cadence (else RSS-only). `P2c` stays behind that gate. The post-4-to-6-week PIT check is a quality/coverage audit only (modeling moves to 2027).
 3. **Priority 3 - Conditioned P3.2 (team unit strength):** single pre-registered experiment only after Priority 1 and a LightGBM unit-feature overlap + non-QB `#40` residual audit (same `n = 2,133`, 2-week bootstrap, CI `< 0` and Holm `p < 0.05` gate as `#43`).
 
+## Site
+
+Playoff coverage uses `proj.cutoff_week` and the games that projection ingested, so a partial open week is named with the completed count. The record shows the earliest pre-kickoff publication separately from the results-file grading time. The 2026 log loss label names the model alone. The week page's market is the pre-game consensus; the record's market is the line saved with the pick.
+
 ## Token
 
 `ENSEMBLITZ_GITHUB_TOKEN` is a fine-grained PAT scoped to this repo. It expires 2027-02-26. Renew it before then.

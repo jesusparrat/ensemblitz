@@ -89,6 +89,20 @@ CLOSING_WORD = re.compile(r"\b(cierre|closing)\b", re.I)
 METHOD_PAGES = frozenset({"metodo.html", "en/method.html"})
 # Season projection pages: pure HTML and CSS, with the method and tiebreaker caveats in view.
 PLAYOFF_PAGES = {"playoffs.html": "es", "en/playoffs.html": "en"}
+HISTORY_PAGES = {"historial.html": "es", "en/history.html": "en"}
+# Internal identifiers and the record headline that used to say the log loss mixed both sources.
+SOURCE_ID = re.compile(r"grade\.py|nflverse_line")
+RECORD_LL_BAD = {"es": "modelo y mercado", "en": "model and market"}
+RECORD_LL_NEED = {"es": "Log loss del modelo solo", "en": "Model-alone log loss"}
+WEEK_MARKET_NEED = {"es": "consenso previo al partido", "en": "pre-game consensus"}
+HISTORY_MARKET_NEED = {
+    "es": "línea de nflverse guardada con el pick",
+    "en": "nflverse line saved with the pick",
+}
+PLAYOFF_COVERAGE = {
+    "es": ("están fijados", "temporada regular está completa"),
+    "en": ("are locked", "regular season is complete"),
+}
 INLINE_SCRIPT = re.compile(r"<script\b(?![^>]*\bsrc=)", re.I)
 OFFICIAL_TIEBREAK_CLAIM = re.compile(
     r"\b(12|doce)[- ](level|step|niveles|pasos)|(exact|official|oficial)\w*\s+(NFL\s+)?tiebreak",
@@ -363,6 +377,55 @@ def check_playoffs(out: Path) -> list[str]:
             errors.append(f"{rel}: claims the full official tiebreaker procedure")
         if 'class="pbar-s"' not in text or visible.count("%") < 32:
             errors.append(f"{rel}: probability bars must sit next to printed percentages")
+        if 'class="proj-method"' in text and not any(
+            phrase in visible for phrase in PLAYOFF_COVERAGE[lang]
+        ):
+            errors.append(f"{rel}: locked-result coverage sentence missing")
+    return errors
+
+
+def _is_week_page(rel: Path) -> bool:
+    if rel.name == "index.html":
+        return True
+    return len(rel.parts) >= 2 and rel.parts[-2] in {"jornada", "week"}
+
+
+def check_data_truth(out: Path) -> list[str]:
+    """Week and record pages name their market, and the record log loss names the model alone.
+
+    The saved nflverse line is never called a closing line (that word is already rejected
+    outside the method pages) and the page never prints ``grade.py`` or ``nflverse_line``.
+    """
+    errors = []
+    for rel, lang in HISTORY_PAGES.items():
+        path = out / rel
+        if not path.exists():
+            errors.append(f"{rel}: record page missing")
+            continue
+        visible = _strip_tags(path.read_text(encoding="utf-8"))
+        if SOURCE_ID.search(visible):
+            errors.append(
+                f"{rel}: internal source id in visible text ({SOURCE_ID.search(visible).group(0)})"
+            )
+        has_record = "Resumen por jornada" in visible or "Weekly summary" in visible
+        if has_record and RECORD_LL_BAD[lang] in visible.lower():
+            errors.append(f"{rel}: log loss labeled as model and market")
+        if has_record and RECORD_LL_NEED[lang] not in visible:
+            errors.append(f"{rel}: model-alone log loss label missing")
+        if has_record and HISTORY_MARKET_NEED[lang] not in visible:
+            errors.append(f"{rel}: saved-line market note missing")
+    for page in sorted(out.rglob("*.html")):
+        rel = page.relative_to(out)
+        if not _is_week_page(rel):
+            continue
+        visible = _strip_tags(page.read_text(encoding="utf-8"))
+        lang = _lang_of(rel)
+        if SOURCE_ID.search(visible):
+            errors.append(
+                f"{rel.as_posix()}: internal source id in visible text ({SOURCE_ID.search(visible).group(0)})"
+            )
+        if WEEK_MARKET_NEED[lang] not in visible:
+            errors.append(f"{rel.as_posix()}: pre-game consensus note missing")
     return errors
 
 
@@ -374,6 +437,7 @@ def main() -> int:
         + check_output(out)
         + check_parity(out)
         + check_playoffs(out)
+        + check_data_truth(out)
     )
     for e in errors:
         print("FAIL:", e)

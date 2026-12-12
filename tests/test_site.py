@@ -550,7 +550,10 @@ def test_week_without_odds_or_news_shows_no_repo_paths(tmp_path):
     for page in ("index.html", "jornada/11.html", "partido/2026_11_IND_HOU.html"):
         html = _text(out, page)
         assert "reports/odds" not in html and "predictions/" not in html, page
-    assert "l\u00ednea pre-partido de nflverse" in _text(out, "index.html")
+    home = _text(out, "index.html")
+    assert "l\u00ednea previa al partido de nflverse" in home
+    assert "consenso previo al partido" in home
+    assert "nflverse_line" not in home
 
 
 def test_en_pages_use_12h_eastern_time_and_group_snf_on_sunday(tmp_path):
@@ -1335,7 +1338,7 @@ def test_proof_strip_and_track_record_use_only_the_official_graded_2026_picks(tm
         assert "2019_05" not in page and "2133" not in page and "2,133" not in page
         assert "SEA" not in page and " at GB" not in page and " en GB" not in page
         assert "2026-12-03 23:00:00" not in page
-        assert "nflverse_line" in page
+        assert "nflverse_line" not in page and "grade.py" not in page
         assert cov in page
         assert "2/3" in page  # official 2 hits over 3 picks
         assert "1/2" in page  # market 1 hit over its own 2 covered picks, never 1/3
@@ -1343,8 +1346,11 @@ def test_proof_strip_and_track_record_use_only_the_official_graded_2026_picks(tm
     assert "n = 1" in es_h and "n = 1" in en_h
     assert "n/d" not in en_h
     assert "n/a" in en_h
-    assert "grade.py" in es_h and "grade.py" in en_h
-    assert "casas de apuestas" in es_h and "sportsbook consensus" in en_h
+    assert "línea de nflverse guardada con el pick" in es_h
+    assert "nflverse line saved with the pick" in en_h
+    assert "Log loss del modelo solo" in es_h
+    assert "Model-alone log loss" in en_h
+    assert "modelo y mercado" not in es_h and "model and market" not in en_h
     # later-dated 2019 snapshot must not become the proof-strip headline
     for page in (es, en):
         strip = _section(page, "proof")
@@ -1666,3 +1672,147 @@ def test_partial_week_fixture_keeps_played_game_out_of_the_projection(tmp_path):
             else ""
         )
         assert played["id"] not in strip, page
+
+
+def _scored(week: int, n: int, played: bool = True) -> list[dict]:
+    return [
+        {
+            "week": week,
+            "id": f"2026_{week}_{i}",
+            "home_score": 20 if played else None,
+            "away_score": 17 if played else None,
+        }
+        for i in range(n)
+    ]
+
+
+def test_result_coverage_complete_week_partial_week_and_full_season():
+    """Coverage follows proj.cutoff_week. It does not invent a second cutoff."""
+    from ensemblitz.site.build import result_coverage
+    from ensemblitz.site.strings import STRINGS
+
+    complete = result_coverage(13, _scored(12, 2) + _scored(13, 3, played=False))
+    assert complete == {
+        "kind": "through",
+        "played_n": 2,
+        "through": 12,
+        "partial_week": None,
+        "partial_n": 0,
+    }
+    partial = result_coverage(13, _scored(12, 2) + _scored(13, 1) + _scored(13, 2, played=False))
+    assert partial["kind"] == "partial"
+    assert partial["through"] == 12 and partial["partial_week"] == 13 and partial["partial_n"] == 1
+    assert partial["played_n"] == 3
+    done = result_coverage(None, _scored(18, 4))
+    assert done["kind"] == "complete" and done["played_n"] == 4 and done["partial_n"] == 0
+    assert done["through"] is None
+
+    es_partial = STRINGS["es"]["po.cov_partial_one"].format(through=12, week=13, played=3)
+    en_partial = STRINGS["en"]["po.cov_partial_one"].format(through=12, week=13, played=3)
+    assert "jornada 12" in es_partial and "jornada 13" in es_partial and "1 partido" in es_partial
+    assert "week 12" in en_partial and "week 13" in en_partial and "1 game" in en_partial
+    assert "cierre" not in es_partial and "closing" not in en_partial
+    es_done = STRINGS["es"]["po.cov_complete"].format(played=4)
+    en_done = STRINGS["en"]["po.cov_complete"].format(played=4)
+    assert "temporada regular está completa" in es_done
+    assert "regular season is complete" in en_done
+    es_through = STRINGS["es"]["po.cov_through"].format(through=12, played=2)
+    assert "jornada 13" not in es_through and "jornada 12" in es_through
+
+
+def test_freeze_time_follows_published_and_ignores_generated():
+    from ensemblitz.site.build import earliest_published_before_kickoff, grading_provenance
+
+    kick = "2026-12-03T18:00:00Z"
+    # generated before kickoff, published at kickoff: excluded.
+    excluded = earliest_published_before_kickoff(
+        [("2026-12-03T18:00:00Z", "2026-12-01T00:00:00Z", kick)]
+    )
+    assert excluded is None
+    # generated after kickoff, published before kickoff: kept, and it is the published time.
+    included = earliest_published_before_kickoff(
+        [("2026-12-02T12:00:00Z", "2026-12-05T00:00:00Z", kick)]
+    )
+    assert included == "2026-12-02T12:00:00Z"
+    both = earliest_published_before_kickoff(
+        [
+            ("2026-12-04T00:00:00Z", "2026-12-01T00:00:00Z", kick),
+            ("2026-12-02T08:00:00Z", "2026-12-06T00:00:00Z", kick),
+            ("2026-12-02T18:00:00Z", "2026-11-01T00:00:00Z", kick),
+        ]
+    )
+    assert both == "2026-12-02T08:00:00Z"
+    # Grading provenance never reads a prediction generated_at, even when the row carries one.
+    row = {"graded_at_utc": "2026-12-05T10:00:00Z", "generated_at_utc": "2026-12-01T00:00:00Z"}
+    assert grading_provenance(row, "2026-12-08T00:00:00Z") == "2026-12-05T10:00:00Z"
+    assert grading_provenance(
+        {"generated_at_utc": "2026-12-01T00:00:00Z"}, "2026-12-08T00:00:00Z"
+    ) == ("2026-12-08T00:00:00Z")
+    assert grading_provenance({}, None) is None
+
+
+def test_live_record_separates_first_publication_from_grading(tmp_path):
+    from ensemblitz import contract_io
+    from ensemblitz import ledger as L
+    from ensemblitz import playoffs as PO
+    from ensemblitz.site.build import _history, load_inputs, result_coverage
+
+    root = Path(__file__).resolve().parents[1]
+    inputs = load_inputs(root)
+    hist = _history(inputs)
+    assert hist["rows"]
+    for row in hist["rows"]:
+        assert row["saved_at"] and row["saved_at"] < row["kick_utc"]
+        assert row["graded_at"] and row["saved_at"] != row["graded_at"]
+    week13 = next(r for r in hist["rows"] if r["week"] == 13)
+    pubs = []
+    for art in L.iter_artifacts(root):
+        if (art.season, art.week) != (2026, 13):
+            continue
+        published = L.publication_time_utc(art, root)
+        loaded = contract_io.load_week(art.path)
+        game = next(g for g in loaded.doc["games"] if g["game_id"] == week13["game_id"])
+        if published < game["kickoff_utc"]:
+            pubs.append(published)
+    assert week13["saved_at"] == min(pubs)
+    graded_file = L.first_publication_utc(path=root / "results" / "2026" / "week13.json", root=root)
+    assert week13["graded_at"] == graded_file
+    assert week13["saved_at"] != week13["graded_at"]
+    assert week13["saved_at"] < week13["kick_utc"]
+
+    games = PO.apply_results(PO.load_schedule(), root / "results")
+    proj = PO.build_projection(root, inputs["preds"])
+    cov = result_coverage(proj.cutoff_week, games)
+    played_results = 0
+    partial_results = 0
+    for path in (root / "results").glob("*/week*.json"):
+        for rec in json.loads(path.read_text()):
+            if rec.get("result") is None or rec.get("total") is None:
+                continue
+            played_results += 1
+            if proj.cutoff_week is not None and rec.get("week") == proj.cutoff_week:
+                partial_results += 1
+    if proj.cutoff_week is None:
+        assert cov["kind"] == "complete" and cov["played_n"] >= played_results
+    else:
+        assert cov["partial_n"] == partial_results
+        assert cov["played_n"] == sum(
+            1 for g in games if g.get("home_score") is not None and g.get("away_score") is not None
+        )
+
+    out = build_site(root=root, out=tmp_path / "_build")
+    es, en = _text(out, "playoffs.html"), _text(out, "en/playoffs.html")
+    if cov["kind"] == "partial":
+        assert f"jornada {cov['through']}" in es and f"jornada {cov['partial_week']}" in es
+        assert f"week {cov['through']}" in en and f"week {cov['partial_week']}" in en
+        assert str(cov["partial_n"]) in es and str(cov["played_n"]) in es
+    elif cov["kind"] == "complete":
+        assert "temporada regular está completa" in es
+        assert "regular season is complete" in en
+    else:
+        assert f"jornada {cov['through']}" in es and f"jornada {cov['through'] + 1}" not in es
+    for page in (es, en, _text(out, "historial.html"), _text(out, "en/history.html")):
+        assert "nflverse_line" not in page and "grade.py" not in page
+        assert "línea de cierre" not in page and "closing line" not in page
+    assert "consenso previo al partido" in _text(out, "index.html")
+    assert "pre-game consensus" in _text(out, "en/index.html")

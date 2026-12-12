@@ -192,6 +192,12 @@ def load_inputs(root: Path) -> dict:
     graded = []
     for p in sorted((root / "results").glob("*/week*.json")):
         graded += json.loads(p.read_text())
+    freeze_rows, week_rows = _publication_rows(root)
+    week_freeze = {}
+    for key, rows in week_rows.items():
+        stamp = week_first_freeze(rows)
+        if stamp:
+            week_freeze[key] = stamp
     return {
         "preds": preds,
         "pred_meta": pred_meta,
@@ -200,6 +206,13 @@ def load_inputs(root: Path) -> dict:
         "backtest": _read(root / "reports" / "backtest.json"),
         "baseline": _read(root / "reports" / "baseline_2018_2025.json"),
         "manifest": _read(root / "predictions" / "MANIFEST.json"),
+        "freeze": {
+            "games": {
+                gid: earliest_published_before_kickoff(rows) for gid, rows in freeze_rows.items()
+            },
+            "weeks": week_freeze,
+        },
+        "grading": _grading_index(root),
     }
 
 
@@ -393,7 +406,6 @@ def _game(
             for a in ab.get(key, [])
         ],
         "example": h["example_score"],
-        "saved_at": g["generated_at_utc"],
         "final": final,
         "bands": _bands_view(g.get("outcome_bands"), home, away, final),
         "news": [x for x in (news_items or []) if x["team"] in (home, away)],
@@ -541,6 +553,121 @@ def _official_preds(inputs: dict) -> dict:
     return out
 
 
+def earliest_published_before_kickoff(rows: list[tuple[str, str, str]]) -> str | None:
+    """Earliest publication strictly before kickoff.
+
+    Each row is ``(published_utc, generated_utc, kickoff_utc)``. ``generated_utc`` is
+    ignored: a run time before kickoff does not admit a snapshot published at or after
+    kickoff, and a run time after kickoff does not reject one published before it.
+    """
+    chosen = [pub for pub, _generated, kick in rows if L.parse_utc(pub) < L.parse_utc(kick)]
+    return min(chosen, key=L.parse_utc) if chosen else None
+
+
+def week_first_freeze(rows: list[tuple[str, str, str]]) -> str | None:
+    """Earliest publication of a week that is strictly before its first kickoff."""
+    kicks = [kick for _pub, _generated, kick in rows if kick]
+    if not kicks:
+        return None
+    first = min(kicks, key=L.parse_utc)
+    return earliest_published_before_kickoff([(pub, gen, first) for pub, gen, _kick in rows])
+
+
+def _publication_rows(
+    root: Path,
+) -> tuple[dict[str, list[tuple[str, str, str]]], dict[tuple, list[tuple[str, str, str]]]]:
+    """Candidate snapshots keyed by game and by week.
+
+    The publication time is ``ledger.publication_time_utc`` for that artifact. The
+    generated timestamp is left blank on purpose so it cannot decide inclusion.
+    """
+    by_game: dict[str, list[tuple[str, str, str]]] = {}
+    by_week: dict[tuple, list[tuple[str, str, str]]] = {}
+    for art in L.iter_artifacts(root):
+        published = L.publication_time_utc(art, root)
+        if not published:
+            continue
+        loaded = contract_io.load_week(art.path)
+        key = (art.season, art.week)
+        for g in loaded.doc["games"]:
+            kick = g.get("kickoff_utc")
+            if not kick:
+                continue
+            row = (published, "", kick)
+            by_game.setdefault(g["game_id"], []).append(row)
+            by_week.setdefault(key, []).append(row)
+    return by_game, by_week
+
+
+def grading_provenance(row: dict, file_published: str | None) -> str | None:
+    """When the graded row was written, from the row or from the results file.
+
+    This is not a pick timestamp. A prediction ``generated_at`` is never read.
+    """
+    stamp = row.get("graded_at_utc")
+    if isinstance(stamp, str) and stamp:
+        return stamp
+    return file_published
+
+
+def _grading_index(root: Path) -> dict:
+    """Per game and per week, the grading time stored with ``results/``."""
+    games: dict[str, str] = {}
+    weeks: dict[tuple, str] = {}
+    results = root / "results"
+    if not results.exists():
+        return {"games": games, "weeks": weeks}
+    for path in sorted(results.glob("*/week*.json")):
+        file_published = L.first_publication_utc(path=path, root=root)
+        rows = json.loads(path.read_text())
+        stamps: list[str] = []
+        season = week = None
+        for row in rows:
+            gid = row.get("game_id")
+            stamp = grading_provenance(row, file_published)
+            if gid and stamp:
+                games[gid] = stamp
+                stamps.append(stamp)
+            if row.get("season") is not None and row.get("week") is not None:
+                season, week = int(row["season"]), int(row["week"])
+        if stamps and season is not None and week is not None:
+            weeks[(season, week)] = max(stamps, key=L.parse_utc)
+    return {"games": games, "weeks": weeks}
+
+
+def result_coverage(cutoff_week: int | None, games: list[dict]) -> dict:
+    """Locked-result coverage for the playoff page.
+
+    ``cutoff_week`` is ``Projection.cutoff_week`` from the playoff engine (``None`` when
+    every regular-season game already has a score). Played counts come from those same
+    games. This does not recompute the cutoff.
+    """
+    by_week: dict[int, int] = {}
+    for g in games:
+        if g.get("home_score") is None or g.get("away_score") is None:
+            continue
+        week = int(g["week"])
+        by_week[week] = by_week.get(week, 0) + 1
+    played_n = sum(by_week.values())
+    if cutoff_week is None:
+        return {
+            "kind": "complete",
+            "played_n": played_n,
+            "through": None,
+            "partial_week": None,
+            "partial_n": 0,
+        }
+    partial_n = by_week.get(int(cutoff_week), 0)
+    through = int(cutoff_week) - 1
+    return {
+        "kind": "partial" if partial_n else "through",
+        "played_n": played_n,
+        "through": through if through > 0 else None,
+        "partial_week": int(cutoff_week) if partial_n else None,
+        "partial_n": partial_n,
+    }
+
+
 def _history(inputs: dict) -> dict:
     """Official frozen record: graded 2026 picks, each against the number saved before kickoff.
 
@@ -603,7 +730,6 @@ def _history(inputs: dict) -> dict:
                 "ll": r.get(HEADLINE_LOGLOSS.get(headline, "")),
                 "mkt_ll": r.get("market_logloss") if mkt_covered else None,
                 "ok": bool(ok),
-                "saved_at": p.get("generated_at_utc") or p.get("generated_at"),
                 "kick_utc": p["kickoff_utc"],
                 "home_pts": int(round((r["total"] + r["result"]) / 2)),
                 "away_pts": int(round((r["total"] - r["result"]) / 2)),
@@ -620,6 +746,11 @@ def _history(inputs: dict) -> dict:
         for k in keys:
             ok_k, n_k = sources[k]
             series[k].append(ok_k / n_k if n_k else None)
+    game_freeze = (inputs.get("freeze") or {}).get("games") or {}
+    game_graded = (inputs.get("grading") or {}).get("games") or {}
+    for row in out:
+        row["saved_at"] = game_freeze.get(row["game_id"])
+        row["graded_at"] = game_graded.get(row["game_id"])
     weeks: dict[tuple, dict] = {}
     by_week: dict[tuple, list[dict]] = {}
     for r in out:
@@ -641,11 +772,14 @@ def _history(inputs: dict) -> dict:
             }
         )
     banded_all = [r for r in out if r["band_rank"] is not None]
+    week_freeze = (inputs.get("freeze") or {}).get("weeks") or {}
+    week_graded = (inputs.get("grading") or {}).get("weeks") or {}
     saved = [
         {
             "season": k[0],
             "week": k[1],
-            "saved_at": d.get("generated_at_utc") or d.get("generated_at"),
+            "saved_at": week_freeze.get(k),
+            "graded_at": week_graded.get(k),
             "n": len(d["games"]),
             "first_kick": min(g["kickoff_utc"] for g in d["games"]),
             "headline": inputs["pred_meta"].get(k, {}).get("headline_kind")
@@ -1008,6 +1142,7 @@ class Site:
                 "legacy": any(g["legacy"] for g in games),
                 "team_options": TEAM_OPTIONS,
                 "proof": proof,
+                "first_published": (inputs.get("freeze") or {}).get("weeks", {}).get(key),
                 "leverage": _leverage_view(proj, games)
                 if proj.cutoff_week is not None and key == (proj.season, proj.cutoff_week)
                 else [],
@@ -1078,8 +1213,14 @@ class Site:
                 og_image_alt=L.text("og.alt_home"),
             )
         has_season = any(k[0] == proj.season for k in inputs["preds"])
-        frozen_doc = inputs["preds"].get((proj.season, proj.cutoff_week))
         count = (lambda v: f"{v:,}") if L.code == "en" else (lambda v: f"{v:,}".replace(",", "."))
+        coverage = (
+            result_coverage(
+                proj.cutoff_week, PO.apply_results(PO.load_schedule(), self.root / "results")
+            )
+            if has_season
+            else None
+        )
         self.render(
             L,
             "playoffs.html",
@@ -1091,7 +1232,10 @@ class Site:
             prob=lambda p: prob_text(L, p),
             sims=count(proj.n_sims),
             games_left=proj.remaining_games,
-            frozen_at=frozen_doc.get("generated_at") if frozen_doc else None,
+            coverage=coverage,
+            frozen_at=(inputs.get("freeze") or {})
+            .get("weeks", {})
+            .get((proj.season, proj.cutoff_week)),
         )
         hist_ctx = {
             "hist": hist,
