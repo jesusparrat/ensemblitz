@@ -14,6 +14,10 @@
 
 - Never touch `main` directly. Each change goes on a new branch (`feat/...`, `fix/...`) with a pull request. It is not merged until Jesús says so.
 - One PR, one topic. Title and description in English: what changes, why, and which checks were passed (with the numbers).
+- State your assumptions. If a task is ambiguous, list the interpretations and ask before building.
+- Surgical diffs: do not refactor what is not broken; every changed line traces to the task.
+- No new abstraction for code used once.
+- Remove only what your change orphaned (imports, variables, functions). Pre-existing dead code is flagged in the PR, not deleted.
 
 ## Mandatory checks before calling a change done
 
@@ -48,6 +52,10 @@ A model change that improves the baseline is accepted by regenerating the artefa
 - When a new check should fail, show it once (break it on purpose and watch it go red) before trusting it.
 - JSON outputs without `NaN` (use `null`). `validate_outputs.py` checks it.
 - Quota and cost: do not launch long or parallel jobs without need. Cheap check first (`pytest -q`, `check_baseline.py` in fast mode), then the expensive one.
+- Obvious checks first: totals add up, a perfect input passes, garbage fails. If one does not, start there.
+- Every claim in a PR or report is marked proven (command and output) or guessed. "No data" beats a guess.
+- Before keeping a fallback, flag or special case, delete it in the branch and measure; keep it only if something breaks.
+- Questions for Jesús go in one batch, numbered, so he can answer "1. yes 2. drop".
 
 ## Phase 1 (injuries)
 
