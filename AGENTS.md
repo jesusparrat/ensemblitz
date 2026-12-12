@@ -54,7 +54,7 @@ A model change that improves the baseline is accepted by regenerating the artefa
 - Quota and cost: do not launch long or parallel jobs without need. Cheap check first (`pytest -q`, `check_baseline.py` in fast mode), then the expensive one.
 - Obvious checks first: totals add up, a perfect input passes, garbage fails. If one does not, start there.
 - Every claim in a PR or report is marked proven (command and output) or guessed. "No data" beats a guess.
-- Before keeping a fallback, flag or special case, delete it in the branch and measure; keep it only if something breaks.
+- For a newly proposed fallback, flag or special case, test an isolated counterfactual and measure it before keeping it. Do not remove, weaken or bypass an immutable, integrity, temporal, security or historical-contract guard merely to test it.
 - Questions for Jesús go in one batch, numbered, so he can answer "1. yes 2. drop".
 
 ## Phase 1 (injuries)
