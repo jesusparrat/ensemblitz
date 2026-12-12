@@ -46,15 +46,20 @@ def files(root: Path) -> list[str]:
     return sorted(p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file())
 
 
+def capture_files(root: Path) -> list[str]:
+    return [name for name in files(root) if not name.endswith("execution_log.jsonl")]
+
+
 def test_successful_run_writes_all_three_sources(tmp_path, wire):
     wire(FakeFetchers())
     res = run(tmp_path)
     assert res.exit_code == 0, res.output
-    assert len(files(tmp_path / "pit")) == 3
+    assert len(capture_files(tmp_path / "pit")) == 3
+    assert (tmp_path / "pit" / "2026" / "execution_log.jsonl").is_file()
     again = run(tmp_path)
     assert again.exit_code == 0
     assert "unchanged" in again.output
-    assert len(files(tmp_path / "pit")) == 3
+    assert len(capture_files(tmp_path / "pit")) == 3
 
 
 def test_fail_soft_upstream_error_warns_skips_that_source_and_exits_zero(tmp_path, wire):
@@ -105,7 +110,8 @@ def test_fail_soft_schedule_failure_writes_nothing_and_exits_zero(tmp_path, wire
     res = run(tmp_path, "--fail-soft")
     assert res.exit_code == 0
     assert "WARNING pit: schedule failed" in res.output
-    assert not (tmp_path / "pit").exists() and not (tmp_path / "raw").exists()
+    assert files(tmp_path / "pit") == ["2026/execution_log.jsonl"]
+    assert not (tmp_path / "raw").exists()
     assert run(tmp_path).exit_code == 1
 
 
@@ -159,7 +165,9 @@ def test_inferred_week_is_the_first_with_a_game_before_kickoff(tmp_path, wire):
         ],
     )
     assert res.exit_code == 0, res.output
-    assert all("/week14/" in f for f in files(tmp_path / "pit"))
+    names = files(tmp_path / "pit")
+    assert any(name.endswith("execution_log.jsonl") for name in names)
+    assert all("/week14/" in name for name in names if not name.endswith("execution_log.jsonl"))
 
 
 def snapshot(*roots: str) -> dict[str, str]:
