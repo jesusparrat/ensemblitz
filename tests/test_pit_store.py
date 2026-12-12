@@ -30,7 +30,7 @@ def tree(root):
     return {
         p.relative_to(root).as_posix(): p.read_bytes()
         for p in sorted(root.rglob("*"))
-        if p.is_file()
+        if p.is_file() and p.name != "execution_log.jsonl"
     }
 
 
@@ -68,6 +68,8 @@ def test_every_record_links_to_a_stored_raw_artifact_by_sha(tmp_path):
     raw_hashes = {n.split("/")[-1][:-5] for n in tree(tmp_path / "raw")}
     count = 0
     for path in (tmp_path / "pit").rglob("*.jsonl"):
+        if path.name == "execution_log.jsonl":
+            continue
         for rec in store.read_records(path):
             assert rec["raw_sha256"] in raw_hashes
             count += 1
@@ -141,12 +143,19 @@ def test_post_kickoff_games_are_not_captured(tmp_path):
     result = capture(tmp_path, now=after_a)
     assert result.post_kickoff == [GAME_A]
     for path in (tmp_path / "pit").rglob("*.jsonl"):
+        if path.name == "execution_log.jsonl":
+            continue
         assert {r["game_id"] for r in store.read_records(path)} == {GAME_B}
         assert all(r["captured_at_utc"] <= r["kickoff_utc"] for r in store.read_records(path))
     all_started = NOW.replace(day=14, hour=3)
     fresh = capture(tmp_path / "second", now=all_started)
     assert fresh.written == [] and fresh.skipped
-    assert not (tmp_path / "second" / "pit").exists()
+    payloads = [
+        p
+        for p in (tmp_path / "second" / "pit").rglob("*")
+        if p.is_file() and p.name != "execution_log.jsonl"
+    ]
+    assert payloads == []
 
 
 def test_invalid_record_is_refused_and_nothing_is_written(tmp_path):
