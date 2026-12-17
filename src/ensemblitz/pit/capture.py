@@ -46,6 +46,15 @@ def execution_log_path(out_dir: Path, season: int) -> Path:
     return out_dir / str(season) / "execution_log.jsonl"
 
 
+def unresolved_execution_log_path(out_dir: Path) -> Path:
+    """Execution-level log when ``week`` cannot be resolved (e.g. ``infer_week`` failure).
+
+    Lives directly under the configured pit root so ``weekly.yml`` can ``git add pit/`` without
+    fabricating ``pit/<season>/``.
+    """
+    return out_dir / "unresolved_execution_log.jsonl"
+
+
 def append_execution_log(path: Path, record: dict) -> None:
     """Append one UTF-8 JSON line. An unknown status raises before the file is created."""
     status = record.get("status")
@@ -63,6 +72,34 @@ def infer_week(schedule, season: int, now: datetime) -> int | None:
         if any(g.kickoff > now for g in normalize.games_for_week(schedule, season, int(week))):
             return int(week)
     return None
+
+
+def log_infer_week_failure(
+    out_dir: Path,
+    *,
+    season: int | None,
+    error: str,
+    fail_soft: bool,
+    attempted_at: datetime | None = None,
+) -> None:
+    """Append one execution-level ``failed`` line when ``infer_week`` cannot complete."""
+    captured = (attempted_at or utc_now()).astimezone(UTC).replace(microsecond=0)
+    append_execution_log(
+        unresolved_execution_log_path(out_dir),
+        {
+            "attempted_at_utc": normalize.fmt_utc(captured),
+            "season": season,
+            "week": None,
+            "source": "infer_week",
+            "game_id": None,
+            "status": "failed",
+            "artifact_path": None,
+            "sha256": None,
+            "fail_soft": fail_soft,
+            "reason": None,
+            "error": error,
+        },
+    )
 
 
 def _venue(game: normalize.Game) -> tuple[float, float] | None:
@@ -279,6 +316,8 @@ __all__ = [
     "execution_log_path",
     "infer_week",
     "is_forward_only",
+    "log_infer_week_failure",
     "run_capture",
+    "unresolved_execution_log_path",
     "utc_now",
 ]

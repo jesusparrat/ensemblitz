@@ -139,6 +139,84 @@ def test_fail_soft_schedule_failure_writes_nothing_and_exits_zero(tmp_path, wire
     assert run(tmp_path).exit_code == 1
 
 
+def run_infer_week(tmp_path, *args):
+    return runner.invoke(
+        app,
+        [
+            "pit-capture",
+            "--season",
+            "2026",
+            "--out",
+            str(tmp_path / "pit"),
+            "--raw-dir",
+            str(tmp_path / "raw"),
+            *args,
+        ],
+    )
+
+
+def _unresolved_rows(root: Path) -> list[dict]:
+    path = root / "pit" / "unresolved_execution_log.jsonl"
+    text = path.read_text(encoding="utf-8")
+    assert text.endswith("\n")
+    return [json.loads(line) for line in text.splitlines()]
+
+
+def test_infer_week_failure_without_week_flag_logs_once_and_exits_zero_with_fail_soft(
+    tmp_path, wire
+):
+    wire(FakeFetchers(schedule=ConnectionError("no route")))
+    res = run_infer_week(tmp_path, "--fail-soft")
+    assert res.exit_code == 0, res.output
+    assert "WARNING pit: schedule failed" in res.output
+    rows = _unresolved_rows(tmp_path)
+    assert len(rows) == 1
+    row = rows[0]
+    assert row["week"] is None
+    assert row["source"] == "infer_week"
+    assert row["status"] == "failed"
+    assert row["fail_soft"] is True
+    assert "ConnectionError: no route" in row["error"]
+    assert files(tmp_path / "pit") == ["unresolved_execution_log.jsonl"]
+    assert not (tmp_path / "raw").exists()
+
+
+def test_infer_week_failure_without_week_flag_exits_non_zero_without_fail_soft(tmp_path, wire):
+    wire(FakeFetchers(schedule=ConnectionError("no route")))
+    res = run_infer_week(tmp_path)
+    assert res.exit_code == 1
+    rows = _unresolved_rows(tmp_path)
+    assert len(rows) == 1
+    assert rows[0]["week"] is None
+    assert rows[0]["source"] == "infer_week"
+    assert rows[0]["fail_soft"] is False
+
+
+def test_infer_week_failure_log_write_error_exits_non_zero_even_with_fail_soft(
+    tmp_path, wire, monkeypatch
+):
+    wire(FakeFetchers(schedule=ConnectionError("no route")))
+
+    def boom(_path, _record):
+        raise OSError("disk full")
+
+    monkeypatch.setattr(capture, "append_execution_log", boom)
+    res = run_infer_week(tmp_path, "--fail-soft")
+    assert res.exit_code == 1
+    assert not (tmp_path / "pit" / "unresolved_execution_log.jsonl").exists()
+
+
+def test_unresolved_execution_log_is_append_only_across_infer_week_failures(tmp_path, wire):
+    wire(FakeFetchers(schedule=ConnectionError("no route")))
+    assert run_infer_week(tmp_path, "--fail-soft").exit_code == 0
+    log = tmp_path / "pit" / "unresolved_execution_log.jsonl"
+    first = log.read_bytes()
+    assert run_infer_week(tmp_path, "--fail-soft").exit_code == 0
+    second = log.read_bytes()
+    assert second.startswith(first)
+    assert len(_unresolved_rows(tmp_path)) == 2
+
+
 def test_forward_only_violation_is_an_error_even_with_fail_soft(tmp_path, wire):
     fakes = wire(FakeFetchers())
     res = runner.invoke(

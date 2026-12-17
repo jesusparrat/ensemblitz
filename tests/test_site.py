@@ -1810,7 +1810,8 @@ def test_live_record_separates_first_publication_from_grading(tmp_path):
         assert "temporada regular está completa" in es
         assert "regular season is complete" in en
     else:
-        assert f"jornada {cov['through']}" in es and f"jornada {cov['through'] + 1}" not in es
+        assert cov["kind"] == "through" and cov["partial_n"] == 0 and cov["through"] is not None
+        assert f"jornada {cov['through']}" in es and f"week {cov['through']}" in en
     for page in (es, en, _text(out, "historial.html"), _text(out, "en/history.html")):
         assert "nflverse_line" not in page and "grade.py" not in page
         assert "línea de cierre" not in page and "closing line" not in page
