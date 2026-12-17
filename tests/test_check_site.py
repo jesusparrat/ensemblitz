@@ -63,6 +63,28 @@ def test_empty_filter_group_and_injury_counts_are_caught(tmp_path):
     assert "empty filter group" in errs and "injury-count" in errs
 
 
+def test_internal_copy_fails_a_public_page_and_skips_verify_on_purpose(tmp_path):
+    _page(tmp_path, "index.html", "<p>See src/ensemblitz/predict.py</p>")
+    _page(tmp_path, "verificar.html", "<p>See src/ensemblitz/predict.py and grade.py</p>")
+    _page(tmp_path, "en/verify.html", "<p>nflverse_line and reports/BASELINE.md</p>", lang="en")
+    errs = check_site.check_internal_copy(tmp_path)
+    assert any(e.startswith("index.html:") for e in errs)
+    assert not any("verificar.html" in e or e.startswith("en/verify.html") for e in errs)
+
+
+def test_root_404_needs_both_languages_and_rejects_a_script(tmp_path):
+    good = (
+        '<html lang="es"><h1>Página no encontrada</h1><a href="/">Inicio</a>'
+        '<section lang="en"><h1>Page not found</h1><a href="/en/">Home</a></section></html>'
+    )
+    (tmp_path / "404.html").write_text(good, encoding="utf-8")
+    assert check_site.check_not_found(tmp_path) == []
+    (tmp_path / "404.html").write_text(
+        good.replace("</html>", "<script></script></html>"), encoding="utf-8"
+    )
+    assert any("script" in e for e in check_site.check_not_found(tmp_path))
+
+
 def test_missing_twin_is_caught(tmp_path):
     _page(tmp_path, "metodo.html", "<p>x</p>")
     assert any("missing English twin" in e for e in check_site.check_parity(tmp_path))

@@ -65,7 +65,7 @@
 <table class="stack mu-table">
 <thead><tr><th>{{ t('mu.col_metric') }}</th><th>{{ t('mu.col_off', team=b.off_team) }}</th><th>{{ t('mu.col_def', team=b.def_team) }}</th><th>{{ t('mu.col_edge') }}</th></tr></thead>
 <tbody>
-{% for r in b.rows %}
+{% for r in b.rows if not (r.key == 'sr' and r.off is none and r.def is none) %}
 <tr><td data-label="{{ tx('mu.col_metric') }}">{{ t('mu.m_' + r.key) }}</td><td data-label="{{ tx('mu.col_off', team=b.off_team) }}">{{ mu_cell(r.off, r.off_n, r.nd, 'games') }}</td><td data-label="{{ tx('mu.col_def', team=b.def_team) }}">{{ mu_cell(r.def, r.def_n, r.nd, 'games') }}</td><td data-label="{{ tx('mu.col_edge') }}" class="mu-edge-cell">{{ mu_edge(r, b.off_team, b.def_team) }}</td></tr>
 {% endfor %}
 </tbody></table>
@@ -75,7 +75,10 @@
 <thead><tr><th>{{ t('mu.col_metric') }}</th><th>{{ t('mu.qb_col_team', team=card.away) }}</th><th>{{ t('mu.qb_col_team_home', team=card.home) }}</th><th>{{ t('mu.col_edge') }}</th></tr></thead>
 <tbody><tr><td data-label="{{ tx('mu.col_metric') }}">EPA/dropback</td><td data-label="{{ tx('mu.qb_col_team', team=card.away) }}">{{ mu_cell(card.qb.away, card.qb.away_n, card.qb.nd, 'db') }}</td><td data-label="{{ tx('mu.qb_col_team_home', team=card.home) }}">{{ mu_cell(card.qb.home, card.qb.home_n, card.qb.nd, 'db') }}</td><td data-label="{{ tx('mu.col_edge') }}" class="mu-edge-cell">{{ mu_edge(card.qb, card.home, card.away) }}</td></tr></tbody></table>
 <p class="small">{{ t('mu.note', week=week, kp=card.k.pass|int, kr=card.k.rush|int, ks=card.k.sr|int, kq=card.k.qb|int) }}</p>
-<p class="small">{{ t('mu.note_n', season=season) }} {{ t('mu.sr_gap') }}</p>
+<p class="small">{{ t('mu.note_n', season=season) }}</p>
+{% set ns = namespace(sr=false) %}
+{% for b in card.blocks %}{% for r in b.rows if r.key == 'sr' and (r.off is not none or r.def is not none) %}{% set ns.sr = true %}{% endfor %}{% endfor %}
+{% if not ns.sr %}<p class="small">{{ t('mu.sr_gap') }}</p>{% endif %}
 {% else %}
 <p class="small">{{ t('mu.unavailable') }}</p>
 {% endif %}
@@ -83,10 +86,10 @@
 {% if g.explanation %}
 <h2>{{ t('game.matchups_h') }}</h2>
 <table class="stack">
-<thead><tr><th>{{ t('game.m_col_unit') }}</th><th>{{ t('game.m_col_off') }}</th><th>{{ t('game.m_col_def') }}</th><th>{{ t('game.m_col_comp') }}</th></tr></thead>
+<thead><tr><th>{{ t('game.m_col_unit') }}</th><th>{{ t('game.m_col_off') }}</th><th>{{ t('game.m_col_def') }}</th></tr></thead>
 <tbody>
 {% for m in g.explanation.matchups %}
-<tr{% if loop.index <= 2 %} class="hl"{% endif %}><td data-label="{{ tx('game.m_col_unit') }}">{{ t('game.m_row', unit=t('unit_' + m.unit)|capitalize, off=m.off_team, dfn=m.def_team) }}</td><td data-label="{{ tx('game.m_col_off') }}">{{ t('game.m_rank_val', rank=m.off_rank, val=signed(m.off_epa, 3)) }}</td><td data-label="{{ tx('game.m_col_def') }}">{{ t('game.m_rank_val', rank=m.def_rank, val=signed(m.def_epa_allowed, 3)) }}</td><td data-label="{{ tx('game.m_col_comp') }}">{{ t('game.m_favors', team=m.favors, val=signed(m.combined_epa, 3)) }}</td></tr>
+<tr{% if loop.index <= 2 %} class="hl"{% endif %}><td data-label="{{ tx('game.m_col_unit') }}">{{ t('game.m_row', unit=t('unit_' + m.unit)|capitalize, off=m.off_team, dfn=m.def_team) }}</td><td data-label="{{ tx('game.m_col_off') }}">{{ t('game.m_rank_val', rank=m.off_rank, val=signed(m.off_epa, 3)) }}</td><td data-label="{{ tx('game.m_col_def') }}">{{ t('game.m_rank_val', rank=m.def_rank, val=signed(m.def_epa_allowed, 3)) }}</td></tr>
 {% endfor %}
 </tbody></table>
 <p class="small">{{ t('game.m_note') }}{% if g.explanation.season_week <= 4 %} {{ t('game.m_early_note', week=g.explanation.season_week) }}{% endif %}</p>
@@ -94,7 +97,6 @@
 <dl class="facts">
   <dt>{{ t('game.qb_row', team=g.away) }}</dt><dd>{{ t('game.qb_val', epa=signed(g.explanation.qb_matchup.away_epa_per_dropback, 3), db=n(g.explanation.qb_matchup.away_dropbacks, 0)) }}</dd>
   <dt>{{ t('game.qb_row', team=g.home) }}</dt><dd>{{ t('game.qb_val', epa=signed(g.explanation.qb_matchup.home_epa_per_dropback, 3), db=n(g.explanation.qb_matchup.home_dropbacks, 0)) }}</dd>
-  <dt>{{ t('game.qb_diff_label') }}</dt><dd>{{ signed(g.explanation.qb_matchup.diff_epa_per_dropback, 3) }}</dd>
 </dl>
 <p class="small">{{ t('game.qb_note') }}</p>
 {% endif %}

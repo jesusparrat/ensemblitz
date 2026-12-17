@@ -31,6 +31,7 @@ from ensemblitz.site import charts, og
 from ensemblitz.site.i18n import LANGS, Lang
 from ensemblitz.site.matchup import build_card
 from ensemblitz.site.names import TEAMS, full
+from ensemblitz.site.strings import STRINGS
 
 HERE = Path(__file__).parent
 REPO_URL = "https://github.com/jesusparrat/ensemblitz"
@@ -1076,10 +1077,21 @@ class Site:
                 domain_label=domain_label,
             )
             self._pages(L, week_pages, news_by_week, current, hist)
+        self._write_404()
         self._write_sitemap()
         self._write_robots()
         (out / ".nojekyll").write_text("", encoding="utf-8")
         return out
+
+    def _write_404(self) -> None:
+        """One root 404 for GitHub Pages. Not registered, so it stays out of the sitemap."""
+        prefix = urlsplit(self.base_url).path.rstrip("/")
+        text = self.env.get_template("404.html").render(
+            es=STRINGS["es"],
+            en=STRINGS["en"],
+            css_href=f"{prefix}/assets/style.css",
+        )
+        (self.out / "404.html").write_text(text, encoding="utf-8")
 
     def _write_sitemap(self) -> None:
         """Write deterministic XML sitemap covering all ES and EN rendered HTML pages."""

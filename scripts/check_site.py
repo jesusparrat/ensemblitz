@@ -87,6 +87,14 @@ SPANISH_TEAMS = re.compile(
 # Closing-line wording is only valid on historical method pages (2018-2025 closing backtest).
 CLOSING_WORD = re.compile(r"\b(cierre|closing)\b", re.I)
 METHOD_PAGES = frozenset({"metodo.html", "en/method.html"})
+# Verify names MANIFEST.json on purpose. That naming is out of scope here, so the
+# internal-copy scan skips these two pages by name, in the check and in the tests.
+VERIFY_PAGES = frozenset({"verificar.html", "en/verify.html"})
+NOT_FOUND_PAGE = "404.html"
+# Repository paths and module names. Public words such as nflverse, Kalman or Elo do not match.
+INTERNAL_COPY = re.compile(
+    r"src/|(?<![\w.-])[\w.-]+\.py\b|\.parquet\b|nflverse_line|(?:reports|docs)/[A-Za-z0-9_./-]+"
+)
 # Season projection pages: pure HTML and CSS, with the method and tiebreaker caveats in view.
 PLAYOFF_PAGES = {"playoffs.html": "es", "en/playoffs.html": "en"}
 HISTORY_PAGES = {"historial.html": "es", "en/history.html": "en"}
@@ -289,11 +297,12 @@ def check_output(out: Path) -> list[str]:
         m = re.search(r'<html[^>]*\blang="([a-z]{2})"', text)
         if not m or m.group(1) != lang:
             errors.append(f"{rel}: <html lang> should be {lang!r}")
-        alts = set(re.findall(r'rel="alternate" hreflang="([a-z-]+)"', text))
-        if not {"es", "en"} <= alts:
-            errors.append(f"{rel}: missing hreflang alternates for es and en")
-        if 'class="lang"' not in text:
-            errors.append(f"{rel}: missing language switch")
+        if rel_posix != NOT_FOUND_PAGE:
+            alts = set(re.findall(r'rel="alternate" hreflang="([a-z-]+)"', text))
+            if not {"es", "en"} <= alts:
+                errors.append(f"{rel}: missing hreflang alternates for es and en")
+            if 'class="lang"' not in text:
+                errors.append(f"{rel}: missing language switch")
         visible = _strip_tags(text)
         if INJURY_COUNT.search(visible):
             errors.append(f"{rel}: raw injury-count sentence")
@@ -429,6 +438,44 @@ def check_data_truth(out: Path) -> list[str]:
     return errors
 
 
+def check_not_found(out: Path) -> list[str]:
+    """Root bilingual 404: both languages, home links, no script, and no /en/404.html."""
+    errors = []
+    if (out / "en" / "404.html").exists():
+        errors.append("en/404.html: English 404 must not be generated")
+    path = out / NOT_FOUND_PAGE
+    if not path.exists():
+        return errors + ["404.html: root 404 missing"]
+    text = path.read_text(encoding="utf-8")
+    if re.search(r"<script\b|\.js\b", text, re.I):
+        errors.append("404.html: script tag or script reference")
+    if "Página no encontrada" not in text or "Page not found" not in text:
+        errors.append("404.html: both languages must be on the page")
+    if not re.search(r'href="/"(?=[>\s])', text) or 'href="/en/"' not in text:
+        errors.append("404.html: links to / and /en/ are required")
+    if EM_DASH in text:
+        errors.append("404.html: em dash")
+    visible = _strip_tags(text)
+    if BOOKS.search(visible):
+        errors.append("404.html: bookmaker or exchange name")
+    if SPANISH_TEAMS.search(visible):
+        errors.append("404.html: Spanish team name")
+    return errors
+
+
+def check_internal_copy(out: Path) -> list[str]:
+    """Reject repository paths on public pages. Verify is excluded on purpose."""
+    errors = []
+    for page in sorted(out.rglob("*.html")):
+        rel = page.relative_to(out).as_posix()
+        if rel in VERIFY_PAGES:
+            continue
+        hit = INTERNAL_COPY.search(page.read_text(encoding="utf-8"))
+        if hit:
+            errors.append(f"{rel}: internal reference ({hit.group(0)})")
+    return errors
+
+
 def main() -> int:
     out = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "site/_build"
     errors = (
@@ -438,6 +485,8 @@ def main() -> int:
         + check_parity(out)
         + check_playoffs(out)
         + check_data_truth(out)
+        + check_not_found(out)
+        + check_internal_copy(out)
     )
     for e in errors:
         print("FAIL:", e)
