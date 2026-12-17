@@ -178,7 +178,7 @@ def test_seo_metadata_canonical_hreflang_sitemap_robots_and_base_url(
     tree = ET.fromstring(sitemap_text)
     ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     locs = {el.text for el in tree.findall("sm:url/sm:loc", ns)}
-    all_html = list(out.rglob("*.html"))
+    all_html = [p for p in out.rglob("*.html") if p.name != "404.html"]
     assert len(locs) == len(all_html)
     for canon, _ in expected_urls.values():
         assert canon in locs
@@ -204,6 +204,8 @@ def test_analytics_disabled_by_default_zero_script_and_strict_csp(
     out = B.build_site(root=root, out=tmp_path / "out")
 
     for page in out.rglob("*.html"):
+        if page.name == "404.html":
+            continue
         html = page.read_text(encoding="utf-8")
         csp = _extract_csp(html)
         assert "&#39;" not in csp, page.name
@@ -233,6 +235,9 @@ def test_analytics_enabled_injects_exact_script_and_scoped_csp(
         'async src="https://gc.zgo.at/count.js"></script>'
     )
     for page in out.rglob("*.html"):
+        if page.name == "404.html":
+            assert "<script" not in page.read_text(encoding="utf-8")
+            continue
         html = page.read_text(encoding="utf-8")
         assert expected_script in html, page.name
         csp = _extract_csp(html)

@@ -29,6 +29,7 @@
   <li>{{ t('method.how_lgbm') }}</li>
   <li>{{ t('method.how_elo') }}</li>
 </ul>
+<p>{{ t('method.weather_2026') }}</p>
 <p>{{ t('method.how_stack') }}</p>
 <p>{{ t('method.how_points') }}</p>
 
@@ -44,7 +45,7 @@
 
 <h2 id="lesiones">{{ t('method.inj_h') }}</h2>
 <p>{{ t('method.inj_1') }}</p>
-<p>{{ t('method.inj_2') }} <a href="{{ repo }}/blob/main/reports/PHASE1.md">reports/PHASE1.md</a></p>
+<p>{{ t('method.inj_2') }}</p>
 
 {% if bt or bl %}
 <h2>{{ t('method.hist_h') }}</h2>
@@ -84,9 +85,9 @@
 {% endif %}
 
 {% if bl %}
-<p>{{ t('method.verdict', mo=n(bl.overall.model_only.log_loss, 3), ens=n(bl.overall.ens.log_loss, 3), mkt=n(bl.overall.market.log_loss, 3)) }} <a href="{{ repo }}/blob/main/reports/BASELINE.md">reports/BASELINE.md</a>. {{ t('method.verdict_audit') }} <a href="{{ repo }}/blob/main/docs/audit/pr2-statistical-audit.md">docs/audit/pr2-statistical-audit.md</a></p>
+<p>{{ t('method.verdict', mo=n(bl.overall.model_only.log_loss, 3), ens=n(bl.overall.ens.log_loss, 3), mkt=n(bl.overall.market.log_loss, 3)) }}</p>
 {% elif bt %}
-<p>{{ t('method.verdict_bt', ens=n(bt.overall.ens.log_loss, 3), mkt=n(bt.overall.market.log_loss, 3)) }} <a href="{{ repo }}/blob/main/reports/backtest.md">reports/backtest.md</a></p>
+<p>{{ t('method.verdict_bt', ens=n(bt.overall.ens.log_loss, 3), mkt=n(bt.overall.market.log_loss, 3)) }}</p>
 {% endif %}
 {% endif %}
 

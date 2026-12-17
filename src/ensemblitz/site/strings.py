@@ -263,15 +263,13 @@ ES: dict[str, str] = {
     "game.m_col_unit": "Duelo",
     "game.m_col_off": "Ataque (EPA/jug.)",
     "game.m_col_def": "Defensa permitida",
-    "game.m_col_comp": "Comparativa",
     "game.m_row": "{unit}: {off} vs {dfn}",
     "game.m_rank_val": "#{rank} ({val})",
-    "game.m_favors": "Inclina hacia {team} ({val})",
     "game.m_note": (
         "EPA por jugada ajustada por rival en ataque (más alto = mejor) y EPA permitida por "
         "jugada en defensa (más bajo = mejor), con rankings pre-partido 1 a 32 (empates por "
-        "orden alfabético). La comparativa suma ataque más defensa permitida: es una lectura "
-        "descriptiva, no un efecto causal ni una predicción de margen."
+        "orden alfabético). La ventaja del cara a cara suma los dos valores impresos: es una "
+        "lectura descriptiva, no un efecto causal ni una predicción de margen."
     ),
     "game.m_early_note": (
         "Inicio de temporada (jornada {week}): los ratings pre-partido combinan pocos partidos "
@@ -280,7 +278,6 @@ ES: dict[str, str] = {
     "game.qb_h": "Quarterbacks (EPA por dropback)",
     "game.qb_row": "{team}",
     "game.qb_val": "{epa} EPA/dropback ({db} dropbacks efectivos)",
-    "game.qb_diff_label": "Diferencia (local menos visitante)",
     "game.qb_note": (
         "Media ponderada con decaimiento temporal de EPA por dropback del titular previsto "
         "(datos pre-partido de nflverse, sin ajuste por rival)."
@@ -315,7 +312,7 @@ ES: dict[str, str] = {
         "están en el snapshot); el n de QB son dropbacks efectivos con decaimiento. La ventaja "
         "suma los dos valores mostrados."
     ),
-    "mu.sr_gap": "La tasa de éxito aún no se guarda en el pick congelado, por eso aparece como n/d.",
+    "mu.sr_gap": "La tasa de éxito aún no se guarda en el pick congelado, por eso la fila no aparece (n/d).",
     "mu.unavailable": "Este pick no guardó datos pre-partido para el cara a cara.",
     "game.absences_cutoff": (
         "Diagnóstico de contexto de nflverse (corte {when}); no entra en ninguna probabilidad ni margen."
@@ -498,6 +495,10 @@ ES: dict[str, str] = {
     "empty.title": "Sin jornada todavía",
     "empty.h1": "Sin jornada",
     "empty.lede": "Aún no hay predicciones publicadas. Se generan cada martes por la mañana.",
+    "notfound.title": "Página no encontrada",
+    "notfound.h": "Página no encontrada",
+    "notfound.lede": "Esa dirección no está en el sitio.",
+    "notfound.home": "Inicio en español",
     # method
     "method.title": "Método",
     "method.lede": "Qué número mostramos, de dónde sale, cómo se mide y, sobre todo, lo que todavía no sabemos hacer.",
@@ -534,6 +535,7 @@ ES: dict[str, str] = {
     "method.how_kf": "<b>Kalman:</b> la fuerza ofensiva y defensiva de cada equipo cambia semana a semana, con incertidumbre explícita.",
     "method.how_lgbm": "<b>LightGBM:</b> árboles pequeños con descanso, viaje, QB, clima y ratings.",
     "method.how_elo": "<b>Elo</b> con margen de victoria.",
+    "method.weather_2026": "En 2026 las columnas de clima usan valores por defecto.",
     "method.how_stack": (
         "Un ensemble los combina en una probabilidad, un margen y un total, con pesos que se "
         "reajustan cada semana usando solo predicciones anteriores."
@@ -596,8 +598,7 @@ ES: dict[str, str] = {
     ),
     "method.inj_2": (
         "Lo probamos de 2018 a 2025 con validación estricta: la mejora fue pequeña y no "
-        "significativa con el 95\u202f%, así que no se conectó. El mercado ya descuenta las bajas. "
-        "Informe completo:"
+        "significativa con el 95\u202f%, así que no se conectó. El mercado ya descuenta las bajas."
     ),
     "method.hist_h": "Resultados históricos",
     "method.hist_1": "Simulación semana a semana de {a} a {b}: {n} partidos decididos ({played} regulares jugados, {ties} empates fuera del scoring probabilístico). Nada del futuro entra.",
@@ -617,12 +618,11 @@ ES: dict[str, str] = {
     "method.verdict": (
         "¿Le ganamos a la línea de cierre? No. El modelo solo tiene log loss {mo} frente a {mkt} "
         "del cierre (claramente por detrás en bloques de 1, 2 y 4 semanas). La mezcla ({ens}) "
-        "tampoco demuestra ventaja frente al cierre. Informe completo:"
+        "tampoco demuestra ventaja frente al cierre."
     ),
-    "method.verdict_audit": "Auditoría estadística PR 2:",
     "method.verdict_bt": (
         "¿Le ganamos a la línea de cierre? No. La mezcla tiene un log loss de {ens} frente a {mkt} "
-        "del cierre: no demuestra ventaja frente al mercado. Tabla completa:"
+        "del cierre: no demuestra ventaja frente al mercado."
     ),
     "method.limits_h": "Límites",
     "method.limit_1": "El objetivo realista es un 65 a 70\u202f% de aciertos directos. Nadie con un método público está cerca del 90\u202f%; quien lo promete suele usar datos del futuro sin darse cuenta.",
@@ -1113,15 +1113,13 @@ EN: dict[str, str] = {
     "game.m_col_unit": "Matchup",
     "game.m_col_off": "Offense (EPA/play)",
     "game.m_col_def": "Defense allowed",
-    "game.m_col_comp": "Comparison",
     "game.m_row": "{unit}: {off} vs {dfn}",
     "game.m_rank_val": "#{rank} ({val})",
-    "game.m_favors": "Tilts to {team} ({val})",
     "game.m_note": (
         "Opponent-adjusted EPA per play on offense (higher is better) and opponent-adjusted EPA "
         "allowed per play on defense (lower is better), with pre-game league ranks 1 to 32 "
-        "(alphabetical tie-breaking). The comparison adds offense EPA and defense EPA allowed: it "
-        "is a descriptive indicator only, not a causal effect or a predicted margin contribution."
+        "(alphabetical tie-breaking). The head-to-head edge adds the two printed values: a "
+        "descriptive reading, not a causal effect or a margin prediction."
     ),
     "game.m_early_note": (
         "Early season (week {week}): pre-game ratings combine limited recent plays with heavy "
@@ -1130,7 +1128,6 @@ EN: dict[str, str] = {
     "game.qb_h": "Quarterbacks (EPA per dropback)",
     "game.qb_row": "{team}",
     "game.qb_val": "{epa} EPA/dropback ({db} decayed dropbacks)",
-    "game.qb_diff_label": "Difference (home minus away)",
     "game.qb_note": (
         "Time-decayed EPA per dropback for the scheduled starter (pre-game nflverse play-by-play, "
         "not opponent-adjusted)."
@@ -1165,7 +1162,7 @@ EN: dict[str, str] = {
         "serialized in the snapshot); QB n is decayed effective dropbacks. The edge adds the "
         "two printed values."
     ),
-    "mu.sr_gap": "Success rate is not stored in the frozen pick yet, so it shows as n/a.",
+    "mu.sr_gap": "Success rate is not stored in the frozen pick yet, so the row is left out (n/a).",
     "mu.unavailable": "This pick did not store pre-game data for the head to head.",
     "game.absences_cutoff": (
         "Contextual diagnostic from nflverse (cutoff {when}); not included in any probability or margin."
@@ -1342,6 +1339,10 @@ EN: dict[str, str] = {
     "empty.title": "No week yet",
     "empty.h1": "No week yet",
     "empty.lede": "No predictions have been published yet. They are generated every Tuesday morning.",
+    "notfound.title": "Page not found",
+    "notfound.h": "Page not found",
+    "notfound.lede": "That address is not on the site.",
+    "notfound.home": "English home",
     "method.title": "Method",
     "method.lede": "Which number we show, where it comes from, how it is measured and, above all, what we cannot do yet.",
     "method.number_h": "The number we show",
@@ -1377,6 +1378,7 @@ EN: dict[str, str] = {
     "method.how_kf": "<b>Kalman:</b> each team's offensive and defensive strength changes week to week, with explicit uncertainty.",
     "method.how_lgbm": "<b>LightGBM:</b> small trees using rest, travel, QB, weather and ratings.",
     "method.how_elo": "<b>Elo</b> with margin of victory.",
+    "method.weather_2026": "In 2026 the weather columns use default values.",
     "method.how_stack": (
         "An ensemble combines them into a probability, a margin and a total, with weights refitted "
         "every week using earlier predictions only."
@@ -1437,8 +1439,7 @@ EN: dict[str, str] = {
     ),
     "method.inj_2": (
         "We tested it over 2018 to 2025 with strict validation: the improvement was small and not "
-        "significant at 95%, so it was not wired in. The market already prices absences in. Full "
-        "report:"
+        "significant at 95%, so it stays out of the forecast. The market already prices absences in."
     ),
     "method.hist_h": "Historical results",
     "method.hist_1": "Week-by-week simulation from {a} to {b}: {n} decided games ({played} regular-season games played, {ties} ties excluded from probabilistic scoring). Nothing from the future gets in.",
@@ -1458,12 +1459,11 @@ EN: dict[str, str] = {
     "method.verdict": (
         "Do we beat the closing line? No. The model alone has a log loss of {mo} against {mkt} "
         "for the closing line (clearly behind across 1-, 2- and 4-week blocks). The blend ({ens}) "
-        "shows no robust edge over the closing line either. Full report:"
+        "shows no robust edge over the closing line either."
     ),
-    "method.verdict_audit": "PR 2 statistical audit:",
     "method.verdict_bt": (
         "Do we beat the closing line? No. The blend has a log loss of {ens} against {mkt} for the "
-        "closing line: no demonstrated edge over the market. Full table:"
+        "closing line: no demonstrated edge over the market."
     ),
     "method.limits_h": "Limits",
     "method.limit_1": "A realistic target is 65 to 70% straight-up accuracy. Nobody with a public method is near 90%; whoever promises it is usually using future data without noticing.",

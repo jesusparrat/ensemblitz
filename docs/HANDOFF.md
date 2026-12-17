@@ -27,7 +27,7 @@ Ordered with entry and exit gates in `docs/ROADMAP.md`:
 
 ## Site
 
-Playoff coverage uses `proj.cutoff_week` and the games that projection ingested, so a partial open week is named with the completed count. The record shows the earliest pre-kickoff publication separately from the results-file grading time. The 2026 log loss label names the model alone. The week page's market is the pre-game consensus; the record's market is the line saved with the pick.
+Playoff coverage uses `proj.cutoff_week` and the games that projection ingested, so a partial open week is named with the completed count. The record shows the earliest pre-kickoff publication separately from the results-file grading time. The 2026 log loss label names the model alone. The week page's market is the pre-game consensus; the record's market is the line saved with the pick. Method pages state that 2026 weather columns use default values and do not print repository paths. One root `404.html` carries Spanish and English, with links to `/` and `/en/`, and is absent from `sitemap.xml`. A success-rate row is omitted when every cell is `n/d` or `n/a`.
 
 ## Token
 

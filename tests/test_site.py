@@ -460,6 +460,8 @@ def test_no_em_dash_in_any_string():
 
 def test_site_builds_with_nothing(tmp_path):
     out = build_site(root=tmp_path, out=tmp_path / "site" / "_build")
+    assert (out / "404.html").is_file() and not (out / "en" / "404.html").exists()
+    assert "404.html" not in (out / "sitemap.xml").read_text(encoding="utf-8")
     assert "Sin jornada" in _text(out, "index.html")
     assert "No week yet" in _text(out, "en/index.html")
     assert "Todav\u00eda no hay partidos terminados" in _text(out, "historial.html")
@@ -812,7 +814,10 @@ def test_method_page_reconciles_2133_scored_and_keeps_all_season_metrics(tmp_pat
     assert "2133 partidos decididos" in es and "2141" in es and "8 empates" in es
     assert "2133 decided" in en and "2141" in en and "8 ties" in en
     assert "Solo modelo (acierto / LL)" in es and "Model only (acc / LL)" in en
-    assert "pr2-statistical-audit.md" in es and "pr2-statistical-audit.md" in en
+    assert "reports/" not in es and "docs/" not in es
+    assert "reports/" not in en and "docs/" not in en
+    assert "En 2026 las columnas de clima usan valores por defecto." in es
+    assert "In 2026 the weather columns use default values." in en
 
 
 def test_check_site_guards_catch_c6_c7_c15_c2_and_ignore_comments(tmp_path):
@@ -874,7 +879,8 @@ def test_method_fallback_without_baseline_never_prints_na_model_only(tmp_path):
     es = _text(out, "metodo.html")
     en = _text(out, "en/method.html")
     assert "log loss n/d" not in es and "log loss of n/a" not in en
-    assert "reports/backtest.md" in es and "reports/backtest.md" in en
+    assert "reports/" not in es and "reports/" not in en
+    assert "docs/" not in es and "docs/" not in en
 
 
 def test_pr4_visual_identity_no_doto_no_kickers_full_bleed_hero_and_signal_bar(tmp_path):
@@ -1534,6 +1540,8 @@ def test_nav_links_to_the_projection_page_from_every_page(tmp_path):
     root, out = _build(tmp_path, odds=False, backtest=False)
     for page in out.rglob("*.html"):
         rel = page.relative_to(out).as_posix()
+        if rel == "404.html":
+            continue
         html = page.read_text()
         href = ("../" * rel.count("/")) + (
             "en/playoffs.html" if rel.startswith("en/") else "playoffs.html"
@@ -1811,7 +1819,11 @@ def test_live_record_separates_first_publication_from_grading(tmp_path):
         assert "regular season is complete" in en
     else:
         assert cov["kind"] == "through" and cov["partial_n"] == 0 and cov["through"] is not None
-        assert f"jornada {cov['through']}" in es and f"week {cov['through']}" in en
+        locked = STRINGS["es"]["po.cov_through"].format(
+            through=cov["through"], played=cov["played_n"]
+        )
+        assert locked in es
+        assert f"week {cov['through']}" in en
     for page in (es, en, _text(out, "historial.html"), _text(out, "en/history.html")):
         assert "nflverse_line" not in page and "grade.py" not in page
         assert "línea de cierre" not in page and "closing line" not in page

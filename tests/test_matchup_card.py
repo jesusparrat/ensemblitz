@@ -269,6 +269,21 @@ def test_card_keeps_the_market_derived_label_and_the_gap_alert(tmp_path):
         assert html.index("gap-alert") < html.index(STRINGS[lang]["mu.h"])
 
 
+def test_success_rate_row_is_hidden_until_one_real_value_exists(tmp_path):
+    label = STRINGS["es"]["mu.m_sr"]
+    hidden = _build(tmp_path / "hidden", _sample_explanation(12))
+    es_hidden = _pages(hidden)["es"]
+    assert label not in es_hidden
+    assert "fila no aparece (n/d)" in es_hidden
+    shown = _sample_explanation(12)
+    shown["success_rate"] = {"away": {"off": 0.041, "def": None}}
+    out = _build(tmp_path / "shown", shown)
+    es = _pages(out)["es"]
+    assert label in es
+    assert "fila no aparece" not in es
+    assert "n/d" in es.split("Cara a cara", 1)[1]
+
+
 def test_mu_strings_share_keys_and_the_sr_gap_names_n_na():
     assert {k for k in STRINGS["es"] if k.startswith("mu.")} == {
         k for k in STRINGS["en"] if k.startswith("mu.")

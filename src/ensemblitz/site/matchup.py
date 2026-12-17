@@ -79,7 +79,9 @@ def _block(expl: dict | None, off_side: str, def_side: str, n_off, n_def, teams:
         m = by_id.get(f"{off_side}_{unit}")
         off, dfn = (_num(m["off_epa"]), _num(m["def_epa_allowed"])) if m else (None, None)
         rows.append(_row(unit, off, dfn, n_off, n_def))
-    rows.append(_row("sr", None, None, None, None))
+    sr_side = ((expl or {}).get("success_rate") or {}).get(off_side) or {}
+    off_sr, def_sr = _num(sr_side.get("off")), _num(sr_side.get("def"))
+    rows.append(_row("sr", off_sr, def_sr, n_off, n_def))
     if off_side == "home":
         off, dfn = _num(kal.get("home_off")), _num(kal.get("away_def_allowed"))
     else:
