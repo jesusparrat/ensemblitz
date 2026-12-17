@@ -232,10 +232,12 @@ def pit_capture(
 
     from ensemblitz.data import download
     from ensemblitz.pit import ForwardOnlyError, capture, fetch, is_forward_only
+    from ensemblitz.pit import constants as pit_constants
 
     fetchers = fetch.default_fetchers()
     season = season or download.current_season()
     now = capture.utc_now()
+    pit_root = Path(out) if out else pit_constants.PIT_DIR
 
     def finish(failures: dict[str, str]) -> None:
         for name, msg in sorted(failures.items()):
@@ -247,7 +249,18 @@ def pit_capture(
         try:
             week = capture.infer_week(fetchers.schedule(season), season, now) or 0
         except Exception as exc:
-            finish({"schedule": f"{type(exc).__name__}: {exc}"})
+            message = f"{type(exc).__name__}: {exc}"
+            try:
+                capture.log_infer_week_failure(
+                    pit_root,
+                    season=season,
+                    error=message,
+                    fail_soft=fail_soft,
+                    attempted_at=now,
+                )
+            except Exception:
+                raise typer.Exit(1) from None
+            finish({"schedule": message})
             return
         if not week:
             typer.echo(f"pit: no game left before kickoff in {season}, nothing to capture")

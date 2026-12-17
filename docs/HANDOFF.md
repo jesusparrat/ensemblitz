@@ -16,7 +16,7 @@ GitHub **#44**, `fix(tests): handle partial mid-week results in playoff and site
 
 ## Active phase
 
-All work through GitHub **#45** is closed on `main`; see reconciled `docs/ROADMAP.md` for the `#31`-#45 decision log, live Week 13 / Week 14 operational checks, and parked or dropped items. `run_capture` appends `pit/<season>/execution_log.jsonl` for every attempt (`written`, `unchanged`, `failed`, `unavailable`, `skipped`, `post_kickoff`). `--fail-soft` still exits 0 and still records `failed`. Earlier captures are not backfilled. **P3.1 (GitHub #43, `audit: P3.1 QB valuation pre-registered offline experiment (NO-GO)`) is closed NO-GO on `main`** (`docs/audit/p3-1-qb-valuation.md`, zero `src/` change: best delta `-0.0002`, all unadjusted 95% CI upper bounds `> 0`, Holm `p = 1.0000`, none surviving the prior-game carry-forward starter baseline). **P3.0b / E2 (GitHub #38) is closed FAIL** (`-0.0005`, 95% CI `[-0.0034, +0.0023]`, zero `src/` change; `docs/audit/e2-margin-model.md`). **P2b.1 (#34)**, **P2b.2 (#33, #35)**, **#40** error decomposition, and **P4.1 / P4.2a / P4.2b (#37, #39, #41)** are complete.
+All work through GitHub **#45** is closed on `main`; see reconciled `docs/ROADMAP.md` for the `#31`-#45 decision log, live Week 13 / Week 14 operational checks, and parked or dropped items. `run_capture` appends `pit/<season>/execution_log.jsonl` for every attempt (`written`, `unchanged`, `failed`, `unavailable`, `skipped`, `post_kickoff`). When `pit-capture` omits `--week` and `infer_week` fails before `run_capture`, one execution-level `failed` line with `source: infer_week` appends to `pit/unresolved_execution_log.jsonl` (`week: null`). `--fail-soft` still exits 0 when logging succeeds; a logging I/O error exits non-zero. Earlier captures are not backfilled. **P3.1 (GitHub #43, `audit: P3.1 QB valuation pre-registered offline experiment (NO-GO)`) is closed NO-GO on `main`** (`docs/audit/p3-1-qb-valuation.md`, zero `src/` change: best delta `-0.0002`, all unadjusted 95% CI upper bounds `> 0`, Holm `p = 1.0000`, none surviving the prior-game carry-forward starter baseline). **P3.0b / E2 (GitHub #38) is closed FAIL** (`-0.0005`, 95% CI `[-0.0034, +0.0023]`, zero `src/` change; `docs/audit/e2-margin-model.md`). **P2b.1 (#34)**, **P2b.2 (#33, #35)**, **#40** error decomposition, and **P4.1 / P4.2a / P4.2b (#37, #39, #41)** are complete.
 
 ## Next authorized phases
 
@@ -33,4 +33,4 @@ Playoff coverage uses `proj.cutoff_week` and the games that projection ingested,
 
 `ENSEMBLITZ_GITHUB_TOKEN` is a fine-grained PAT scoped to this repo. It expires 2027-02-26. Renew it before then.
 
-Last updated: 2026-12-12
+Last updated: 2026-12-17
