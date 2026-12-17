@@ -31,6 +31,17 @@ ROOT = Path(__file__).resolve().parents[1]
 REPO_LOG = ROOT / "pit" / "2026" / "execution_log.jsonl"
 
 
+@pytest.fixture(autouse=True)
+def _repo_pit_execution_log_unchanged():
+    """Offline runs use tmp_path only; tracked pit/ logs from weekly capture may exist."""
+    before = REPO_LOG.read_bytes() if REPO_LOG.is_file() else None
+    yield
+    if before is None:
+        assert not REPO_LOG.exists()
+    else:
+        assert REPO_LOG.read_bytes() == before
+
+
 def _run(tmp_path, *, now=NOW, fail_soft=None, fetchers=None, out_dir=None, **kw):
     pit = out_dir if out_dir is not None else tmp_path / "pit"
     fakes = fetchers or FakeFetchers()
@@ -74,7 +85,6 @@ def test_written_records_artifact_and_sha256(tmp_path):
     assert injury["error"] is None and injury["reason"] is None
     assert injury["fail_soft"] is False
     assert injury["attempted_at_utc"] == "2026-12-08T22:00:00Z"
-    assert not REPO_LOG.exists()
 
 
 def test_unchanged_leaves_the_artifact_byte_identical(tmp_path):
@@ -200,4 +210,3 @@ def test_default_log_path_resolves_inside_the_pit_root(tmp_path, monkeypatch):
     log = pit / "2026" / "execution_log.jsonl"
     assert log.is_file()
     assert log.is_relative_to(pit)
-    assert not REPO_LOG.exists()
