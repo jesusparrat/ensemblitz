@@ -14,6 +14,10 @@ features and models; the weekly workflow ``baseline-full.yml`` runs it.
 If you changed the models on purpose, rerun ``ensemblitz baseline --full``, commit the new
 baseline files and explain the change in the PR. When ``--ref`` is given the comparison is made
 against the baseline on that ref, so regenerating the baseline cannot hide a regression.
+
+``--full --write-pbp-manifest`` is the adoption path: it hashes the closed seasons, recomputes
+components, runs diagnostics and the gate, and writes the candidate cache and manifest only
+when every check passes. A failed diagnostic or gate leaves the previous bytes untouched.
 Exit 1 on failure.
 """
 
@@ -22,6 +26,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import platform
 import subprocess
 import sys
 from datetime import UTC, datetime
@@ -35,6 +40,11 @@ REL = "reports/baseline_2018_2025.json"
 KEYS = ("model_only", "ens")
 MANIFEST_REL = "reports/pbp_closed_hashes.json"
 COMPONENT_TOL = 1e-3
+CACHE_REL = "reports/baseline_components.parquet"
+EXPECTED_COMPONENT_ROWS = 2761
+EXPECTED_SCORED_GAMES = 2133
+EXPECTED_SCORED_SHA256 = "6c02e4792fce8c947492fc0d0e9db839b830b12f5cc712655ec55bc4d99cd144"
+HARD_PARITY_PREFIXES = ("market_", "elo_", "kf_")
 REVISION_MSG = "Upstream nflverse EPA revision detected (closed-season PBP hash mismatch)"
 SCHEMA_CHANGE_MSG = "PBP schema change detected (not an EPA revision)"
 UNPINNED_MSG = (
@@ -150,9 +160,14 @@ def season_pbp_hash(pbp: pd.DataFrame) -> str:
 
 
 def closed_seasons() -> range:
+    """Seasons whose PBP feeds ratings or LightGBM folds through LAST_BACKTEST_SEASON.
+
+    Starts at FIRST_SEASON (2015): that warm-up year updates 2016+ Elo/Kalman and enters
+    the first LightGBM training fold. WARMUP_SEASON (2016) is the first scored component year.
+    """
     from ensemblitz import config as C
 
-    return range(C.WARMUP_SEASON, C.LAST_BACKTEST_SEASON + 1)
+    return range(C.FIRST_SEASON, C.LAST_BACKTEST_SEASON + 1)
 
 
 def compute_closed_hashes(raw_dir: Path, seasons) -> dict[int, dict]:
@@ -168,6 +183,7 @@ def compute_closed_hashes(raw_dir: Path, seasons) -> dict[int, dict]:
             "source": "nflverse_pbp",
             "schema_hash": schema_hash(df),
             "sha256": season_pbp_hash(df),
+            "file_sha256": file_sha256(path),
             "file_mtime_utc": datetime.fromtimestamp(path.stat().st_mtime, UTC).strftime(
                 "%Y-%m-%dT%H:%M:%SZ"
             ),
@@ -181,13 +197,101 @@ def file_sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def build_manifest(hashes: dict[int, dict], components_sha: str, lock_sha: str, note: str) -> dict:
+def pbp_vintage_id(hashes: dict[int, dict]) -> str:
+    """Byte vintage id from ``season:file_sha256`` lines, same recipe as the e2 audit."""
+    seasons = sorted(hashes)
+    payload = "\n".join(f"{s}:{hashes[s]['file_sha256']}" for s in seasons)
+    digest = hashlib.sha256(payload.encode()).hexdigest()[:16]
+    return f"nflverse-pbp-{seasons[0]}-{seasons[-1]}-{digest}"
+
+
+def library_versions() -> dict[str, str]:
+    import lightgbm
+    import sklearn
+
     return {
+        "python": platform.python_version(),
+        "lightgbm": lightgbm.__version__,
+        "numpy": np.__version__,
+        "pandas": pd.__version__,
+        "scikit-learn": sklearn.__version__,
+    }
+
+
+def git_head_sha() -> str:
+    p = subprocess.run(
+        ["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=False
+    )
+    return p.stdout.strip() if p.returncode == 0 else ""
+
+
+def git_status_porcelain(cwd: Path | None = None) -> str:
+    p = subprocess.run(
+        ["git", "status", "--porcelain"],
+        cwd=cwd or ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    return p.stdout if p.returncode == 0 else ""
+
+
+def git_status_short(cwd: Path | None = None) -> str:
+    p = subprocess.run(
+        ["git", "status", "--short"],
+        cwd=cwd or ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    return p.stdout if p.returncode == 0 else ""
+
+
+def collect_input_provenance(raw_dir: Path, hashes: dict[int, dict]) -> dict:
+    """Record every input that entered the candidate cache, not a PBP-only attribution."""
+    files = {
+        "schedules": raw_dir / "schedules.parquet",
+        "injuries": raw_dir / "injuries.parquet",
+        "kf_params": ROOT / "models/kf_params.json",
+        "uv_lock": ROOT / "uv.lock",
+    }
+    inputs = {}
+    for name, path in files.items():
+        inputs[f"{name}_sha256"] = file_sha256(path) if path.is_file() else None
+        if path.is_file() and path.suffix == ".parquet":
+            inputs[f"{name}_rows"] = int(len(pd.read_parquet(path)))
+    porcelain = git_status_porcelain()
+    return {
+        "pbp_vintage_id": pbp_vintage_id(hashes) if hashes else None,
+        "code_commit": git_head_sha(),
+        "git_working_tree_clean": porcelain == "",
+        "git_status_short": git_status_short(),
+        "libraries": library_versions(),
+        "inputs": inputs,
+    }
+
+
+def build_manifest(
+    hashes: dict[int, dict],
+    components_sha: str,
+    lock_sha: str,
+    note: str,
+    provenance: dict | None = None,
+) -> dict:
+    manifest = {
         "baseline_components_sha256": components_sha,
         "uv_lock_sha256": lock_sha,
         "note": note,
         "seasons": [hashes[s] for s in sorted(hashes)],
     }
+    if provenance:
+        manifest["pbp_vintage_id"] = provenance.get("pbp_vintage_id")
+        manifest["code_commit"] = provenance.get("code_commit")
+        manifest["git_working_tree_clean"] = provenance.get("git_working_tree_clean")
+        manifest["git_status_short"] = provenance.get("git_status_short")
+        manifest["libraries"] = provenance.get("libraries")
+        manifest["inputs"] = provenance.get("inputs")
+    return manifest
 
 
 class IncompleteClosedSeasonsError(ValueError):
@@ -209,12 +313,13 @@ def write_pbp_manifest(
     lock_sha: str,
     note: str,
     expected_seasons,
+    provenance: dict | None = None,
 ) -> dict:
     """Write the closed-season hash manifest, or refuse if any expected season is missing."""
     missing = [int(s) for s in expected_seasons if int(s) not in hashes]
     if missing:
         raise IncompleteClosedSeasonsError(missing)
-    manifest = build_manifest(hashes, components_sha, lock_sha, note)
+    manifest = build_manifest(hashes, components_sha, lock_sha, note, provenance)
     path.write_text(json.dumps(manifest, indent=2) + "\n")
     return manifest
 
@@ -276,6 +381,184 @@ def full_diagnostics(
     return lines, errors
 
 
+def missing_closed_seasons(hashes: dict[int, dict], expected_seasons) -> list[int]:
+    return [int(s) for s in expected_seasons if int(s) not in hashes]
+
+
+def population_report(df: pd.DataFrame) -> dict:
+    """Component-row, duplicate and scored-id counts for the candidate or cached frame."""
+    from ensemblitz import baseline as B
+
+    n_dup = int(df["game_id"].duplicated().sum()) if "game_id" in df.columns else 0
+    needed = {"season", "week", "played", "result", "game_id"}
+    if needed <= set(df.columns) and all(c in df.columns for c in ("market_prob", "elo_prob")):
+        wf, _ = B.walk_forward(df)
+        pop = B.population_audit(wf)
+        n_scored = int(pop["n_scored"])
+        scored_sha = pop["scored_game_ids_sha256"]
+    else:
+        n_scored = None
+        scored_sha = None
+    return {
+        "n_rows": int(len(df)),
+        "n_duplicates": n_dup,
+        "n_scored": n_scored,
+        "scored_game_ids_sha256": scored_sha,
+        "season_min": int(df["season"].min()) if "season" in df.columns and len(df) else None,
+        "season_max": int(df["season"].max()) if "season" in df.columns and len(df) else None,
+    }
+
+
+def population_errors(
+    df: pd.DataFrame,
+    expected_sha: str | None = EXPECTED_SCORED_SHA256,
+    expected_rows: int | None = EXPECTED_COMPONENT_ROWS,
+    expected_scored: int | None = EXPECTED_SCORED_GAMES,
+) -> tuple[list[str], dict]:
+    report = population_report(df)
+    errors: list[str] = []
+    if expected_rows is not None and report["n_rows"] != expected_rows:
+        errors.append(f"component rows {report['n_rows']} != {expected_rows}")
+    if report["n_duplicates"]:
+        errors.append(f"duplicate game_id rows: {report['n_duplicates']}")
+    if expected_scored is not None and report["n_scored"] != expected_scored:
+        errors.append(f"scored games {report['n_scored']} != {expected_scored}")
+    if expected_sha and report["scored_game_ids_sha256"] not in (None, expected_sha):
+        errors.append(
+            f"scored game_id SHA-256 {report['scored_game_ids_sha256']} != {expected_sha}"
+        )
+    return errors, report
+
+
+def hard_parity_errors(cache: pd.DataFrame, fresh: pd.DataFrame) -> list[str]:
+    """Require bit-exact market, Elo and Kalman columns between cache and recompute."""
+    rows, n_match = column_diffs(cache, fresh)
+    errors: list[str] = []
+    if n_match != len(cache) or n_match != len(fresh):
+        errors.append(f"matched games {n_match} (cache {len(cache)}, fresh {len(fresh)})")
+    for r in rows:
+        if r["column"].startswith(HARD_PARITY_PREFIXES) and (r["max_abs"] != 0.0 or r["n_diff"]):
+            errors.append(
+                f"{r['column']} is not bit-exact: n_diff={r['n_diff']} max_abs={r['max_abs']}"
+            )
+    return errors
+
+
+def gate_tolerance_errors(gate: dict, new: dict, tol_ll: float, tol_br: float) -> list[str]:
+    errors: list[str] = []
+    for k in KEYS:
+        for metric, tol in (("log_loss", tol_ll), ("brier", tol_br)):
+            b, n = gate[k][metric], new[k][metric]
+            if n - b > tol:
+                errors.append(f"{k} {metric}: {n:.4f} frente a {b:.4f} (tolerancia {tol})")
+    return errors
+
+
+def _snapshot(path: Path) -> bytes | None:
+    return path.read_bytes() if path.is_file() else None
+
+
+def _restore(path: Path, original: bytes | None) -> None:
+    if original is None:
+        if path.is_file():
+            path.unlink()
+        return
+    path.write_bytes(original)
+
+
+def write_candidate_if_green(
+    *,
+    cache_path: Path,
+    manifest_path: Path,
+    candidate: pd.DataFrame,
+    fresh: pd.DataFrame,
+    hashes: dict[int, dict],
+    expected_seasons,
+    gate: dict,
+    tol_ll: float,
+    tol_br: float,
+    note: str,
+    provenance: dict | None = None,
+    existing_manifest: dict | None = None,
+    expected_sha: str | None = EXPECTED_SCORED_SHA256,
+    expected_rows: int | None = EXPECTED_COMPONENT_ROWS,
+    expected_scored: int | None = EXPECTED_SCORED_GAMES,
+    save_cache=None,
+    gate_metrics=None,
+) -> tuple[int, list[str], list[str]]:
+    """Write cache and manifest only after diagnostics, population, parity and the gate pass.
+
+    Returns ``(exit_code, lines, errors)``. On any failure the previous cache and manifest
+    bytes are left unchanged.
+    """
+    from ensemblitz import baseline as B
+
+    save_cache = save_cache or B.save_cache
+    gate_metrics = gate_metrics or B.gate_metrics
+    lines: list[str] = []
+    errors: list[str] = []
+
+    missing = missing_closed_seasons(hashes, expected_seasons)
+    if missing:
+        errors.append("missing closed-season PBP files for seasons " + ", ".join(map(str, missing)))
+
+    diag_manifest = existing_manifest
+    if hashes and not (existing_manifest or {}).get("seasons"):
+        diag_manifest = {"seasons": [hashes[s] for s in sorted(hashes)]}
+    diag_lines, diag_errors = full_diagnostics(candidate, fresh, diag_manifest, hashes)
+    lines.extend(diag_lines)
+    errors.extend(diag_errors)
+    errors.extend(hard_parity_errors(candidate, fresh))
+
+    pop_errors, pop = population_errors(
+        candidate,
+        expected_sha=expected_sha,
+        expected_rows=expected_rows,
+        expected_scored=expected_scored,
+    )
+    lines.append(
+        "population: "
+        f"rows={pop['n_rows']} duplicates={pop['n_duplicates']} "
+        f"scored={pop['n_scored']} sha256={pop['scored_game_ids_sha256']}"
+    )
+    errors.extend(pop_errors)
+
+    new = gate_metrics(candidate)
+    gate_errs = gate_tolerance_errors(gate, new, tol_ll, tol_br)
+    errors.extend(gate_errs)
+    lines.append(
+        f"gate candidate: n_games={new['n_games']} "
+        f"model_only log_loss={new['model_only']['log_loss']:.10f} "
+        f"ens log_loss={new['ens']['log_loss']:.10f}"
+    )
+
+    if errors:
+        lines.append("adoption checks failed: cache and manifest left unchanged")
+        return 1, lines, errors
+
+    cache_before = _snapshot(cache_path)
+    manifest_before = _snapshot(manifest_path)
+    try:
+        cache_path.parent.mkdir(parents=True, exist_ok=True)
+        save_cache(candidate, cache_path)
+        write_pbp_manifest(
+            manifest_path,
+            hashes,
+            file_sha256(cache_path),
+            file_sha256(ROOT / "uv.lock"),
+            note,
+            expected_seasons,
+            provenance,
+        )
+    except Exception:
+        _restore(cache_path, cache_before)
+        _restore(manifest_path, manifest_before)
+        raise
+    lines.append(f"cache written: {cache_path}")
+    lines.append(f"manifest written: {manifest_path} ({len(hashes)} seasons)")
+    return 0, lines, []
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--full", action="store_true", help="recompute components from data/")
@@ -295,34 +578,82 @@ def main() -> int:
     tol_br = a.tol_brier if a.tol_brier is not None else gate["tolerance_brier"]
 
     errors: list[str] = []
-    cache = B.load_cache()
+    cache_path = ROOT / CACHE_REL
+    mp = ROOT / MANIFEST_REL
     if a.full:
         from ensemblitz import config as C
 
-        fresh = B.components_from_pipeline()
-        mp = ROOT / MANIFEST_REL
-        manifest = json.loads(mp.read_text()) if mp.is_file() else None
+        if a.write_pbp_manifest and not a.ref:
+            print(
+                "--write-pbp-manifest requires --ref so the gate compares against origin/main",
+                file=sys.stderr,
+            )
+            return 1
         hashes = compute_closed_hashes(C.RAW_DIR, closed_seasons())
+        missing = missing_closed_seasons(hashes, closed_seasons())
+        if missing:
+            print(
+                "missing closed-season PBP files for seasons " + ", ".join(map(str, missing)),
+                file=sys.stderr,
+            )
+            return 1
+        fresh = B.components_from_pipeline()
+        manifest = json.loads(mp.read_text()) if mp.is_file() else None
         if a.write_pbp_manifest:
-            note = "pinned from the local data/raw cache; verify it matches the cache vintage"
-            try:
-                manifest = write_pbp_manifest(
-                    mp,
-                    hashes,
-                    file_sha256(ROOT / "reports/baseline_components.parquet"),
-                    file_sha256(ROOT / "uv.lock"),
-                    note,
-                    closed_seasons(),
-                )
-            except IncompleteClosedSeasonsError as e:
-                print(str(e), file=sys.stderr)
+            # Second recompute: diagnostics compare the candidate cache with a fresh rerun.
+            fresh_check = B.components_from_pipeline()
+            note = (
+                "Pinned 2015-2025 PBP hashes for the candidate baseline cache. "
+                "Adoption is current code + environment + data vintage, not a PBP-only attribution."
+            )
+            provenance = collect_input_provenance(C.RAW_DIR, hashes)
+            code, lines, write_errors = write_candidate_if_green(
+                cache_path=cache_path,
+                manifest_path=mp,
+                candidate=fresh,
+                fresh=fresh_check,
+                hashes=hashes,
+                expected_seasons=closed_seasons(),
+                gate=gate,
+                tol_ll=tol_ll,
+                tol_br=tol_br,
+                note=note,
+                provenance=provenance,
+                existing_manifest=manifest,
+                expected_sha=base.get("population", {}).get(
+                    "scored_game_ids_sha256", EXPECTED_SCORED_SHA256
+                ),
+            )
+            print("\n".join(lines))
+            if code:
+                print("\nBARRERA DE BASELINE: FALLA", file=sys.stderr)
+                for e in write_errors:
+                    print(f"  - {e}", file=sys.stderr)
                 return 1
-            print(f"manifest written: {MANIFEST_REL} ({len(hashes)} seasons)")
-        lines, full_errors = full_diagnostics(cache, fresh, manifest, hashes)
-        errors.extend(full_errors)
-        print("\n".join(lines))
-        new = B.gate_metrics(fresh)
+            cache = B.load_cache()
+            new = B.gate_metrics(cache)
+        else:
+            cache = B.load_cache()
+            lines, full_errors = full_diagnostics(cache, fresh, manifest, hashes)
+            errors.extend(full_errors)
+            errors.extend(hard_parity_errors(cache, fresh))
+            pop_errors, pop = population_errors(
+                cache,
+                expected_sha=base.get("population", {}).get(
+                    "scored_game_ids_sha256", EXPECTED_SCORED_SHA256
+                ),
+            )
+            print("\n".join(lines))
+            print(
+                "population: "
+                f"rows={pop['n_rows']} duplicates={pop['n_duplicates']} "
+                f"scored={pop['n_scored']} sha256={pop['scored_game_ids_sha256']}"
+            )
+            print(f"closed seasons hashed: {', '.join(map(str, sorted(hashes)))}")
+            errors.extend(pop_errors)
+            new = B.gate_metrics(fresh)
     else:
+        cache = B.load_cache()
         new = B.gate_metrics(cache)
 
     print(f"referencia: {src}  ({gate['n_games']} partidos; ahora {new['n_games']})")

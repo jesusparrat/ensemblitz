@@ -61,11 +61,11 @@ def test_og_cards_exact_1200x630_tokens_and_deterministic_bytes(tmp_path: Path) 
             assert img.size == (1200, 630), (rel, img.size)
             rgb = img.convert("RGB")
             colors = {c for _, c in rgb.getcolors(maxcolors=2_000_000) or []}
-            # DESIGN.md tokens: paper #F3F4F6, surface #FFFFFF, ink #111318, flag #FFD60A
-            assert (243, 244, 246) in colors
+            # DESIGN.md tokens: paper #F4F6F8, surface #FFFFFF, ink #10141A, flag #0B3D91
+            assert (244, 246, 248) in colors
             assert (255, 255, 255) in colors
-            assert (17, 19, 24) in colors
-            assert (255, 214, 10) in colors
+            assert (16, 20, 26) in colors
+            assert (11, 61, 145) in colors
 
 
 def test_og_cards_scale_to_18_regular_plus_postseason_weeks(tmp_path: Path) -> None:

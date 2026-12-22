@@ -34,15 +34,15 @@ OG_WIDTH = 1200
 OG_HEIGHT = 630
 OG_DPI = 100
 
-# DESIGN.md light-mode palette tokens (3 neutrals + 1 yellow signal accent).
-PAPER = "#F3F4F6"
+# DESIGN.md light-mode palette tokens (cool paper + cobalt model mark).
+PAPER = "#F4F6F8"
 SURFACE = "#FFFFFF"
-INK = "#111318"
-INK_2 = "#4B5260"
-INK_3 = "#5C6473"
-RULE = "#D4D8DF"
-CELL_OFF = "#CFD5DE"
-FLAG = "#FFD60A"
+INK = "#10141A"
+INK_2 = "#3A4452"
+INK_3 = "#4A5564"
+RULE = "#C5CDD6"
+CELL_OFF = "#D5DCE3"
+FLAG = "#0B3D91"
 
 STATIC_FONTS_DIR = Path(__file__).parent / "static" / "fonts"
 
@@ -78,39 +78,39 @@ def resolve_fonts() -> FontSelection:
     woff2_files = sorted(STATIC_FONTS_DIR.glob("*.woff2")) if STATIC_FONTS_DIR.exists() else []
     woff2_loadable = any(_can_load_ft2(p) is not None for p in woff2_files)
 
-    # Check if local TTF/OTF copies of Archivo and IBM Plex Mono exist and load cleanly.
+    # Check if local TTF/OTF copies of IBM Plex Sans and Paper Mono exist and load cleanly.
     local_ttfs = (
         sorted(list(STATIC_FONTS_DIR.glob("*.ttf")) + list(STATIC_FONTS_DIR.glob("*.otf")))
         if STATIC_FONTS_DIR.exists()
         else []
     )
     archivo_reg = next(
-        (p for p in local_ttfs if "archivo" in p.name.lower() and _can_load_ft2(p)), None
+        (p for p in local_ttfs if "ibm-plex-sans" in p.name.lower() and _can_load_ft2(p)), None
     )
     archivo_bold = next(
         (
             p
             for p in local_ttfs
-            if "archivo" in p.name.lower() and "bold" in p.name.lower() and _can_load_ft2(p)
+            if "ibm-plex-sans" in p.name.lower() and "bold" in p.name.lower() and _can_load_ft2(p)
         ),
         archivo_reg,
     )
     plex_reg = next(
-        (p for p in local_ttfs if "ibm-plex-mono" in p.name.lower() and _can_load_ft2(p)), None
+        (p for p in local_ttfs if "paper-mono" in p.name.lower() and _can_load_ft2(p)), None
     )
     plex_bold = next(
         (
             p
             for p in local_ttfs
-            if "ibm-plex-mono" in p.name.lower()
+            if "paper-mono" in p.name.lower()
             and ("600" in p.name.lower() or "bold" in p.name.lower())
             and _can_load_ft2(p)
         ),
         plex_reg,
     )
     if archivo_reg and archivo_bold and plex_reg and plex_bold:
-        disp_fam = _can_load_ft2(archivo_reg) or "Archivo"
-        mono_fam = _can_load_ft2(plex_reg) or "IBM Plex Mono"
+        disp_fam = _can_load_ft2(archivo_reg) or "IBM Plex Sans"
+        mono_fam = _can_load_ft2(plex_reg) or "Paper Mono"
         return FontSelection(
             display_family=disp_fam,
             mono_family=mono_fam,
