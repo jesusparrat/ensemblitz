@@ -2,11 +2,11 @@
 
 Record of what is on `main`, live operational checks, authorized next work with entry and exit gates, and parked or dropped items. Phase labels such as PR 1a, P2a, or P4.1 are planning names; GitHub pull request numbers are a separate sequence. This file changes no model, site output, or published probability.
 
-Reconciled against `origin/main` at `78bae31` (2026-12-22 weekly `pit` capture), with PRs `#9` through `#52` merged, `0` open pull requests, and `0` open issues. Last functional merge on `main` is GitHub **#51** (`1660f1c`, 2026-12-17); last `src/` change is GitHub **#51**; last offline audit merge is GitHub **#52** (`a9cd26d`, 2026-12-17). Live slate: weeks 13-15 graded, week 16 published, week 15 stored 3 intra-week prediction snapshots.
+Reconciled against `origin/main` at `e48cf3d` (2026-12-22, GitHub **#55**), with PRs `#9` through `#55` merged, `2` open pull requests, and `0` open issues. Last functional merge on `main` is GitHub **#55** (`e48cf3d`, 2026-12-22); last `src/` change is GitHub **#55**; last offline audit merge is GitHub **#54** (`bd84bb9`, 2026-12-22). Live slate: weeks 13-15 graded, week 16 published, week 15 stored 3 intra-week prediction snapshots.
 
 ## 1. Completed
 
-### Decision log (#31-#52 and P0 close)
+### Decision log (#31-#55 and P0 close)
 
 **P0 (Week-12 close audit, read-only): PASS (closed 2026-12-03).** Scheduled `weekly.yml` run `46804643919` pushed `79c101f` (2026-12-02), grading all 16 week-12 games once (5 Thursday/Friday games against `20261124T182645Z`, 11 Sunday/Monday games against `20261128T124938Z` with 11-band `outcome_band_rank`), publishing Week 13 (`predictions/2026/week13/20261202T034349Z.json`), appending `predictions/MANIFEST.json` from 14 to 15 entries, and passing `verify_integrity.py`, Sigstore attestation verification, and Pages deploy (`46804897629`).
 
@@ -34,6 +34,8 @@ Reconciled against `origin/main` at `78bae31` (2026-12-22 weekly `pit` capture),
 | Weather imputation diagnosis | [#50](https://github.com/jesusparrat/ensemblitz/pull/50) | `e55f90b` | 2026-12-17 | Read-only. Outdoor missing weather `56.6%` in 2026 vs `5.9%` in 2015-2025. nflverse `temp`/`wind` are observations with unknown pre-game timestamp provenance. Does not authorize `P3.4` or a production change. Report: `docs/audit/weather-imputation.md`. |
 | Method copy, duplicate metrics, bilingual 404 | [#51](https://github.com/jesusparrat/ensemblitz/pull/51) | `1660f1c` | 2026-12-17 | Method pages drop repository paths and state 2026 weather defaults. Duplicate combined-EPA and stored QB-difference figures removed. Root bilingual `404.html` excluded from `sitemap.xml`. |
 | PBP vintage Phase A | [#52](https://github.com/jesusparrat/ensemblitz/pull/52) | `a9cd26d` | 2026-12-17 | Read-only limited GO to propose Phase B only. Observed vintage `nflverse-pbp-2015-2025-2ba7582de4753104` is not reference `af7d6ab19259fb2a` (2022 slim-file mismatch). `market`/`elo`/`kf` bit-equal; `ensemble` unavailable. Report: `docs/audit/pbp-vintage-phase-a.md`. Does not authorize executing Phase B. |
+| PBP vintage Phase B prep | [#54](https://github.com/jesusparrat/ensemblitz/pull/54) | `bd84bb9` | 2026-12-22 | Read-only attribution prep complete. 2015-2025 is the mandatory pin range. Real `Ensemble` passed `origin/main` tolerances (`ens` log loss `0.611250` to `0.611081`, Brier `0.211653` to `0.211564`; `model_only` log loss `0.634397` to `0.633669`, Brier `0.221678` to `0.221341`; bit-exact `market`/`elo`/`kf`). Schedules SHA differed and was not cell-diffed. `check_baseline.py --write-pbp-manifest` write order must be fixed first. Report: `docs/audit/pbp-vintage-phase-b-prep.md`. Cache unchanged (`b25826889c288cf0766b73ff52807c9036c845bbcbd99d27511b6dc2c50eecd6`). Does not regenerate the cache or write the manifest. |
+| P4.3a static RSS | [#55](https://github.com/jesusparrat/ensemblitz/pull/55) | `e48cf3d` | 2026-12-22 | Static RSS 2.0 at `/feed.xml` (Spanish) and `/en/feed.xml` (English), one item per published week, newest first, with autodiscovery in each page head. |
 
 ### Earlier history (#9-#30), measured exclusions, and operating rules
 
@@ -98,23 +100,18 @@ Ordered strictly by priority. Do not start a lower-priority item whose entry gat
 Blocks all future `P3.x` modeling work so `reports/baseline_components.parquet`, `reports/pbp_closed_hashes.json`, and offline audits share one pinned closed-season PBP vintage.
 
 - **Phase A (isolated parity report, read-only): complete (`#52`).** Limited GO to propose Phase B only. Observed vintage `nflverse-pbp-2015-2025-2ba7582de4753104` is not reference `af7d6ab19259fb2a`. `market_*`, `elo_*`, and `kf_*` have `max_abs = 0`. `ensemble` was `unavailable`. `lgbm_*` moved on every cached game, including seasons whose PBP bytes match the e2 files. Details: `docs/audit/pbp-vintage-phase-a.md`.
-- **Phase B prep (read-only attribution audit, required before cache regenerate):**
-  - *Entry gate:* Phase A report on `main` (`#52`). Zero edits to `reports/baseline_components.parquet`.
-  - *Scope:* Attribute remaining PBP-dependent drift on the real `ensemble` path (cached `baseline.walk_forward` `Ensemble(pool)` and fresh `pipeline.add_ensemble_walk_forward`; `model_only` is not a substitute). Check whether 2015 PBP enters the walk-forward warm-up (`config.WARMUP_SEASON = 2016`; `check_baseline.closed_seasons()` starts at 2016; Phase A hashed 2015 because the vintage id covers it). Isolate whether the schedules-file byte mismatch vs the e2 record moves any component (`#52` found `market`/`elo`/`kf` unmoved, schedules hash unmatched).
-  - *Exit gate:* Written attribution for `ensemble` and remaining `lgbm_*` / stacked diffs, a 2015 warm-up finding, and a schedules-isolation finding. No cache regenerate, no hash pin, no `src/` change.
+- **Phase B prep (read-only attribution audit): complete (`#54`).** 2015-2025 is the mandatory pin range (`2015` hash must be pinned: dropping 2015 moves later Elo and Kalman, and LightGBM 2016 week 1 trains on 2015). Real `Ensemble` passed `origin/main` tolerances: `ens` log loss `0.611250` to `0.611081`, Brier `0.211653` to `0.211564`; `model_only` log loss `0.634397` to `0.633669`, Brier `0.221678` to `0.221341`; bit-exact `market`/`elo`/`kf`. Schedules SHA differed and was not cell-diffed (e2 and Phase A schedule files are not in git). `check_baseline.py --write-pbp-manifest` write order must be fixed first: `main()` writes the manifest before `full_diagnostics` and before `gate_metrics`. Report: `docs/audit/pbp-vintage-phase-b-prep.md`. Cache unchanged. Does not regenerate the cache or write the manifest.
 - **Phase B (cache and manifest adoption):**
-  - *Entry gate:* Phase B prep audit reviewed and approved by Jesús. The proposal names the observed vintage id and the 2022 byte mismatch. It does not label that download `af7d6ab19259fb2a`.
-  - *Scope:* Regenerate `reports/baseline_components.parquet` and baseline report artifacts from the approved vintage, and pin 2015-2025 per-season hashes in `reports/pbp_closed_hashes.json`.
+  - *Entry gate:* Phase B prep (`#54`) is on `main`. Astra gave GO to open the controlled Phase B execution PR (in progress; cache not yet replaced on `main`). Fix `check_baseline.py --write-pbp-manifest` write order before any pin. The proposal names the observed vintage id and the 2022 byte mismatch. It does not label that download `af7d6ab19259fb2a`. Pin range is 2015-2025.
+  - *Scope:* Regenerate `reports/baseline_components.parquet` and baseline report artifacts from the approved vintage, and pin 2015-2025 per-season hashes in `reports/pbp_closed_hashes.json`. Write the manifest only after diagnostics and the gate pass on the new cache.
   - *Exit gate:* `python scripts/check_baseline.py --full` passes green with `0` unpinned closed seasons and `0` unexplained drift, alongside the full mandatory CI suite.
 
-### Priority 2: PIT consumers (`P4.3a`, `P4.3b`) and weather temporal-validity audit
+### Priority 2: PIT consumers (`P4.3b`) and weather temporal-validity audit
 
 Per-attempt capture outcomes already land in `pit/<season>/execution_log.jsonl` (`#47`) and `pit/unresolved_execution_log.jsonl` (`#49`). Decision: if a later consumer needs more status fields, extend `execution_log.jsonl`. Do not add a second PIT status manifest.
 
-- **`P4.3a` (static `/feed.xml` RSS):**
-  - *Entry gate:* Live PIT capture operational (Week 14 onward). Email alerts remain out of scope (no backend or secrets on static GitHub Pages).
-  - *Exit gate:* `scripts/check_site.py` and `scripts/validate_outputs.py --site site/_build` green, keeping `site/build.py` strictly formatting-only.
-- **`P4.3b` (scoped PIT timeline for `starting_qb` and `weather`):**
+- **`P4.3a` (static `/feed.xml` RSS): complete (`#55`).** `/feed.xml` (Spanish) and `/en/feed.xml` (English), one item per published week, newest first, with autodiscovery in each page head. Email alerts remain out of scope (no backend or secrets on static GitHub Pages).
+- **`P4.3b` (scoped PIT timeline for `starting_qb` and `weather`):** next.
   - *Entry gate:* `>= 2` live PIT weeks with multi-capture cadence. Week 14 and Week 15 already store more than one `starting_qb` or `weather` capture. Each displayed value carries a captured-at timestamp from the PIT record. Defer the `injury` timeline until `>= 2` multi-capture weeks exist for injury (Week 14 has one injury file; Week 15 has two).
   - *Exit gate:* same site checks as `P4.3a`. `site/build.py` stays formatting-only. An omitted JSONL file is not medical clearance (`docs/CONTRACT.md`; status comes from `execution_log.jsonl`).
 - **Weather temporal-validity and train/serve consistency audit** (separate from parked `P3.4`):

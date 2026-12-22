@@ -10,7 +10,7 @@ Locked-in direction. Implementation is a later site PR. This section does not ch
 - **Type pairing for the next implementation:** `Paper Mono` strictly for data, tables, tags, and timestamps. Clean sans (`IBM Plex Sans` or `Public Sans`) for prose. Until that PR lands, CI still enforces `Archivo` and `IBM Plex Mono`.
 - **Games-first homepage:** above the fold, a compact live record, the weekly games, and the top-3 playoff leverage. Defensive or method prose folds into native `<details>` or lives on `/metodo`.
 - **Metric explanations:** 3-layer, zero-JS, plain-language copy, plus pure-CSS diverging EPA bars.
-- **Sportsbooks and betting operators:** the exclusion stays. No sportsbook recommendations, no betting-operator recommendations, no individual bookmaker prices, and no expected value. The only market figure is the consensus.
+- **Sportsbooks and betting operators:** Jesús confirmed on 22 Dec 2026, as a deliberate Step 0 product decision, that the exclusion stays. This is a confirmed product choice, not a silent omission. No sportsbook recommendations, no betting-operator recommendations, no individual bookmaker prices, and no expected value. The only market figure is the consensus.
 
 ## 1. Design direction (currently shipped PR 4)
 
