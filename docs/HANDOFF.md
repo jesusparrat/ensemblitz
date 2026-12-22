@@ -4,7 +4,7 @@ Short, factual status of `main`. This is the shared state entry point for agents
 
 ## Last functional merge
 
-GitHub **#57**, `feat(baseline): adopt 2015-2025 PBP vintage cache and hash manifest`. GitHub **#56**, `feat(site): Direction A visual system, metric explanations, and progressive enhancement` (last `src/` change; Direction A live). GitHub **#55**, `feat: P4.3a static RSS 2.0 feed (/feed.xml)`. GitHub **#54**, `diag: Phase B PBP vintage attribution prep (read-only)`.
+GitHub **#61**, `fix(pit): add per-game execution log lists, Open-Meteo 429 retry/backoff, and step summary warnings` (last `src/` change). GitHub **#60**, `feat(site): P4.3b PIT timeline for starting QB and weather`. GitHub **#59**, `diag: weather temporal-validity and train/serve audit (read-only)`. GitHub **#58**, `diag: P3.2 Entry Gate 2 feature-overlap and residual audit`.
 
 ## Maintenance
 
@@ -16,18 +16,18 @@ GitHub **#57**, `feat(baseline): adopt 2015-2025 PBP vintage cache and hash mani
 
 ## Active phase
 
-Work through GitHub **#57** is on `main`, including Phase B prep (**#54**), RSS (**#55**), and Direction A (**#56**). `run_capture` appends `pit/<season>/execution_log.jsonl` (`written`, `unchanged`, `failed`, `unavailable`, `skipped`, `post_kickoff`). If `infer_week` fails before `run_capture`, one `failed` line goes to `pit/unresolved_execution_log.jsonl`. A second PIT status manifest is not planned. `P3.1` (#43) remains NO-GO. `P3.0b` / E2 (#38) remains FAIL.
+Work through GitHub **#61** is on `main`, including P3.2 Entry Gate 2 (**#58**, NO-GO for the redundant `pass`/`rush`/`success` unit family only), weather temporal-validity audit (**#59**), P4.3b PIT timeline (**#60**), and PIT hardening (**#61**). `run_capture` appends `pit/<season>/execution_log.jsonl` (`written` and `unchanged` rows carry `unchanged_game_ids` and `empty_game_ids`), Open-Meteo 429 retries use bounded backoff (aborting if `Retry-After > 30 s`), and `weekly.yml` posts sanitized fail-soft warnings to `$GITHUB_STEP_SUMMARY`. A second PIT status manifest is not planned. `P3.1` (#43) remains NO-GO. `P3.0b` / E2 (#38) remains FAIL.
 
 ## Next authorized phases
 
 Ordered with entry and exit gates in `docs/ROADMAP.md`:
-1. **Weather temporal-validity and train/serve consistency audit**, separate from parked `P3.4` (`#50`: 2026 outdoor missing weather `56.6%` vs `5.9%` in 2015-2025; nflverse `temp`/`wind` lack a pre-game timestamp).
-2. **P4.3b** scoped PIT timeline for `starting_qb` and `weather` with captured-at timestamps. **P4.3a** (`#55`) is merged. Injury timeline waits for `>= 2` multi-capture weeks. `P2c` stays gated.
-3. **Priority 3 - Conditioned P3.2** after the LightGBM overlap plus non-QB `#40` residual audit and a pre-registered design. Phase B no longer blocks this gate.
+1. **Pre-registered offline `temp`/`wind` ablation** (Arm A without `temp`/`wind` vs Arm B with `58 F / 7 mph` imputation on the adopted vintage; `P3.4` stays parked).
+2. **Data-source/license and orthogonal-signal audit for Matchup Card v2 / possible P3.2b** (the `#58` NO-GO applies only to the redundant `pass`/`rush`/`success` unit family, not the entire P3.2 line).
+3. **PIT follow-ups:** `injury` timeline waits for `>= 2` multi-capture weeks; `P2c` stays gated on an explicit contract/schema design review.
 
 ## Site
 
-Playoff coverage uses `proj.cutoff_week` and the games that projection ingested. The record shows earliest pre-kickoff publication separately from grading time. The 2026 log loss label names the model alone. Week-page market is the pre-game consensus; the record market is the line saved with the pick. Method pages state that 2026 weather columns use default values and print no repository paths. One root `404.html` is bilingual and absent from `sitemap.xml`. A success-rate row is omitted when every cell is `n/d` or `n/a`. Static RSS 2.0 lives at `/feed.xml` (Spanish) and `/en/feed.xml` (English), one item per published week, newest first, with autodiscovery in each page head. Direction A is live: IBM Plex Sans and Paper Mono, cobalt for the model and slate for the market, games-first week pages, native `<details>` metric cards, glossary anchors on `/metodo`, and pure-CSS EPA bars. Optional `app.js` and `theme.js` add filters, theme, copy-link and browser SHA-256; every page still reads without JavaScript.
+Playoff coverage uses `proj.cutoff_week` and ingested games; the record separates earliest pre-kickoff publication from grading time; 2026 log loss names the model alone; week-page market is pre-game consensus while record market is the saved pick line; method pages note 2026 weather defaults with no repo paths; `404.html` is bilingual and excluded from `sitemap.xml`; empty success-rate rows are omitted. Static RSS 2.0 lives at `/feed.xml` and `/en/feed.xml` with autodiscovery and strict `:week:` `<guid>` validation in `check_feed()`. Direction A is live (IBM Plex Sans, Paper Mono, cobalt vs slate, games-first pages, `<details>` metric cards, `/metodo` glossary anchors, pure-CSS EPA bars; optional `app.js`/`theme.js`). `game.html` renders a read-only PIT timeline for `starting_qb` and `weather` with per-source captured-at timestamps and Open-Meteo CC BY 4.0 credit (`injury` deferred until `>= 2` multi-capture weeks).
 
 ## Token
 
