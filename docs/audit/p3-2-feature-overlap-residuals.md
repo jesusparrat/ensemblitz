@@ -161,8 +161,8 @@ games rather than in unit mismatches the model already prices.
 
 | item | value |
 |---|---|
-| repository commit at run | `d2a3da4c5c8e4fb09af3b257fca50ee8f4592317` (`origin/main`) |
-| generated_at_utc | `2026-12-22T18:17:38Z` |
+| repository commit at run | `ed2cbb307520aa11e1d5b64c725ab8d75435d326` |
+| generated_at_utc | `2026-12-22T18:20:31Z` |
 | baseline_components.parquet SHA-256 | `d497500e3c47329fab0dd40ca1537a761b894af1a9ce3d25682f405cafdf358a` |
 | PBP vintage | `nflverse-pbp-2015-2025-2ba7582de4753104` |
 | PBP file hashes | match `reports/pbp_closed_hashes.json` for 2015 to 2025 |
