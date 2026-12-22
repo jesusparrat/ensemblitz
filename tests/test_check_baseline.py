@@ -2,6 +2,7 @@
 
 import importlib.util
 import json
+import subprocess
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -376,6 +377,40 @@ def test_green_adoption_writes_cache_and_manifest(tmp_path):
     assert written["pbp_vintage_id"] == provenance["pbp_vintage_id"]
     assert written["seasons"][0]["season"] == 2020
     assert written["baseline_components_sha256"] == CB.file_sha256(cache_path)
+
+
+def _init_git_repo(path: Path) -> None:
+    subprocess.run(["git", "init"], cwd=path, check=True, capture_output=True)
+    subprocess.run(
+        ["git", "config", "user.email", "test@example.com"],
+        cwd=path,
+        check=True,
+        capture_output=True,
+    )
+    subprocess.run(
+        ["git", "config", "user.name", "Test"], cwd=path, check=True, capture_output=True
+    )
+    (path / "README").write_text("clean\n")
+    subprocess.run(["git", "add", "README"], cwd=path, check=True, capture_output=True)
+    subprocess.run(["git", "commit", "-m", "init"], cwd=path, check=True, capture_output=True)
+
+
+def test_collect_input_provenance_reports_clean_and_dirty_working_tree(tmp_path, monkeypatch):
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _init_git_repo(repo)
+    monkeypatch.setattr(CB, "ROOT", repo)
+
+    clean = CB.collect_input_provenance(repo, {})
+    assert clean["git_working_tree_clean"] is True
+    assert clean["git_status_short"] == ""
+    assert CB.git_status_porcelain(repo) == ""
+
+    (repo / "dirt.txt").write_text("dirty\n")
+    dirty = CB.collect_input_provenance(repo, {})
+    assert dirty["git_working_tree_clean"] is False
+    assert "dirt.txt" in dirty["git_status_short"]
+    assert "dirt.txt" in CB.git_status_porcelain(repo)
 
 
 def test_identical_components_pass_even_if_hash_differs():

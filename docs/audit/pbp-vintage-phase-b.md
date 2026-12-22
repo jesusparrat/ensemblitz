@@ -64,6 +64,13 @@ Recorded in `reports/pbp_closed_hashes.json` at write time.
 - Odds API calls: 0
 - download: `ensemblitz update` into `data/` (nflverse only)
 
+The original write recorded `code_commit` `30928e4729b46fe947c784aa32c022e0f28f9a48`.
+That committed manifest is unchanged by the later polish. `collect_input_provenance()`
+now also records `git_working_tree_clean` from `git status --porcelain` and
+`git_status_short` from `git status --short`, so a later write can prove whether
+the tree was clean. After merging `origin/main` and applying that polish,
+`git status --short` on this branch was empty.
+
 Phase B prep recorded schedules
 `59f09b86abb40d043a532ae67ed48a7dbbf4164e6a5edab0b7c0240f2bc627b7` and injuries
 `560379465fb710a97c5fa937da27d2de991eac68b4cdf503f3d225596186af4c`. This run

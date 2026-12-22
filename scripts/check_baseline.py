@@ -225,6 +225,28 @@ def git_head_sha() -> str:
     return p.stdout.strip() if p.returncode == 0 else ""
 
 
+def git_status_porcelain(cwd: Path | None = None) -> str:
+    p = subprocess.run(
+        ["git", "status", "--porcelain"],
+        cwd=cwd or ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    return p.stdout if p.returncode == 0 else ""
+
+
+def git_status_short(cwd: Path | None = None) -> str:
+    p = subprocess.run(
+        ["git", "status", "--short"],
+        cwd=cwd or ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    return p.stdout if p.returncode == 0 else ""
+
+
 def collect_input_provenance(raw_dir: Path, hashes: dict[int, dict]) -> dict:
     """Record every input that entered the candidate cache, not a PBP-only attribution."""
     files = {
@@ -238,9 +260,12 @@ def collect_input_provenance(raw_dir: Path, hashes: dict[int, dict]) -> dict:
         inputs[f"{name}_sha256"] = file_sha256(path) if path.is_file() else None
         if path.is_file() and path.suffix == ".parquet":
             inputs[f"{name}_rows"] = int(len(pd.read_parquet(path)))
+    porcelain = git_status_porcelain()
     return {
         "pbp_vintage_id": pbp_vintage_id(hashes) if hashes else None,
         "code_commit": git_head_sha(),
+        "git_working_tree_clean": porcelain == "",
+        "git_status_short": git_status_short(),
         "libraries": library_versions(),
         "inputs": inputs,
     }
@@ -262,6 +287,8 @@ def build_manifest(
     if provenance:
         manifest["pbp_vintage_id"] = provenance.get("pbp_vintage_id")
         manifest["code_commit"] = provenance.get("code_commit")
+        manifest["git_working_tree_clean"] = provenance.get("git_working_tree_clean")
+        manifest["git_status_short"] = provenance.get("git_status_short")
         manifest["libraries"] = provenance.get("libraries")
         manifest["inputs"] = provenance.get("inputs")
     return manifest
