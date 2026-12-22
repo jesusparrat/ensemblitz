@@ -145,23 +145,27 @@ def run_capture(
         sha256: str | None = None,
         reason: str | None = None,
         error: str | None = None,
+        unchanged_game_ids: list[str] | None = None,
+        empty_game_ids: list[str] | None = None,
     ) -> None:
-        append_execution_log(
-            log_path,
-            {
-                "attempted_at_utc": normalize.fmt_utc(captured),
-                "season": season,
-                "week": week,
-                "source": source,
-                "game_id": game_id,
-                "status": status,
-                "artifact_path": artifact_path,
-                "sha256": sha256,
-                "fail_soft": fail_soft,
-                "reason": reason,
-                "error": error,
-            },
-        )
+        record: dict[str, object] = {
+            "attempted_at_utc": normalize.fmt_utc(captured),
+            "season": season,
+            "week": week,
+            "source": source,
+            "game_id": game_id,
+            "status": status,
+            "artifact_path": artifact_path,
+            "sha256": sha256,
+            "fail_soft": fail_soft,
+            "reason": reason,
+            "error": error,
+        }
+        if unchanged_game_ids is not None:
+            record["unchanged_game_ids"] = sorted(unchanged_game_ids)
+        if empty_game_ids is not None:
+            record["empty_game_ids"] = sorted(empty_game_ids)
+        append_execution_log(log_path, record)
 
     try:
         games = normalize.games_for_week(fetchers.schedule(season), season, week)
@@ -197,6 +201,9 @@ def run_capture(
         empty_status: ExecutionStatus = "unavailable",
         empty_reason: str | None = None,
     ) -> None:
+        _, unchanged_ids, empty_ids = store.classify_games(
+            out_dir, record_type, season, week, per_game
+        )
         try:
             path = store.append_capture(
                 out_dir, raw_dir, record_type, season, week, captured, per_game
@@ -207,8 +214,13 @@ def run_capture(
             raise
         if path is None:
             result.unchanged.append(record_type)
-            if any(recs for recs, _raw in per_game.values()):
-                log_attempt(source=record_type, status="unchanged")
+            if unchanged_ids:
+                log_attempt(
+                    source=record_type,
+                    status="unchanged",
+                    unchanged_game_ids=unchanged_ids,
+                    empty_game_ids=empty_ids,
+                )
             else:
                 log_attempt(source=record_type, status=empty_status, reason=empty_reason)
             return
@@ -218,6 +230,8 @@ def run_capture(
             status="written",
             artifact_path=path.relative_to(out_dir).as_posix(),
             sha256=normalize.sha256_hex(path.read_bytes()),
+            unchanged_game_ids=unchanged_ids,
+            empty_game_ids=empty_ids,
         )
 
     def run(
@@ -309,11 +323,35 @@ def run_capture(
     return result
 
 
+def format_failure_summary(rows: list[dict]) -> str | None:
+    """Markdown warning table for any ``failed`` execution-log rows, or None when all succeeded."""
+    failed = [row for row in rows if row.get("status") == "failed"]
+    if not failed:
+        return None
+    lines = [
+        "### WARNING: PIT capture recorded fail-soft failure(s)",
+        "",
+        "| Attempted (UTC) | Season | Week | Source | Fail-soft | Error |",
+        "|---|---:|---:|---|---|---|",
+    ]
+    for row in failed:
+        err = str(row.get("error") or "").replace("\n", " ").replace("|", "\\|")
+        week = row.get("week")
+        season = row.get("season")
+        lines.append(
+            f"| `{row.get('attempted_at_utc') or ''}` | {season if season is not None else '-'} | "
+            f"{week if week is not None else '-'} | `{row.get('source') or ''}` | "
+            f"{str(bool(row.get('fail_soft'))).lower()} | `{err}` |"
+        )
+    return "\n".join(lines) + "\n"
+
+
 __all__ = [
     "EXECUTION_STATUSES",
     "CaptureResult",
     "append_execution_log",
     "execution_log_path",
+    "format_failure_summary",
     "infer_week",
     "is_forward_only",
     "log_infer_week_failure",
