@@ -115,10 +115,12 @@ def test_manifest_schema_and_compute(tmp_path):
         "source",
         "schema_hash",
         "sha256",
+        "file_sha256",
         "file_mtime_utc",
         "file_size",
         "row_count",
     }
+    assert entry["file_sha256"] == CB.file_sha256(tmp_path / "pbp_2020.parquet")
     assert "retrieved_at_utc" not in entry
     loaded = pd.read_parquet(tmp_path / "pbp_2020.parquet")
     assert entry["schema_hash"] == CB.schema_hash(loaded)
@@ -221,7 +223,156 @@ def test_write_pbp_manifest_succeeds_when_all_expected_seasons_are_present(tmp_p
     written = json.loads(dest.read_text())
     assert written == man
     assert "file_mtime_utc" in written["seasons"][0]
+    assert "file_sha256" in written["seasons"][0]
     assert "retrieved_at_utc" not in written["seasons"][0]
+
+
+def _gate(ll: float = 0.63, br: float = 0.22) -> dict:
+    block = {"log_loss": ll, "brier": br, "accuracy": 0.65}
+    return {
+        "tolerance_log_loss": 0.0015,
+        "tolerance_brier": 0.0007,
+        "n_games": 6,
+        "model_only": dict(block),
+        "ens": dict(block),
+        "market": dict(block),
+    }
+
+
+def _save_bytes(df: pd.DataFrame, path: Path) -> None:
+    path.write_bytes(b"candidate-cache:" + str(len(df)).encode())
+
+
+def test_closed_seasons_include_2015_warmup():
+    closed = list(CB.closed_seasons())
+    assert closed[0] == 2015
+    assert closed[-1] == 2025
+    assert closed == list(range(2015, 2026))
+
+
+def test_failing_diagnostic_leaves_cache_and_manifest_untouched(tmp_path):
+    cache_path = tmp_path / "baseline_components.parquet"
+    manifest_path = tmp_path / "pbp_closed_hashes.json"
+    cache_path.write_bytes(b"original-cache-bytes")
+    manifest_path.write_text('{"seasons": [], "note": "original"}\n')
+    cache_before = cache_path.read_bytes()
+    manifest_before = manifest_path.read_bytes()
+
+    candidate = _cache()
+    fresh = candidate.copy()
+    fresh.loc[1, "lgbm_margin"] += 1.0
+    pbp = _pbp()
+    hashes = {2020: _entry(pbp)}
+    hashes[2020]["file_sha256"] = "c" * 64
+
+    code, lines, errors = CB.write_candidate_if_green(
+        cache_path=cache_path,
+        manifest_path=manifest_path,
+        candidate=candidate,
+        fresh=fresh,
+        hashes=hashes,
+        expected_seasons=[2020],
+        gate=_gate(),
+        tol_ll=0.0015,
+        tol_br=0.0007,
+        note="note",
+        expected_sha=None,
+        expected_rows=len(candidate),
+        expected_scored=None,
+        save_cache=_save_bytes,
+        gate_metrics=lambda df: _gate(),
+    )
+    assert code == 1
+    assert errors
+    assert "left unchanged" in "\n".join(lines)
+    assert cache_path.read_bytes() == cache_before
+    assert manifest_path.read_bytes() == manifest_before
+
+
+def test_failing_gate_leaves_cache_and_manifest_untouched(tmp_path):
+    cache_path = tmp_path / "baseline_components.parquet"
+    manifest_path = tmp_path / "pbp_closed_hashes.json"
+    cache_path.write_bytes(b"original-cache-bytes")
+    manifest_path.write_text('{"seasons": [], "note": "original"}\n')
+    cache_before = cache_path.read_bytes()
+    manifest_before = manifest_path.read_bytes()
+
+    candidate = _cache()
+    pbp = _pbp()
+    hashes = {2020: _entry(pbp)}
+    hashes[2020]["file_sha256"] = "c" * 64
+
+    def worse(_df):
+        g = _gate()
+        g["model_only"]["log_loss"] = 0.63 + 0.002
+        return g
+
+    code, lines, errors = CB.write_candidate_if_green(
+        cache_path=cache_path,
+        manifest_path=manifest_path,
+        candidate=candidate,
+        fresh=candidate.copy(),
+        hashes=hashes,
+        expected_seasons=[2020],
+        gate=_gate(),
+        tol_ll=0.0015,
+        tol_br=0.0007,
+        note="note",
+        expected_sha=None,
+        expected_rows=len(candidate),
+        expected_scored=None,
+        save_cache=_save_bytes,
+        gate_metrics=worse,
+    )
+    assert code == 1
+    assert any("model_only log_loss" in e for e in errors)
+    assert "left unchanged" in "\n".join(lines)
+    assert cache_path.read_bytes() == cache_before
+    assert manifest_path.read_bytes() == manifest_before
+
+
+def test_green_adoption_writes_cache_and_manifest(tmp_path):
+    cache_path = tmp_path / "baseline_components.parquet"
+    manifest_path = tmp_path / "pbp_closed_hashes.json"
+    cache_path.write_bytes(b"original-cache-bytes")
+    manifest_path.write_text('{"seasons": [], "note": "original"}\n')
+
+    candidate = _cache()
+    pbp = _pbp()
+    hashes = {2020: _entry(pbp)}
+    hashes[2020]["file_sha256"] = "c" * 64
+    provenance = {
+        "pbp_vintage_id": "nflverse-pbp-2020-2020-deadbeefdeadbeef",
+        "code_commit": "abc",
+        "libraries": {"python": "3.12.0"},
+        "inputs": {"uv_lock_sha256": "d" * 64},
+    }
+    code, lines, errors = CB.write_candidate_if_green(
+        cache_path=cache_path,
+        manifest_path=manifest_path,
+        candidate=candidate,
+        fresh=candidate.copy(),
+        hashes=hashes,
+        expected_seasons=[2020],
+        gate=_gate(),
+        tol_ll=0.0015,
+        tol_br=0.0007,
+        note="adopted",
+        provenance=provenance,
+        expected_sha=None,
+        expected_rows=len(candidate),
+        expected_scored=None,
+        save_cache=_save_bytes,
+        gate_metrics=lambda df: _gate(),
+    )
+    assert code == 0
+    assert errors == []
+    assert cache_path.read_bytes() != b"original-cache-bytes"
+    written = json.loads(manifest_path.read_text())
+    assert written["note"] == "adopted"
+    assert written["pbp_vintage_id"] == provenance["pbp_vintage_id"]
+    assert written["seasons"][0]["season"] == 2020
+    assert written["baseline_components_sha256"] == CB.file_sha256(cache_path)
 
 
 def test_identical_components_pass_even_if_hash_differs():

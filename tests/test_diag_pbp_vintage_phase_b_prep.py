@@ -131,17 +131,15 @@ def test_dropping_2015_changes_2016_elo_and_epa_ratings():
 
 
 def test_write_order_pitfall_detects_manifest_before_diagnostics():
+    # Historical prep recorded the old write-before-check order. Phase B moved the
+    # write behind diagnostics and the gate; the live inspector must see that order.
     pit = DIAG.write_order_pitfall()
-    assert pit["writes_manifest_before_diagnostics"] is True
-    assert pit["writes_manifest_before_gate"] is True
-    assert pit["write_pbp_manifest_line"] < pit["full_diagnostics_line"]
-    assert pit["full_diagnostics_line"] < pit["gate_metrics_line"]
-    assert pit["closed_seasons_omits_2015"] is True
-    assert 2016 in pit["closed_seasons"]
-    assert any(
-        "before `full_diagnostics`" in item or "write-pbp-manifest" in item
-        for item in pit["checklist"]
-    )
+    src = (ROOT / "scripts/check_baseline.py").read_text()
+    assert "write_candidate_if_green" in src
+    assert pit["writes_manifest_before_diagnostics"] is False
+    assert pit["closed_seasons_omits_2015"] is False
+    assert 2015 in pit["closed_seasons"]
+    assert any("write-pbp-manifest" in item for item in pit["checklist"])
 
 
 def test_feature_columns_block_matches_cache_commit():
@@ -343,6 +341,6 @@ def test_protected_paths_are_not_outputs():
 def test_closed_seasons_helper_starts_at_warmup():
     cb = DIAG.load_check_baseline()
     closed = list(cb.closed_seasons())
-    assert closed[0] == 2016
-    assert 2015 not in closed
+    assert closed[0] == 2015
+    assert 2015 in closed
     assert closed[-1] == 2025
