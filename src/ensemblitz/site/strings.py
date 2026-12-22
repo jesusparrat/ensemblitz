@@ -232,6 +232,25 @@ ES: dict[str, str] = {
     "fact.venue_dome": "Cubierto o con techo cerrado",
     "fact.venue_open": "Aire libre, {temp}, viento {wind}",
     "fact.venue_open_nowx": "Aire libre. El tiempo previsto todavía no entra en el modelo",
+    "pit.h": "Capturas previas al saque",
+    "pit.captured": "Capturado el {when}.",
+    "pit.movement_h": "Cambios capturados antes del saque",
+    "pit.qb": "QB previsto",
+    "pit.qb_v": "{away}: {away_qb}; {home}: {home_qb}",
+    "pit.wx": "Tiempo previsto",
+    "pit.wx_v": "{temp}, viento {wind}, rachas {gust}, probabilidad de lluvia {prob}, {precip} mm.",
+    "pit.roof_dome": "Estadio cubierto.",
+    "pit.roof_closed": "Techo cerrado.",
+    "pit.roof_open": "Techo abierto.",
+    "pit.roof_outdoors": "Aire libre.",
+    "pit.changed": "cambio respecto a la captura anterior",
+    "pit.note": "Estas capturas son contexto y no entran en el número del modelo.",
+    "pit.credit_qb": "QB previsto según el depth chart de nflverse.",
+    "pit.credit_wx": (
+        'Pronóstico de <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a>, '
+        'licencia <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">'
+        "CC BY 4.0</a>. Las unidades se convierten para mostrarlas (°C, km/h)."
+    ),
     "chart.line": "nflverse {v}",
     "chart.wins": "gana {team}",
     "chart.points": "puntos totales",
@@ -1143,6 +1162,25 @@ EN: dict[str, str] = {
     "fact.venue_dome": "Dome or closed roof",
     "fact.venue_open": "Outdoors, {temp}, wind {wind}",
     "fact.venue_open_nowx": "Outdoors. The forecast weather is not in the model yet",
+    "pit.h": "Captures before kickoff",
+    "pit.captured": "Captured at {when}.",
+    "pit.movement_h": "Changes captured before kickoff",
+    "pit.qb": "Projected QB",
+    "pit.qb_v": "{away}: {away_qb}; {home}: {home_qb}",
+    "pit.wx": "Forecast weather",
+    "pit.wx_v": "{temp}, wind {wind}, gusts {gust}, rain chance {prob}, {precip} mm.",
+    "pit.roof_dome": "Dome.",
+    "pit.roof_closed": "Closed roof.",
+    "pit.roof_open": "Open roof.",
+    "pit.roof_outdoors": "Outdoors.",
+    "pit.changed": "changed since the previous capture",
+    "pit.note": "These captures are context and are not part of the model number.",
+    "pit.credit_qb": "Projected QB from the nflverse depth chart.",
+    "pit.credit_wx": (
+        'Forecast from <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a>, '
+        'licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">'
+        "CC BY 4.0</a>. Units are converted for display (°C, km/h)."
+    ),
     "chart.line": "nflverse {v}",
     "chart.wins": "{team} wins",
     "chart.points": "total points",

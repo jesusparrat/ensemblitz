@@ -263,10 +263,19 @@ tr.hl td { background: var(--surface); font-weight: 600; }
 .rules { margin: var(--s3) 0; padding-left: 18px; max-width: 70ch; }
 .rules li { margin-bottom: var(--s2); }
 .sub-h { margin: var(--s6) 0 var(--s2); font-size: 17px; }
-details.tech, details.read-metrics, details.method-note { margin-top: var(--s4); border: 2px solid var(--ink); background: var(--surface); padding: 0 var(--s4); }
+details.tech, details.read-metrics, details.method-note, details.pit-timeline { margin-top: var(--s4); border: 2px solid var(--ink); background: var(--surface); padding: 0 var(--s4); }
 details.tech { margin-top: var(--s7); }
-details.tech summary, details.read-metrics summary, details.method-note summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 700; }
+details.tech summary, details.read-metrics summary, details.method-note summary, details.pit-timeline summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 700; }
 details.read-metrics p, details.method-note p { max-width: 72ch; }
+.pit-when { margin: var(--s2) 0; font: 500 13px var(--font-mono); color: var(--ink-2); overflow-wrap: anywhere; }
+.pit-steps { list-style: none; margin: 0 0 var(--s3); padding: 0; }
+.pit-steps li { padding: var(--s3) 0; border-top: 1px solid var(--rule); }
+.pit-steps li:first-child { border-top: 0; padding-top: var(--s2); }
+.pit-chg { display: block; margin-top: 4px; font: 400 13px/1.35 var(--font-sans); color: var(--ink-2); }
+details.pit-timeline .facts { margin-top: 0; border-top: 0; }
+details.pit-timeline .facts dd { overflow-wrap: anywhere; }
+details.pit-timeline .facts dt:nth-last-child(2),
+details.pit-timeline .facts dd:last-child { border-bottom: 0; }
 
 /* diverging EPA bars, centre at 0.00 */
 .epa-div { position: relative; display: block; width: 100%; max-width: 180px; height: 10px; margin-top: 4px; background: var(--surface); border: 1px solid var(--ink); }

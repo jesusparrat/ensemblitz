@@ -181,7 +181,7 @@ Each diagnostic layer is kept mathematically separate:
 
 ## Point-in-Time Capture Contract (pit.v1)
 
-Additive and independent of the prediction contract above. It never modifies `predictions/`, `predictions/MANIFEST.json` or `schemas/predictions.v1.schema.json`, and nothing in `predict.py`, `models/`, `site/` or the frozen snapshots reads it. Purpose: archive what was publicly known before kickoff (injury and practice reports, projected starting quarterbacks, weather) with the time it was captured, so later work can use only information that existed at that time. The capture runs as `ensemblitz pit-capture`. Wiring it into `.github/workflows/weekly.yml` is a separate change.
+Additive and independent of the prediction contract above. It never modifies `predictions/`, `predictions/MANIFEST.json` or `schemas/predictions.v1.schema.json`. Nothing in `predict.py`, `models/` or the frozen snapshots reads it. The static site reads committed `pit/` JSONL locally, with zero network calls, and only to format display-only capture context on game pages for `starting_qb` and `weather`. Those captures do not enter prediction computation or model fitting. Purpose: archive what was publicly known before kickoff (injury and practice reports, projected starting quarterbacks, weather) with the time it was captured, so later work can use only information that existed at that time. The capture runs as `ensemblitz pit-capture`. Wiring it into `.github/workflows/weekly.yml` is a separate change.
 
 ### Paths and retention
 
