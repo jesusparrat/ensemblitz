@@ -1,0 +1,2404 @@
+{
+ "provenance": {
+  "experiment_id": "matchup-card-v2-signals-audit",
+  "generated_at_utc": "2026-12-22T19:25:02Z",
+  "repository_commit_sha": "da45056feda5d6e6ae0a7ba96b295d7411d62067",
+  "origin_main_sha": "da45056feda5d6e6ae0a7ba96b295d7411d62067",
+  "protected_inputs_clean": true,
+  "baseline_components_sha256": "d497500e3c47329fab0dd40ca1537a761b894af1a9ce3d25682f405cafdf358a",
+  "pbp_vintage_id": "nflverse-pbp-2015-2025-2ba7582de4753104",
+  "slim_pbp_file_sha256": {
+   "2015": "8be9506f8179f16b55527c46aaa4e23243635597a2fa7da5b53b56daa4723936",
+   "2016": "ec5918036ae021414a18e478793352709972ab355798fde5285590e5ebf1ee03",
+   "2017": "4c740bda6d657b3abce4ff0176c1b15f44abf61e979eebdf1199bfeed1957cdc",
+   "2018": "aecf9d5e4271526ac98cc562fc02708e8d89e7ee9f63f8a4b903507812191e09",
+   "2019": "2670687bd6510010923fc2f654d601ccf5ceff13abe1d02791244564a7c3fe42",
+   "2020": "6ea6dc9cafeb57081e1315da894850f3f51698a154e98dde444c710dec0e7214",
+   "2021": "eb2ed0a57284e0f77190a87ce54ff776dd9321c9757caea1f3986a2565684c26",
+   "2022": "55f6fe611f5dc68f20e22839b3ccfdf7e51e396d271ce7d691d3fb55143d9101",
+   "2023": "40639dd9677d93202d6c76b936777c40c19b17921bd5c4ba2b0118ec71b48ac5",
+   "2024": "06d38ba8c30357dff7182c3391abfd8f265f73e0ac1e3f121a15e14e2573c7a1",
+   "2025": "5dbc82e9f183c3fe5dc11cb103754c1eda5befa6e3733680ac0f69b99a95d504"
+  },
+  "full_pbp_file_sha256": {
+   "2015": "490bff20b1df058beb8a13a4c5db2c75a3476599ccbbe72db93355838c2e83d6",
+   "2016": "d2d747f407cf04d3d07ab0f0a88510ba1b44417caa821be20405e7f640d7b2ea",
+   "2017": "ef778e19e1a0fa3c47ea5a6bb010330a08b58c80a0c47b33432c1245eebf25c0",
+   "2018": "032e9d18a23eaa3acab71d4b2510e9fc1846c096097ea2efa40f100b326133ce",
+   "2019": "9c106ce7f3dc4ff2268b5036807a2495c302ca9e808efd2bfc1946979f47baa5",
+   "2020": "a5e966c35f0dbe6443dcca1351d4fc39ffa36b6730b03a1c4a0bf43dd6c1fe64",
+   "2021": "b827e09528ab5f49a7a62c6bc89724efa90bd3f7dd404dde5d9b60af48b0906f",
+   "2022": "b50e2670bf06260bbeb9384b41da4779704dc0833bc3512239b109c122ac68eb",
+   "2023": "c60843a37f87dfcd998fa16142599cc355d9460022265f1e54518b9f4388797d",
+   "2024": "4f9a700867da8de02cf382dca35fac9101fc12adabb47acc1cdb2198deba9bc5",
+   "2025": "be32c56e84cf1905f0c8f62f3db56a74b87c6f469a07725b7288d5a3c4502688"
+  },
+  "participation_file_sha256": {
+   "2016": "b83dad918ce03adab223f2258efbbc5fdcedc9c66d1b63c142c5c735dd775304",
+   "2017": "3f984c68fac6c1c068ea32ab9d331f3d9c1fb5cc92deea39766081cc707a010c",
+   "2018": "caef8b354caf1a387772b2fedb21620e74b4ea09ce090e5883b01453ef0a7448",
+   "2019": "9fa394561d6ca16b6eb6825caed7beb349f9102e2292bee077aeffc416028a61",
+   "2020": "92fda3932f8efc894195e13e4b5c91c3759fcfa043a2ac46f4bda9c54a7b7101",
+   "2021": "01284675003b90799258ea41049363c959f9e39e6e7f3b7cedcc536382650176",
+   "2022": "4fb7d594bb81560e04c8f39f870beefb19ce6203487fa92eaba08d057ce78a09",
+   "2023": "565d5927c6279c483921e1576ccc950e947af16a9eaaf2ded44a2de735abe3ad",
+   "2024": "811577aba5cfcc4bf6591d3b4c0720b99d4b51dc81e1fa32fd9cff47d70e1210",
+   "2025": "a36de33b147f6726010e3a19ee967a6bbc829775b9221e91fad5836e3e02242c"
+  },
+  "ftn_file_sha256": {
+   "2022": "00d01d06d1bffd3e53afef1d85efcbed581c2e11956073ef8ad4c65d7d68a250",
+   "2023": "bde3bc1c2b81a059142cfffd4fb5a104d0122889de45a37e66e5265acbb560c7",
+   "2024": "869e56bb2b772a8593f3a3aaf5c33f389b8904bbe9e1da8711b512b4d8bb2402",
+   "2025": "ae4f939cd34d8080f32533354e32786cb1c1406cdb72c1aa73b8760ee5b85315"
+  },
+  "schedules_sha256": "4064e83c007a32cb0153ad003c81b76aadddf7a528902927b82f0af73f578755",
+  "odds_api_calls": 0,
+  "bootstrap": {
+   "n_reps": 10000,
+   "seed": 20260,
+   "block_weeks": 2,
+   "scheme": "stratified within season, contiguous 2-week blocks; Spearman and high-vs-low contrasts use the same resampled index draws"
+  },
+  "lag_rule": "expanding team rates from completed games in strictly earlier (season, week) batches; 2015-2025 closed seasons only",
+  "qb_label_source": "scripts/audit_model_only_errors.py::pregame_labels, same realized-starter definition as GitHub #40 and #58",
+  "model_only_source": "reports/baseline_components.parquet restacked with walk_forward_model_only; market columns dropped before the stack",
+  "astra_rigor_note": "GitHub #58 reported Spearman point estimates without 95% CIs. This audit adds 2-week block-bootstrap 95% CIs for Spearman correlations and for direct high-vs-low excess-log-loss contrasts."
+ },
+ "parity": {
+  "n": 2133,
+  "n_stable_qb": 1666,
+  "n_qb_change": 467,
+  "model_only_log_loss": 0.633668692040869,
+  "market_log_loss": 0.609681478773615,
+  "delta_log_loss": 0.023987213267253928
+ },
+ "inventory": {
+  "pbp_full_columns_used": [
+   "game_id",
+   "play_id",
+   "season",
+   "week",
+   "season_type",
+   "posteam",
+   "defteam",
+   "epa",
+   "pass",
+   "rush",
+   "qb_dropback",
+   "qb_kneel",
+   "qb_spike",
+   "special",
+   "play_type",
+   "sack",
+   "qb_hit",
+   "yards_gained",
+   "down",
+   "yardline_100",
+   "third_down_converted",
+   "third_down_failed",
+   "touchdown",
+   "fixed_drive",
+   "fixed_drive_result",
+   "wp",
+   "qtr"
+  ],
+  "coverage_columns_in_default_pbp": [],
+  "pbp_by_season": {
+   "2015": {
+    "n_plays": 46141,
+    "n_dropbacks": 20234,
+    "n_scrimmage": 34212,
+    "sack_missing_on_dropbacks": 0.0,
+    "qb_hit_missing_on_dropbacks": 0.0,
+    "yards_missing_on_scrimmage": 0.0013737869753302934,
+    "epa_missing_on_scrimmage": 0.0,
+    "down_missing_on_scrimmage": 0.0028937215012276394,
+    "third_down_flag_missing_on_third": 0.0019444444444444444,
+    "yardline_missing_on_scrimmage": 0.0,
+    "wp_missing_on_scrimmage": 0.0,
+    "n_third": 7200,
+    "n_red_zone_plays": 4706
+   },
+   "2016": {
+    "n_plays": 45707,
+    "n_dropbacks": 20073,
+    "n_scrimmage": 33938,
+    "sack_missing_on_dropbacks": 0.0,
+    "qb_hit_missing_on_dropbacks": 0.0,
+    "yards_missing_on_scrimmage": 0.0012080853320761387,
+    "epa_missing_on_scrimmage": 0.0,
+    "down_missing_on_scrimmage": 0.0031528080617596794,
+    "third_down_flag_missing_on_third": 0.0021192427239333147,
+    "yardline_missing_on_scrimmage": 0.0,
+    "wp_missing_on_scrimmage": 0.0,
+    "n_third": 7078,
+    "n_red_zone_plays": 5001
+   },
+   "2017": {
+    "n_plays": 45268,
+    "n_dropbacks": 19418,
+    "n_scrimmage": 33578,
+    "sack_missing_on_dropbacks": 0.0,
+    "qb_hit_missing_on_dropbacks": 0.0,
+    "yards_missing_on_scrimmage": 0.0010721305616772888,
+    "epa_missing_on_scrimmage": 0.0,
+    "down_missing_on_scrimmage": 0.0027101078086842574,
+    "third_down_flag_missing_on_third": 0.0019447145436866232,
+    "yardline_missing_on_scrimmage": 0.0,
+    "wp_missing_on_scrimmage": 0.0,
+    "n_third": 7199,
+    "n_red_zone_plays": 4596
+   },
+   "2018": {
+    "n_plays": 45120,
+    "n_dropbacks": 19766,
+    "n_scrimmage": 33411,
+    "sack_missing_on_dropbacks": 0.0,
+    "qb_hit_missing_on_dropbacks": 0.0,
+    "yards_missing_on_scrimmage": 0.0014366525994432972,
+    "epa_missing_on_scrimmage": 0.0,
+    "down_missing_on_scrimmage": 0.004070515698422675,
+    "third_down_flag_missing_on_third": 0.0020685579196217494,
+    "yardline_missing_on_scrimmage": 0.0,
+    "wp_missing_on_scrimmage": 0.0,
+    "n_third": 6768,
+    "n_red_zone_plays": 4945
+   },
+   "2019": {
+    "n_plays": 45339,
+    "n_dropbacks": 19923,
+    "n_scrimmage": 33799,
+    "sack_missing_on_dropbacks": 0.0,
+    "qb_hit_missing_on_dropbacks": 0.0,
+    "yards_missing_on_scrimmage": 0.0015385070564217875,
+    "epa_missing_on_scrimmage": 5.917334832391491e-05,
+    "down_missing_on_scrimmage": 0.0035504008994348946,
+    "third_down_flag_missing_on_third": 0.0026098303610265334,
+    "yardline_missing_on_scrimmage": 2.9586674161957454e-05,
+    "wp_missing_on_scrimmage": 2.9586674161957454e-05,
+    "n_third": 6897,
+    "n_red_zone_plays": 4996
+   },
+   "2020": {
+    "n_plays": 45406,
+    "n_dropbacks": 20024,
+    "n_scrimmage": 33892,
+    "sack_missing_on_dropbacks": 0.0,
+    "qb_hit_missing_on_dropbacks": 0.0,
+    "yards_missing_on_scrimmage": 0.0010621975687477871,
+    "epa_missing_on_scrimmage": 0.0,
+    "down_missing_on_scrimmage": 0.003983240882804202,
+    "third_down_flag_missing_on_third": 0.0019262112905615648,
+    "yardline_missing_on_scrimmage": 0.0,
+    "wp_missing_on_scrimmage": 0.0,
+    "n_third": 6749,
+    "n_red_zone_plays": 5404
+   },
+   "2021": {
+    "n_plays": 47651,
+    "n_dropbacks": 20907,
+    "n_scrimmage": 35638,
+    "sack_missing_on_dropbacks": 0.0,
+    "qb_hit_missing_on_dropbacks": 0.0,
+    "yards_missing_on_scrimmage": 0.0009820977608171054,
+    "epa_missing_on_scrimmage": 0.0,
+    "down_missing_on_scrimmage": 0.004433469891688647,
+    "third_down_flag_missing_on_third": 0.0012308533916849016,
+    "yardline_missing_on_scrimmage": 0.0,
+    "wp_missing_on_scrimmage": 0.0,
+    "n_third": 7312,
+    "n_red_zone_plays": 5687
+   },
+   "2022": {
+    "n_plays": 47157,
+    "n_dropbacks": 20299,
+    "n_scrimmage": 35164,
+    "sack_missing_on_dropbacks": 0.0,
+    "qb_hit_missing_on_dropbacks": 0.0,
+    "yards_missing_on_scrimmage": 0.0011944033670799681,
+    "epa_missing_on_scrimmage": 0.0,
+    "down_missing_on_scrimmage": 0.003725400978273234,
+    "third_down_flag_missing_on_third": 0.0016492578339747114,
+    "yardline_missing_on_scrimmage": 0.0,
+    "wp_missing_on_scrimmage": 0.0,
+    "n_third": 7276,
+    "n_red_zone_plays": 5250
+   },
+   "2023": {
+    "n_plays": 47399,
+    "n_dropbacks": 20775,
+    "n_scrimmage": 35354,
+    "sack_missing_on_dropbacks": 0.0,
+    "qb_hit_missing_on_dropbacks": 0.0,
+    "yards_missing_on_scrimmage": 0.0008768456186004413,
+    "epa_missing_on_scrimmage": 0.0,
+    "down_missing_on_scrimmage": 0.003931662612434237,
+    "third_down_flag_missing_on_third": 0.0010658140154543032,
+    "yardline_missing_on_scrimmage": 0.0,
+    "wp_missing_on_scrimmage": 0.0,
+    "n_third": 7506,
+    "n_red_zone_plays": 5309
+   },
+   "2024": {
+    "n_plays": 47274,
+    "n_dropbacks": 20215,
+    "n_scrimmage": 35082,
+    "sack_missing_on_dropbacks": 0.0,
+    "qb_hit_missing_on_dropbacks": 0.0,
+    "yards_missing_on_scrimmage": 0.0013682230203523175,
+    "epa_missing_on_scrimmage": 0.0,
+    "down_missing_on_scrimmage": 0.004047659768542273,
+    "third_down_flag_missing_on_third": 0.002212083506152357,
+    "yardline_missing_on_scrimmage": 0.0,
+    "wp_missing_on_scrimmage": 0.0,
+    "n_third": 7233,
+    "n_red_zone_plays": 5588
+   },
+   "2025": {
+    "n_plays": 46452,
+    "n_dropbacks": 19830,
+    "n_scrimmage": 34429,
+    "sack_missing_on_dropbacks": 0.0,
+    "qb_hit_missing_on_dropbacks": 0.0,
+    "yards_missing_on_scrimmage": 0.0015974904876702779,
+    "epa_missing_on_scrimmage": 0.0,
+    "down_missing_on_scrimmage": 0.0038920677335966773,
+    "third_down_flag_missing_on_third": 0.0020876826722338203,
+    "yardline_missing_on_scrimmage": 0.0,
+    "wp_missing_on_scrimmage": 0.0,
+    "n_third": 7185,
+    "n_red_zone_plays": 5529
+   }
+  },
+  "participation_by_season": {
+   "2015": {
+    "available": false,
+    "n_rows": 0
+   },
+   "2016": {
+    "available": true,
+    "n_rows": 48434,
+    "n_dropbacks": 20073,
+    "was_pressure_present_on_dropbacks": 0.9075873063318886,
+    "pass_rushers_present_on_dropbacks": 0.9633338315149703,
+    "man_zone_present_on_dropbacks": 0.0,
+    "coverage_shell_present_on_dropbacks": 0.0,
+    "man_zone_missing_on_dropbacks": 1.0
+   },
+   "2017": {
+    "available": true,
+    "n_rows": 47998,
+    "n_dropbacks": 19418,
+    "was_pressure_present_on_dropbacks": 0.8976722628489031,
+    "pass_rushers_present_on_dropbacks": 0.9591616026367288,
+    "man_zone_present_on_dropbacks": 0.0,
+    "coverage_shell_present_on_dropbacks": 0.0,
+    "man_zone_missing_on_dropbacks": 1.0
+   },
+   "2018": {
+    "available": true,
+    "n_rows": 47875,
+    "n_dropbacks": 19766,
+    "was_pressure_present_on_dropbacks": 0.8901143377516948,
+    "pass_rushers_present_on_dropbacks": 0.9939795608620864,
+    "man_zone_present_on_dropbacks": 0.8858646160072853,
+    "coverage_shell_present_on_dropbacks": 0.8858646160072853,
+    "man_zone_missing_on_dropbacks": 0.11413538399271476
+   },
+   "2019": {
+    "available": true,
+    "n_rows": 48034,
+    "n_dropbacks": 19923,
+    "was_pressure_present_on_dropbacks": 0.8921347186668674,
+    "pass_rushers_present_on_dropbacks": 0.9946795161371279,
+    "man_zone_present_on_dropbacks": 0.889273703759474,
+    "coverage_shell_present_on_dropbacks": 0.889273703759474,
+    "man_zone_missing_on_dropbacks": 0.11072629624052603
+   },
+   "2020": {
+    "available": true,
+    "n_rows": 48513,
+    "n_dropbacks": 20024,
+    "was_pressure_present_on_dropbacks": 0.8956252497003596,
+    "pass_rushers_present_on_dropbacks": 0.9940071913703555,
+    "man_zone_present_on_dropbacks": 0.8928785457451058,
+    "coverage_shell_present_on_dropbacks": 0.8928785457451058,
+    "man_zone_missing_on_dropbacks": 0.10712145425489412
+   },
+   "2021": {
+    "available": true,
+    "n_rows": 50714,
+    "n_dropbacks": 20907,
+    "was_pressure_present_on_dropbacks": 0.891806571961544,
+    "pass_rushers_present_on_dropbacks": 0.9932558473238629,
+    "man_zone_present_on_dropbacks": 0.8898455062897594,
+    "coverage_shell_present_on_dropbacks": 0.8898455062897594,
+    "man_zone_missing_on_dropbacks": 0.1101544937102406
+   },
+   "2022": {
+    "available": true,
+    "n_rows": 50150,
+    "n_dropbacks": 20299,
+    "was_pressure_present_on_dropbacks": 0.887137297403813,
+    "pass_rushers_present_on_dropbacks": 0.9944332233114932,
+    "man_zone_present_on_dropbacks": 0.885708655598798,
+    "coverage_shell_present_on_dropbacks": 0.885708655598798,
+    "man_zone_missing_on_dropbacks": 0.11429134440120203
+   },
+   "2023": {
+    "available": true,
+    "n_rows": 46168,
+    "n_dropbacks": 20775,
+    "was_pressure_present_on_dropbacks": 1.0,
+    "pass_rushers_present_on_dropbacks": 0.99971119133574,
+    "man_zone_present_on_dropbacks": 0.9958604091456077,
+    "coverage_shell_present_on_dropbacks": 0.9958604091456077,
+    "man_zone_missing_on_dropbacks": 0.0041395908543922985
+   },
+   "2024": {
+    "available": true,
+    "n_rows": 45919,
+    "n_dropbacks": 20215,
+    "was_pressure_present_on_dropbacks": 1.0,
+    "pass_rushers_present_on_dropbacks": 1.0,
+    "man_zone_present_on_dropbacks": 0.997674993816473,
+    "coverage_shell_present_on_dropbacks": 0.997674993816473,
+    "man_zone_missing_on_dropbacks": 0.002325006183527084
+   },
+   "2025": {
+    "available": true,
+    "n_rows": 45184,
+    "n_dropbacks": 19830,
+    "was_pressure_present_on_dropbacks": 1.0,
+    "pass_rushers_present_on_dropbacks": 1.0,
+    "man_zone_present_on_dropbacks": 0.9991427130610187,
+    "coverage_shell_present_on_dropbacks": 0.9991427130610187,
+    "man_zone_missing_on_dropbacks": 0.0008572869389813414
+   }
+  },
+  "ftn_by_season": {
+   "2015": {
+    "available": false,
+    "n_rows": 0
+   },
+   "2016": {
+    "available": false,
+    "n_rows": 0
+   },
+   "2017": {
+    "available": false,
+    "n_rows": 0
+   },
+   "2018": {
+    "available": false,
+    "n_rows": 0
+   },
+   "2019": {
+    "available": false,
+    "n_rows": 0
+   },
+   "2020": {
+    "available": false,
+    "n_rows": 0
+   },
+   "2021": {
+    "available": false,
+    "n_rows": 0
+   },
+   "2022": {
+    "available": true,
+    "n_rows": 41643,
+    "n_dropbacks": 20299,
+    "n_blitzers_present_on_dropbacks": 0.9966008177742746,
+    "n_pass_rushers_present_on_dropbacks": 0.9966008177742746
+   },
+   "2023": {
+    "available": true,
+    "n_rows": 48225,
+    "n_dropbacks": 20775,
+    "n_blitzers_present_on_dropbacks": 1.0,
+    "n_pass_rushers_present_on_dropbacks": 0.99971119133574
+   },
+   "2024": {
+    "available": true,
+    "n_rows": 48031,
+    "n_dropbacks": 20215,
+    "n_blitzers_present_on_dropbacks": 1.0,
+    "n_pass_rushers_present_on_dropbacks": 1.0
+   },
+   "2025": {
+    "available": true,
+    "n_rows": 47316,
+    "n_dropbacks": 19830,
+    "n_blitzers_present_on_dropbacks": 1.0,
+    "n_pass_rushers_present_on_dropbacks": 1.0
+   }
+  },
+  "file_sha256": {
+   "pbp_full": {
+    "2015": "490bff20b1df058beb8a13a4c5db2c75a3476599ccbbe72db93355838c2e83d6",
+    "2016": "d2d747f407cf04d3d07ab0f0a88510ba1b44417caa821be20405e7f640d7b2ea",
+    "2017": "ef778e19e1a0fa3c47ea5a6bb010330a08b58c80a0c47b33432c1245eebf25c0",
+    "2018": "032e9d18a23eaa3acab71d4b2510e9fc1846c096097ea2efa40f100b326133ce",
+    "2019": "9c106ce7f3dc4ff2268b5036807a2495c302ca9e808efd2bfc1946979f47baa5",
+    "2020": "a5e966c35f0dbe6443dcca1351d4fc39ffa36b6730b03a1c4a0bf43dd6c1fe64",
+    "2021": "b827e09528ab5f49a7a62c6bc89724efa90bd3f7dd404dde5d9b60af48b0906f",
+    "2022": "b50e2670bf06260bbeb9384b41da4779704dc0833bc3512239b109c122ac68eb",
+    "2023": "c60843a37f87dfcd998fa16142599cc355d9460022265f1e54518b9f4388797d",
+    "2024": "4f9a700867da8de02cf382dca35fac9101fc12adabb47acc1cdb2198deba9bc5",
+    "2025": "be32c56e84cf1905f0c8f62f3db56a74b87c6f469a07725b7288d5a3c4502688"
+   },
+   "participation": {
+    "2016": "b83dad918ce03adab223f2258efbbc5fdcedc9c66d1b63c142c5c735dd775304",
+    "2017": "3f984c68fac6c1c068ea32ab9d331f3d9c1fb5cc92deea39766081cc707a010c",
+    "2018": "caef8b354caf1a387772b2fedb21620e74b4ea09ce090e5883b01453ef0a7448",
+    "2019": "9fa394561d6ca16b6eb6825caed7beb349f9102e2292bee077aeffc416028a61",
+    "2020": "92fda3932f8efc894195e13e4b5c91c3759fcfa043a2ac46f4bda9c54a7b7101",
+    "2021": "01284675003b90799258ea41049363c959f9e39e6e7f3b7cedcc536382650176",
+    "2022": "4fb7d594bb81560e04c8f39f870beefb19ce6203487fa92eaba08d057ce78a09",
+    "2023": "565d5927c6279c483921e1576ccc950e947af16a9eaaf2ded44a2de735abe3ad",
+    "2024": "811577aba5cfcc4bf6591d3b4c0720b99d4b51dc81e1fa32fd9cff47d70e1210",
+    "2025": "a36de33b147f6726010e3a19ee967a6bbc829775b9221e91fad5836e3e02242c"
+   },
+   "ftn_charting": {
+    "2022": "00d01d06d1bffd3e53afef1d85efcbed581c2e11956073ef8ad4c65d7d68a250",
+    "2023": "bde3bc1c2b81a059142cfffd4fb5a104d0122889de45a37e66e5265acbb560c7",
+    "2024": "869e56bb2b772a8593f3a3aaf5c33f389b8904bbe9e1da8711b512b4d8bb2402",
+    "2025": "ae4f939cd34d8080f32533354e32786cb1c1406cdb72c1aa73b8760ee5b85315"
+   }
+  },
+  "licenses": {
+   "nflverse_pbp": {
+    "table": "nflverse play-by-play (load_pbp)",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source_url": "https://github.com/nflverse/nflverse-data",
+    "redistribution": "allowed with attribution",
+    "in_current_project_scope": true,
+    "notes": "Default load_pbp in this audit has 372 columns and does not include participation coverage fields. Project slim cache keeps PBP_COLS only."
+   },
+   "nflverse_participation": {
+    "table": "nflverse participation (load_participation)",
+    "license": "CC BY-SA 4.0",
+    "attribution": "NFL NextGenStats via nflverse for 2022 and earlier; FTN Data via nflverse from 2023",
+    "season_coverage": "2016-2025; 2015 unavailable",
+    "in_season_timing": "From 2023, nflverse states participation is provided after all post-season games are completed",
+    "redistribution": "allowed under ShareAlike, not under the site CC BY 4.0 notice",
+    "in_current_project_scope": false
+   },
+   "nflverse_ftn_charting": {
+    "table": "nflverse FTN charting (load_ftn_charting)",
+    "license": "CC BY-SA 4.0",
+    "attribution": "FTN Data via nflverse",
+    "season_coverage": "2022-2025",
+    "in_season_timing": "charted within 48 hours following each game",
+    "redistribution": "allowed under ShareAlike, not under the site CC BY 4.0 notice",
+    "in_current_project_scope": false
+   },
+   "pfr_advstats": {
+    "table": "nflverse PFR advanced stats (load_pfr_advstats)",
+    "license": "PFR-sourced supplement; not part of the current CC BY 4.0 ingest",
+    "season_coverage": "2018 onward",
+    "in_current_project_scope": false,
+    "used_in_this_audit": false
+   }
+  }
+ },
+ "family_sources": {
+  "pressure_sack_hit": {
+   "primary_source": "nflverse PBP columns sack, qb_hit, qb_dropback",
+   "license": "CC BY 4.0",
+   "seasons": "2015-2025",
+   "mean_sack_missing_on_dropbacks": 0.0,
+   "mean_qb_hit_missing_on_dropbacks": 0.0,
+   "true_pressure_source": "participation.was_pressure",
+   "true_pressure_license": "CC BY-SA 4.0",
+   "true_pressure_seasons_with_dropback_coverage_ge_50pct": [
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ]
+  },
+  "explosive": {
+   "primary_source": "nflverse PBP yards_gained, pass, rush; EPA threshold as secondary",
+   "license": "CC BY 4.0",
+   "seasons": "2015-2025",
+   "definition": "pass yards_gained >= 20 or rush yards_gained >= 10 on scrimmage plays",
+   "mean_yards_missing_on_scrimmage": 0.001246401849837882
+  },
+  "third_down": {
+   "primary_source": "nflverse PBP down, third_down_converted, third_down_failed",
+   "license": "CC BY 4.0",
+   "seasons": "2015-2025",
+   "mean_third_flag_missing_on_third": 0.001896244791161302
+  },
+  "red_zone": {
+   "primary_source": "nflverse PBP yardline_100, fixed_drive, touchdown, fixed_drive_result",
+   "license": "CC BY 4.0",
+   "seasons": "2015-2025",
+   "definition": "drive reaches yardline_100 <= 20; success is a touchdown on that drive",
+   "mean_yardline_missing_on_scrimmage": 2.6896976510870414e-06
+  },
+  "pace": {
+   "primary_source": "nflverse PBP scrimmage plays; neutral uses wp in [0.20, 0.80] and qtr <= 3",
+   "license": "CC BY 4.0",
+   "seasons": "2015-2025",
+   "mean_wp_missing_on_scrimmage": 2.6896976510870414e-06
+  },
+  "coverage_shell": {
+   "primary_source": "not in default nflverse PBP; man/zone and coverage shell live in participation; blitz counts live in FTN charting n_blitzers",
+   "license": "CC BY-SA 4.0 for participation and FTN; absent from CC BY 4.0 PBP",
+   "pbp_has_coverage_columns": false,
+   "participation_2015": "unavailable",
+   "man_zone_seasons_with_dropback_coverage_ge_50pct": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "ftn_blitz_seasons": [
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "redistribution_block_for_current_site_license": true
+  }
+ },
+ "lagged_missingness": {
+  "all_2018_2025": {
+   "net_hit_sack": {
+    "n": 2133,
+    "n_missing": 0,
+    "missing_rate": 0.0
+   },
+   "net_explosive": {
+    "n": 2133,
+    "n_missing": 0,
+    "missing_rate": 0.0
+   },
+   "net_third": {
+    "n": 2133,
+    "n_missing": 0,
+    "missing_rate": 0.0
+   },
+   "net_rz_td": {
+    "n": 2133,
+    "n_missing": 0,
+    "missing_rate": 0.0
+   },
+   "net_pace": {
+    "n": 2133,
+    "n_missing": 0,
+    "missing_rate": 0.0
+   },
+   "combined_pace": {
+    "n": 2133,
+    "n_missing": 0,
+    "missing_rate": 0.0
+   },
+   "net_pressure": {
+    "n": 2133,
+    "n_missing": 0,
+    "missing_rate": 0.0
+   },
+   "net_man": {
+    "n": 2133,
+    "n_missing": 15,
+    "missing_rate": 0.007032348804500703
+   },
+   "net_blitz": {
+    "n": 2133,
+    "n_missing": 1064,
+    "missing_rate": 0.49882794186591656
+   }
+  },
+  "stable_qb": {
+   "net_hit_sack": {
+    "n": 1666,
+    "n_missing": 0,
+    "missing_rate": 0.0
+   },
+   "net_explosive": {
+    "n": 1666,
+    "n_missing": 0,
+    "missing_rate": 0.0
+   },
+   "net_third": {
+    "n": 1666,
+    "n_missing": 0,
+    "missing_rate": 0.0
+   },
+   "net_rz_td": {
+    "n": 1666,
+    "n_missing": 0,
+    "missing_rate": 0.0
+   },
+   "net_pace": {
+    "n": 1666,
+    "n_missing": 0,
+    "missing_rate": 0.0
+   },
+   "combined_pace": {
+    "n": 1666,
+    "n_missing": 0,
+    "missing_rate": 0.0
+   },
+   "net_pressure": {
+    "n": 1666,
+    "n_missing": 0,
+    "missing_rate": 0.0
+   },
+   "net_man": {
+    "n": 1666,
+    "n_missing": 3,
+    "missing_rate": 0.001800720288115246
+   },
+   "net_blitz": {
+    "n": 1666,
+    "n_missing": 839,
+    "missing_rate": 0.5036014405762305
+   }
+  }
+ },
+ "leakage_self_check": {
+  "cuts": [
+   [
+    2019,
+    5
+   ],
+   [
+    2021,
+    1
+   ],
+   [
+    2023,
+    10
+   ]
+  ],
+  "rows_compared": 5044,
+  "passed": true
+ },
+ "overlap_vs_lgbm_units": {
+  "all_2018_2025": {
+   "net_sack": {
+    "h_vs_a_pass": -0.1617931478331309,
+    "a_vs_h_pass": 0.15065044654328605,
+    "net_pass": -0.23419882499304362,
+    "h_vs_a_rush": 0.0017130158735528854,
+    "a_vs_h_rush": -0.012660750393218413,
+    "net_rush": 0.009529307400293417,
+    "h_vs_a_sr": -0.18911446550752306,
+    "a_vs_h_sr": 0.17641956677805212,
+    "net_sr": -0.24382889941497504,
+    "max_abs_vs_unit_features": 0.24382889941497504,
+    "n": 2133
+   },
+   "net_qb_hit": {
+    "h_vs_a_pass": -0.0775061174748618,
+    "a_vs_h_pass": 0.09594441370030755,
+    "net_pass": -0.1335531563233253,
+    "h_vs_a_rush": -0.11930355863032042,
+    "a_vs_h_rush": 0.1220975790637421,
+    "net_rush": -0.1590413070744597,
+    "h_vs_a_sr": -0.11060294439726172,
+    "a_vs_h_sr": 0.12499562233316129,
+    "net_sr": -0.15655251089058772,
+    "max_abs_vs_unit_features": 0.1590413070744597,
+    "n": 2133
+   },
+   "net_hit_sack": {
+    "h_vs_a_pass": -0.08426766735141153,
+    "a_vs_h_pass": 0.10268660180654145,
+    "net_pass": -0.1430346070858129,
+    "h_vs_a_rush": -0.10921174098048722,
+    "a_vs_h_rush": 0.1119028180788365,
+    "net_rush": -0.1458210537011745,
+    "h_vs_a_sr": -0.11363683290394791,
+    "a_vs_h_sr": 0.12715387360259933,
+    "net_sr": -0.15963581036802693,
+    "max_abs_vs_unit_features": 0.15963581036802693,
+    "n": 2133
+   },
+   "net_explosive": {
+    "h_vs_a_pass": 0.16231176085146543,
+    "a_vs_h_pass": -0.14911615670090825,
+    "net_pass": 0.23161342398697696,
+    "h_vs_a_rush": 0.14222982492589695,
+    "a_vs_h_rush": -0.1297340452737148,
+    "net_rush": 0.18367313413353456,
+    "h_vs_a_sr": 0.1920487950938357,
+    "a_vs_h_sr": -0.18926577988175844,
+    "net_sr": 0.25556367048427403,
+    "max_abs_vs_unit_features": 0.25556367048427403,
+    "n": 2133
+   },
+   "net_epa_explosive": {
+    "h_vs_a_pass": 0.2738698236783747,
+    "a_vs_h_pass": -0.26973783913210936,
+    "net_pass": 0.4077248977386795,
+    "h_vs_a_rush": 0.0608440689205721,
+    "a_vs_h_rush": -0.04890491481586479,
+    "net_rush": 0.07734737024832287,
+    "h_vs_a_sr": 0.24992737604973145,
+    "a_vs_h_sr": -0.24475606581894951,
+    "net_sr": 0.32991133642187326,
+    "max_abs_vs_unit_features": 0.4077248977386795,
+    "n": 2133
+   },
+   "net_third": {
+    "h_vs_a_pass": 0.2925091704592823,
+    "a_vs_h_pass": -0.27708431775965664,
+    "net_pass": 0.41492430209356324,
+    "h_vs_a_rush": 0.10038955491128268,
+    "a_vs_h_rush": -0.07884670181961886,
+    "net_rush": 0.12443096297410501,
+    "h_vs_a_sr": 0.3354383514815492,
+    "a_vs_h_sr": -0.31687045208145964,
+    "net_sr": 0.4270296981041993,
+    "max_abs_vs_unit_features": 0.4270296981041993,
+    "n": 2133
+   },
+   "net_rz_td": {
+    "h_vs_a_pass": 0.2645747271729581,
+    "a_vs_h_pass": -0.26406315378665884,
+    "net_pass": 0.3980523060661069,
+    "h_vs_a_rush": 0.14249593859725534,
+    "a_vs_h_rush": -0.15796486782663627,
+    "net_rush": 0.19865783609684454,
+    "h_vs_a_sr": 0.26031838362550075,
+    "a_vs_h_sr": -0.2730515063327469,
+    "net_sr": 0.3517517373120636,
+    "max_abs_vs_unit_features": 0.3980523060661069,
+    "n": 2133
+   },
+   "net_pace": {
+    "h_vs_a_pass": 0.015066844264567747,
+    "a_vs_h_pass": 0.014280979920533779,
+    "net_pass": -0.005874306727440805,
+    "h_vs_a_rush": 0.04540366383990953,
+    "a_vs_h_rush": -0.0008931770041982024,
+    "net_rush": 0.030543569979340074,
+    "h_vs_a_sr": 0.015377573612089598,
+    "a_vs_h_sr": 0.007154019273024604,
+    "net_sr": 0.005487431137065524,
+    "max_abs_vs_unit_features": 0.04540366383990953,
+    "n": 2133
+   },
+   "combined_pace": {
+    "h_vs_a_pass": 0.11899377106220307,
+    "a_vs_h_pass": 0.11144940787869015,
+    "net_pass": 0.01009086511591531,
+    "h_vs_a_rush": 0.1387891524796534,
+    "a_vs_h_rush": 0.1638223943001692,
+    "net_rush": -0.016131617024222975,
+    "h_vs_a_sr": 0.10897024677351813,
+    "a_vs_h_sr": 0.10339193242144022,
+    "net_sr": 0.0029485733751495853,
+    "max_abs_vs_unit_features": 0.1638223943001692,
+    "n": 2133
+   },
+   "combined_neutral_pace": {
+    "h_vs_a_pass": 0.07368407099559245,
+    "a_vs_h_pass": 0.04764544288400285,
+    "net_pass": 0.027232435005732712,
+    "h_vs_a_rush": 0.06445356669960624,
+    "a_vs_h_rush": 0.06638347702185288,
+    "net_rush": -0.004400408887640694,
+    "h_vs_a_sr": 0.05987370654124735,
+    "a_vs_h_sr": 0.04398443219003312,
+    "net_sr": 0.011268817908013023,
+    "max_abs_vs_unit_features": 0.07368407099559245,
+    "n": 2133
+   },
+   "net_pressure": {
+    "h_vs_a_pass": -0.16109565297936407,
+    "a_vs_h_pass": 0.15367334219404508,
+    "net_pass": -0.2383975172556986,
+    "h_vs_a_rush": -0.045271490290794324,
+    "a_vs_h_rush": 0.06615391633995439,
+    "net_rush": -0.06924287670540649,
+    "h_vs_a_sr": -0.11533599456402406,
+    "a_vs_h_sr": 0.12461465372030234,
+    "net_sr": -0.15884689674805622,
+    "max_abs_vs_unit_features": 0.2383975172556986,
+    "n": 2133
+   },
+   "net_man": {
+    "h_vs_a_pass": 0.046133892768903534,
+    "a_vs_h_pass": -0.024126366561104486,
+    "net_pass": 0.059071357423325276,
+    "h_vs_a_rush": 0.024747588445893073,
+    "a_vs_h_rush": -0.01765318531511321,
+    "net_rush": 0.030745104809987284,
+    "h_vs_a_sr": 0.02679590222740086,
+    "a_vs_h_sr": -0.00966697383866957,
+    "net_sr": 0.03188082252284854,
+    "max_abs_vs_unit_features": 0.059071357423325276,
+    "n": 2133
+   },
+   "net_blitz": {
+    "h_vs_a_pass": -0.031910493495782496,
+    "a_vs_h_pass": 0.05891704068933791,
+    "net_pass": -0.07006747584770148,
+    "h_vs_a_rush": 0.0035428872071525514,
+    "a_vs_h_rush": -0.010426040563307561,
+    "net_rush": 0.020736040860947453,
+    "h_vs_a_sr": 0.010177918911694958,
+    "a_vs_h_sr": 0.00626659673930095,
+    "net_sr": -0.010293251914251811,
+    "max_abs_vs_unit_features": 0.07006747584770148,
+    "n": 2133
+   }
+  },
+  "stable_qb": {
+   "net_sack": {
+    "h_vs_a_pass": -0.1694351464219339,
+    "a_vs_h_pass": 0.14829782234721414,
+    "net_pass": -0.23606985815451684,
+    "h_vs_a_rush": 0.0019929812421734206,
+    "a_vs_h_rush": -0.011980634923273285,
+    "net_rush": 0.0062516798090691715,
+    "h_vs_a_sr": -0.18868816872879923,
+    "a_vs_h_sr": 0.18027802505427987,
+    "net_sr": -0.24855306411869044,
+    "max_abs_vs_unit_features": 0.24855306411869044,
+    "n": 1666
+   },
+   "net_qb_hit": {
+    "h_vs_a_pass": -0.08250291539952935,
+    "a_vs_h_pass": 0.11147393051482822,
+    "net_pass": -0.1483302041775221,
+    "h_vs_a_rush": -0.1155330284969903,
+    "a_vs_h_rush": 0.12826338272139867,
+    "net_rush": -0.1616535133646837,
+    "h_vs_a_sr": -0.11570594612137564,
+    "a_vs_h_sr": 0.13939562692568394,
+    "net_sr": -0.16876450672683024,
+    "max_abs_vs_unit_features": 0.16876450672683024,
+    "n": 1666
+   },
+   "net_hit_sack": {
+    "h_vs_a_pass": -0.09103320505880329,
+    "a_vs_h_pass": 0.11736687087163208,
+    "net_pass": -0.15807323983436658,
+    "h_vs_a_rush": -0.10455694786223636,
+    "a_vs_h_rush": 0.11923540213277223,
+    "net_rush": -0.14867665706338307,
+    "h_vs_a_sr": -0.11952022106529019,
+    "a_vs_h_sr": 0.14113400025293277,
+    "net_sr": -0.17225727301896943,
+    "max_abs_vs_unit_features": 0.17225727301896943,
+    "n": 1666
+   },
+   "net_explosive": {
+    "h_vs_a_pass": 0.16853200269390978,
+    "a_vs_h_pass": -0.16657835169931068,
+    "net_pass": 0.24878771950097178,
+    "h_vs_a_rush": 0.12404022683344969,
+    "a_vs_h_rush": -0.13298851926185282,
+    "net_rush": 0.1737982412277805,
+    "h_vs_a_sr": 0.19540951872569579,
+    "a_vs_h_sr": -0.20685081763051041,
+    "net_sr": 0.2693096330930108,
+    "max_abs_vs_unit_features": 0.2693096330930108,
+    "n": 1666
+   },
+   "net_epa_explosive": {
+    "h_vs_a_pass": 0.2944499591694522,
+    "a_vs_h_pass": -0.2669885477172759,
+    "net_pass": 0.4198289779765081,
+    "h_vs_a_rush": 0.05055712909201034,
+    "a_vs_h_rush": -0.04024117015602752,
+    "net_rush": 0.06528232655276155,
+    "h_vs_a_sr": 0.25553968924588916,
+    "a_vs_h_sr": -0.24385671777101053,
+    "net_sr": 0.33517430708076607,
+    "max_abs_vs_unit_features": 0.4198289779765081,
+    "n": 1666
+   },
+   "net_third": {
+    "h_vs_a_pass": 0.3031880032610979,
+    "a_vs_h_pass": -0.2676939100353577,
+    "net_pass": 0.41909964718713894,
+    "h_vs_a_rush": 0.08847989332732718,
+    "a_vs_h_rush": -0.055880460130030375,
+    "net_rush": 0.10151579106325971,
+    "h_vs_a_sr": 0.32827851093744126,
+    "a_vs_h_sr": -0.3042537256800286,
+    "net_sr": 0.4151988874798935,
+    "max_abs_vs_unit_features": 0.41909964718713894,
+    "n": 1666
+   },
+   "net_rz_td": {
+    "h_vs_a_pass": 0.27310946882360326,
+    "a_vs_h_pass": -0.27455031235081945,
+    "net_pass": 0.41503988745095144,
+    "h_vs_a_rush": 0.1288582450928133,
+    "a_vs_h_rush": -0.15761527231233288,
+    "net_rush": 0.18877895359573812,
+    "h_vs_a_sr": 0.2637483379025827,
+    "a_vs_h_sr": -0.2767182912011089,
+    "net_sr": 0.3565444050802441,
+    "max_abs_vs_unit_features": 0.41503988745095144,
+    "n": 1666
+   },
+   "net_pace": {
+    "h_vs_a_pass": 0.0179689885289921,
+    "a_vs_h_pass": 0.02151379359638353,
+    "net_pass": -0.006176581552448199,
+    "h_vs_a_rush": 0.040704083003621445,
+    "a_vs_h_rush": 0.018543042021541337,
+    "net_rush": 0.011986412509842106,
+    "h_vs_a_sr": 0.00782664197750456,
+    "a_vs_h_sr": 0.016284496131226456,
+    "net_sr": -0.004487811109234012,
+    "max_abs_vs_unit_features": 0.040704083003621445,
+    "n": 1666
+   },
+   "combined_pace": {
+    "h_vs_a_pass": 0.10461733717108465,
+    "a_vs_h_pass": 0.11278275530424153,
+    "net_pass": -0.0006407907100237811,
+    "h_vs_a_rush": 0.12850364508657855,
+    "a_vs_h_rush": 0.15942518346884227,
+    "net_rush": -0.02060961981104125,
+    "h_vs_a_sr": 0.09405065886515922,
+    "a_vs_h_sr": 0.10038850437836198,
+    "net_sr": -0.0057304539188430675,
+    "max_abs_vs_unit_features": 0.15942518346884227,
+    "n": 1666
+   },
+   "combined_neutral_pace": {
+    "h_vs_a_pass": 0.0493361681779372,
+    "a_vs_h_pass": 0.049853371808070146,
+    "net_pass": 0.011339067866222434,
+    "h_vs_a_rush": 0.06444657512100496,
+    "a_vs_h_rush": 0.05940324609487535,
+    "net_rush": -0.0009428827788208004,
+    "h_vs_a_sr": 0.04540775074181007,
+    "a_vs_h_sr": 0.03996216217351416,
+    "net_sr": 0.002351623559226518,
+    "max_abs_vs_unit_features": 0.06444657512100496,
+    "n": 1666
+   },
+   "net_pressure": {
+    "h_vs_a_pass": -0.16698531744934225,
+    "a_vs_h_pass": 0.1652051601943976,
+    "net_pass": -0.2544280800243053,
+    "h_vs_a_rush": -0.0347715317907834,
+    "a_vs_h_rush": 0.07064744151847739,
+    "net_rush": -0.0657886514258097,
+    "h_vs_a_sr": -0.11561411282845147,
+    "a_vs_h_sr": 0.1321277511474766,
+    "net_sr": -0.16385331350069493,
+    "max_abs_vs_unit_features": 0.2544280800243053,
+    "n": 1666
+   },
+   "net_man": {
+    "h_vs_a_pass": 0.059689361235094884,
+    "a_vs_h_pass": -0.043250726438486806,
+    "net_pass": 0.08413913449077,
+    "h_vs_a_rush": 0.02119576634271599,
+    "a_vs_h_rush": -0.033053874800595746,
+    "net_rush": 0.0382841061429285,
+    "h_vs_a_sr": 0.050402196273067065,
+    "a_vs_h_sr": -0.024727823525001327,
+    "net_sr": 0.0588438891790765,
+    "max_abs_vs_unit_features": 0.08413913449077,
+    "n": 1666
+   },
+   "net_blitz": {
+    "h_vs_a_pass": -0.03209290067615255,
+    "a_vs_h_pass": 0.03858521521113892,
+    "net_pass": -0.052984448308884546,
+    "h_vs_a_rush": 0.006017095331403602,
+    "a_vs_h_rush": -0.005760783746132678,
+    "net_rush": 0.02013290268064875,
+    "h_vs_a_sr": 0.021468901094364116,
+    "a_vs_h_sr": 0.006201399506658011,
+    "net_sr": -0.002770630430603039,
+    "max_abs_vs_unit_features": 0.052984448308884546,
+    "n": 1666
+   }
+  }
+ },
+ "residuals": {
+  "all_2018_2025": {
+   "pressure_sack_hit": {
+    "abs_net_hit_sack": {
+     "spearman_vs_excess_ll": {
+      "n": 2133,
+      "spearman": -0.03728237598306952,
+      "ci_95_low": -0.07591742854542116,
+      "ci_95_high": 0.0009141563741131116,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     },
+     "high_low_contrast": {
+      "n": 2133,
+      "n_high": 1067,
+      "n_low": 1066,
+      "median": 0.02060988363852878,
+      "split_rule": "median on the evaluated slice; high is value >= median",
+      "delta_high": 0.017722352411673987,
+      "delta_low": 0.03025795110299857,
+      "contrast_high_minus_low": -0.012535598691324583,
+      "ci_95_low": -0.027237270300609122,
+      "ci_95_high": 0.001954365868385298,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     }
+    },
+    "net_hit_sack": {
+     "spearman_vs_excess_ll": {
+      "n": 2133,
+      "spearman": 0.0038449411696850288,
+      "ci_95_low": -0.03151669956967494,
+      "ci_95_high": 0.038711584207785914,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     },
+     "high_low_contrast": {
+      "n": 2133,
+      "n_high": 1067,
+      "n_low": 1066,
+      "median": 0.0004585615203067106,
+      "split_rule": "median on the evaluated slice; high is value >= median",
+      "delta_high": 0.021554176880214618,
+      "delta_low": 0.026422532052404905,
+      "contrast_high_minus_low": -0.004868355172190288,
+      "ci_95_low": -0.01826939389271344,
+      "ci_95_high": 0.008283551021603539,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     }
+    },
+    "abs_net_pressure": {
+     "spearman_vs_excess_ll": {
+      "n": 2133,
+      "spearman": -0.023759453055436603,
+      "ci_95_low": -0.06738449061748457,
+      "ci_95_high": 0.019416032755707982,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     },
+     "high_low_contrast": {
+      "n": 2133,
+      "n_high": 1067,
+      "n_low": 1066,
+      "median": 0.03224747158861552,
+      "split_rule": "median on the evaluated slice; high is value >= median",
+      "delta_high": 0.021943654174967055,
+      "delta_low": 0.026032689394336565,
+      "contrast_high_minus_low": -0.00408903521936951,
+      "ci_95_low": -0.0196689625582135,
+      "ci_95_high": 0.011790851105254654,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     }
+    },
+    "net_pressure": {
+     "spearman_vs_excess_ll": {
+      "n": 2133,
+      "spearman": 0.029347105648178586,
+      "ci_95_low": -0.004197278078018069,
+      "ci_95_high": 0.06312545994336677,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     },
+     "high_low_contrast": {
+      "n": 2133,
+      "n_high": 1067,
+      "n_low": 1066,
+      "median": -0.0013340307070572877,
+      "split_rule": "median on the evaluated slice; high is value >= median",
+      "delta_high": 0.02590264488515427,
+      "delta_low": 0.022069984809186694,
+      "contrast_high_minus_low": 0.003832660075967574,
+      "ci_95_low": -0.009653195965735505,
+      "ci_95_high": 0.017967722404934484,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     }
+    }
+   },
+   "explosive": {
+    "abs_net_explosive": {
+     "spearman_vs_excess_ll": {
+      "n": 2133,
+      "spearman": -0.029739363886978485,
+      "ci_95_low": -0.06720661725562105,
+      "ci_95_high": 0.008078561353162183,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     },
+     "high_low_contrast": {
+      "n": 2133,
+      "n_high": 1067,
+      "n_low": 1066,
+      "median": 0.0066393145629574934,
+      "split_rule": "median on the evaluated slice; high is value >= median",
+      "delta_high": 0.023772722053935953,
+      "delta_low": 0.02420190569184143,
+      "contrast_high_minus_low": -0.0004291836379054781,
+      "ci_95_low": -0.014810508136798956,
+      "ci_95_high": 0.014524479737147064,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     }
+    },
+    "net_explosive": {
+     "spearman_vs_excess_ll": {
+      "n": 2133,
+      "spearman": -0.007053922747960935,
+      "ci_95_low": -0.04980671263338416,
+      "ci_95_high": 0.03635707669270226,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     },
+     "high_low_contrast": {
+      "n": 2133,
+      "n_high": 1067,
+      "n_low": 1066,
+      "median": 6.73382689682922e-05,
+      "split_rule": "median on the evaluated slice; high is value >= median",
+      "delta_high": 0.024327009808328543,
+      "delta_low": 0.023647097967698,
+      "contrast_high_minus_low": 0.0006799118406305427,
+      "ci_95_low": -0.01339746718920262,
+      "ci_95_high": 0.0155128789041609,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     }
+    }
+   },
+   "third_down": {
+    "abs_net_third": {
+     "spearman_vs_excess_ll": {
+      "n": 2133,
+      "spearman": -0.015066096085756603,
+      "ci_95_low": -0.050322886997777115,
+      "ci_95_high": 0.02145479554025908,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     },
+     "high_low_contrast": {
+      "n": 2133,
+      "n_high": 1067,
+      "n_low": 1066,
+      "median": 0.0325737130554688,
+      "split_rule": "median on the evaluated slice; high is value >= median",
+      "delta_high": 0.0215847960275985,
+      "delta_low": 0.02639188418161822,
+      "contrast_high_minus_low": -0.004807088154019722,
+      "ci_95_low": -0.02068752795504131,
+      "ci_95_high": 0.010787519716209617,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     }
+    },
+    "net_third": {
+     "spearman_vs_excess_ll": {
+      "n": 2133,
+      "spearman": 0.010225809311055805,
+      "ci_95_low": -0.028351666010923256,
+      "ci_95_high": 0.048025230267897685,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     },
+     "high_low_contrast": {
+      "n": 2133,
+      "n_high": 1067,
+      "n_low": 1066,
+      "median": 0.0011387119879938679,
+      "split_rule": "median on the evaluated slice; high is value >= median",
+      "delta_high": 0.02243479904436685,
+      "delta_low": 0.025541083788661538,
+      "contrast_high_minus_low": -0.003106284744294689,
+      "ci_95_low": -0.02107555754391613,
+      "ci_95_high": 0.01390202885544638,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     }
+    }
+   },
+   "red_zone": {
+    "abs_net_rz_td": {
+     "spearman_vs_excess_ll": {
+      "n": 2133,
+      "spearman": -0.02536961338837952,
+      "ci_95_low": -0.061995771466854914,
+      "ci_95_high": 0.009142522919274435,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     },
+     "high_low_contrast": {
+      "n": 2133,
+      "n_high": 1067,
+      "n_low": 1066,
+      "median": 0.04664376509517831,
+      "split_rule": "median on the evaluated slice; high is value >= median",
+      "delta_high": 0.025703866907919853,
+      "delta_low": 0.02226894925731908,
+      "contrast_high_minus_low": 0.0034349176506007738,
+      "ci_95_low": -0.009383263859752949,
+      "ci_95_high": 0.016354517692483334,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     }
+    },
+    "net_rz_td": {
+     "spearman_vs_excess_ll": {
+      "n": 2133,
+      "spearman": -0.02060157280045052,
+      "ci_95_low": -0.0629074245933131,
+      "ci_95_high": 0.02216693152713123,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     },
+     "high_low_contrast": {
+      "n": 2133,
+      "n_high": 1067,
+      "n_low": 1066,
+      "median": 0.00024407982914387283,
+      "split_rule": "median on the evaluated slice; high is value >= median",
+      "delta_high": 0.019362519813662295,
+      "delta_low": 0.02861624508243429,
+      "contrast_high_minus_low": -0.009253725268771995,
+      "ci_95_low": -0.02563405665616046,
+      "ci_95_high": 0.007747876578710589,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     }
+    }
+   },
+   "pace": {
+    "abs_pace_diff": {
+     "spearman_vs_excess_ll": {
+      "n": 2133,
+      "spearman": 0.009176695233493714,
+      "ci_95_low": -0.033688650759345205,
+      "ci_95_high": 0.05351671403114363,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     },
+     "high_low_contrast": {
+      "n": 2133,
+      "n_high": 1067,
+      "n_low": 1066,
+      "median": 1.5790870488322781,
+      "split_rule": "median on the evaluated slice; high is value >= median",
+      "delta_high": 0.023277517859845137,
+      "delta_low": 0.024697574430204376,
+      "contrast_high_minus_low": -0.0014200565703592384,
+      "ci_95_low": -0.017847302265910952,
+      "ci_95_high": 0.0151312975887779,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     }
+    },
+    "net_pace": {
+     "spearman_vs_excess_ll": {
+      "n": 2133,
+      "spearman": -0.0006690142371154563,
+      "ci_95_low": -0.042184580765175284,
+      "ci_95_high": 0.0408091378836166,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     },
+     "high_low_contrast": {
+      "n": 2133,
+      "n_high": 1067,
+      "n_low": 1066,
+      "median": -0.02688741721854626,
+      "split_rule": "median on the evaluated slice; high is value >= median",
+      "delta_high": 0.02426648201679463,
+      "delta_low": 0.02370768253952416,
+      "contrast_high_minus_low": 0.0005587994772704719,
+      "ci_95_low": -0.015791169826521824,
+      "ci_95_high": 0.01621399141060587,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     }
+    },
+    "combined_pace": {
+     "spearman_vs_excess_ll": {
+      "n": 2133,
+      "spearman": -0.014264227531222659,
+      "ci_95_low": -0.05447320662023377,
+      "ci_95_high": 0.02684204241043764,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     },
+     "high_low_contrast": {
+      "n": 2133,
+      "n_high": 1067,
+      "n_low": 1066,
+      "median": 131.58474576271186,
+      "split_rule": "median on the evaluated slice; high is value >= median",
+      "delta_high": 0.019227953960419486,
+      "delta_low": 0.028750937170061008,
+      "contrast_high_minus_low": -0.009522983209641522,
+      "ci_95_low": -0.025759499288065795,
+      "ci_95_high": 0.006544713058630798,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     }
+    },
+    "combined_neutral_pace": {
+     "spearman_vs_excess_ll": {
+      "n": 2133,
+      "spearman": 0.009321516862200733,
+      "ci_95_low": -0.02847057304303186,
+      "ci_95_high": 0.04781369119924252,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     },
+     "high_low_contrast": {
+      "n": 2133,
+      "n_high": 1067,
+      "n_low": 1066,
+      "median": 67.87366210540577,
+      "split_rule": "median on the evaluated slice; high is value >= median",
+      "delta_high": 0.01997054628332952,
+      "delta_low": 0.02800764823146344,
+      "contrast_high_minus_low": -0.00803710194813392,
+      "ci_95_low": -0.024523609378545846,
+      "ci_95_high": 0.008737911821321016,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     }
+    }
+   },
+   "coverage_shell": {
+    "abs_net_man": {
+     "spearman_vs_excess_ll": {
+      "n": 2118,
+      "spearman": -0.03527891363382426,
+      "ci_95_low": -0.07511710932827577,
+      "ci_95_high": 0.003566935527579098,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     },
+     "high_low_contrast": {
+      "n": 2118,
+      "n_high": 1059,
+      "n_low": 1059,
+      "median": 0.07696353422519323,
+      "split_rule": "median on the evaluated slice; high is value >= median",
+      "delta_high": 0.020997372635625615,
+      "delta_low": 0.027474563074988755,
+      "contrast_high_minus_low": -0.00647719043936314,
+      "ci_95_low": -0.020575556197621674,
+      "ci_95_high": 0.0076760434625344045,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     }
+    },
+    "net_man": {
+     "spearman_vs_excess_ll": {
+      "n": 2118,
+      "spearman": -0.03279626413131401,
+      "ci_95_low": -0.07794632157085499,
+      "ci_95_high": 0.01233345095969592,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     },
+     "high_low_contrast": {
+      "n": 2118,
+      "n_high": 1059,
+      "n_low": 1059,
+      "median": 0.001929184863401684,
+      "split_rule": "median on the evaluated slice; high is value >= median",
+      "delta_high": 0.025767185947813843,
+      "delta_low": 0.022704749762800524,
+      "contrast_high_minus_low": 0.003062436185013319,
+      "ci_95_low": -0.014188533188910198,
+      "ci_95_high": 0.02047223093990688,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     }
+    },
+    "abs_net_blitz": {
+     "spearman_vs_excess_ll": {
+      "n": 1069,
+      "spearman": 0.030064030960796382,
+      "ci_95_low": -0.01497924702890994,
+      "ci_95_high": 0.07500330897263369,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     },
+     "high_low_contrast": {
+      "n": 1069,
+      "n_high": 535,
+      "n_low": 534,
+      "median": 0.05679298029558477,
+      "split_rule": "median on the evaluated slice; high is value >= median",
+      "delta_high": 0.026658266470373265,
+      "delta_low": 0.025123191867424798,
+      "contrast_high_minus_low": 0.0015350746029484663,
+      "ci_95_low": -0.013908225722743256,
+      "ci_95_high": 0.0170377177378272,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     }
+    },
+    "net_blitz": {
+     "spearman_vs_excess_ll": {
+      "n": 1069,
+      "spearman": 0.008871417307140892,
+      "ci_95_low": -0.021420357150108402,
+      "ci_95_high": 0.03900416831840714,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     },
+     "high_low_contrast": {
+      "n": 1069,
+      "n_high": 535,
+      "n_low": 534,
+      "median": 0.0012044315340095368,
+      "split_rule": "median on the evaluated slice; high is value >= median",
+      "delta_high": 0.02941404381194954,
+      "delta_low": 0.022362253894122726,
+      "contrast_high_minus_low": 0.007051789917826814,
+      "ci_95_low": -0.00834275761502948,
+      "ci_95_high": 0.024163437953185048,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     }
+    }
+   }
+  },
+  "stable_qb": {
+   "pressure_sack_hit": {
+    "abs_net_hit_sack": {
+     "spearman_vs_excess_ll": {
+      "n": 1666,
+      "spearman": -0.041461600285633796,
+      "ci_95_low": -0.08443873784964503,
+      "ci_95_high": 0.0016075512541898224,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     },
+     "high_low_contrast": {
+      "n": 1666,
+      "n_high": 833,
+      "n_low": 833,
+      "median": 0.020676020673672225,
+      "split_rule": "median on the evaluated slice; high is value >= median",
+      "delta_high": 0.012069423779861794,
+      "delta_low": 0.022637339597521185,
+      "contrast_high_minus_low": -0.01056791581765939,
+      "ci_95_low": -0.024182950931643084,
+      "ci_95_high": 0.003118475655460762,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     }
+    },
+    "net_hit_sack": {
+     "spearman_vs_excess_ll": {
+      "n": 1666,
+      "spearman": 0.004948494094698467,
+      "ci_95_low": -0.03617370759253499,
+      "ci_95_high": 0.0462159176307324,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     },
+     "high_low_contrast": {
+      "n": 1666,
+      "n_high": 833,
+      "n_low": 833,
+      "median": 0.0008716544305466603,
+      "split_rule": "median on the evaluated slice; high is value >= median",
+      "delta_high": 0.016976423957370503,
+      "delta_low": 0.017730339420012474,
+      "contrast_high_minus_low": -0.0007539154626419707,
+      "ci_95_low": -0.015736671282386996,
+      "ci_95_high": 0.014001316739018244,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     }
+    },
+    "abs_net_pressure": {
+     "spearman_vs_excess_ll": {
+      "n": 1666,
+      "spearman": -0.0238043731573597,
+      "ci_95_low": -0.07473692633891811,
+      "ci_95_high": 0.027930661688287662,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     },
+     "high_low_contrast": {
+      "n": 1666,
+      "n_high": 833,
+      "n_low": 833,
+      "median": 0.03345623706603834,
+      "split_rule": "median on the evaluated slice; high is value >= median",
+      "delta_high": 0.015038940036760411,
+      "delta_low": 0.019667823340622566,
+      "contrast_high_minus_low": -0.0046288833038621545,
+      "ci_95_low": -0.021951404625015245,
+      "ci_95_high": 0.012927506197334144,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     }
+    },
+    "net_pressure": {
+     "spearman_vs_excess_ll": {
+      "n": 1666,
+      "spearman": 0.02765845714734928,
+      "ci_95_low": -0.016546571910835927,
+      "ci_95_high": 0.07289516955747541,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     },
+     "high_low_contrast": {
+      "n": 1666,
+      "n_high": 833,
+      "n_low": 833,
+      "median": -0.0009151231378727032,
+      "split_rule": "median on the evaluated slice; high is value >= median",
+      "delta_high": 0.018612565634622474,
+      "delta_low": 0.016094197742760503,
+      "contrast_high_minus_low": 0.00251836789186197,
+      "ci_95_low": -0.013384896582362839,
+      "ci_95_high": 0.018192920085246155,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     }
+    }
+   },
+   "explosive": {
+    "abs_net_explosive": {
+     "spearman_vs_excess_ll": {
+      "n": 1666,
+      "spearman": -0.01095810817395912,
+      "ci_95_low": -0.05160887287904687,
+      "ci_95_high": 0.029515402479799144,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     },
+     "high_low_contrast": {
+      "n": 1666,
+      "n_high": 833,
+      "n_low": 833,
+      "median": 0.00652636619196402,
+      "split_rule": "median on the evaluated slice; high is value >= median",
+      "delta_high": 0.016510564405982635,
+      "delta_low": 0.01819619897140034,
+      "contrast_high_minus_low": -0.001685634565417704,
+      "ci_95_low": -0.014650526642839798,
+      "ci_95_high": 0.011201956019804062,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     }
+    },
+    "net_explosive": {
+     "spearman_vs_excess_ll": {
+      "n": 1666,
+      "spearman": -0.0018215661886927634,
+      "ci_95_low": -0.05146885696038309,
+      "ci_95_high": 0.04833259274221529,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     },
+     "high_low_contrast": {
+      "n": 1666,
+      "n_high": 833,
+      "n_low": 833,
+      "median": 0.00014237113066925544,
+      "split_rule": "median on the evaluated slice; high is value >= median",
+      "delta_high": 0.016082356735544562,
+      "delta_low": 0.018624406641838415,
+      "contrast_high_minus_low": -0.0025420499062938536,
+      "ci_95_low": -0.0188565986679067,
+      "ci_95_high": 0.013793768829945617,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     }
+    }
+   },
+   "third_down": {
+    "abs_net_third": {
+     "spearman_vs_excess_ll": {
+      "n": 1666,
+      "spearman": 0.004253857382055272,
+      "ci_95_low": -0.03651235245685958,
+      "ci_95_high": 0.04493573611758432,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     },
+     "high_low_contrast": {
+      "n": 1666,
+      "n_high": 833,
+      "n_low": 833,
+      "median": 0.03241710186052968,
+      "split_rule": "median on the evaluated slice; high is value >= median",
+      "delta_high": 0.019386944570201126,
+      "delta_low": 0.015319818807181852,
+      "contrast_high_minus_low": 0.004067125763019274,
+      "ci_95_low": -0.011349796840801374,
+      "ci_95_high": 0.020045165895822486,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     }
+    },
+    "net_third": {
+     "spearman_vs_excess_ll": {
+      "n": 1666,
+      "spearman": 0.018877684506575534,
+      "ci_95_low": -0.025829771364264235,
+      "ci_95_high": 0.06162237275585327,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     },
+     "high_low_contrast": {
+      "n": 1666,
+      "n_high": 833,
+      "n_low": 833,
+      "median": 0.0012159625921018546,
+      "split_rule": "median on the evaluated slice; high is value >= median",
+      "delta_high": 0.017992834398199715,
+      "delta_low": 0.01671392897918326,
+      "contrast_high_minus_low": 0.0012789054190164538,
+      "ci_95_low": -0.013933527259872205,
+      "ci_95_high": 0.015988969210269342,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     }
+    }
+   },
+   "red_zone": {
+    "abs_net_rz_td": {
+     "spearman_vs_excess_ll": {
+      "n": 1666,
+      "spearman": -0.021198980086530306,
+      "ci_95_low": -0.06279657566212303,
+      "ci_95_high": 0.018686746815591373,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     },
+     "high_low_contrast": {
+      "n": 1666,
+      "n_high": 833,
+      "n_low": 833,
+      "median": 0.046673278505306226,
+      "split_rule": "median on the evaluated slice; high is value >= median",
+      "delta_high": 0.020116360039317646,
+      "delta_low": 0.014590403338065331,
+      "contrast_high_minus_low": 0.005525956701252315,
+      "ci_95_low": -0.00724552697406161,
+      "ci_95_high": 0.018010216525633477,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     }
+    },
+    "net_rz_td": {
+     "spearman_vs_excess_ll": {
+      "n": 1666,
+      "spearman": -0.008454085439360652,
+      "ci_95_low": -0.05825585027704352,
+      "ci_95_high": 0.040009786994763284,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     },
+     "high_low_contrast": {
+      "n": 1666,
+      "n_high": 833,
+      "n_low": 833,
+      "median": -0.00035806115287856377,
+      "split_rule": "median on the evaluated slice; high is value >= median",
+      "delta_high": 0.013234366936239821,
+      "delta_low": 0.021472396441143158,
+      "contrast_high_minus_low": -0.008238029504903337,
+      "ci_95_low": -0.02567106466372382,
+      "ci_95_high": 0.008995716064672862,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     }
+    }
+   },
+   "pace": {
+    "abs_pace_diff": {
+     "spearman_vs_excess_ll": {
+      "n": 1666,
+      "spearman": 0.009581018258017613,
+      "ci_95_low": -0.033265987494583545,
+      "ci_95_high": 0.05359734198377268,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     },
+     "high_low_contrast": {
+      "n": 1666,
+      "n_high": 833,
+      "n_low": 833,
+      "median": 1.6159629843840442,
+      "split_rule": "median on the evaluated slice; high is value >= median",
+      "delta_high": 0.015030996456334616,
+      "delta_low": 0.01967576692104836,
+      "contrast_high_minus_low": -0.004644770464713744,
+      "ci_95_low": -0.01944941350881654,
+      "ci_95_high": 0.009894500594730442,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     }
+    },
+    "net_pace": {
+     "spearman_vs_excess_ll": {
+      "n": 1666,
+      "spearman": 0.006384595511182391,
+      "ci_95_low": -0.03994268053626503,
+      "ci_95_high": 0.052675287933880204,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     },
+     "high_low_contrast": {
+      "n": 1666,
+      "n_high": 833,
+      "n_low": 833,
+      "median": -0.05973748473748941,
+      "split_rule": "median on the evaluated slice; high is value >= median",
+      "delta_high": 0.019053908340923253,
+      "delta_low": 0.015652855036459724,
+      "contrast_high_minus_low": 0.0034010533044635284,
+      "ci_95_low": -0.011853590309959952,
+      "ci_95_high": 0.01815923276023489,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     }
+    },
+    "combined_pace": {
+     "spearman_vs_excess_ll": {
+      "n": 1666,
+      "spearman": 0.0032957595963730114,
+      "ci_95_low": -0.041519150699455734,
+      "ci_95_high": 0.04876237714776685,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     },
+     "high_low_contrast": {
+      "n": 1666,
+      "n_high": 833,
+      "n_low": 833,
+      "median": 131.65019893899205,
+      "split_rule": "median on the evaluated slice; high is value >= median",
+      "delta_high": 0.018746882915672905,
+      "delta_low": 0.015959880461710076,
+      "contrast_high_minus_low": 0.0027870024539628294,
+      "ci_95_low": -0.012505032397199307,
+      "ci_95_high": 0.01834506672576632,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     }
+    },
+    "combined_neutral_pace": {
+     "spearman_vs_excess_ll": {
+      "n": 1666,
+      "spearman": 0.0065582722529076674,
+      "ci_95_low": -0.03678292397121006,
+      "ci_95_high": 0.05006582464935888,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     },
+     "high_low_contrast": {
+      "n": 1666,
+      "n_high": 833,
+      "n_low": 833,
+      "median": 67.871932173137,
+      "split_rule": "median on the evaluated slice; high is value >= median",
+      "delta_high": 0.017752405348642045,
+      "delta_low": 0.016954358028740936,
+      "contrast_high_minus_low": 0.0007980473199011087,
+      "ci_95_low": -0.015173733022247952,
+      "ci_95_high": 0.01697014413751837,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     }
+    }
+   },
+   "coverage_shell": {
+    "abs_net_man": {
+     "spearman_vs_excess_ll": {
+      "n": 1663,
+      "spearman": -0.02155137198810446,
+      "ci_95_low": -0.0695277906775163,
+      "ci_95_high": 0.025566090636187856,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     },
+     "high_low_contrast": {
+      "n": 1663,
+      "n_high": 832,
+      "n_low": 831,
+      "median": 0.0797601672918759,
+      "split_rule": "median on the evaluated slice; high is value >= median",
+      "delta_high": 0.016171086729831176,
+      "delta_low": 0.018405813673326846,
+      "contrast_high_minus_low": -0.00223472694349567,
+      "ci_95_low": -0.017552474036680664,
+      "ci_95_high": 0.012575618217123094,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     }
+    },
+    "net_man": {
+     "spearman_vs_excess_ll": {
+      "n": 1663,
+      "spearman": -0.05604272436015719,
+      "ci_95_low": -0.10909184996207082,
+      "ci_95_high": -0.0019516802256278728,
+      "crosses_zero": false,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     },
+     "high_low_contrast": {
+      "n": 1663,
+      "n_high": 832,
+      "n_low": 831,
+      "median": -0.0016310926014382332,
+      "split_rule": "median on the evaluated slice; high is value >= median",
+      "delta_high": 0.010841110565598354,
+      "delta_low": 0.023742203767961868,
+      "contrast_high_minus_low": -0.012901093202363514,
+      "ci_95_low": -0.03157516459404131,
+      "ci_95_high": 0.005755662585947639,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     }
+    },
+    "abs_net_blitz": {
+     "spearman_vs_excess_ll": {
+      "n": 827,
+      "spearman": 0.05235808595668212,
+      "ci_95_low": -0.0043450761322914545,
+      "ci_95_high": 0.10682665011948732,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     },
+     "high_low_contrast": {
+      "n": 827,
+      "n_high": 414,
+      "n_low": 413,
+      "median": 0.05940481789983698,
+      "split_rule": "median on the evaluated slice; high is value >= median",
+      "delta_high": 0.020966822065490418,
+      "delta_low": 0.01637464287022608,
+      "contrast_high_minus_low": 0.004592179195264338,
+      "ci_95_low": -0.01395970200936915,
+      "ci_95_high": 0.023704239913463623,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     }
+    },
+    "net_blitz": {
+     "spearman_vs_excess_ll": {
+      "n": 827,
+      "spearman": 0.00340857704574346,
+      "ci_95_low": -0.039515254842130185,
+      "ci_95_high": 0.046212852567069695,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     },
+     "high_low_contrast": {
+      "n": 827,
+      "n_high": 414,
+      "n_low": 413,
+      "median": 0.0018569353990791349,
+      "split_rule": "median on the evaluated slice; high is value >= median",
+      "delta_high": 0.018647942109665572,
+      "delta_low": 0.018699137547493604,
+      "contrast_high_minus_low": -5.119543782803118e-05,
+      "ci_95_low": -0.014302210015374553,
+      "ci_95_high": 0.014884932175480224,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     }
+    }
+   }
+  }
+ },
+ "recommendation": {
+  "matchup_card_v2": {
+   "pressure_sack_hit": {
+    "verdict": "GO",
+    "metrics": [
+     "sack rate allowed/generated",
+     "QB-hit rate allowed/generated"
+    ],
+    "reason": "PBP sack and qb_hit are CC BY 4.0, present for 2015-2025, and missingness on dropbacks is near zero. True pressure from participation is a separate SA feed.",
+    "true_pressure": "NO-GO"
+   },
+   "explosive": {
+    "verdict": "GO",
+    "metrics": [
+     "explosive play rate, pass >= 20 yards or rush >= 10 yards"
+    ],
+    "reason": "yards_gained is on CC BY 4.0 PBP for 2015-2025 with low scrimmage missingness."
+   },
+   "third_down": {
+    "verdict": "GO",
+    "metrics": [
+     "third-down conversion rate, offense vs defense"
+    ],
+    "reason": "third_down_converted and third_down_failed are on CC BY 4.0 PBP for 2015-2025."
+   },
+   "red_zone": {
+    "verdict": "GO",
+    "metrics": [
+     "red-zone trip TD rate, offense vs defense"
+    ],
+    "reason": "yardline_100 and drive results are on CC BY 4.0 PBP for 2015-2025."
+   },
+   "pace": {
+    "verdict": "GO",
+    "metrics": [
+     "scrimmage plays per game",
+     "neutral-situation plays per game"
+    ],
+    "reason": "play counts and wp/qtr are on CC BY 4.0 PBP for 2015-2025."
+   },
+   "coverage_shell": {
+    "verdict": "NO-GO",
+    "metrics": [
+     "man vs zone",
+     "coverage shell",
+     "blitz"
+    ],
+    "reason": "Default PBP has no coverage columns. Participation man/zone starts in 2018, is empty in 2016-2017, is CC BY-SA 4.0, and from 2023 is released after the postseason. FTN blitz starts in 2022 and is also CC BY-SA 4.0. That is outside the site CC BY 4.0 ingest and the 2015-2025 closed-season window."
+   }
+  },
+  "p3_2b": {
+   "verdict": "NO-GO",
+   "families_with_residual_ci_excluding_zero": [],
+   "by_family": {
+    "pressure_sack_hit": {
+     "verdict": "NO-GO",
+     "reason": "Stable-QB residual Spearman and high-vs-low contrast 95% CIs cross zero, so this family does not justify a P3.2b experiment on this frame.",
+     "primary_metric": "abs_net_hit_sack",
+     "signed_metric": "net_hit_sack",
+     "max_abs_overlap_vs_unit_features": 0.17225727301896943,
+     "stable_primary_spearman_ci": {
+      "n": 1666,
+      "spearman": -0.041461600285633796,
+      "ci_95_low": -0.08443873784964503,
+      "ci_95_high": 0.0016075512541898224,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     },
+     "stable_primary_contrast_ci": {
+      "contrast_high_minus_low": -0.01056791581765939,
+      "ci_95_low": -0.024182950931643084,
+      "ci_95_high": 0.003118475655460762,
+      "crosses_zero": true
+     },
+     "all_games_primary_spearman": {
+      "n": 2133,
+      "spearman": -0.03728237598306952,
+      "ci_95_low": -0.07591742854542116,
+      "ci_95_high": 0.0009141563741131116,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     }
+    },
+    "explosive": {
+     "verdict": "NO-GO",
+     "reason": "Stable-QB residual Spearman and high-vs-low contrast 95% CIs cross zero, so this family does not justify a P3.2b experiment on this frame.",
+     "primary_metric": "abs_net_explosive",
+     "signed_metric": "net_explosive",
+     "max_abs_overlap_vs_unit_features": 0.2693096330930108,
+     "stable_primary_spearman_ci": {
+      "n": 1666,
+      "spearman": -0.01095810817395912,
+      "ci_95_low": -0.05160887287904687,
+      "ci_95_high": 0.029515402479799144,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     },
+     "stable_primary_contrast_ci": {
+      "contrast_high_minus_low": -0.001685634565417704,
+      "ci_95_low": -0.014650526642839798,
+      "ci_95_high": 0.011201956019804062,
+      "crosses_zero": true
+     },
+     "all_games_primary_spearman": {
+      "n": 2133,
+      "spearman": -0.029739363886978485,
+      "ci_95_low": -0.06720661725562105,
+      "ci_95_high": 0.008078561353162183,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     }
+    },
+    "third_down": {
+     "verdict": "NO-GO",
+     "reason": "Stable-QB residual Spearman and high-vs-low contrast 95% CIs cross zero, so this family does not justify a P3.2b experiment on this frame.",
+     "primary_metric": "abs_net_third",
+     "signed_metric": "net_third",
+     "max_abs_overlap_vs_unit_features": 0.41909964718713894,
+     "stable_primary_spearman_ci": {
+      "n": 1666,
+      "spearman": 0.004253857382055272,
+      "ci_95_low": -0.03651235245685958,
+      "ci_95_high": 0.04493573611758432,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     },
+     "stable_primary_contrast_ci": {
+      "contrast_high_minus_low": 0.004067125763019274,
+      "ci_95_low": -0.011349796840801374,
+      "ci_95_high": 0.020045165895822486,
+      "crosses_zero": true
+     },
+     "all_games_primary_spearman": {
+      "n": 2133,
+      "spearman": -0.015066096085756603,
+      "ci_95_low": -0.050322886997777115,
+      "ci_95_high": 0.02145479554025908,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     }
+    },
+    "red_zone": {
+     "verdict": "NO-GO",
+     "reason": "Stable-QB residual Spearman and high-vs-low contrast 95% CIs cross zero, so this family does not justify a P3.2b experiment on this frame.",
+     "primary_metric": "abs_net_rz_td",
+     "signed_metric": "net_rz_td",
+     "max_abs_overlap_vs_unit_features": 0.41503988745095144,
+     "stable_primary_spearman_ci": {
+      "n": 1666,
+      "spearman": -0.021198980086530306,
+      "ci_95_low": -0.06279657566212303,
+      "ci_95_high": 0.018686746815591373,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     },
+     "stable_primary_contrast_ci": {
+      "contrast_high_minus_low": 0.005525956701252315,
+      "ci_95_low": -0.00724552697406161,
+      "ci_95_high": 0.018010216525633477,
+      "crosses_zero": true
+     },
+     "all_games_primary_spearman": {
+      "n": 2133,
+      "spearman": -0.02536961338837952,
+      "ci_95_low": -0.061995771466854914,
+      "ci_95_high": 0.009142522919274435,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     }
+    },
+    "pace": {
+     "verdict": "NO-GO",
+     "reason": "Stable-QB residual Spearman and high-vs-low contrast 95% CIs cross zero, so this family does not justify a P3.2b experiment on this frame.",
+     "primary_metric": "abs_pace_diff",
+     "signed_metric": "net_pace",
+     "max_abs_overlap_vs_unit_features": 0.040704083003621445,
+     "stable_primary_spearman_ci": {
+      "n": 1666,
+      "spearman": 0.009581018258017613,
+      "ci_95_low": -0.033265987494583545,
+      "ci_95_high": 0.05359734198377268,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     },
+     "stable_primary_contrast_ci": {
+      "contrast_high_minus_low": -0.004644770464713744,
+      "ci_95_low": -0.01944941350881654,
+      "ci_95_high": 0.009894500594730442,
+      "crosses_zero": true
+     },
+     "all_games_primary_spearman": {
+      "n": 2133,
+      "spearman": 0.009176695233493714,
+      "ci_95_low": -0.033688650759345205,
+      "ci_95_high": 0.05351671403114363,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     }
+    },
+    "coverage_shell": {
+     "verdict": "NO-GO",
+     "reason": "Coverage shell is not license-clean for the current ingest and is incomplete across 2015-2025. Primary abs_net_man CIs cross zero. The signed net_man Spearman CI is [-0.10909184996207082, -0.0019516802256278728] on the stable-QB slice; the matching high-vs-low contrast still crosses zero, so this family does not justify a P3.2b experiment.",
+     "primary_metric": "abs_net_man",
+     "signed_metric": "net_man",
+     "max_abs_overlap_vs_unit_features": 0.08413913449077,
+     "stable_primary_spearman_ci": {
+      "n": 1663,
+      "spearman": -0.02155137198810446,
+      "ci_95_low": -0.0695277906775163,
+      "ci_95_high": 0.025566090636187856,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     },
+     "stable_primary_contrast_ci": {
+      "contrast_high_minus_low": -0.00223472694349567,
+      "ci_95_low": -0.017552474036680664,
+      "ci_95_high": 0.012575618217123094,
+      "crosses_zero": true
+     },
+     "all_games_primary_spearman": {
+      "n": 2118,
+      "spearman": -0.03527891363382426,
+      "ci_95_low": -0.07511710932827577,
+      "ci_95_high": 0.003566935527579098,
+      "crosses_zero": true,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2
+     }
+    }
+   },
+   "rule": "A family is eligible for a future pre-registered P3.2b experiment only if a stable-QB residual Spearman or high-vs-low contrast 95% CI excludes zero. Crossing zero is NO-GO. This audit does not authorize a model fit."
+  },
+  "source_summary": {
+   "pressure_sack_hit": {
+    "primary_source": "nflverse PBP columns sack, qb_hit, qb_dropback",
+    "license": "CC BY 4.0",
+    "seasons": "2015-2025",
+    "mean_sack_missing_on_dropbacks": 0.0,
+    "mean_qb_hit_missing_on_dropbacks": 0.0,
+    "true_pressure_source": "participation.was_pressure",
+    "true_pressure_license": "CC BY-SA 4.0",
+    "true_pressure_seasons_with_dropback_coverage_ge_50pct": [
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024,
+     2025
+    ]
+   },
+   "explosive": {
+    "primary_source": "nflverse PBP yards_gained, pass, rush; EPA threshold as secondary",
+    "license": "CC BY 4.0",
+    "seasons": "2015-2025",
+    "definition": "pass yards_gained >= 20 or rush yards_gained >= 10 on scrimmage plays",
+    "mean_yards_missing_on_scrimmage": 0.001246401849837882
+   },
+   "third_down": {
+    "primary_source": "nflverse PBP down, third_down_converted, third_down_failed",
+    "license": "CC BY 4.0",
+    "seasons": "2015-2025",
+    "mean_third_flag_missing_on_third": 0.001896244791161302
+   },
+   "red_zone": {
+    "primary_source": "nflverse PBP yardline_100, fixed_drive, touchdown, fixed_drive_result",
+    "license": "CC BY 4.0",
+    "seasons": "2015-2025",
+    "definition": "drive reaches yardline_100 <= 20; success is a touchdown on that drive",
+    "mean_yardline_missing_on_scrimmage": 2.6896976510870414e-06
+   },
+   "pace": {
+    "primary_source": "nflverse PBP scrimmage plays; neutral uses wp in [0.20, 0.80] and qtr <= 3",
+    "license": "CC BY 4.0",
+    "seasons": "2015-2025",
+    "mean_wp_missing_on_scrimmage": 2.6896976510870414e-06
+   },
+   "coverage_shell": {
+    "primary_source": "not in default nflverse PBP; man/zone and coverage shell live in participation; blitz counts live in FTN charting n_blitzers",
+    "license": "CC BY-SA 4.0 for participation and FTN; absent from CC BY 4.0 PBP",
+    "pbp_has_coverage_columns": false,
+    "participation_2015": "unavailable",
+    "man_zone_seasons_with_dropback_coverage_ge_50pct": [
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "ftn_blitz_seasons": [
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "redistribution_block_for_current_site_license": true
+   }
+  }
+ },
+ "command": "python scripts/diag_matchup_signals_audit.py"
+}
