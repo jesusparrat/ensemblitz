@@ -40,7 +40,7 @@ ES: dict[str, str] = {
     "nav.lang_aria": "Read this page in English",
     "nav.theme_aria": "Cambiar entre tema claro y oscuro",
     "foot.generated": "Últimos picks guardados el {when}. Se guardan antes del saque y no se editan.",
-    "foot.license": "Licencia MIT. Datos de nflverse bajo licencia CC-BY 4.0. Tipografías Archivo e IBM Plex Mono con licencia SIL OFL.",
+    "foot.license": "Licencia MIT. Datos de nflverse bajo licencia CC-BY 4.0. Tipografías IBM Plex Sans y Paper Mono con licencia SIL OFL.",
     # week page
     "week.title": "Jornada {week}",
     "week.h1": "Jornada {week}",
@@ -62,7 +62,7 @@ ES: dict[str, str] = {
         "Puntos esperados por equipo y, entre paréntesis, el rango que cubre el 80\u202f% de los "
         "resultados simulados."
     ),
-    "week.legend_flag": "Filete amarillo: nuestra probabilidad se separa {n} puntos o más de la del mercado (desacuerdo entre lecturas, no ventaja).",
+    "week.legend_flag": "Filete cobalto: nuestra probabilidad se separa {n} puntos o más de la del mercado (desacuerdo entre lecturas, no ventaja).",
     "week.legacy": (
         "Algunos partidos de esta jornada se guardaron antes del cambio de modelo y muestran el "
         "pick de entonces, que mezclaba modelo y mercado. Se indica en cada uno."
@@ -184,8 +184,8 @@ ES: dict[str, str] = {
         "mercado histórico ({market_lo} a {market_hi}). Esta marca indica desacuerdo entre "
         "lecturas, no una ventaja."
     ),
-    "week.gap_warn": "Discrepancia ≥ {n} puntos: el mercado acierta más aquí históricamente (no es señal de valor).",
-    "game.gap_h": "Discrepancia de {n} puntos o más: lectura con cautela",
+    "week.gap_warn": "Dónde discrepamos fuerte con el mercado: {n} puntos o más de diferencia.",
+    "game.gap_h": "Dónde discrepamos fuerte con el mercado: {n} puntos o más",
     "game.gap_stats_aria": "Acierto histórico con una discrepancia de {n} puntos o más",
     "game.gap_model": "Solo el modelo",
     "game.gap_market": "Mercado",
@@ -271,6 +271,7 @@ ES: dict[str, str] = {
         "orden alfabético). La ventaja del cara a cara suma los dos valores impresos: es una "
         "lectura descriptiva, no un efecto causal ni una predicción de margen."
     ),
+    "game.m_early_h": "Inicio de temporada",
     "game.m_early_note": (
         "Inicio de temporada (jornada {week}): los ratings pre-partido combinan pocos partidos "
         "recientes con encogimiento fuerte hacia la media de la liga."
@@ -314,6 +315,8 @@ ES: dict[str, str] = {
     ),
     "mu.sr_gap": "La tasa de éxito aún no se guarda en el pick congelado, por eso la fila no aparece (n/d).",
     "mu.unavailable": "Este pick no guardó datos pre-partido para el cara a cara.",
+    "mu.epa_cue": "Las barras de EPA parten de 0.00, la media de la NFL. A la derecha, por encima; a la izquierda, por debajo.",
+    "mu.calc_h": "Detalle del cálculo",
     "game.absences_cutoff": (
         "Diagnóstico de contexto de nflverse (corte {when}); no entra en ninguna probabilidad ni margen."
     ),
@@ -484,6 +487,16 @@ ES: dict[str, str] = {
     "proof.snap_scope": "El SHA-256 prueba la integridad del archivo, no una atestación.",
     "proof.link_hist": "Historial completo",
     "proof.link_verify": "Cómo verificar",
+    "proof.more": "Sobre la huella SHA-256",
+    "metrics.lower_better": "menor = mejor",
+    "metrics.how": "? Cómo leer estas métricas",
+    "metrics.how_body": (
+        "Log loss y Brier miden el error de las probabilidades: un valor más bajo es mejor. "
+        "El EPA por jugada se lee respecto a 0.00, la media de la NFL. El spread es la línea "
+        "de hándicap del mercado, distinta del margen previsto por el modelo. El consenso es "
+        "la probabilidad agregada sin margen, tomada al guardar el pick."
+    ),
+    "metrics.gloss_link": "Glosario del método",
     "game.ens_margin_label": "Margen derivado del mercado (no es un margen independiente del modelo)",
     "game.ens_margin_note": "Se conserva tal como quedó guardado en la instantánea, por transparencia. El margen propio del modelo es el del titular de arriba.",
     # calibration chart
@@ -631,9 +644,30 @@ ES: dict[str, str] = {
     "method.limit_4": "El simulador cuenta posesiones, no jugadas: no modela safeties, touchdowns defensivos, reloj, lesiones durante el partido ni clima.",
     "method.limit_5": "Hay pocas temporadas con datos jugada a jugada (desde 2015): los modelos de árboles se sobreajustan con facilidad.",
     "method.gloss_h": "Glosario",
-    "method.gloss_brier": "Error cuadrático medio de las probabilidades. Menor es mejor.",
+    "method.gloss_spread_t": "Spread",
+    "method.gloss_spread": (
+        "Línea de hándicap en puntos del mercado. No es el margen previsto por el modelo: "
+        "el margen del titular es la diferencia de puntos esperados, siempre a favor del favorito."
+    ),
+    "method.gloss_epa_t": "EPA",
+    "method.gloss_epa": (
+        "Puntos esperados añadidos por jugada respecto al estado previo de down y distancia. "
+        "0.00 es la media de la NFL. No son puntos reales del marcador ni una prueba causal."
+    ),
+    "method.gloss_brier_t": "Brier",
+    "method.gloss_brier": (
+        "Error cuadrático medio de las probabilidades frente a resultados binarios. Menor es mejor."
+    ),
     "method.gloss_ll_t": "Log loss",
-    "method.gloss_ll": "Penaliza las probabilidades seguras que fallan. Menor es mejor.",
+    "method.gloss_ll": (
+        "Puntuación de acierto de las probabilidades que penaliza con fuerza los fallos "
+        "demasiado seguros. Menor es mejor. No es el porcentaje de aciertos."
+    ),
+    "method.gloss_cons_t": "Consenso",
+    "method.gloss_cons": (
+        "Probabilidad agregada de las casas, sin margen, en el momento de guardar el pick. "
+        "Es distinta de la línea de nflverse guardada con el calendario."
+    ),
     "method.gloss_ens_t": "Ensemble",
     "method.gloss_ens": "Combinación de varios modelos con pesos aprendidos de predicciones anteriores.",
     "method.gloss_sim_t": "Simulaciones",
@@ -689,22 +723,16 @@ ES: dict[str, str] = {
         "calibración y límites."
     ),
     # privacy and local storage
-    "privacy.h": "Privacidad y almacenamiento local",
+    "privacy.h": "Privacidad",
     "privacy.storage": (
-        "Este sitio no instala cookies de seguimiento. Solo guarda hasta tres preferencias en el "
-        "almacenamiento local de tu navegador (<code>localStorage</code>): <code>ens-theme</code> "
-        "(tema claro u oscuro), <code>ens-lang</code> (idioma español o inglés) y "
-        "<code>ens-team</code> (tu equipo seguido de la NFL). Esos valores permanecen en tu "
-        "dispositivo, no se envían a ningún servidor y puedes borrarlos en cualquier momento "
-        "desde los ajustes del navegador."
+        "Este sitio no instala cookies de seguimiento y no guarda preferencias en el "
+        "almacenamiento local del navegador. El tema claro u oscuro sigue el ajuste del sistema."
     ),
     "privacy.hosting": (
         "No usar cookies no equivale a carecer de obligaciones o consideraciones de privacidad. "
         "Las páginas estáticas se sirven desde GitHub Pages, que como proveedor de alojamiento "
         "puede procesar metadatos técnicos estándar de la petición HTTP (como la dirección IP o "
-        "el agente de usuario) conforme a la declaración de privacidad de GitHub. El comprobador "
-        "SHA-256 de la página de verificación procesa el archivo íntegramente en tu navegador sin "
-        "subirlo a ningún servidor."
+        "el agente de usuario) conforme a la declaración de privacidad de GitHub."
     ),
     # verify page
     "verify.title": "Verificar",
@@ -714,16 +742,16 @@ ES: dict[str, str] = {
     ),
     "verify.lede": (
         "Cada jornada se publica como un archivo JSON inmutable registrado en "
-        "predictions/MANIFEST.json. Aquí puedes comprobar su SHA-256 en tu navegador o verificar "
-        "la procedencia completa con GitHub CLI."
+        "predictions/MANIFEST.json. Aquí figuran las huellas SHA-256 y los comandos para "
+        "comprobarlas en terminal, junto con la procedencia de GitHub CLI."
     ),
     "verify.read_aria": "Resumen de verificación",
     "verify.read_count": "archivos registrados en MANIFEST.json",
     "verify.scope_h": "Qué prueba cada comprobación",
     "verify.scope_browser": (
-        "<b>En el navegador (solo SHA-256):</b> esta página calcula únicamente la huella "
-        "criptográfica SHA-256 del archivo que selecciones y la compara con la copia incrustada "
-        "de <code>predictions/MANIFEST.json</code>. <b>No verifica firmas Sigstore ni "
+        "<b>SHA-256 publicado:</b> esta página lista la huella de cada archivo registrado en "
+        "<code>predictions/MANIFEST.json</code>. Puedes recalcularla en terminal con "
+        "<code>sha256sum</code> y compararla con la tabla. <b>No verifica firmas Sigstore ni "
         "atestaciones de GitHub en el navegador.</b>"
     ),
     "verify.scope_attest": (
@@ -770,6 +798,7 @@ ES: dict[str, str] = {
     "verify.cli_manifest_label": "1. Verificar el manifiesto (predictions/MANIFEST.json):",
     "verify.cli_snapshot_label": "2. Verificar un snapshot individual:",
     "verify.cli_note": "Procedimiento completo del registro inmutable en",
+    "verify.hash_cli": "Para recalcular la huella SHA-256 de un snapshot descargado:",
     "verify.manifest_h": "Snapshots registrados en predictions/MANIFEST.json",
     "verify.manifest_lede": "Listado completo de rutas y huellas SHA-256 publicadas en el repositorio.",
     "verify.col_path": "Archivo",
@@ -901,7 +930,7 @@ EN: dict[str, str] = {
     "nav.lang_aria": "Leer esta página en español",
     "nav.theme_aria": "Switch between light and dark theme",
     "foot.generated": "Latest picks saved {when}. Picks are saved before kickoff and never edited.",
-    "foot.license": "MIT license. Data from nflverse under CC-BY 4.0. Typefaces Archivo and IBM Plex Mono under the SIL OFL.",
+    "foot.license": "MIT license. Data from nflverse under CC-BY 4.0. Typefaces IBM Plex Sans and Paper Mono under the SIL OFL.",
     "week.title": "Week {week}",
     "week.h1": "Week {week}",
     "week.lede": (
@@ -922,7 +951,7 @@ EN: dict[str, str] = {
         "Expected points per team and, in brackets, the range covering 80% of the simulated "
         "outcomes."
     ),
-    "week.legend_flag": "Yellow bar: our probability is {n} points or more away from the market's (a reading gap, not an edge).",
+    "week.legend_flag": "Cobalt bar: our probability is {n} points or more away from the market's (a reading gap, not an edge).",
     "week.legacy": (
         "Some games this week were saved before the model change and show the pick of that time, "
         "which blended the model with the market. Each one says so."
@@ -1037,8 +1066,8 @@ EN: dict[str, str] = {
         "of the time (95% CI: {model_lo} to {model_hi}) against {market_acc} for the historical "
         "market ({market_lo} to {market_hi}). This mark flags a reading disagreement, not an edge."
     ),
-    "week.gap_warn": "≥ {n}-point gap: market is historically more accurate here (not a value signal).",
-    "game.gap_h": "Gap of {n} points or more: read with caution",
+    "week.gap_warn": "Where we strongly disagree with the market: a gap of {n} points or more.",
+    "game.gap_h": "Where we strongly disagree with the market: {n} points or more",
     "game.gap_stats_aria": "Historical accuracy when the gap is {n} points or more",
     "game.gap_model": "Model alone",
     "game.gap_market": "Market",
@@ -1121,6 +1150,7 @@ EN: dict[str, str] = {
         "(alphabetical tie-breaking). The head-to-head edge adds the two printed values: a "
         "descriptive reading, not a causal effect or a margin prediction."
     ),
+    "game.m_early_h": "Early season",
     "game.m_early_note": (
         "Early season (week {week}): pre-game ratings combine limited recent plays with heavy "
         "prior shrinkage toward the league average."
@@ -1164,6 +1194,8 @@ EN: dict[str, str] = {
     ),
     "mu.sr_gap": "Success rate is not stored in the frozen pick yet, so the row is left out (n/a).",
     "mu.unavailable": "This pick did not store pre-game data for the head to head.",
+    "mu.epa_cue": "EPA bars start at 0.00, the NFL average. Right of centre is above average; left is below.",
+    "mu.calc_h": "How these numbers were built",
     "game.absences_cutoff": (
         "Contextual diagnostic from nflverse (cutoff {when}); not included in any probability or margin."
     ),
@@ -1330,6 +1362,16 @@ EN: dict[str, str] = {
     "proof.snap_scope": "The SHA-256 proves file integrity, not an attestation.",
     "proof.link_hist": "Full track record",
     "proof.link_verify": "How to verify",
+    "proof.more": "About the SHA-256 digest",
+    "metrics.lower_better": "lower = better",
+    "metrics.how": "? How to read these metrics",
+    "metrics.how_body": (
+        "Log loss and Brier score probability error: a lower value is better. "
+        "EPA per play is read against 0.00, the NFL average. The spread is the market "
+        "handicap line, distinct from the model's predicted margin. The consensus is "
+        "the aggregated probability with the margin removed, taken when the pick was saved."
+    ),
+    "metrics.gloss_link": "Method glossary",
     "game.ens_margin_label": "Market-derived spread (not an independent model margin)",
     "game.ens_margin_note": "Kept as stored in the snapshot, for transparency. The model's own margin is the headline one above.",
     "calib.x": "Predicted probability (%)",
@@ -1472,9 +1514,30 @@ EN: dict[str, str] = {
     "method.limit_4": "The simulator counts possessions, not plays: it does not model safeties, defensive touchdowns, the clock, in-game injuries or weather.",
     "method.limit_5": "Few seasons have play-by-play data (since 2015): tree models overfit easily.",
     "method.gloss_h": "Glossary",
-    "method.gloss_brier": "Mean squared error of the probabilities. Lower is better.",
+    "method.gloss_spread_t": "Spread",
+    "method.gloss_spread": (
+        "The market handicap line in points. It is not the model's predicted margin: "
+        "the headline margin is the difference of expected points, always in the favourite's favour."
+    ),
+    "method.gloss_epa_t": "EPA",
+    "method.gloss_epa": (
+        "Estimated points added per play versus the prior down-and-distance state. "
+        "0.00 is the NFL average. It is not raw scoreboard points and not causal proof."
+    ),
+    "method.gloss_brier_t": "Brier",
+    "method.gloss_brier": (
+        "Mean squared error of probabilities versus binary outcomes. Lower is better."
+    ),
     "method.gloss_ll_t": "Log loss",
-    "method.gloss_ll": "Punishes confident probabilities that miss. Lower is better.",
+    "method.gloss_ll": (
+        "A probability accuracy score that penalizes overconfident misses heavily. "
+        "Lower is better. It is not the win percentage."
+    ),
+    "method.gloss_cons_t": "Consensus",
+    "method.gloss_cons": (
+        "The vig-removed aggregated sportsbook probability at freeze time. "
+        "It is distinct from the nflverse schedule line saved with the pick."
+    ),
     "method.gloss_ens_t": "Ensemble",
     "method.gloss_ens": "A combination of several models with weights learned from earlier predictions.",
     "method.gloss_sim_t": "Simulations",
@@ -1528,20 +1591,16 @@ EN: dict[str, str] = {
         "How ensemblitz computes its NFL predictions, 2018-2025 historical results, calibration "
         "and limits."
     ),
-    "privacy.h": "Privacy and local storage",
+    "privacy.h": "Privacy",
     "privacy.storage": (
-        "This site sets no tracking cookies. It only stores up to three preferences in your "
-        "browser's local storage (<code>localStorage</code>): <code>ens-theme</code> (light or "
-        "dark theme), <code>ens-lang</code> (Spanish or English language) and "
-        "<code>ens-team</code> (your followed NFL team). Those values stay on your device, are "
-        "never sent to any server, and can be cleared at any time in your browser settings."
+        "This site sets no tracking cookies and stores no preferences in the browser's local "
+        "storage. Light or dark appearance follows the system setting."
     ),
     "privacy.hosting": (
         "Using zero cookies does not mean zero privacy obligations or considerations. The static "
         "pages are hosted on GitHub Pages, which as hosting infrastructure may process standard "
         "HTTP request metadata (such as IP address or user agent) under GitHub's privacy "
-        "statement. The SHA-256 checker on the verification page hashes the chosen file strictly "
-        "inside your browser without uploading it to any server."
+        "statement."
     ),
     "verify.title": "Verify",
     "verify.description": (
@@ -1550,17 +1609,17 @@ EN: dict[str, str] = {
     ),
     "verify.lede": (
         "Every week is published as an immutable JSON snapshot indexed in "
-        "predictions/MANIFEST.json. Check its SHA-256 locally in your browser or verify full "
-        "provenance with the GitHub CLI."
+        "predictions/MANIFEST.json. This page lists the SHA-256 digests and the terminal "
+        "commands to recompute them, plus GitHub CLI provenance checks."
     ),
     "verify.read_aria": "Verification summary",
     "verify.read_count": "artifacts indexed in MANIFEST.json",
     "verify.scope_h": "What each check proves",
     "verify.scope_browser": (
-        "<b>In the browser (SHA-256 only):</b> this page computes only the SHA-256 digest of the "
-        "file you pick and compares it against the embedded copy of "
-        "<code>predictions/MANIFEST.json</code>. <b>It does not verify Sigstore signatures or "
-        "GitHub attestations in the browser.</b>"
+        "<b>Published SHA-256:</b> this page lists the digest of every artifact indexed in "
+        "<code>predictions/MANIFEST.json</code>. Recompute it in a terminal with "
+        "<code>sha256sum</code> and compare it with the table. <b>It does not verify Sigstore "
+        "signatures or GitHub attestations in the browser.</b>"
     ),
     "verify.scope_attest": (
         "<b>With <code>gh attestation verify</code> (integrity and provenance):</b> GitHub "
@@ -1604,6 +1663,7 @@ EN: dict[str, str] = {
     "verify.cli_manifest_label": "1. Verify the manifest (predictions/MANIFEST.json):",
     "verify.cli_snapshot_label": "2. Verify an individual snapshot:",
     "verify.cli_note": "Full append-only ledger procedure in",
+    "verify.hash_cli": "To recompute the SHA-256 digest of a downloaded snapshot:",
     "verify.manifest_h": "Snapshots indexed in predictions/MANIFEST.json",
     "verify.manifest_lede": "Complete index of published paths and SHA-256 digests in the repository.",
     "verify.col_path": "Artifact",

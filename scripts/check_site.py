@@ -4,8 +4,9 @@ Checks: colour contrast of the design tokens, <=2 font families (no Doto/Arial),
 text in CSS/SVG, zero pills or eyebrow kickers, no beige/purple palette tokens, em dashes,
 language markers on every page, jargon and old widgets on the week pages, bookmaker and exchange
 names, half-translated team names, empty filter groups, ET on /en/ (no Madrid), no false closing
-labels outside method pages, no duplicate gap text on flagged cards, and reconciled population
-counts on method pages.
+labels outside method pages, no duplicate gap text on flagged cards, reconciled population
+counts on method pages, glossary anchors, metric details, diverging EPA bars, 375px CSS, and no
+site JavaScript.
 
 Usage: python scripts/check_site.py [output_dir]   (default: site/_build)
 Exits with code 1 if anything fails.
@@ -55,7 +56,6 @@ JARGON = {
         "sin comisión",
         "20.000",
         "simulaciones",
-        "cómo leer",
         "marcador típico",
     ],
     "en": [
@@ -65,7 +65,6 @@ JARGON = {
         "no-vig",
         "20,000",
         "simulations",
-        "how to read",
         "typical score",
     ],
 }
@@ -163,8 +162,16 @@ def _tokens(block: str) -> dict[str, str]:
 
 def themes(css: str) -> dict[str, dict[str, str]]:
     light = _tokens(re.search(r":root\s*\{(.*?)\}", css, re.S).group(1))
-    dark_block = re.search(r':root\[data-theme="dark"\]\s*\{(.*?)\}', css, re.S).group(1)
-    return {"light": light, "dark": {**light, **_tokens(dark_block)}}
+    dark_m = re.search(
+        r"@media\s*\(prefers-color-scheme:\s*dark\)\s*\{\s*:root\s*\{(.*?)\}",
+        css,
+        re.S,
+    )
+    if dark_m is None:
+        dark_m = re.search(r':root\[data-theme="dark"\]\s*\{(.*?)\}', css, re.S)
+    if dark_m is None:
+        raise ValueError("dark theme tokens missing")
+    return {"light": light, "dark": {**light, **_tokens(dark_m.group(1))}}
 
 
 def check_contrast() -> list[str]:
@@ -190,6 +197,8 @@ GENERIC_FONTS = frozenset(
         "ui-monospace",
         "ui-sans-serif",
         "segoe ui",
+        "segoe ui mono",
+        "cascadia mono",
         "menlo",
     }
 )
@@ -463,6 +472,67 @@ def check_not_found(out: Path) -> list[str]:
     return errors
 
 
+GLOSSARY_IDS = ("glossary", "spread", "epa", "log-loss", "brier", "consenso")
+SITE_JS = re.compile(r"assets/(?:app|theme)\.js", re.I)
+GAME_PAGES = re.compile(r"(?:^|/)(?:partido|en/game)/.+\.html$")
+
+
+def check_redesign(out: Path) -> list[str]:
+    """Direction A guards: glossary anchors, metric details, EPA bars, 375px CSS, no site JS."""
+    errors = []
+    css = CSS.read_text(encoding="utf-8")
+    if "IBM Plex Sans" not in css or "Paper Mono" not in css:
+        errors.append("css: IBM Plex Sans and Paper Mono are required")
+    if "Archivo" in css or "IBM Plex Mono" in css:
+        errors.append("css: legacy Archivo or IBM Plex Mono still present")
+    if "@media (max-width: 375px)" not in css:
+        errors.append("css: 375px mobile guard missing")
+    if "overflow-x: hidden" not in css:
+        errors.append("css: overflow-x hidden missing")
+    if ".epa-div" not in css or "left: 50%" not in css:
+        errors.append("css: diverging EPA bars centred at 0.00 missing")
+    assets = out / "assets"
+    if assets.exists():
+        for name in ("app.js", "theme.js"):
+            if (assets / name).exists():
+                errors.append(f"assets/{name}: site JavaScript is forbidden")
+        for font in (
+            "fonts/ibm-plex-sans-latin-400-normal.woff2",
+            "fonts/paper-mono-latin-600-normal.woff2",
+        ):
+            if not (assets / font).exists():
+                errors.append(f"assets/{font}: self-hosted font missing")
+    for rel in METHOD_PAGES:
+        path = out / rel
+        if not path.exists():
+            errors.append(f"{rel}: method page missing")
+            continue
+        text = path.read_text(encoding="utf-8")
+        lang = "en" if rel.startswith("en/") else "es"
+        for gid in GLOSSARY_IDS:
+            if f'id="{gid}"' not in text:
+                errors.append(f"{rel}: glossary anchor #{gid} missing")
+        need = "menor = mejor" if lang == "es" else "lower = better"
+        if need not in _strip_tags(text):
+            errors.append(f"{rel}: inline lower-is-better cue missing")
+        how = "? Cómo leer estas métricas" if lang == "es" else "? How to read these metrics"
+        if how not in text or "<details" not in text:
+            errors.append(f"{rel}: metric details card missing")
+    for page in sorted(out.rglob("*.html")):
+        rel = page.relative_to(out).as_posix()
+        text = page.read_text(encoding="utf-8")
+        if SITE_JS.search(text):
+            errors.append(f"{rel}: site JavaScript reference")
+        if _is_week_page(page.relative_to(out)):
+            lang = _lang_of(page.relative_to(out))
+            how = "? Cómo leer estas métricas" if lang == "es" else "? How to read these metrics"
+            if 'class="read-metrics"' not in text or how not in text:
+                errors.append(f"{rel}: metric details card missing")
+        if GAME_PAGES.search(rel) and 'class="mu-table"' in text and 'class="epa-div"' not in text:
+            errors.append(f"{rel}: matchup card missing diverging EPA bars")
+    return errors
+
+
 def check_internal_copy(out: Path) -> list[str]:
     """Reject repository paths on public pages. Verify is excluded on purpose."""
     errors = []
@@ -487,6 +557,7 @@ def main() -> int:
         + check_data_truth(out)
         + check_not_found(out)
         + check_internal_copy(out)
+        + check_redesign(out)
     )
     for e in errors:
         print("FAIL:", e)

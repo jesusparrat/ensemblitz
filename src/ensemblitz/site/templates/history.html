@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_macros.html" import read_metrics with context %}
 {% set nav = 'hist' %}
 {% block title %}{{ t('hist.title') }}{% endblock %}
 {% block hero %}
@@ -38,7 +39,7 @@
 
 <h2>{{ t('hist.weekly_h') }}</h2>
 <table class="stack">
-<thead><tr><th>{{ t('hist.col_week') }}</th><th>{{ t('hist.w_games') }}</th><th>{{ t('hist.w_acc') }}</th><th>{{ t('hist.w_ll') }}</th><th>{{ t('hist.w_mll') }}</th><th>{{ t('hist.w_gap') }}</th><th>{{ t('hist.w_band') }}</th></tr></thead>
+<thead><tr><th>{{ t('hist.col_week') }}</th><th>{{ t('hist.w_games') }}</th><th>{{ t('hist.w_acc') }}</th><th>{{ t('hist.w_ll') }} <span class="cue">{{ t('metrics.lower_better') }}</span></th><th>{{ t('hist.w_mll') }} <span class="cue">{{ t('metrics.lower_better') }}</span></th><th>{{ t('hist.w_gap') }}</th><th>{{ t('hist.w_band') }}</th></tr></thead>
 <tbody>
 {% for w in hist.weeks %}
 <tr><td data-label="{{ tx('hist.col_week') }}"><a href="{{ u('week', w.week) }}">{{ t('hist.week_n', week=w.week, season=w.season) }}</a></td><td data-label="{{ tx('hist.w_games') }}">{% if w.mkt_n != w.n %}{{ t('hist.w_with_mkt', n=w.n, m=w.mkt_n) }}{% else %}{{ w.n }}{% endif %}</td><td data-label="{{ tx('hist.w_acc') }}">{{ w.ok }}/{{ w.n }} ({{ pct(w.ok / w.n) }})</td><td data-label="{{ tx('hist.w_ll') }}">{{ n(w.ll.model, 3) if w.ll.n else t('na') }}</td><td data-label="{{ tx('hist.w_mll') }}">{{ n(w.ll.market, 3) if w.ll.n else t('na') }}</td><td data-label="{{ tx('hist.w_gap') }}">{{ signed(w.ll.gap, 3) if w.ll.n else t('na') }}</td><td data-label="{{ tx('hist.w_band') }}">{% if w.band_n %}{{ t('hist.w_band_v', hits=w.band_top3, n=w.band_n, pct=pct(w.band_top3 / w.band_n)) }}{% else %}{{ t('na') }}{% endif %}</td></tr>
@@ -46,6 +47,7 @@
 <tr class="hl"><td data-label="{{ tx('hist.col_week') }}">{{ t('hist.w_total') }}</td><td data-label="{{ tx('hist.w_games') }}">{% if hist.coverage.market != hist.coverage.official %}{{ t('hist.w_with_mkt', n=hist.coverage.official, m=hist.coverage.market) }}{% else %}{{ hist.coverage.official }}{% endif %}</td><td data-label="{{ tx('hist.w_acc') }}">{{ hist.sources.official.ok }}/{{ hist.sources.official.n }} ({{ pct(hist.sources.official.ok / hist.sources.official.n) }})</td><td data-label="{{ tx('hist.w_ll') }}">{{ n(hist.ll.model, 3) if hist.ll.n else t('na') }}</td><td data-label="{{ tx('hist.w_mll') }}">{{ n(hist.ll.market, 3) if hist.ll.n else t('na') }}</td><td data-label="{{ tx('hist.w_gap') }}">{{ signed(hist.ll.gap, 3) if hist.ll.n else t('na') }}</td><td data-label="{{ tx('hist.w_band') }}">{% if hist.band_n %}{{ t('hist.w_band_v', hits=hist.band_top3, n=hist.band_n, pct=pct(hist.band_top3 / hist.band_n)) }}{% else %}{{ t('na') }}{% endif %}</td></tr>
 </tbody></table>
 <p class="small">{{ t('hist.weekly_note') }}</p>
+{{ read_metrics() }}
 {% if hist.band_n %}<p class="small">{{ t('hist.band_note', n=hist.band_n) }}</p>{% endif %}
 
 <section class="reliability" aria-labelledby="cal-h">

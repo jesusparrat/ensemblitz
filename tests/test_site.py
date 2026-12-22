@@ -231,8 +231,10 @@ def test_site_builds_both_languages(tmp_path):
     assert 'href="en/index.html"' in home
     game_en = _text(out, "en/game/2026_11_IND_HOU.html")
     assert 'href="../../partido/2026_11_IND_HOU.html"' in game_en
-    assert "ens-lang" in (out / "assets/theme.js").read_text()
-    assert "ens-lang" in (out / "assets/app.js").read_text()
+    assert not (out / "assets/theme.js").exists()
+    assert not (out / "assets/app.js").exists()
+    assert "IBM Plex Sans" in (out / "assets/style.css").read_text()
+    assert "Paper Mono" in (out / "assets/style.css").read_text()
 
 
 def test_headline_is_the_model_alone_not_the_ensemble(tmp_path):
@@ -277,7 +279,6 @@ def test_front_page_has_no_jargon_and_no_old_widgets(tmp_path):
         "ensemble",
         "20.000",
         "sin comisión",
-        "Cómo leer",
         "marcador típico",
         "Marcador típico",
         "cells",
@@ -288,7 +289,7 @@ def test_front_page_has_no_jargon_and_no_old_widgets(tmp_path):
         for word in banned:
             assert word not in html, (page, word)
         assert not re.search(r"\d+\s?pp\b", html), page
-    banned_en = ["ensemble", "20,000", "typical score", "How to read", "cells"]
+    banned_en = ["ensemble", "20,000", "typical score", "cells"]
     for page in ("en/index.html", "en/week/11.html"):
         html = _text(out, page)
         for word in banned_en:
@@ -718,8 +719,8 @@ def test_gap_warning_two_levels_only_at_or_above_threshold(tmp_path):
 
     warn = {"es": STRINGS["es"]["week.gap_warn"], "en": STRINGS["en"]["week.gap_warn"]}
     warn = {k: v.format(n=DISC["threshold_pp"]) for k, v in warn.items()}
-    assert warn["es"].startswith("Discrepancia ≥ 10 puntos: el mercado acierta más aquí")
-    assert warn["en"].startswith("≥ 10-point gap: market is historically more accurate here")
+    assert warn["es"].startswith("Dónde discrepamos fuerte con el mercado")
+    assert warn["en"].startswith("Where we strongly disagree with the market")
 
     _, below = _gap_build(tmp_path / "a", 0.55, "b9")  # 64% vs 55%: +9, not flagged
     for page in ("index.html", "en/index.html"):
@@ -888,7 +889,9 @@ def test_pr4_visual_identity_no_doto_no_kickers_full_bleed_hero_and_signal_bar(t
     css = (out / "assets/style.css").read_text()
     assert "Doto" not in css and "doto" not in css
     assert not (out / "assets/fonts/doto-latin-wght-normal.woff2").exists()
-    assert "--paper: #F3F4F6" in css
+    assert "--paper: #F4F6F8" in css
+    assert "--model: #0B3D91" in css
+    assert "--mkt: #4A5568" in css
     assert ".chipf" not in css
     for page in (
         "index.html",
@@ -941,9 +944,9 @@ def test_pr4_check_site_guards_fail_when_broken_on_purpose(tmp_path):
     assert any("pill border-radius" in e for e in cs.check_css_rules(bad_pill))
 
     # Break 4: beige token & purple token
-    bad_beige = base_css.replace("--paper: #F3F4F6;", "--paper: #F4ECE1;")
+    bad_beige = base_css.replace("--paper: #F4F6F8;", "--paper: #F4ECE1;")
     assert any("beige" in e for e in cs.check_css_rules(bad_beige))
-    bad_purple = base_css.replace("--ink-2: #4B5260;", "--ink-2: #6D28D9;")
+    bad_purple = base_css.replace("--ink-2: #3A4452;", "--ink-2: #6D28D9;")
     assert any("purple" in e for e in cs.check_css_rules(bad_purple))
 
     # Break 5: eyebrow kicker inside <h1> in built HTML
@@ -1055,7 +1058,6 @@ def test_verify_page_lists_manifest_and_discloses_browser_and_attestation_scope(
     # Language twins and manifest entries with SHA-256 and GitHub blob links.
     assert 'href="en/verify.html"' in es_v and 'href="../verificar.html"' in en_v
     for html in (es_v, en_v):
-        assert 'id="manifest-data"' in html
         assert "predictions/2026/week11.json" in html
         assert "predictions/2026/week11/20261118T214136Z.json" in html
         assert ("a" * 64) in html and ("b" * 64) in html
@@ -1067,7 +1069,9 @@ def test_verify_page_lists_manifest_and_discloses_browser_and_attestation_scope(
             "gh attestation verify predictions/2026/week11/20261118T214136Z.json"
             " --repo jesusparrat/ensemblitz" in html
         )
-        assert 'id="verify-file"' in html
+        assert 'id="verify-file"' not in html
+        assert "sha256sum" in html
+        assert "<script" not in html or "goatcounter" in html
 
     # Explicit Safeguard D disclosures: browser does NOT verify Sigstore signatures;
     # attestations prove artifact integrity and provenance, NOT statistical correctness.
@@ -1078,7 +1082,8 @@ def test_verify_page_lists_manifest_and_discloses_browser_and_attestation_scope(
 
     # Safeguard H privacy disclosure on both method and verify pages.
     for html in (es_v, en_v, _text(out, "metodo.html"), _text(out, "en/method.html")):
-        assert "ens-theme" in html and "ens-lang" in html and "ens-team" in html
+        assert "ens-theme" not in html and "ens-lang" not in html and "ens-team" not in html
+        assert "localStorage" not in html
     assert "No usar cookies no equivale a carecer de obligaciones" in es_v
     assert "Using zero cookies does not mean zero privacy obligations" in en_v
 
@@ -1107,29 +1112,15 @@ def test_favorite_team_select_copy_link_and_hero_lede(tmp_path: Path) -> None:
     es_home = _text(out, "index.html")
     en_home = _text(out, "en/index.html")
     for html in (es_home, en_home):
-        sel_m = re.search(r'<select id="fav-team"[^>]*>(.*?)</select>', html, re.S)
-        assert sel_m is not None
-        opts = re.findall(r'<option value="([^"]*)">([^<]+)</option>', sel_m.group(1))
-        # 1 blank default + 32 official NFL teams
-        assert len(opts) == 33
-        team_names = {name for val, name in opts if val}
-        assert len(team_names) == 32
-        assert "Houston Texans" in team_names and "Kansas City Chiefs" in team_names
+        assert 'id="fav-team"' not in html
+        assert "data-copy-url" not in html
         assert 'data-home="HOU"' in html and 'data-away="IND"' in html
 
-    # Copy link button with aria-live confirmation on game pages.
     es_game = _text(out, "partido/2026_11_IND_HOU.html")
     en_game = _text(out, "en/game/2026_11_IND_HOU.html")
-    assert (
-        "data-copy-url" in es_game
-        and "Copiar enlace" in es_game
-        and 'aria-live="polite"' in es_game
-    )
-    assert "data-copy-url" in en_game and "Copy link" in en_game and 'aria-live="polite"' in en_game
-
-    # Client-side JS implements ens-team and Web Crypto SHA-256 digest.
-    app_js = (out / "assets/app.js").read_text()
-    assert "ens-team" in app_js and 'digest("SHA-256"' in app_js
+    assert "data-copy-url" not in es_game and "Copiar enlace" not in es_game
+    assert "data-copy-url" not in en_game and "Copy link" not in en_game
+    assert not (out / "assets/app.js").exists()
 
     # Refined homepage hero lede is 2 clear sentences preserving season context.
     for html in (es_home, en_home):
@@ -1579,7 +1570,7 @@ def test_week_page_leverage_strip_matches_the_projection_and_has_no_jargon(tmp_p
         html = _text(out, page)
         assert 'class="lev"' in html
         assert html.count("<li><a href=") >= 1
-        strip = html[html.index('class="lev"') : html.index('class="tools"')]
+        strip = html[html.index('class="lev"') : html.index('class="notes"')]
         visible = re.sub(r"<[^>]+>", " ", strip)
         assert not re.search(r"\bpp\b", visible, re.I), week
         assert len(re.findall(r'href="[^"]*(?:partido|game)/', strip)) <= 3
@@ -1829,3 +1820,24 @@ def test_live_record_separates_first_publication_from_grading(tmp_path):
         assert "línea de cierre" not in page and "closing line" not in page
     assert "consenso previo al partido" in _text(out, "index.html")
     assert "pre-game consensus" in _text(out, "en/index.html")
+
+
+def test_direction_a_glossary_details_epa_bars_and_375px_css(tmp_path):
+    _, out = _build(tmp_path, odds=True, backtest=True)
+    css = (out / "assets/style.css").read_text()
+    assert "@media (max-width: 375px)" in css
+    assert "overflow-x: hidden" in css
+    assert ".epa-div" in css and "left: 50%" in css
+    es_m, en_m = _text(out, "metodo.html"), _text(out, "en/method.html")
+    for html in (es_m, en_m):
+        for gid in ("glossary", "spread", "epa", "log-loss", "brier", "consenso"):
+            assert f'id="{gid}"' in html, gid
+    assert "menor = mejor" in es_m and "lower = better" in en_m
+    assert "? Cómo leer estas métricas" in _text(out, "index.html")
+    assert "? How to read these metrics" in _text(out, "en/index.html")
+    assert 'class="read-metrics"' in _text(out, "index.html")
+    es_game = _text(out, "partido/2026_11_IND_HOU.html")
+    if 'class="mu-table"' in es_game:
+        assert 'class="epa-div"' in es_game
+    assert not (out / "assets/app.js").exists()
+    assert not (out / "assets/theme.js").exists()

@@ -1,8 +1,8 @@
 {% extends "base.html" %}
-{% from "_macros.html" import icon, pbar, absences, bands with context %}
+{% from "_macros.html" import icon, pbar, absences, bands, epa_div, read_metrics with context %}
 {% set nav = 'game' %}
-{% macro mu_cell(v, nn, nd, unit) %}{% if v is none %}{{ t('na') }}{% else %}{{ t('mu.val_' + unit, v=signed(v, nd), n=(n(nn, 1 if unit == 'db' else 0) if nn is not none else t('na'))) }}{% endif %}{% endmacro %}
-{% macro mu_edge(r, team_off, team_dfn) %}{% if r.edge is none %}{{ t('na') }}{% elif r.to is none %}{{ t('mu.even') }}{% else %}<span class="mu-edge">{{ t('mu.edge_val', team=(team_off if r.to in ('off', 'home') else team_dfn), v=n(r.edge|abs, r.nd)) }}</span><span class="mu-bar" aria-hidden="true"><i style="width:{{ r.bar }}%"></i></span>{% endif %}{% endmacro %}
+{% macro mu_cell(v, nn, nd, unit, scale=none) %}{% if v is none %}{{ t('na') }}{% else %}<span class="mu-val">{{ t('mu.val_' + unit, v=signed(v, nd), n=(n(nn, 1 if unit == 'db' else 0) if nn is not none else t('na'))) }}{% if scale %}{{ epa_div(v, scale) }}<span class="epa-zero">0.00</span>{% endif %}</span>{% endif %}{% endmacro %}
+{% macro mu_edge(r, team_off, team_dfn) %}{% if r.edge is none %}{{ t('na') }}{% elif r.to is none %}{{ t('mu.even') }}{% else %}<span class="mu-edge">{{ t('mu.edge_val', team=(team_off if r.to in ('off', 'home') else team_dfn), v=n(r.edge|abs, r.nd)) }}</span>{% endif %}{% endmacro %}
 {% block title %}{{ g.away }} {{ t('card.at') }} {{ g.home }}{% endblock %}
 {% block description %}{{ tx('game.description', away=g.away_name, home=g.home_name, fav=g.fav, p=pct(g.p_win)) }}{% endblock %}
 {% block hero %}
@@ -11,16 +11,12 @@
     <h1 id="h">{{ g.away }} {{ t('card.at') }} {{ g.home }}</h1>
     <p class="when">{{ t('game.week_ctx', week=week, season=season) }} {{ g.away_name }} {{ t('card.at') }} {{ g.home_name }}. {{ g.kick.day_full }}, {{ g.kick.time }} {{ t('game.tz_note') }}.</p>
     <p class="lede">{{ why_text(g) }}</p>
-    <div class="hero-actions">
-      <button class="copy-link" type="button" data-copy-url data-copied="{{ tx('game.copied') }}" data-copy-fail="{{ tx('game.copy_fail') }}">{{ icon('link') }}<span>{{ t('game.copy_link') }}</span></button>
-      <span class="copy-status small" role="status" aria-live="polite"></span>
-    </div>
   </div>
   <div class="read four" aria-label="{{ tx('game.read_aria') }}">
-    <div><b role="img" aria-label="{{ tx('card.win_aria', team=g.fav, p=pct(g.p_win)) }}">{{ shown(g.p_win) }}<i>%</i></b><span>{{ t('card.wins', team=g.fav) }}</span></div>
+    <div class="model-read"><b role="img" aria-label="{{ tx('card.win_aria', team=g.fav, p=pct(g.p_win)) }}">{{ shown(g.p_win) }}<i>%</i></b><span>{{ t('card.wins', team=g.fav) }}</span></div>
     <div><b>{% if g.margin_ok %}{{ n(g.margin|abs, 1) }}{% else %}{{ n(0, 1) }}{% endif %}</b><span>{% if g.margin_ok %}{{ t('game.margin_of', txt=fav_txt(g.home, g.away, g.margin)) }}{% else %}{{ t('even') }}{% endif %}</span></div>
     <div><b>{{ n(g.total, 1) }}</b><span>{{ t('game.total_label') }}</span></div>
-    {% if g.mkt_win is not none %}<div class="{{ 'hot' if g.flag }}"><b>{{ shown(g.mkt_win) }}<i>%</i></b><span>{{ t('game.market_label') }}</span></div>{% endif %}
+    {% if g.mkt_win is not none %}<div class="mkt-read {{ 'hot' if g.flag }}"><b>{{ shown(g.mkt_win) }}<i>%</i></b><span>{{ t('game.market_label') }}</span></div>{% endif %}
   </div>
 </div></section>
 {% endblock %}
@@ -60,25 +56,31 @@
 
 <h2>{{ t('mu.h') }}</h2>
 {% if card.available %}
+<p class="small">{{ t('mu.epa_cue') }}</p>
 {% for b in card.blocks %}
 <h3 class="sub-h">{{ t('mu.block', off=b.off_team, dfn=b.def_team) }}</h3>
 <table class="stack mu-table">
 <thead><tr><th>{{ t('mu.col_metric') }}</th><th>{{ t('mu.col_off', team=b.off_team) }}</th><th>{{ t('mu.col_def', team=b.def_team) }}</th><th>{{ t('mu.col_edge') }}</th></tr></thead>
 <tbody>
 {% for r in b.rows if not (r.key == 'sr' and r.off is none and r.def is none) %}
-<tr><td data-label="{{ tx('mu.col_metric') }}">{{ t('mu.m_' + r.key) }}</td><td data-label="{{ tx('mu.col_off', team=b.off_team) }}">{{ mu_cell(r.off, r.off_n, r.nd, 'games') }}</td><td data-label="{{ tx('mu.col_def', team=b.def_team) }}">{{ mu_cell(r.def, r.def_n, r.nd, 'games') }}</td><td data-label="{{ tx('mu.col_edge') }}" class="mu-edge-cell">{{ mu_edge(r, b.off_team, b.def_team) }}</td></tr>
+{% set scale = 0.25 if r.key in ('pass', 'rush') else none %}
+<tr><td data-label="{{ tx('mu.col_metric') }}">{{ t('mu.m_' + r.key) }}</td><td data-label="{{ tx('mu.col_off', team=b.off_team) }}">{{ mu_cell(r.off, r.off_n, r.nd, 'games', scale) }}</td><td data-label="{{ tx('mu.col_def', team=b.def_team) }}">{{ mu_cell(r.def, r.def_n, r.nd, 'games', scale) }}</td><td data-label="{{ tx('mu.col_edge') }}" class="mu-edge-cell">{{ mu_edge(r, b.off_team, b.def_team) }}</td></tr>
 {% endfor %}
 </tbody></table>
 {% endfor %}
 <h3 class="sub-h">{{ t('mu.qb_h') }}</h3>
 <table class="stack mu-table">
 <thead><tr><th>{{ t('mu.col_metric') }}</th><th>{{ t('mu.qb_col_team', team=card.away) }}</th><th>{{ t('mu.qb_col_team_home', team=card.home) }}</th><th>{{ t('mu.col_edge') }}</th></tr></thead>
-<tbody><tr><td data-label="{{ tx('mu.col_metric') }}">EPA/dropback</td><td data-label="{{ tx('mu.qb_col_team', team=card.away) }}">{{ mu_cell(card.qb.away, card.qb.away_n, card.qb.nd, 'db') }}</td><td data-label="{{ tx('mu.qb_col_team_home', team=card.home) }}">{{ mu_cell(card.qb.home, card.qb.home_n, card.qb.nd, 'db') }}</td><td data-label="{{ tx('mu.col_edge') }}" class="mu-edge-cell">{{ mu_edge(card.qb, card.home, card.away) }}</td></tr></tbody></table>
-<p class="small">{{ t('mu.note', week=week, kp=card.k.pass|int, kr=card.k.rush|int, ks=card.k.sr|int, kq=card.k.qb|int) }}</p>
-<p class="small">{{ t('mu.note_n', season=season) }}</p>
+<tbody><tr><td data-label="{{ tx('mu.col_metric') }}">EPA/dropback</td><td data-label="{{ tx('mu.qb_col_team', team=card.away) }}">{{ mu_cell(card.qb.away, card.qb.away_n, card.qb.nd, 'db', 0.20) }}</td><td data-label="{{ tx('mu.qb_col_team_home', team=card.home) }}">{{ mu_cell(card.qb.home, card.qb.home_n, card.qb.nd, 'db', 0.20) }}</td><td data-label="{{ tx('mu.col_edge') }}" class="mu-edge-cell">{{ mu_edge(card.qb, card.home, card.away) }}</td></tr></tbody></table>
+<details class="method-note">
+  <summary>{{ t('mu.calc_h') }}</summary>
+  <p class="small">{{ t('mu.note', week=week, kp=card.k.pass|int, kr=card.k.rush|int, ks=card.k.sr|int, kq=card.k.qb|int) }}</p>
+  <p class="small">{{ t('mu.note_n', season=season) }}</p>
+</details>
 {% set ns = namespace(sr=false) %}
 {% for b in card.blocks %}{% for r in b.rows if r.key == 'sr' and (r.off is not none or r.def is not none) %}{% set ns.sr = true %}{% endfor %}{% endfor %}
 {% if not ns.sr %}<p class="small">{{ t('mu.sr_gap') }}</p>{% endif %}
+{{ read_metrics() }}
 {% else %}
 <p class="small">{{ t('mu.unavailable') }}</p>
 {% endif %}
@@ -89,14 +91,20 @@
 <thead><tr><th>{{ t('game.m_col_unit') }}</th><th>{{ t('game.m_col_off') }}</th><th>{{ t('game.m_col_def') }}</th></tr></thead>
 <tbody>
 {% for m in g.explanation.matchups %}
-<tr{% if loop.index <= 2 %} class="hl"{% endif %}><td data-label="{{ tx('game.m_col_unit') }}">{{ t('game.m_row', unit=t('unit_' + m.unit)|capitalize, off=m.off_team, dfn=m.def_team) }}</td><td data-label="{{ tx('game.m_col_off') }}">{{ t('game.m_rank_val', rank=m.off_rank, val=signed(m.off_epa, 3)) }}</td><td data-label="{{ tx('game.m_col_def') }}">{{ t('game.m_rank_val', rank=m.def_rank, val=signed(m.def_epa_allowed, 3)) }}</td></tr>
+<tr{% if loop.index <= 2 %} class="hl"{% endif %}><td data-label="{{ tx('game.m_col_unit') }}">{{ t('game.m_row', unit=t('unit_' + m.unit)|capitalize, off=m.off_team, dfn=m.def_team) }}</td><td data-label="{{ tx('game.m_col_off') }}">{{ t('game.m_rank_val', rank=m.off_rank, val=signed(m.off_epa, 3)) }} {{ epa_div(m.off_epa, 0.25) }}</td><td data-label="{{ tx('game.m_col_def') }}">{{ t('game.m_rank_val', rank=m.def_rank, val=signed(m.def_epa_allowed, 3)) }} {{ epa_div(m.def_epa_allowed, 0.25) }}</td></tr>
 {% endfor %}
 </tbody></table>
-<p class="small">{{ t('game.m_note') }}{% if g.explanation.season_week <= 4 %} {{ t('game.m_early_note', week=g.explanation.season_week) }}{% endif %}</p>
+<p class="small">{{ t('game.m_note') }}</p>
+{% if g.explanation.season_week <= 4 %}
+<details class="method-note">
+  <summary>{{ t('game.m_early_h') }}</summary>
+  <p class="small">{{ t('game.m_early_note', week=g.explanation.season_week) }}</p>
+</details>
+{% endif %}
 <h3 class="sub-h">{{ t('game.qb_h') }}</h3>
 <dl class="facts">
-  <dt>{{ t('game.qb_row', team=g.away) }}</dt><dd>{{ t('game.qb_val', epa=signed(g.explanation.qb_matchup.away_epa_per_dropback, 3), db=n(g.explanation.qb_matchup.away_dropbacks, 0)) }}</dd>
-  <dt>{{ t('game.qb_row', team=g.home) }}</dt><dd>{{ t('game.qb_val', epa=signed(g.explanation.qb_matchup.home_epa_per_dropback, 3), db=n(g.explanation.qb_matchup.home_dropbacks, 0)) }}</dd>
+  <dt>{{ t('game.qb_row', team=g.away) }}</dt><dd>{{ t('game.qb_val', epa=signed(g.explanation.qb_matchup.away_epa_per_dropback, 3), db=n(g.explanation.qb_matchup.away_dropbacks, 0)) }} {{ epa_div(g.explanation.qb_matchup.away_epa_per_dropback, 0.20) }}</dd>
+  <dt>{{ t('game.qb_row', team=g.home) }}</dt><dd>{{ t('game.qb_val', epa=signed(g.explanation.qb_matchup.home_epa_per_dropback, 3), db=n(g.explanation.qb_matchup.home_dropbacks, 0)) }} {{ epa_div(g.explanation.qb_matchup.home_epa_per_dropback, 0.20) }}</dd>
 </dl>
 <p class="small">{{ t('game.qb_note') }}</p>
 {% endif %}
