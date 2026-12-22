@@ -1,0 +1,208 @@
+{
+ "season": 2026,
+ "week": 16,
+ "market_source": "The Odds API",
+ "market_type": "h2h",
+ "consensus_method": "unweighted mean of per-operator Shin no-vig probabilities",
+ "odds_fetched_at": "2026-12-22T14:41:31Z",
+ "predictions_generated_at": "2026-12-22T14:41:32Z",
+ "games": [
+  {
+   "game_id": "2026_16_HOU_PHI",
+   "home": "PHI",
+   "away": "HOU",
+   "kickoff_utc": "2026-12-25T01:15:00Z",
+   "model_only_home_prob": 0.3279,
+   "consensus_home_prob_shin": 0.2404,
+   "gap_model_only": 0.0875,
+   "n_books": 39,
+   "flag_large_disagreement": true,
+   "likely_reasons": [
+    "sin causa clara en nuestros datos: lo m\u00e1s probable es informaci\u00f3n que el modelo no ve (lesiones de \u00faltima hora, movimientos de apuestas profesionales)"
+   ]
+  },
+  {
+   "game_id": "2026_16_GB_CHI",
+   "home": "CHI",
+   "away": "GB",
+   "kickoff_utc": "2026-12-25T18:00:00Z",
+   "model_only_home_prob": 0.6728,
+   "consensus_home_prob_shin": 0.6459,
+   "gap_model_only": 0.0269,
+   "n_books": 38,
+   "flag_large_disagreement": false
+  },
+  {
+   "game_id": "2026_16_BUF_DEN",
+   "home": "DEN",
+   "away": "BUF",
+   "kickoff_utc": "2026-12-25T21:30:00Z",
+   "model_only_home_prob": 0.402,
+   "consensus_home_prob_shin": 0.3854,
+   "gap_model_only": 0.0166,
+   "n_books": 40,
+   "flag_large_disagreement": false
+  },
+  {
+   "game_id": "2026_16_LA_SEA",
+   "home": "SEA",
+   "away": "LA",
+   "kickoff_utc": "2026-12-26T01:15:00Z",
+   "model_only_home_prob": 0.6332,
+   "consensus_home_prob_shin": 0.6474,
+   "gap_model_only": -0.0142,
+   "n_books": 40,
+   "flag_large_disagreement": false
+  },
+  {
+   "game_id": "2026_16_CIN_IND",
+   "home": "IND",
+   "away": "CIN",
+   "kickoff_utc": "2026-12-26T21:30:00Z",
+   "model_only_home_prob": 0.3237,
+   "consensus_home_prob_shin": 0.2486,
+   "gap_model_only": 0.0751,
+   "n_books": 40,
+   "flag_large_disagreement": true,
+   "likely_reasons": [
+    "sin causa clara en nuestros datos: lo m\u00e1s probable es informaci\u00f3n que el modelo no ve (lesiones de \u00faltima hora, movimientos de apuestas profesionales)"
+   ]
+  },
+  {
+   "game_id": "2026_16_WAS_MIN",
+   "home": "MIN",
+   "away": "WAS",
+   "kickoff_utc": "2026-12-27T01:00:00Z",
+   "model_only_home_prob": 0.7319,
+   "consensus_home_prob_shin": 0.7435,
+   "gap_model_only": -0.0116,
+   "n_books": 40,
+   "flag_large_disagreement": false
+  },
+  {
+   "game_id": "2026_16_ARI_NO",
+   "home": "NO",
+   "away": "ARI",
+   "kickoff_utc": "2026-12-27T18:00:00Z",
+   "model_only_home_prob": 0.6419,
+   "consensus_home_prob_shin": 0.7124,
+   "gap_model_only": -0.0705,
+   "n_books": 38,
+   "flag_large_disagreement": true,
+   "likely_reasons": [
+    "bajas distintas en el \u00faltimo parte (local 4, visitante 0)"
+   ]
+  },
+  {
+   "game_id": "2026_16_CAR_PIT",
+   "home": "PIT",
+   "away": "CAR",
+   "kickoff_utc": "2026-12-27T18:00:00Z",
+   "model_only_home_prob": 0.5457,
+   "consensus_home_prob_shin": 0.4021,
+   "gap_model_only": 0.1436,
+   "n_books": 40,
+   "flag_large_disagreement": true,
+   "likely_reasons": [
+    "cambio de QB titular (local); el mercado suele ajustarlo m\u00e1s r\u00e1pido que nuestros ratings"
+   ]
+  },
+  {
+   "game_id": "2026_16_CLE_BAL",
+   "home": "BAL",
+   "away": "CLE",
+   "kickoff_utc": "2026-12-27T18:00:00Z",
+   "model_only_home_prob": 0.5298,
+   "consensus_home_prob_shin": 0.5718,
+   "gap_model_only": -0.042,
+   "n_books": 40,
+   "flag_large_disagreement": false
+  },
+  {
+   "game_id": "2026_16_LAC_MIA",
+   "home": "MIA",
+   "away": "LAC",
+   "kickoff_utc": "2026-12-27T18:00:00Z",
+   "model_only_home_prob": 0.397,
+   "consensus_home_prob_shin": 0.3298,
+   "gap_model_only": 0.0672,
+   "n_books": 39,
+   "flag_large_disagreement": true,
+   "likely_reasons": [
+    "descanso desigual (7 vs 10 d\u00edas)"
+   ]
+  },
+  {
+   "game_id": "2026_16_NE_NYJ",
+   "home": "NYJ",
+   "away": "NE",
+   "kickoff_utc": "2026-12-27T18:00:00Z",
+   "model_only_home_prob": 0.3709,
+   "consensus_home_prob_shin": 0.5422,
+   "gap_model_only": -0.1713,
+   "n_books": 32,
+   "flag_large_disagreement": true,
+   "likely_reasons": [
+    "sin causa clara en nuestros datos: lo m\u00e1s probable es informaci\u00f3n que el modelo no ve (lesiones de \u00faltima hora, movimientos de apuestas profesionales)"
+   ]
+  },
+  {
+   "game_id": "2026_16_TB_ATL",
+   "home": "ATL",
+   "away": "TB",
+   "kickoff_utc": "2026-12-27T18:00:00Z",
+   "model_only_home_prob": 0.461,
+   "consensus_home_prob_shin": 0.4066,
+   "gap_model_only": 0.0544,
+   "n_books": 39,
+   "flag_large_disagreement": true,
+   "likely_reasons": [
+    "sin causa clara en nuestros datos: lo m\u00e1s probable es informaci\u00f3n que el modelo no ve (lesiones de \u00faltima hora, movimientos de apuestas profesionales)"
+   ]
+  },
+  {
+   "game_id": "2026_16_TEN_LV",
+   "home": "LV",
+   "away": "TEN",
+   "kickoff_utc": "2026-12-27T21:05:00Z",
+   "model_only_home_prob": 0.5476,
+   "consensus_home_prob_shin": 0.5811,
+   "gap_model_only": -0.0335,
+   "n_books": 39,
+   "flag_large_disagreement": false
+  },
+  {
+   "game_id": "2026_16_SF_KC",
+   "home": "KC",
+   "away": "SF",
+   "kickoff_utc": "2026-12-27T21:25:00Z",
+   "model_only_home_prob": 0.3727,
+   "consensus_home_prob_shin": 0.3888,
+   "gap_model_only": -0.0161,
+   "n_books": 25,
+   "flag_large_disagreement": false
+  },
+  {
+   "game_id": "2026_16_JAX_DAL",
+   "home": "DAL",
+   "away": "JAX",
+   "kickoff_utc": "2026-12-28T01:20:00Z",
+   "model_only_home_prob": 0.3338,
+   "consensus_home_prob_shin": 0.3465,
+   "gap_model_only": -0.0127,
+   "n_books": 37,
+   "flag_large_disagreement": false
+  },
+  {
+   "game_id": "2026_16_NYG_DET",
+   "home": "DET",
+   "away": "NYG",
+   "kickoff_utc": "2026-12-29T01:15:00Z",
+   "model_only_home_prob": 0.7532,
+   "consensus_home_prob_shin": 0.7111,
+   "gap_model_only": 0.0421,
+   "n_books": 29,
+   "flag_large_disagreement": false
+  }
+ ]
+}

@@ -1,28 +1,28 @@
 # Results of the frozen picks
 
-Graded games (pick saved before kickoff): 59
+Graded games (pick saved before kickoff): 74
 
 Since web v2 the headline pick is the model on its own (`ensemble_model_only`). Earlier picks were the blended ensemble; each graded row records which one it was.
 
 | Source | N | Acierto | Log loss |
 |---|---|---|---|
-| market | 59 | 67.8% | 0.568 |
-| elo | 59 | 64.4% | 0.560 |
-| kf | 59 | 64.4% | 0.586 |
-| lgbm | 59 | 67.8% | 0.583 |
-| lgbm_mkt | 59 | 69.5% | 0.564 |
-| model blended with the market | 59 | 67.8% | 0.569 |
-| model only (headline) | 59 | 67.8% | 0.575 |
+| market | 73 | 64.4% | 0.602 |
+| elo | 73 | 61.6% | 0.579 |
+| kf | 73 | 63.0% | 0.597 |
+| lgbm | 73 | 65.8% | 0.602 |
+| lgbm_mkt | 73 | 65.8% | 0.597 |
+| model blended with the market | 73 | 64.4% | 0.603 |
+| model only (headline) | 73 | 65.8% | 0.592 |
 
-Against the spread (headline margin): 34-24
+Against the spread (headline margin): 42-31
 
 ## Outcome bands
 
-Graded games that stored a top 3: 41. Top 2 and top 3 are cumulative (the result landed in the first two, or in the three).
+Graded games that stored a top 3: 56. Top 2 and top 3 are cumulative (the result landed in the first two, or in the three).
 
 | Where the result landed | N | Share |
 |---|---|---|
-| Top 1 | 9 | 22.0% |
-| Top 2 | 15 | 36.6% |
-| Top 3 | 21 | 51.2% |
-| Outside the top 3 | 20 | 48.8% |
+| Top 1 | 11 | 19.6% |
+| Top 2 | 19 | 33.9% |
+| Top 3 | 26 | 46.4% |
+| Outside the top 3 | 30 | 53.6% |
