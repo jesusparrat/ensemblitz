@@ -89,6 +89,35 @@
 <p class="small">{{ t('mu.unavailable') }}</p>
 {% endif %}
 
+{% if card_v2.available %}
+<h2>{{ t('mu2.h') }}</h2>
+<p class="small">{{ t('mu2.lede', week=week, through=card_v2.through_week) }}</p>
+<p class="small">{{ t('mu2.disclaimer') }}</p>
+{% for b in card_v2.blocks %}
+<h3 class="sub-h">{{ t('mu.block', off=b.off_team, dfn=b.def_team) }}</h3>
+<table class="fit mu2-table">
+<thead><tr><th>{{ t('mu.col_metric') }}</th><th>{{ t('mu2.col_off', team=b.off_team) }}</th><th>{{ t('mu2.col_def', team=b.def_team) }}</th></tr></thead>
+<tbody>
+{% for r in b.rows %}
+<tr><td>{{ t('mu2.m_' + r.key) }}</td><td>{% if r.off is none %}{{ t('na') }}{% else %}{{ pct(r.off, 1) }}{% endif %}</td><td>{% if r.def is none %}{{ t('na') }}{% else %}{{ pct(r.def, 1) }}{% endif %}</td></tr>
+{% endfor %}
+</tbody></table>
+{% endfor %}
+<h3 class="sub-h">{{ t('mu2.pace_h') }}</h3>
+<table class="fit mu2-table">
+<thead><tr><th>{{ t('mu.col_metric') }}</th><th>{{ card_v2.away }}</th><th>{{ card_v2.home }}</th></tr></thead>
+<tbody>
+<tr><td>{{ t('mu2.m_pace') }}</td><td>{% if card_v2.pace.away.plays is none %}{{ t('na') }}{% else %}{{ n(card_v2.pace.away.plays, 1) }}{% endif %}</td><td>{% if card_v2.pace.home.plays is none %}{{ t('na') }}{% else %}{{ n(card_v2.pace.home.plays, 1) }}{% endif %}</td></tr>
+<tr><td>{{ t('mu2.m_neutral') }}</td><td>{% if card_v2.pace.away.neutral is none %}{{ t('na') }}{% else %}{{ n(card_v2.pace.away.neutral, 1) }}{% endif %}</td><td>{% if card_v2.pace.home.neutral is none %}{{ t('na') }}{% else %}{{ n(card_v2.pace.home.neutral, 1) }}{% endif %}</td></tr>
+<tr><td>{{ t('mu2.n_games') }}</td><td>{{ card_v2.n_away }}</td><td>{{ card_v2.n_home }}</td></tr>
+</tbody></table>
+<details class="method-note">
+  <summary>{{ t('mu2.how_h') }}</summary>
+  <p class="small">{{ t('mu2.how_body') }}</p>
+</details>
+<p class="small">{{ t('mu2.credit') }}</p>
+{% endif %}
+
 {% if g.explanation %}
 <h2>{{ t('game.matchups_h') }}</h2>
 <table class="stack">

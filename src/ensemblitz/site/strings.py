@@ -336,6 +336,45 @@ ES: dict[str, str] = {
     "mu.unavailable": "Este pick no guardó datos pre-partido para el cara a cara.",
     "mu.epa_cue": "Las barras de EPA parten de 0,00 (media NFL). A la derecha (+) favorece al ataque; a la izquierda (−) favorece a la defensa (en defensa permitida, un valor negativo es mejor).",
     "mu.calc_h": "Detalle del cálculo",
+    "mu2.h": "Tasas de jornadas anteriores",
+    "mu2.lede": (
+        "Cifras descriptivas de las jornadas 1 a {through} de esta temporada, "
+        "anteriores a la {week}. El ataque muestra lo que produjo o sufrió; "
+        "la defensa, lo que generó o permitió."
+    ),
+    "mu2.disclaimer": (
+        "Estas tasas son contexto histórico. "
+        "<strong>No entran en la probabilidad de victoria ni en el margen del modelo.</strong>"
+    ),
+    "mu2.col_off": "Ataque {team}",
+    "mu2.col_def": "Def. {team}",
+    "mu2.m_sack": "Tasa de sack (ataque: sufrida; defensa: generada)",
+    "mu2.m_qb_hit": "Tasa de golpe al QB (ataque: sufrida; defensa: generada)",
+    "mu2.m_explosive": "Tasa de jugada explosiva (pase de 20+ yardas o carrera de 10+)",
+    "mu2.m_third": "Conversión de tercer down",
+    "mu2.m_rz_td": "Touchdown en viaje a zona roja",
+    "mu2.pace_h": "Ritmo",
+    "mu2.m_pace": "Jugadas de scrimmage por partido",
+    "mu2.m_neutral": "Jugadas neutrales por partido",
+    "mu2.n_games": "Partidos previos usados",
+    "mu2.how_h": "Cómo leer estas tasas",
+    "mu2.how_body": (
+        "Sack y golpe al QB se miden sobre dropbacks. Una jugada explosiva es un pase de "
+        "20 yardas o más, o una carrera de 10 o más. El tercer down usa las conversiones "
+        "marcadas en el play-by-play. La zona roja cuenta viajes que llegan a la yarda 20 "
+        "rival y terminan en touchdown. El ritmo neutral usa jugadas de scrimmage con "
+        "probabilidad de victoria entre 0,20 y 0,80 en los tres primeros cuartos. "
+        "En sack y golpe al QB, un valor más bajo en ataque (sufridos) y más bajo en defensa "
+        "(generados) favorece al ataque. En jugada explosiva, conversión de tercer down y "
+        "touchdown en zona roja, un valor más alto en ataque (producido) y más alto en "
+        "defensa (permitido) favorece al ataque."
+    ),
+    "mu2.credit": (
+        'Datos de <a href="https://github.com/nflverse" rel="noopener">nflverse</a> '
+        "agregados por equipo y jornada para calcular tasas históricas descriptivas, "
+        'licencia <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">'
+        "CC BY 4.0</a>. Solo se usan jornadas completadas anteriores."
+    ),
     "game.absences_cutoff": (
         "Diagnóstico de contexto de nflverse (corte {when}); no entra en ninguna probabilidad ni margen."
     ),
@@ -1264,6 +1303,44 @@ EN: dict[str, str] = {
     "mu.unavailable": "This pick did not store pre-game data for the head to head.",
     "mu.epa_cue": "EPA bars start at 0.00 (NFL average). To the right (+) favours the offense; to the left (−) favours the defense (for EPA allowed, a negative value is better).",
     "mu.calc_h": "How these numbers were built",
+    "mu2.h": "Rates from earlier weeks",
+    "mu2.lede": (
+        "Descriptive figures from weeks 1 to {through} of this season, before week {week}. "
+        "The offense column is what that offense produced or allowed; the defense column is "
+        "what that defense generated or allowed."
+    ),
+    "mu2.disclaimer": (
+        "These rates are historical context. "
+        "<strong>They do not enter the model's win probability or margin.</strong>"
+    ),
+    "mu2.col_off": "{team} off.",
+    "mu2.col_def": "{team} def.",
+    "mu2.m_sack": "Sack rate (offense: taken; defense: generated)",
+    "mu2.m_qb_hit": "QB-hit rate (offense: taken; defense: generated)",
+    "mu2.m_explosive": "Explosive-play rate (pass of 20+ yards or rush of 10+)",
+    "mu2.m_third": "Third-down conversion",
+    "mu2.m_rz_td": "Red-zone trip touchdown rate",
+    "mu2.pace_h": "Pace",
+    "mu2.m_pace": "Scrimmage plays per game",
+    "mu2.m_neutral": "Neutral-situation plays per game",
+    "mu2.n_games": "Prior games used",
+    "mu2.how_h": "How to read these rates",
+    "mu2.how_body": (
+        "Sack and QB-hit rates use dropbacks. An explosive play is a pass of 20 or more yards, "
+        "or a rush of 10 or more. Third down uses the play-by-play conversion flags. A red-zone "
+        "trip reaches the opponent 20-yard line and counts as a touchdown when the drive ends "
+        "in one. Neutral pace uses scrimmage plays with win probability between 0.20 and 0.80 "
+        "in the first three quarters. For sacks and QB hits, a lower offensive value (taken) and "
+        "a lower defensive value (generated) favour the offense. For explosive plays, third-down "
+        "conversion, and red-zone touchdowns, a higher offensive value (produced) and a higher "
+        "defensive value (allowed) favour the offense."
+    ),
+    "mu2.credit": (
+        'Data from <a href="https://github.com/nflverse" rel="noopener">nflverse</a> aggregated '
+        "by team and week to compute descriptive historical rates, licensed under "
+        '<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. '
+        "Only completed prior weeks are used."
+    ),
     "game.absences_cutoff": (
         "Contextual diagnostic from nflverse (cutoff {when}); not included in any probability or margin."
     ),

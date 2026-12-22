@@ -292,3 +292,49 @@ Any public page that displays Open-Meteo values must credit Open-Meteo (https://
 - Normalized records only; raw dumps stay out of Git.
 - A capture file larger than 2 MiB is refused (`MAX_FILE_BYTES`).
 - Measured on 2026 week 14 (15 games, dry run, 3 Dec 2026): `starting_qb` 47 KB and `weather` 11 KB per capture. Injury reports of 2025 week 10 had 320 rows with a status, about 0.14 MB per full capture. Duplicate suppression means a repeat run with no new information adds nothing.
+
+## Display-only Matchup Card v2
+
+Additive, display-only historical context rendered on `game.html` by `src/ensemblitz/site/matchup_v2.py` and `src/ensemblitz/site/build.py`. It is independent of `predictions.v1` and `pit.v1`.
+
+### Source and CC BY 4.0 attribution
+
+- **Upstream source:** nflverse regular-season play-by-play (`https://github.com/nflverse`), licensed under **CC BY 4.0** (`https://creativecommons.org/licenses/by/4.0/`).
+- **Transformation notice:** every game page that renders Matchup Card v2 carries visible attribution linking both nflverse and CC BY 4.0 and stating the transformation applied (nflverse play-by-play data aggregated by team and week to compute descriptive historical rates).
+- **Excluded CC BY-SA families:** `true pressure`, `man/zone`, `coverage shell`, and `blitz` are prohibited here and must not be added to Matchup Card v2 unless their ShareAlike licensing implications are explicitly resolved beforehand.
+
+### Count-table file and metadata schema
+
+`src/ensemblitz/site/matchup_v2_counts.json` is a committed, offline JSON file so `ensemblitz site` and `pytest` make zero network calls and zero calls to The Odds API:
+
+| Top-level field | Type | Rule |
+|---|---|---|
+| `source`, `license`, `url`, `season_type` | string | Provenance metadata (`nflverse play-by-play`, `CC BY 4.0`, `https://github.com/nflverse`, `REG`). |
+| `season` | integer | Single regular season covered by the file (e.g. `2026`). |
+| `weeks` | list of integers | Strictly contiguous completed weeks `1..max_week_included` with no gaps or duplicates. |
+| `max_week_included` | integer | Must equal `max(weeks)`. No row may have `week > max_week_included`. |
+| `n_team_games` | integer | Must equal `len(team_games)`. |
+| `team_games` | list of objects | One row per `(season, week, team)` with `game_id`, `season`, `week`, `team`, `opp`, and integer count fields `n_dropbacks`, `n_sacks`, `n_qb_hits`, `n_scrim`, `n_explosive`, `n_third`, `n_third_conv`, `n_rz_trips`, `n_rz_td`, `n_plays`, `n_neutral`. |
+
+### Five metric families and denominators
+
+Defense rates for a team are aggregated from opponent offensive rows (`opp == team`). All definitions match `scripts/diag_matchup_signals_audit.py`:
+
+| Family | Metric | Numerator / denominator |
+|---|---|---|
+| 1. Sack / QB-hit | Sack rate, QB-hit rate | `n_sacks / n_dropbacks`, `n_qb_hits / n_dropbacks` (`qb_dropback == 1`). |
+| 2. Explosive plays | Explosive-play rate | `n_explosive / n_scrim` (scrimmage pass `>= 20` yards or rush `>= 10` yards; excludes kneels, spikes, and special teams). |
+| 3. Third down | Third-down conversion | `n_third_conv / n_third` (scrimmage 3rd-down plays with `third_down_converted == 1` or `third_down_failed == 1`). |
+| 4. Red zone | Red-zone trip touchdown rate | `n_rz_td / n_rz_trips` (offensive drives reaching `yardline_100 <= 20` that end in a touchdown). |
+| 5. Pace | Scrimmage and neutral plays per game | `n_plays / n_games` and `n_neutral / n_games` (neutral = scrimmage plays in quarters 1 to 3 with `wp` in `[0.20, 0.80]`). |
+
+### Temporal rule, full-coverage gate, and omission
+
+- **Strict lag:** rates for a game in `(season, game_week)` use only regular-season rows from the same `season` with `1 <= week < game_week`. Same-week and future-week rows are never read.
+- **Integrity validation:** `validate_counts` rejects malformed files, inconsistent `max_week_included` or `n_team_games`, rows with `week > max_week_included` or mismatched `season`, declared week gaps, and duplicate `(season, week, team)` keys.
+- **Complete-coverage omission rule:** `build_card_v2` computes `target_through_week = game_week - 1`, `actual_through_week`, and `coverage_complete` (every week `1..target_through_week` is declared in `weeks`, present in `team_games`, and `<= max_week_included`). If `game_week <= 1`, if `not coverage_complete` (such as a week gap or a future week beyond `max_week_included`), or if either team has zero prior games, Matchup Card v2 is omitted completely with zero placeholder numbers.
+
+### Exclusion from modeling and frozen predictions
+
+Matchup Card v2 is strictly display-only historical context. These counts and rates do **not** enter `predict.py`, `models/`, `features/build.py::feature_columns`, frozen `predictions/`, or `schemas/predictions.v1.schema.json`, and every rendered card states that exclusion plainly.
+

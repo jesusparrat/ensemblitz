@@ -264,6 +264,7 @@ tr.hl td { background: var(--surface); font-weight: 600; }
 .rules li { margin-bottom: var(--s2); }
 .sub-h { margin: var(--s6) 0 var(--s2); font-size: 17px; }
 details.tech, details.read-metrics, details.method-note, details.pit-timeline { margin-top: var(--s4); border: 2px solid var(--ink); background: var(--surface); padding: 0 var(--s4); }
+details.method-note { margin-bottom: var(--s3); }
 details.tech { margin-top: var(--s7); }
 details.tech summary, details.read-metrics summary, details.method-note summary, details.pit-timeline summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 700; }
 details.read-metrics p, details.method-note p { max-width: 72ch; }
@@ -452,7 +453,8 @@ table.proj th:not(:first-child), table.proj td:not(:first-child) { white-space: 
 .mu-edge { font-weight: 600; }
 .mu-bar { position: relative; display: block; width: 100%; max-width: 160px; height: 6px; margin-top: 4px; background: var(--cell-off); }
 .mu-bar i { position: absolute; inset: 0 auto 0 0; background: var(--ink); }
-table.mu-table td, table.mu-table th { white-space: normal; }
+table.mu-table td, table.mu-table th, table.mu2-table td:first-child, table.mu2-table th:first-child { white-space: normal; }
+table.mu2-table td:not(:first-child), table.mu2-table th:not(:first-child) { white-space: nowrap; }
 table.mu-table td.mu-edge-cell, table.mu-table th:last-child { text-align: left; }
 .mu-val { display: flex; flex-direction: column; align-items: stretch; gap: 2px; width: min(180px, 100%); margin-left: auto; }
 @media (max-width: 640px) {
