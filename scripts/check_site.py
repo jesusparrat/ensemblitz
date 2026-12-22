@@ -114,6 +114,7 @@ PLAYOFF_COVERAGE = {
     "en": ("are locked", "regular season is complete"),
 }
 INLINE_SCRIPT = re.compile(r"<script\b(?![^>]*\bsrc=)", re.I)
+GUID_KEY = re.compile(r"^.+:(\d+):week:(\d+)(?::.*)?$")
 OFFICIAL_TIEBREAK_CLAIM = re.compile(
     r"\b(12|doce)[- ](level|step|niveles|pasos)|(exact|official|oficial)\w*\s+(NFL\s+)?tiebreak",
     re.I,
@@ -596,15 +597,11 @@ def check_feed(out: Path) -> list[str]:
                 parsedate_to_datetime(pub)
             except (TypeError, ValueError, IndexError):
                 errors.append(f"{rel}: pubDate is not RFC 822 ({pub!r})")
-            marker = ":week:"
-            if marker in guid:
-                try:
-                    season_s, rest = guid.split(":week:", 1)
-                    season = int(season_s.rsplit(":", 1)[-1])
-                    week = int(rest.split(":", 1)[0])
-                    weeks.append((season, week))
-                except ValueError:
-                    errors.append(f"{rel}: guid is not a season/week key ({guid})")
+            guid_key = GUID_KEY.fullmatch(guid) if guid else None
+            if guid and guid_key is None:
+                errors.append(f"{rel}: guid is not a season/week key ({guid})")
+            elif guid_key is not None:
+                weeks.append((int(guid_key.group(1)), int(guid_key.group(2))))
         if len(guids) != len(set(guids)):
             errors.append(f"{rel}: duplicate guid")
         if len(weeks) != len(set(weeks)):

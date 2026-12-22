@@ -226,3 +226,27 @@ def test_check_feed_rejects_duplicate_guid_and_season_week(tmp_path: Path) -> No
     errs = " ".join(check_site.check_feed(tmp_path))
     assert "duplicate season/week" in errs
     assert "duplicate guid" not in errs
+
+
+def test_check_feed_rejects_malformed_guid_without_week(tmp_path: Path) -> None:
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location(
+        "check_site", Path(__file__).resolve().parents[1] / "scripts" / "check_site.py"
+    )
+    check_site = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(check_site)
+    (tmp_path / "en").mkdir()
+    malformed = "ensemblitz:2026:jornada:12:es"
+    (tmp_path / "feed.xml").write_text(_rss(_item(malformed, 12)), encoding="utf-8")
+    (tmp_path / "en" / "feed.xml").write_text(
+        _rss(_item("ensemblitz:2026:week:12:en", 12), lang="en").replace(
+            "https://example.org/nfl/feed.xml", "https://example.org/nfl/en/feed.xml"
+        ),
+        encoding="utf-8",
+    )
+    errs = check_site.check_feed(tmp_path)
+    joined = " ".join(errs)
+    assert "guid is not a season/week key" in joined
+    assert malformed in joined
+    assert "duplicate guid" not in joined

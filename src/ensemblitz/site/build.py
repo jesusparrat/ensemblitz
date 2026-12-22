@@ -28,6 +28,7 @@ from ensemblitz import playoffs as PO
 from ensemblitz.data.stadiums import HOME_STADIUMS, haversine_km
 from ensemblitz.explain import DISCREPANCY_10PP_HISTORY as DISC
 from ensemblitz.site import charts, og
+from ensemblitz.site import pit_timeline as PIT
 from ensemblitz.site.i18n import LANGS, Lang
 from ensemblitz.site.matchup import build_card
 from ensemblitz.site.names import TEAMS, full
@@ -214,6 +215,7 @@ def load_inputs(root: Path) -> dict:
             "weeks": week_freeze,
         },
         "grading": _grading_index(root),
+        "pit": PIT.load_index(root),
     }
 
 
@@ -1002,6 +1004,8 @@ class Site:
             spread_txt=L.spread_line,
             margin_rng=L.margin_range,
             stamp=L.stamp,
+            temp_c=L.temp_c,
+            kmh=L.kmh,
             utc=utc_stamp,
             full=full,
             shown=shown_pct,
@@ -1043,6 +1047,7 @@ class Site:
         (out / "assets").mkdir(parents=True)
         shutil.copytree(HERE / "static", out / "assets", dirs_exist_ok=True)
         news_by_week = {k: N.load_news(N.news_path(*k, root=self.root)) for k in inputs["preds"]}
+        pit_index = inputs.get("pit") or {}
         week_pages: dict[tuple, list[dict]] = {}
         for key, d in inputs["preds"].items():
             odds_doc = inputs["odds"].get(key) or {}
@@ -1051,20 +1056,21 @@ class Site:
             graded = {r["game_id"]: r for r in inputs["graded"]}
             kinds = inputs["pred_meta"].get(key, {}).get("headline_kinds") or {}
             default_kind = inputs["pred_meta"].get(key, {}).get("headline_kind", "model_only")
-            week_pages[key] = sorted(
-                (
-                    _game(
-                        g,
-                        odds_games.get(g["game_id"]),
-                        graded.get(g["game_id"]),
-                        news_by_week[key],
-                        kinds.get(g["game_id"], default_kind),
-                        odds_fetched_at=odds_fetched_at,
-                    )
-                    for g in d["games"]
-                ),
-                key=lambda x: x["kick_utc"],
-            )
+            built = []
+            for g in d["games"]:
+                view = _game(
+                    g,
+                    odds_games.get(g["game_id"]),
+                    graded.get(g["game_id"]),
+                    news_by_week[key],
+                    kinds.get(g["game_id"], default_kind),
+                    odds_fetched_at=odds_fetched_at,
+                )
+                view["pit"] = PIT.game_timeline(
+                    pit_index, key[0], key[1], g["game_id"], g["home_team"], g["away_team"]
+                )
+                built.append(view)
+            week_pages[key] = sorted(built, key=lambda x: x["kick_utc"])
         current = _current_week(week_pages, self.now)
         hist = _history(inputs)
         self.projection = PO.build_projection(self.root, inputs["preds"])

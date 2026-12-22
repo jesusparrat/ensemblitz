@@ -151,6 +151,41 @@
 <p class="small">{{ t('news.note') }}</p>
 {% endif %}
 
+{% if g.pit %}
+{% set pit = g.pit %}
+{% macro pit_qb(c) -%}
+{% if c.qb %}{{ t('pit.qb_v', away=g.away, away_qb=(c.qb[g.away] or t('na')), home=g.home, home_qb=(c.qb[g.home] or t('na'))) }}{% else %}{{ t('na') }}{% endif %}
+{%- endmacro %}
+{% macro pit_wx(c) -%}
+{% if c.weather %}{{ t('pit.wx_v', temp=temp_c(c.weather.temp_f), wind=kmh(c.weather.wind_mph), gust=kmh(c.weather.gust_mph), prob=(pct_int(c.weather.precip_prob) if c.weather.precip_prob is not none else t('na')), precip=(n(c.weather.precip_mm, 1) if c.weather.precip_mm is not none else t('na'))) }}{% if c.weather.roof == 'dome' %} {{ t('pit.roof_dome') }}{% elif c.weather.roof == 'closed' %} {{ t('pit.roof_closed') }}{% elif c.weather.roof == 'open' %} {{ t('pit.roof_open') }}{% elif c.weather.roof == 'outdoors' %} {{ t('pit.roof_outdoors') }}{% elif c.weather.roof %} {{ c.weather.roof }}{% endif %}{% else %}{{ t('na') }}{% endif %}
+{%- endmacro %}
+<h2>{{ t('pit.h') }}</h2>
+{% if pit.mode == 'single' %}
+{% set c = pit.captures[0] %}
+<p class="pit-when">{{ t('pit.captured', when=stamp(c.captured_at_utc)) }}</p>
+<dl class="facts">
+  {% if c.qb %}<dt>{{ t('pit.qb') }}</dt><dd>{{ pit_qb(c) }}</dd>{% endif %}
+  {% if c.weather %}<dt>{{ t('pit.wx') }}</dt><dd>{{ pit_wx(c) }}</dd>{% endif %}
+</dl>
+{% else %}
+<details class="pit-timeline">
+  <summary>{{ t('pit.movement_h') }}</summary>
+  <ol class="pit-steps">
+  {% for c in pit.captures %}
+    <li>
+      <p class="pit-when">{{ t('pit.captured', when=stamp(c.captured_at_utc)) }}</p>
+      <dl class="facts">
+        {% if c.qb %}<dt>{{ t('pit.qb') }}</dt><dd>{{ pit_qb(c) }}{% if c.qb_changed %}<span class="pit-chg">{{ t('pit.changed') }}</span>{% endif %}</dd>{% endif %}
+        {% if c.weather %}<dt>{{ t('pit.wx') }}</dt><dd>{{ pit_wx(c) }}{% if c.weather_changed %}<span class="pit-chg">{{ t('pit.changed') }}</span>{% endif %}</dd>{% endif %}
+      </dl>
+    </li>
+  {% endfor %}
+  </ol>
+</details>
+{% endif %}
+<p class="small">{{ t('pit.note') }}{% if pit.captures[-1].qb %} {{ t('pit.credit_qb') }}{% endif %}{% if pit.captures[-1].weather %} {{ t('pit.credit_wx') }}{% endif %}</p>
+{% endif %}
+
 {% if charts.margin or charts.total %}
 <h2>{{ t('game.dist_h') }}</h2>
 <div class="charts">
