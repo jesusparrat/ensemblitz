@@ -4,11 +4,11 @@ Short, factual status of `main`. This is the shared state entry point for agents
 
 ## Last functional merge
 
-GitHub **#44**, `fix(tests): handle partial mid-week results in playoff and site tests` (tests only, zero `src/` change; a partial result record now fails with its `game_id`, and the week-page leverage test follows the projection cutoff week). Latest docs merge: GitHub **#45**, `docs(agents): scope and verification rules for agents`. Last `src/` change: GitHub **#42**, `fix(grade): skip rewriting graded weeks that differ only by float jitter`. Wave P4 (`#37`, `#39`, `#41`) is complete; `grade.py` skips rewriting a graded week whose only change is float jitter within `1e-12` or a run timestamp (validated live on the Saturday 2026-12-05 catch-up cron, GitHub **#23**).
+GitHub **#56**, `feat(site): Direction A visual system and zero-JS metric explanations`. GitHub **#55** added static RSS 2.0 feeds. GitHub **#54** recorded the read-only Phase B prep. Last `src/` change: GitHub **#56**. Wave P4 (`#37`, `#39`, `#41`) is complete.
 
 ## Maintenance
 
-`scripts/check_baseline.py --full` (GitHub **#36**) prints per-column drift with the worst cell and checks closed-season PBP hashes against `reports/pbp_closed_hashes.json` (no seasons pinned yet; `reports/baseline_components.parquet` unchanged). Controlled adoption of vintage `nflverse-pbp-2015-2025-af7d6ab19259fb2a` is Priority 1 in `docs/ROADMAP.md`.
+`scripts/check_baseline.py --full` pins closed-season PBP hashes for 2015-2025 in `reports/pbp_closed_hashes.json` and writes the cache only after diagnostics and the gate pass. Adopted vintage `nflverse-pbp-2015-2025-2ba7582de4753104` is current code + environment + data, not a PBP-only attribution (`docs/audit/pbp-vintage-phase-b.md`). E2 (**#38**) and P3.1 (**#43**) stay immutable under the prior vintage.
 
 ## Last weekly publication
 
@@ -16,12 +16,12 @@ GitHub **#44**, `fix(tests): handle partial mid-week results in playoff and site
 
 ## Active phase
 
-All work through GitHub **#45** is closed on `main`; see reconciled `docs/ROADMAP.md` for the `#31`-#45 decision log, live Week 13 / Week 14 operational checks, and parked or dropped items. `run_capture` appends `pit/<season>/execution_log.jsonl` for every attempt (`written`, `unchanged`, `failed`, `unavailable`, `skipped`, `post_kickoff`). When `pit-capture` omits `--week` and `infer_week` fails before `run_capture`, one execution-level `failed` line with `source: infer_week` appends to `pit/unresolved_execution_log.jsonl` (`week: null`). `--fail-soft` still exits 0 when logging succeeds; a logging I/O error exits non-zero. Earlier captures are not backfilled. **P3.1 (GitHub #43, `audit: P3.1 QB valuation pre-registered offline experiment (NO-GO)`) is closed NO-GO on `main`** (`docs/audit/p3-1-qb-valuation.md`, zero `src/` change: best delta `-0.0002`, all unadjusted 95% CI upper bounds `> 0`, Holm `p = 1.0000`, none surviving the prior-game carry-forward starter baseline). **P3.0b / E2 (GitHub #38) is closed FAIL** (`-0.0005`, 95% CI `[-0.0034, +0.0023]`, zero `src/` change; `docs/audit/e2-margin-model.md`). **P2b.1 (#34)**, **P2b.2 (#33, #35)**, **#40** error decomposition, and **P4.1 / P4.2a / P4.2b (#37, #39, #41)** are complete.
+Work through GitHub **#56** is on `main`, including Phase A (**#52**), Phase B prep (**#54**) and RSS (**#55**). This handoff records Phase B adoption of `nflverse-pbp-2015-2025-2ba7582de4753104` for the baseline cache and 2015-2025 manifest. `run_capture` appends `pit/<season>/execution_log.jsonl` for every attempt (`written`, `unchanged`, `failed`, `unavailable`, `skipped`, `post_kickoff`). When `pit-capture` omits `--week` and `infer_week` fails before `run_capture`, one execution-level `failed` line with `source: infer_week` appends to `pit/unresolved_execution_log.jsonl` (`week: null`). `--fail-soft` still exits 0 when logging succeeds; a logging I/O error exits non-zero. Earlier captures are not backfilled. **P3.1 (GitHub #43)** is closed NO-GO. **P3.0b / E2 (GitHub #38)** is closed FAIL. **P2b.1 (#34)**, **P2b.2 (#33, #35)**, **#40** error decomposition, and **P4.1 / P4.2a / P4.2b (#37, #39, #41)** are complete.
 
 ## Next authorized phases
 
 Ordered with entry and exit gates in `docs/ROADMAP.md`:
-1. **Priority 1 - Controlled PBP vintage adoption** (`nflverse-pbp-2015-2025-af7d6ab19259fb2a`): Phase A isolated parity report (`market`/`elo`/`kf` `max_abs = 0`, PBP-dependent diffs explained per `game_id`/column) before Phase B cache and manifest update with `check_baseline.py --full` green. Blocks all future `P3.x`.
+1. **Priority 1 - Controlled PBP vintage adoption:** complete for `nflverse-pbp-2015-2025-2ba7582de4753104` once this baseline is on `main`. `P3.x` still waits on the Priority 3 gates.
 2. **Priority 2 - PIT consumers:** per-attempt outcomes are appended to `pit/<season>/execution_log.jsonl` (`written`, `unchanged`, `failed`, `unavailable`, `skipped`, `post_kickoff`). `P4.3` still waits on `>= 2` clean PIT weeks and a verified multi-snapshot cadence (else RSS-only). `P2c` stays behind that gate. The post-4-to-6-week PIT check is a quality/coverage audit only (modeling moves to 2027).
 3. **Priority 3 - Conditioned P3.2 (team unit strength):** single pre-registered experiment only after Priority 1 and a LightGBM unit-feature overlap + non-QB `#40` residual audit (same `n = 2,133`, 2-week bootstrap, CI `< 0` and Holm `p < 0.05` gate as `#43`).
 
