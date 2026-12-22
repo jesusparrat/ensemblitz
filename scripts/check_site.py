@@ -4,8 +4,8 @@ Checks: colour contrast of the design tokens, <=2 font families (no Doto/Arial),
 text in CSS/SVG, zero pills or eyebrow kickers, no beige/purple palette tokens, em dashes,
 language markers on every page, jargon and old widgets on the week pages, bookmaker and exchange
 names, half-translated team names, empty filter groups, ET on /en/ (no Madrid), no false closing
-labels outside method pages, no duplicate gap text on flagged cards, and reconciled population
-counts on method pages.
+labels outside method pages, no duplicate gap text on flagged cards, reconciled population
+counts on method pages, and a parseable RSS 2.0 feed with autodiscovery links.
 
 Usage: python scripts/check_site.py [output_dir]   (default: site/_build)
 Exits with code 1 if anything fails.
@@ -15,6 +15,8 @@ from __future__ import annotations
 
 import re
 import sys
+import xml.etree.ElementTree as ET
+from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -463,6 +465,100 @@ def check_not_found(out: Path) -> list[str]:
     return errors
 
 
+FEED_FILES = {"feed.xml": "es", "en/feed.xml": "en"}
+RSS_SELF = "{http://www.w3.org/2005/Atom}link"
+
+
+def check_feed(out: Path) -> list[str]:
+    """RSS 2.0 files exist, parse, carry items, and keep the public-copy guards."""
+    errors = []
+    for rel, lang in FEED_FILES.items():
+        path = out / rel
+        if not path.exists():
+            errors.append(f"{rel}: RSS feed missing")
+            continue
+        text = path.read_text(encoding="utf-8")
+        if EM_DASH in text:
+            errors.append(f"{rel}: em dash")
+        if BOOKS.search(text):
+            errors.append(f"{rel}: bookmaker or exchange name ({BOOKS.search(text).group(0)})")
+        if SPANISH_TEAMS.search(text):
+            errors.append(f"{rel}: Spanish team name ({SPANISH_TEAMS.search(text).group(0)})")
+        hit = INTERNAL_COPY.search(text)
+        if hit:
+            errors.append(f"{rel}: internal reference ({hit.group(0)})")
+        try:
+            root = ET.fromstring(text)
+        except ET.ParseError as exc:
+            errors.append(f"{rel}: invalid XML ({exc})")
+            continue
+        if root.tag != "rss" or root.get("version") != "2.0":
+            errors.append(f"{rel}: root must be RSS 2.0")
+            continue
+        channel = root.find("channel")
+        if channel is None:
+            errors.append(f"{rel}: missing channel")
+            continue
+        language = (channel.findtext("language") or "").strip()
+        if language != lang:
+            errors.append(f"{rel}: language should be {lang!r}")
+        self_links = [
+            el
+            for el in channel.findall(RSS_SELF)
+            if el.get("rel") == "self" and el.get("type") == "application/rss+xml"
+        ]
+        if not self_links or not (self_links[0].get("href") or "").startswith("http"):
+            errors.append(f"{rel}: missing absolute atom:link rel=self")
+        items = channel.findall("item")
+        if not items:
+            errors.append(f"{rel}: feed has no items")
+            continue
+        weeks: list[tuple[int, int]] = []
+        for item in items:
+            title = (item.findtext("title") or "").strip()
+            link = (item.findtext("link") or "").strip()
+            guid = (item.findtext("guid") or "").strip()
+            pub = (item.findtext("pubDate") or "").strip()
+            if not title or not link or not guid:
+                errors.append(f"{rel}: item missing title, link or guid")
+            if not link.startswith("http"):
+                errors.append(f"{rel}: item link is not absolute ({link})")
+            try:
+                parsedate_to_datetime(pub)
+            except (TypeError, ValueError, IndexError):
+                errors.append(f"{rel}: pubDate is not RFC 822 ({pub!r})")
+            marker = ":week:"
+            if marker in guid:
+                try:
+                    season_s, rest = guid.split(":week:", 1)
+                    season = int(season_s.rsplit(":", 1)[-1])
+                    week = int(rest.split(":", 1)[0])
+                    weeks.append((season, week))
+                except ValueError:
+                    errors.append(f"{rel}: guid is not a season/week key ({guid})")
+        if weeks and weeks != sorted(weeks, reverse=True):
+            errors.append(f"{rel}: items are not newest week first")
+    pages = sorted(out.rglob("*.html"))
+    for page in pages:
+        rel = page.relative_to(out).as_posix()
+        if rel == NOT_FOUND_PAGE:
+            continue
+        html = page.read_text(encoding="utf-8")
+        lang = _lang_of(page.relative_to(out))
+        match = re.search(
+            r'<link rel="alternate" type="application/rss\+xml" title="[^"]*" href="([^"]+)"',
+            html,
+        )
+        if not match:
+            errors.append(f"{rel}: missing RSS autodiscovery link")
+            continue
+        href = match.group(1)
+        want = "/en/feed.xml" if lang == "en" else "/feed.xml"
+        if not href.endswith(want) or (lang == "es" and href.endswith("/en/feed.xml")):
+            errors.append(f"{rel}: RSS autodiscovery does not point at {want.lstrip('/')}")
+    return errors
+
+
 def check_internal_copy(out: Path) -> list[str]:
     """Reject repository paths on public pages. Verify is excluded on purpose."""
     errors = []
@@ -487,6 +583,7 @@ def main() -> int:
         + check_data_truth(out)
         + check_not_found(out)
         + check_internal_copy(out)
+        + check_feed(out)
     )
     for e in errors:
         print("FAIL:", e)

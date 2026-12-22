@@ -27,10 +27,10 @@ Ordered with entry and exit gates in `docs/ROADMAP.md`:
 
 ## Site
 
-Playoff coverage uses `proj.cutoff_week` and the games that projection ingested, so a partial open week is named with the completed count. The record shows the earliest pre-kickoff publication separately from the results-file grading time. The 2026 log loss label names the model alone. The week page's market is the pre-game consensus; the record's market is the line saved with the pick. Method pages state that 2026 weather columns use default values and do not print repository paths. One root `404.html` carries Spanish and English, with links to `/` and `/en/`, and is absent from `sitemap.xml`. A success-rate row is omitted when every cell is `n/d` or `n/a`.
+Playoff coverage uses `proj.cutoff_week` and the games that projection ingested, so a partial open week is named with the completed count. The record shows the earliest pre-kickoff publication separately from the results-file grading time. The 2026 log loss label names the model alone. The week page's market is the pre-game consensus; the record's market is the line saved with the pick. Method pages state that 2026 weather columns use default values and do not print repository paths. One root `404.html` carries Spanish and English, with links to `/` and `/en/`, and is absent from `sitemap.xml`. A success-rate row is omitted when every cell is `n/d` or `n/a`. Static RSS 2.0 lives at `/feed.xml` (Spanish) and `/en/feed.xml` (English), one item per published week, newest first, with autodiscovery in each page head.
 
 ## Token
 
 `ENSEMBLITZ_GITHUB_TOKEN` is a fine-grained PAT scoped to this repo. It expires 2027-02-26. Renew it before then.
 
-Last updated: 2026-12-17
+Last updated: 2026-12-22
