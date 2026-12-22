@@ -417,6 +417,7 @@ def test_every_template_and_code_key_exists_in_both_languages():
         "po.conf_",
         "mu.m_",
         "mu.val_",
+        "mu2.m_",
     }
     missing = {k for k in used if k not in STRINGS["es"] and k not in dynamic}
     assert not missing, missing
@@ -428,6 +429,7 @@ def test_every_template_and_code_key_exists_in_both_languages():
         ("fact.venue_", ["dome", "open", "open_nowx"]),
         ("mu.m_", ["pass", "rush", "sr", "rating"]),
         ("mu.val_", ["games", "db"]),
+        ("mu2.m_", ["sack", "qb_hit", "explosive", "third", "rz_td", "pace", "neutral"]),
         (
             "band.",
             [

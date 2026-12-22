@@ -216,8 +216,7 @@ def test_qb_only_capture_omits_the_open_meteo_credit(tmp_path: Path) -> None:
     en = (out / "en" / "game" / f"{gid}.html").read_text(encoding="utf-8")
     assert "C.J. Stroud" in es
     assert "open-meteo.com" not in es and "open-meteo.com" not in en
-    assert "creativecommons.org/licenses/by/4.0" not in es
-    assert "creativecommons.org/licenses/by/4.0" not in en
+    assert "Pronóstico de" not in es and "Forecast from" not in en
 
 
 def test_staggered_weather_is_not_attributed_to_a_later_qb_timestamp(tmp_path: Path) -> None:
@@ -254,7 +253,8 @@ def test_staggered_weather_is_not_attributed_to_a_later_qb_timestamp(tmp_path: P
         (es, "Tiempo previsto", "QB previsto"),
         (en, "Forecast weather", "Projected QB"),
     ):
-        block = html[html.index('class="pit-timeline"') : html.index("</details>")]
+        start = html.index('<details class="pit-timeline">')
+        block = html[start : html.index("</details>", start)]
         steps = block.split("<li>")
         weather_step = next(s for s in steps if weather_label in s)
         qb_step = next(s for s in steps if qb_label in s)

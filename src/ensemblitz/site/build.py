@@ -28,6 +28,7 @@ from ensemblitz import playoffs as PO
 from ensemblitz.data.stadiums import HOME_STADIUMS, haversine_km
 from ensemblitz.explain import DISCREPANCY_10PP_HISTORY as DISC
 from ensemblitz.site import charts, og
+from ensemblitz.site import matchup_v2 as MU2
 from ensemblitz.site import pit_timeline as PIT
 from ensemblitz.site.i18n import LANGS, Lang
 from ensemblitz.site.matchup import build_card
@@ -1048,6 +1049,7 @@ class Site:
         shutil.copytree(HERE / "static", out / "assets", dirs_exist_ok=True)
         news_by_week = {k: N.load_news(N.news_path(*k, root=self.root)) for k in inputs["preds"]}
         pit_index = inputs.get("pit") or {}
+        self.matchup_v2_counts = MU2.load_counts()
         week_pages: dict[tuple, list[dict]] = {}
         for key, d in inputs["preds"].items():
             odds_doc = inputs["odds"].get(key) or {}
@@ -1222,6 +1224,9 @@ class Site:
                     charts=game_charts(g, L),
                     card=build_card(
                         g["explanation"], g["home"], g["away"], key[0], key[1], self.schedule
+                    ),
+                    card_v2=MU2.build_card_v2(
+                        g["home"], g["away"], key[0], key[1], self.matchup_v2_counts
                     ),
                     season=key[0],
                     week=key[1],
