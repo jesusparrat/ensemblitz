@@ -1,0 +1,594 @@
+{
+ "provenance": {
+  "experiment_id": "P3.2-entry-gate-2",
+  "generated_at_utc": "2026-12-22T18:17:38Z",
+  "repository_commit_sha": "d2a3da4c5c8e4fb09af3b257fca50ee8f4592317",
+  "origin_main_sha": "d2a3da4c5c8e4fb09af3b257fca50ee8f4592317",
+  "protected_inputs_clean": true,
+  "baseline_components_sha256": "d497500e3c47329fab0dd40ca1537a761b894af1a9ce3d25682f405cafdf358a",
+  "pbp_vintage_id": "nflverse-pbp-2015-2025-2ba7582de4753104",
+  "pbp_file_sha256": {
+   "2015": "8be9506f8179f16b55527c46aaa4e23243635597a2fa7da5b53b56daa4723936",
+   "2016": "ec5918036ae021414a18e478793352709972ab355798fde5285590e5ebf1ee03",
+   "2017": "4c740bda6d657b3abce4ff0176c1b15f44abf61e979eebdf1199bfeed1957cdc",
+   "2018": "aecf9d5e4271526ac98cc562fc02708e8d89e7ee9f63f8a4b903507812191e09",
+   "2019": "2670687bd6510010923fc2f654d601ccf5ceff13abe1d02791244564a7c3fe42",
+   "2020": "6ea6dc9cafeb57081e1315da894850f3f51698a154e98dde444c710dec0e7214",
+   "2021": "eb2ed0a57284e0f77190a87ce54ff776dd9321c9757caea1f3986a2565684c26",
+   "2022": "55f6fe611f5dc68f20e22839b3ccfdf7e51e396d271ce7d691d3fb55143d9101",
+   "2023": "40639dd9677d93202d6c76b936777c40c19b17921bd5c4ba2b0118ec71b48ac5",
+   "2024": "06d38ba8c30357dff7182c3391abfd8f265f73e0ac1e3f121a15e14e2573c7a1",
+   "2025": "5dbc82e9f183c3fe5dc11cb103754c1eda5befa6e3733680ac0f69b99a95d504"
+  },
+  "schedules_sha256": "4064e83c007a32cb0153ad003c81b76aadddf7a528902927b82f0af73f578755",
+  "team_games_sha256": "49a45569b50496e7b3c7fce3583eeb2f112d069af1215d186e0376c0c4eb38f8",
+  "qb_games_sha256": "bcc35eb5c9bf95f7f00ca1f47c7ec9ea3baaac9cd5ca6949bf2e86fd8986e161",
+  "schedules_rows": 3028,
+  "uv_lock_sha256": "8a8f898d1a905e71fe2fd9ba126da96b05b88b9d247a7dd68cb40f7f27112d5b",
+  "bootstrap": {
+   "n_reps": 10000,
+   "seed": 20260,
+   "block_weeks": 2,
+   "scheme": "stratified within season, contiguous 2-week blocks, paired differences"
+  },
+  "qb_label_source": "scripts/audit_model_only_errors.py::pregame_labels, same realized-starter definition as GitHub #40",
+  "model_only_source": "reports/baseline_components.parquet restacked with walk_forward_model_only; market columns dropped before the stack",
+  "odds_api_calls": 0
+ },
+ "parity": {
+  "n": 2133,
+  "model_only_log_loss": 0.633668692040869,
+  "market_log_loss": 0.609681478773615,
+  "delta_log_loss": 0.023987213267253928
+ },
+ "inventory": {
+  "source_files": [
+   "src/ensemblitz/features/build.py",
+   "src/ensemblitz/features/ratings.py",
+   "src/ensemblitz/data/load.py",
+   "src/ensemblitz/explain.py"
+  ],
+  "units": [
+   "pass",
+   "rush",
+   "sr"
+  ],
+  "lookback": {
+   "team_rating": "DecayedMean, one state per team and unit",
+   "decay_per_game": 0.92,
+   "season_keep": 0.55,
+   "prior_pass_pseudo_plays": 150.0,
+   "prior_rush_pseudo_plays": 100.0,
+   "prior_sr_pseudo_plays": 150.0,
+   "success_rate_centre": 0.45,
+   "opponent_adjustment": "offense update uses observed EPA or success minus the opponent defense rating before the game; defense update uses observed minus the opponent offense rating before the game",
+   "batching": "features of a (season, week) batch use state from earlier batches only",
+   "single_horizon": true,
+   "home_away_split": false
+  },
+  "qb_lookback": {
+   "decay_per_update": 0.97,
+   "prior_pseudo_dropbacks": 200.0,
+   "season_keep": 0.8,
+   "prior_mean": 0.0
+  },
+  "lgbm_market_free_columns": [
+   "h_vs_a_pass",
+   "a_vs_h_pass",
+   "net_pass",
+   "h_vs_a_rush",
+   "a_vs_h_rush",
+   "net_rush",
+   "h_vs_a_sr",
+   "a_vs_h_sr",
+   "net_sr",
+   "elo_diff",
+   "elo_prob",
+   "h_qb_rate",
+   "a_qb_rate",
+   "qb_diff",
+   "h_qb_exp",
+   "a_qb_exp",
+   "h_qb_change",
+   "a_qb_change",
+   "h_rest",
+   "a_rest",
+   "rest_diff",
+   "h_bye",
+   "a_bye",
+   "a_travel_km",
+   "a_tz_shift",
+   "h_travel_km",
+   "neutral",
+   "div_game",
+   "dome",
+   "temp",
+   "wind",
+   "turf",
+   "h_out_lag",
+   "a_out_lag",
+   "week",
+   "kf_margin",
+   "kf_total"
+  ],
+  "lgbm_market_columns_added": [
+   "spread_line",
+   "total_line"
+  ],
+  "lgbm_groups": {
+   "pass_game": [
+    "h_vs_a_pass",
+    "a_vs_h_pass",
+    "net_pass"
+   ],
+   "rush_game": [
+    "h_vs_a_rush",
+    "a_vs_h_rush",
+    "net_rush"
+   ],
+   "efficiency": [
+    "h_vs_a_sr",
+    "a_vs_h_sr",
+    "net_sr"
+   ],
+   "qb": [
+    "h_qb_rate",
+    "a_qb_rate",
+    "qb_diff",
+    "h_qb_exp",
+    "a_qb_exp",
+    "h_qb_change",
+    "a_qb_change"
+   ],
+   "team_strength": [
+    "elo_diff",
+    "elo_prob",
+    "kf_margin",
+    "kf_total"
+   ],
+   "situational": [
+    "h_rest",
+    "a_rest",
+    "rest_diff",
+    "h_bye",
+    "a_bye",
+    "a_travel_km",
+    "a_tz_shift",
+    "h_travel_km",
+    "neutral",
+    "div_game",
+    "dome",
+    "temp",
+    "wind",
+    "turf",
+    "h_out_lag",
+    "a_out_lag",
+    "week"
+   ]
+  },
+  "unit_columns_consumed_by_lgbm": [
+   "h_vs_a_pass",
+   "a_vs_h_pass",
+   "net_pass",
+   "h_vs_a_rush",
+   "a_vs_h_rush",
+   "net_rush",
+   "h_vs_a_sr",
+   "a_vs_h_sr",
+   "net_sr"
+  ],
+  "unit_columns_computed_not_consumed": [
+   "h_off_pass",
+   "a_off_pass",
+   "h_def_pass",
+   "a_def_pass",
+   "h_off_pass_rank",
+   "a_off_pass_rank",
+   "h_def_pass_rank",
+   "a_def_pass_rank",
+   "h_off_rush",
+   "a_off_rush",
+   "h_def_rush",
+   "a_def_rush",
+   "h_off_rush_rank",
+   "a_off_rush_rank",
+   "h_def_rush_rank",
+   "a_def_rush_rank",
+   "h_off_sr",
+   "a_off_sr",
+   "h_def_sr",
+   "a_def_sr",
+   "h_off_sr_rank",
+   "a_off_sr_rank",
+   "h_def_sr_rank",
+   "a_def_sr_rank"
+  ],
+  "other_computed_not_consumed": [
+   "h_off_pass",
+   "a_off_pass",
+   "h_def_pass",
+   "a_def_pass",
+   "h_off_pass_rank",
+   "a_off_pass_rank",
+   "h_def_pass_rank",
+   "a_def_pass_rank",
+   "h_off_rush",
+   "a_off_rush",
+   "h_def_rush",
+   "a_def_rush",
+   "h_off_rush_rank",
+   "a_off_rush_rank",
+   "h_def_rush_rank",
+   "a_def_rush_rank",
+   "h_off_sr",
+   "a_off_sr",
+   "h_def_sr",
+   "a_def_sr",
+   "h_off_sr_rank",
+   "a_off_sr_rank",
+   "h_def_sr_rank",
+   "a_def_sr_rank",
+   "elo_h",
+   "elo_a",
+   "elo_margin",
+   "h_short",
+   "a_short",
+   "h_tz_shift"
+  ],
+  "team_games_fields_used": [
+   "n_pass",
+   "n_rush",
+   "epa_pass",
+   "epa_rush",
+   "succ"
+  ],
+  "team_games_fields_unused_by_features": [
+   "drives",
+   "td_drives",
+   "fg_drives"
+  ],
+  "pbp_columns_downloaded_unused_by_unit_ratings": [
+   "sack",
+   "play_type",
+   "qb_dropback"
+  ],
+  "not_represented": [
+   {
+    "family": "raw_unit_ratings",
+    "detail": "h_off_*, a_off_*, h_def_*, a_def_* and league ranks are computed for the site and explanations, then dropped from feature_columns. LightGBM sees only the two matchup diffs and their difference, per unit.",
+    "redundant_with_current_lgbm": false
+   },
+   {
+    "family": "success_rate",
+    "detail": "Already consumed as the sr unit (h_vs_a_sr, a_vs_h_sr, net_sr).",
+    "redundant_with_current_lgbm": true
+   },
+   {
+    "family": "pass_epa_and_rush_epa",
+    "detail": "Already consumed as opponent-adjusted decayed pass and rush matchups. A second copy of the same DecayedMean ratings is redundant.",
+    "redundant_with_current_lgbm": true
+   },
+   {
+    "family": "special_teams_epa",
+    "detail": "aggregate_pbp drops special==1 plays; no kicking or return rating.",
+    "redundant_with_current_lgbm": false
+   },
+   {
+    "family": "explosives_pressure_third_down_red_zone_pace_pass_rate",
+    "detail": "Not in team_games aggregates used by build_features. Matchup Card v2 lists these as needing a prior data-source audit.",
+    "redundant_with_current_lgbm": false
+   },
+   {
+    "family": "drive_td_fg_rates",
+    "detail": "drives, td_drives and fg_drives are aggregated and unused.",
+    "redundant_with_current_lgbm": false
+   },
+   {
+    "family": "sack_rate",
+    "detail": "sack is downloaded in PBP_COLS and unused by unit ratings.",
+    "redundant_with_current_lgbm": false
+   },
+   {
+    "family": "second_lookback_or_home_away_split",
+    "detail": "One decay (0.92) and no home/away split of unit ratings.",
+    "redundant_with_current_lgbm": false
+   }
+  ],
+  "algebra": {
+   "h_vs_a_u": "h_off_u - a_def_u",
+   "a_vs_h_u": "a_off_u - h_def_u",
+   "net_u": "h_vs_a_u - a_vs_h_u",
+   "net_is_linear_in_the_two_matchup_diffs": true
+  }
+ },
+ "label_self_check": {
+  "cuts": [
+   [
+    2019,
+    5
+   ],
+   [
+    2021,
+    1
+   ],
+   [
+    2023,
+    10
+   ]
+  ],
+  "rows_compared": 5044,
+  "passed": true
+ },
+ "unit_feature_self_check": {
+  "cuts": [
+   [
+    2019,
+    5
+   ],
+   [
+    2021,
+    1
+   ],
+   [
+    2023,
+    10
+   ]
+  ],
+  "rows_compared": 5044,
+  "passed": true
+ },
+ "total_excess_ll": 51.16472589905263,
+ "slices": {
+  "overall": {
+   "n": 2133,
+   "share_of_games": 1.0,
+   "model_only_log_loss": 0.633668692040869,
+   "market_log_loss": 0.609681478773615,
+   "delta_log_loss": 0.023987213267253928,
+   "ci_95_low": 0.016623627873310103,
+   "ci_95_high": 0.03158453902750767,
+   "ci_note": null,
+   "model_only_acc": 0.6465072667604314,
+   "market_acc": 0.6643225503984997,
+   "excess_ll_sum": 51.16472589905263,
+   "share_of_total_excess_ll": 1.0,
+   "concentration_ratio": 1.0
+  },
+  "qb": {
+   "qb_starter_change_either_team": {
+    "n": 467,
+    "share_of_games": 0.21894045944678855,
+    "model_only_log_loss": 0.6434556056658136,
+    "market_log_loss": 0.5958025178591914,
+    "delta_log_loss": 0.04765308780662227,
+    "ci_95_low": 0.021591005753518456,
+    "ci_95_high": 0.07453574944154667,
+    "ci_note": null,
+    "model_only_acc": 0.6509635974304069,
+    "market_acc": 0.6745182012847966,
+    "excess_ll_sum": 22.253992005692602,
+    "share_of_total_excess_ll": 0.43494793756150385,
+    "concentration_ratio": 1.9866037490764192
+   },
+   "stable_qb_matchup": {
+    "n": 1666,
+    "share_of_games": 0.7810595405532115,
+    "model_only_log_loss": 0.6309253014869379,
+    "market_log_loss": 0.6135719197982463,
+    "delta_log_loss": 0.017353381688691487,
+    "ci_95_low": 0.009993124526119617,
+    "ci_95_high": 0.024704979833533255,
+    "ci_note": null,
+    "model_only_acc": 0.6452581032412965,
+    "market_acc": 0.6614645858343338,
+    "excess_ll_sum": 28.910733893360018,
+    "share_of_total_excess_ll": 0.565052062438496,
+    "concentration_ratio": 0.7234430067114718
+   }
+  },
+  "stable_timing": {
+   "stable_weeks_1_4": {
+    "n": 376,
+    "share_of_games": 0.17627754336615095,
+    "model_only_log_loss": 0.6589564281783941,
+    "market_log_loss": 0.6346475012301269,
+    "delta_log_loss": 0.02430892694826713,
+    "ci_95_low": 0.01726495279232456,
+    "ci_95_high": 0.03211774600937579,
+    "ci_note": null,
+    "model_only_acc": 0.601063829787234,
+    "market_acc": 0.6196808510638298,
+    "excess_ll_sum": 9.14015653254844,
+    "share_of_total_excess_ll": 0.17864175702967425,
+    "concentration_ratio": 1.0134118822986575
+   },
+   "stable_weeks_5_12": {
+    "n": 752,
+    "share_of_games": 0.3525550867323019,
+    "model_only_log_loss": 0.6243122968966442,
+    "market_log_loss": 0.6083083033243174,
+    "delta_log_loss": 0.016003993572326798,
+    "ci_95_low": 0.005893931096672999,
+    "ci_95_high": 0.025869006858207245,
+    "ci_note": null,
+    "model_only_acc": 0.660904255319149,
+    "market_acc": 0.6742021276595744,
+    "excess_ll_sum": 12.035003166389753,
+    "share_of_total_excess_ll": 0.23522071026305635,
+    "concentration_ratio": 0.6671885305732702
+   },
+   "stable_weeks_13_18": {
+    "n": 538,
+    "share_of_games": 0.25222691045475853,
+    "model_only_log_loss": 0.6205782305127989,
+    "market_log_loss": 0.6061998398168477,
+    "delta_log_loss": 0.014378390695951345,
+    "ci_95_low": 0.0014108198314841415,
+    "ci_95_high": 0.026540115620900757,
+    "ci_note": null,
+    "model_only_acc": 0.654275092936803,
+    "market_acc": 0.6728624535315985,
+    "excess_ll_sum": 7.735574194421823,
+    "share_of_total_excess_ll": 0.15118959514576538,
+    "concentration_ratio": 0.5994189710890662
+   }
+  },
+  "stable_unit": {
+   "mismatch_l1_high": {
+    "n": 833,
+    "share_of_games": 0.39052977027660574,
+    "model_only_log_loss": 0.6218642233358844,
+    "market_log_loss": 0.6056969015037703,
+    "delta_log_loss": 0.016167321832114147,
+    "ci_95_low": 0.006396289346234309,
+    "ci_95_high": 0.02612302678577017,
+    "ci_note": null,
+    "model_only_acc": 0.6614645858343338,
+    "market_acc": 0.6662665066026411,
+    "excess_ll_sum": 13.467379086151084,
+    "share_of_total_excess_ll": 0.2632160897865857,
+    "concentration_ratio": 0.6739975024187123
+   },
+   "mismatch_l1_low": {
+    "n": 833,
+    "share_of_games": 0.39052977027660574,
+    "model_only_log_loss": 0.6399863796379912,
+    "market_log_loss": 0.6214469380927223,
+    "delta_log_loss": 0.018539441545268834,
+    "ci_95_low": 0.007845408280768589,
+    "ci_95_high": 0.02957406334157051,
+    "ci_note": null,
+    "model_only_acc": 0.6290516206482593,
+    "market_acc": 0.6566626650660264,
+    "excess_ll_sum": 15.443354807208939,
+    "share_of_total_excess_ll": 0.30183597265191037,
+    "concentration_ratio": 0.7728885110042314
+   },
+   "pass_rush_gap_high": {
+    "n": 833,
+    "share_of_games": 0.39052977027660574,
+    "model_only_log_loss": 0.6232378348383567,
+    "market_log_loss": 0.609281338076713,
+    "delta_log_loss": 0.013956496761643716,
+    "ci_95_low": 0.0037720855048822216,
+    "ci_95_high": 0.023979863886110123,
+    "ci_note": null,
+    "model_only_acc": 0.6614645858343338,
+    "market_acc": 0.6638655462184874,
+    "excess_ll_sum": 11.625761802449215,
+    "share_of_total_excess_ll": 0.22722220432464937,
+    "concentration_ratio": 0.5818306864639581
+   },
+   "pass_rush_gap_low": {
+    "n": 833,
+    "share_of_games": 0.39052977027660574,
+    "model_only_log_loss": 0.638612768135519,
+    "market_log_loss": 0.6178625015197797,
+    "delta_log_loss": 0.02075026661573926,
+    "ci_95_low": 0.010165303541788276,
+    "ci_95_high": 0.03149823323291816,
+    "ci_note": null,
+    "model_only_acc": 0.6290516206482593,
+    "market_acc": 0.65906362545018,
+    "excess_ll_sum": 17.284972090910806,
+    "share_of_total_excess_ll": 0.3378298581138467,
+    "concentration_ratio": 0.8650553269589856
+   },
+   "off_def_rank_div_high": {
+    "n": 850,
+    "share_of_games": 0.3984997655883732,
+    "model_only_log_loss": 0.626015223287942,
+    "market_log_loss": 0.6112946810018928,
+    "delta_log_loss": 0.014720542286049193,
+    "ci_95_low": 0.004874272963270988,
+    "ci_95_high": 0.02406053934110005,
+    "ci_note": null,
+    "model_only_acc": 0.6552941176470588,
+    "market_acc": 0.6529411764705882,
+    "excess_ll_sum": 12.512460943141814,
+    "share_of_total_excess_ll": 0.24455248656718587,
+    "concentration_ratio": 0.6136828868797735
+   },
+   "off_def_rank_div_low": {
+    "n": 816,
+    "share_of_games": 0.38255977496483823,
+    "model_only_log_loss": 0.6360399662775584,
+    "market_log_loss": 0.615944043544448,
+    "delta_log_loss": 0.020095922733110547,
+    "ci_95_low": 0.009508824119411946,
+    "ci_95_high": 0.031048422828709527,
+    "ci_note": null,
+    "model_only_acc": 0.6348039215686274,
+    "market_acc": 0.6703431372549019,
+    "excess_ll_sum": 16.398272950218207,
+    "share_of_total_excess_ll": 0.32049957587131017,
+    "concentration_ratio": 0.837776464869491
+   }
+  },
+  "stable_unit_thresholds": {
+   "mismatch_l1_median": 0.1735135772410102,
+   "pass_rush_gap_median": 0.07798813207919397,
+   "off_def_rank_div_median": 9.5,
+   "split_rule": "median on the stable-QB slice; high is value >= median"
+  },
+  "stable_correlations": {
+   "pass_rush_gap": {
+    "spearman_vs_excess_ll": -0.02593794079833006,
+    "n": 1666
+   },
+   "mismatch_l1": {
+    "spearman_vs_excess_ll": -0.024181251157704604,
+    "n": 1666
+   },
+   "off_def_rank_div": {
+    "spearman_vs_excess_ll": -0.032394109373081625,
+    "n": 1666
+   },
+   "pass_matchup_abs": {
+    "spearman_vs_excess_ll": -0.028293167491546298,
+    "n": 1666
+   },
+   "rush_matchup_abs": {
+    "spearman_vs_excess_ll": 0.008790702843824992,
+    "n": 1666
+   },
+   "sr_matchup_abs": {
+    "spearman_vs_excess_ll": -0.029910579968299513,
+    "n": 1666
+   },
+   "net_pass": {
+    "spearman_vs_excess_ll": -0.012371388997240296,
+    "n": 1666
+   },
+   "net_rush": {
+    "spearman_vs_excess_ll": -0.017887876952366575,
+    "n": 1666
+   },
+   "net_sr": {
+    "spearman_vs_excess_ll": -0.012477690049738664,
+    "n": 1666
+   }
+  }
+ },
+ "recommendation": {
+  "verdict": "NO_GO_SAME_UNIT_FAMILY",
+  "reason": "Stable-QB excess remains material, but it is not concentrated in pass/rush, mismatch, or offense-defense slices built from ratings LightGBM already sees. That pattern is saturation of the current unit family, not a missing EPA/SR input. A later experiment would need a non-redundant family and its own overlap check.",
+  "stable_qb_delta_log_loss": 0.017353381688691487,
+  "qb_change_delta_log_loss": 0.04765308780662227,
+  "stable_excess_concentrated_in_unit_mismatch": false,
+  "redundant_families": [
+   "success_rate",
+   "pass_epa_and_rush_epa"
+  ],
+  "nonredundant_candidate_families": [
+   "raw_unit_ratings",
+   "special_teams_epa",
+   "explosives_pressure_third_down_red_zone_pace_pass_rate",
+   "drive_td_fg_rates",
+   "sack_rate",
+   "second_lookback_or_home_away_split"
+  ],
+  "gate_note": "This Entry Gate 2 audit does not authorize a model fit. Any later P3.2 arm still needs a closed pre-registration and the #43 gate: 95% CI upper bound < 0 and Holm p < 0.05 on n = 2,133."
+ },
+ "command": "python scripts/diag_p3_2_feature_overlap.py"
+}
