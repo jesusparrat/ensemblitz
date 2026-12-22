@@ -22,7 +22,7 @@ weather. This audit does not recompute SHAP or the **#50** ablation.
 
 ## Provenance
 
-- `repository_commit_sha` at the JSON run: `d2a3da4c5c8e4fb09af3b257fca50ee8f4592317`
+- `repository_commit_sha` at the JSON run: `8e9f46d5071fd85082a0691b5c6727adb3b0c88d`
 - schedules parquet: `/tmp/nflverse/schedules.parquet` (not committed)
 - schedules SHA-256: `dd10d1998a9f03342cee4e2fe9192e6e465725c4e570e2d2a5df182d4e2632fd`
 - schedules rows after `clean_schedules`: 3300 (0 dropped)
