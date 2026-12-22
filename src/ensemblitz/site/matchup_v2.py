@@ -59,8 +59,56 @@ def _rate(num: float, den: float) -> float | None:
     return num / den
 
 
+def _is_int(value: object) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
+def validate_counts(doc: object) -> dict | None:
+    """Validate committed count-table metadata and row integrity, or return ``None``."""
+    if not isinstance(doc, dict):
+        return None
+    season = doc.get("season")
+    weeks = doc.get("weeks")
+    max_week = doc.get("max_week_included")
+    n_team_games = doc.get("n_team_games")
+    team_games = doc.get("team_games")
+    if not _is_int(season) or not _is_int(max_week) or not _is_int(n_team_games):
+        return None
+    if not isinstance(weeks, list) or not weeks or not all(_is_int(w) and w >= 1 for w in weeks):
+        return None
+    if weeks != list(range(1, max(weeks) + 1)):
+        return None
+    if max_week != max(weeks):
+        return None
+    if not isinstance(team_games, list) or n_team_games != len(team_games):
+        return None
+    seen_keys: set[tuple[int, int, str]] = set()
+    observed_weeks: set[int] = set()
+    for row in team_games:
+        if not isinstance(row, dict):
+            return None
+        r_season = row.get("season")
+        r_week = row.get("week")
+        r_team = row.get("team")
+        r_opp = row.get("opp")
+        if not _is_int(r_season) or not _is_int(r_week):
+            return None
+        if r_season != season or r_week < 1 or r_week > max_week:
+            return None
+        if not isinstance(r_team, str) or not r_team or not isinstance(r_opp, str) or not r_opp:
+            return None
+        key = (r_season, r_week, r_team)
+        if key in seen_keys:
+            return None
+        seen_keys.add(key)
+        observed_weeks.add(r_week)
+    if observed_weeks != set(weeks):
+        return None
+    return doc
+
+
 def load_counts(path: Path | None = None) -> dict | None:
-    """Committed team-game counts, or ``None`` when the file is absent or unreadable."""
+    """Committed team-game counts, or ``None`` when absent, unreadable, or invalid."""
     target = path or COUNTS_PATH
     if not target.is_file():
         return None
@@ -68,9 +116,7 @@ def load_counts(path: Path | None = None) -> dict | None:
         doc = json.loads(target.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         return None
-    if not isinstance(doc, dict) or not isinstance(doc.get("team_games"), list):
-        return None
-    return doc
+    return validate_counts(doc)
 
 
 def counts_from_pbp(pbp) -> list[dict]:
@@ -197,23 +243,50 @@ def build_card_v2(
     counts: dict | None,
 ) -> dict:
     """Language-independent Matchup Card v2. ``available`` is false when context is missing."""
+    target_through = week - 1 if week > 1 else None
     unavailable = {
         "available": False,
         "home": home,
         "away": away,
         "through_week": None,
+        "target_through_week": target_through,
+        "actual_through_week": None,
+        "coverage_complete": False,
         "n_home": None,
         "n_away": None,
         "blocks": [],
         "pace": None,
     }
-    if not counts or int(counts.get("season", -1)) != season or week <= 1:
+    valid = validate_counts(counts)
+    if valid is None or valid["season"] != season or target_through is None:
         return unavailable
-    team_games = counts.get("team_games") or []
+    team_games = valid["team_games"]
+    prior_weeks = {
+        row["week"]
+        for row in team_games
+        if row["season"] == season and 1 <= row["week"] <= target_through
+    }
+    actual_through = max(prior_weeks) if prior_weeks else None
+    needed = set(range(1, target_through + 1))
+    coverage_complete = (
+        target_through <= valid["max_week_included"]
+        and needed.issubset(set(valid["weeks"]))
+        and needed == prior_weeks
+    )
+    if not coverage_complete:
+        return {
+            **unavailable,
+            "actual_through_week": actual_through,
+            "coverage_complete": False,
+        }
     rates = lagged_team_rates(team_games, season, week)
     home_r, away_r = rates.get(home), rates.get(away)
     if not home_r or not away_r or home_r["n_games"] < 1 or away_r["n_games"] < 1:
-        return unavailable
+        return {
+            **unavailable,
+            "actual_through_week": actual_through,
+            "coverage_complete": True,
+        }
     blocks = []
     for off_side, def_side, off_team, def_team in (
         ("away", "home", away, home),
@@ -234,7 +307,10 @@ def build_card_v2(
         "available": True,
         "home": home,
         "away": away,
-        "through_week": week - 1,
+        "through_week": actual_through,
+        "target_through_week": target_through,
+        "actual_through_week": actual_through,
+        "coverage_complete": True,
         "n_home": home_r["n_games"],
         "n_away": away_r["n_games"],
         "blocks": blocks,

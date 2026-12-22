@@ -339,14 +339,15 @@ ES: dict[str, str] = {
     "mu2.h": "Tasas de jornadas anteriores",
     "mu2.lede": (
         "Cifras descriptivas de las jornadas 1 a {through} de esta temporada, "
-        "anteriores a la {week}. El ataque muestra lo que permitió; la defensa, lo que generó o permitió."
+        "anteriores a la {week}. El ataque muestra lo que produjo o sufrió; "
+        "la defensa, lo que generó o permitió."
     ),
     "mu2.disclaimer": (
-        "Estas tasas son contexto histórico. No entran en la probabilidad de victoria "
-        "ni en el margen del modelo."
+        "Estas tasas son contexto histórico. "
+        "<strong>No entran en la probabilidad de victoria ni en el margen del modelo.</strong>"
     ),
-    "mu2.col_off": "Ataque de {team}",
-    "mu2.col_def": "Defensa de {team}",
+    "mu2.col_off": "Ataque {team}",
+    "mu2.col_def": "Def. {team}",
     "mu2.m_sack": "Tasa de sack (ataque: sufrida; defensa: generada)",
     "mu2.m_qb_hit": "Tasa de golpe al QB (ataque: sufrida; defensa: generada)",
     "mu2.m_explosive": "Tasa de jugada explosiva (pase de 20+ yardas o carrera de 10+)",
@@ -363,12 +364,14 @@ ES: dict[str, str] = {
         "marcadas en el play-by-play. La zona roja cuenta viajes que llegan a la yarda 20 "
         "rival y terminan en touchdown. El ritmo neutral usa jugadas de scrimmage con "
         "probabilidad de victoria entre 0,20 y 0,80 en los tres primeros cuartos. "
-        "En sack, golpe al QB y jugada explosiva permitida, un valor más bajo favorece al ataque. "
-        "En conversión de tercer down y touchdown en zona roja, un valor más alto favorece al ataque."
+        "En sack y golpe al QB, un valor más bajo en ataque (sufridos) y más bajo en defensa "
+        "(generados) favorece al ataque. En jugada explosiva, conversión de tercer down y "
+        "touchdown en zona roja, un valor más alto en ataque (producido) y más alto en "
+        "defensa (permitido) favorece al ataque."
     ),
     "mu2.credit": (
-        "Tasas agregadas a partir del play-by-play de "
-        '<a href="https://github.com/nflverse" rel="noopener">nflverse</a>, '
+        'Datos de <a href="https://github.com/nflverse" rel="noopener">nflverse</a> '
+        "agregados por equipo y jornada para calcular tasas históricas descriptivas, "
         'licencia <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">'
         "CC BY 4.0</a>. Solo se usan jornadas completadas anteriores."
     ),
@@ -1303,15 +1306,15 @@ EN: dict[str, str] = {
     "mu2.h": "Rates from earlier weeks",
     "mu2.lede": (
         "Descriptive figures from weeks 1 to {through} of this season, before week {week}. "
-        "The offense column is what that offense allowed or produced; the defense column is "
+        "The offense column is what that offense produced or allowed; the defense column is "
         "what that defense generated or allowed."
     ),
     "mu2.disclaimer": (
-        "These rates are historical context. They do not enter the model's win probability "
-        "or margin."
+        "These rates are historical context. "
+        "<strong>They do not enter the model's win probability or margin.</strong>"
     ),
-    "mu2.col_off": "{team} offense",
-    "mu2.col_def": "{team} defense",
+    "mu2.col_off": "{team} off.",
+    "mu2.col_def": "{team} def.",
     "mu2.m_sack": "Sack rate (offense: taken; defense: generated)",
     "mu2.m_qb_hit": "QB-hit rate (offense: taken; defense: generated)",
     "mu2.m_explosive": "Explosive-play rate (pass of 20+ yards or rush of 10+)",
@@ -1327,13 +1330,14 @@ EN: dict[str, str] = {
         "or a rush of 10 or more. Third down uses the play-by-play conversion flags. A red-zone "
         "trip reaches the opponent 20-yard line and counts as a touchdown when the drive ends "
         "in one. Neutral pace uses scrimmage plays with win probability between 0.20 and 0.80 "
-        "in the first three quarters. For sacks, QB hits, and explosive plays allowed, a lower "
-        "offensive value favours the offense. For third-down conversion and red-zone touchdowns, "
-        "a higher offensive value favours the offense."
+        "in the first three quarters. For sacks and QB hits, a lower offensive value (taken) and "
+        "a lower defensive value (generated) favour the offense. For explosive plays, third-down "
+        "conversion, and red-zone touchdowns, a higher offensive value (produced) and a higher "
+        "defensive value (allowed) favour the offense."
     ),
     "mu2.credit": (
-        'Rates aggregated from <a href="https://github.com/nflverse" rel="noopener">nflverse</a> '
-        "play-by-play, licensed under "
+        'Data from <a href="https://github.com/nflverse" rel="noopener">nflverse</a> aggregated '
+        "by team and week to compute descriptive historical rates, licensed under "
         '<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. '
         "Only completed prior weeks are used."
     ),

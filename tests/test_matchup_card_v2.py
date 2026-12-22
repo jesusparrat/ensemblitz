@@ -77,12 +77,27 @@ def _row(week: int, team: str, opp: str, **counts) -> dict:
     }
 
 
-def _counts(weeks: range | list[int] = range(1, 4)) -> dict:
+def _counts(weeks: range | list[int] = range(1, 4), *, season: int = 2026) -> dict:
+    week_list = sorted(set(weeks))
     games = []
-    for week in weeks:
-        games.append(_row(week, "IND", "HOU"))
-        games.append(_row(week, "HOU", "IND", n_sacks=3, n_explosive=4))
-    return {"season": 2026, "team_games": games}
+    for week in week_list:
+        r1 = _row(week, "IND", "HOU")
+        r2 = _row(week, "HOU", "IND", n_sacks=3, n_explosive=4)
+        r1["season"] = r2["season"] = season
+        r1["game_id"] = f"{season}_{week:02d}_IND_HOU"
+        r2["game_id"] = f"{season}_{week:02d}_HOU_IND"
+        games.extend([r1, r2])
+    return {
+        "source": "nflverse play-by-play",
+        "license": "CC BY 4.0",
+        "url": "https://github.com/nflverse",
+        "season": season,
+        "season_type": "REG",
+        "weeks": week_list,
+        "max_week_included": max(week_list) if week_list else 0,
+        "n_team_games": len(games),
+        "team_games": games,
+    }
 
 
 def test_aggregate_matches_audit_definitions():
@@ -142,7 +157,13 @@ def test_week_one_and_missing_counts_omit_the_card():
     assert V2.build_card_v2("HOU", "IND", 2026, 1, counts)["available"] is False
     assert V2.build_card_v2("HOU", "IND", 2026, 3, None)["available"] is False
     assert V2.build_card_v2("HOU", "IND", 2025, 3, counts)["available"] is False
-    empty_team = {"season": 2026, "team_games": [_row(1, "IND", "HOU")]}
+    empty_team = {
+        "season": 2026,
+        "weeks": [1],
+        "max_week_included": 1,
+        "n_team_games": 1,
+        "team_games": [_row(1, "IND", "HOU")],
+    }
     assert V2.build_card_v2("HOU", "IND", 2026, 2, empty_team)["available"] is False
 
 
@@ -150,6 +171,9 @@ def test_card_rates_use_prior_weeks_only():
     card = V2.build_card_v2("HOU", "IND", 2026, 3, _counts([1, 2, 3]))
     assert card["available"] is True
     assert card["through_week"] == 2
+    assert card["target_through_week"] == 2
+    assert card["actual_through_week"] == 2
+    assert card["coverage_complete"] is True
     assert card["n_away"] == 2 and card["n_home"] == 2
     away_off = {r["key"]: r for r in card["blocks"][0]["rows"]}
     assert away_off["sack"]["off"] == pytest.approx(2 / 30)
@@ -158,6 +182,81 @@ def test_card_rates_use_prior_weeks_only():
     assert home_def_sack == pytest.approx(2 / 30)
     assert card["pace"]["away"]["plays"] == pytest.approx(60)
     assert card["pace"]["home"]["neutral"] == pytest.approx(40)
+
+
+def test_season_separation_never_mixes_matching_weeks():
+    c2026 = _counts([1, 2], season=2026)
+    c2025 = _counts([1, 2], season=2025)
+    for row in c2025["team_games"]:
+        row["n_sacks"] = 25
+        row["n_explosive"] = 50
+    # lagged_team_rates isolates matching season even when rows from another season share weeks.
+    mixed_rows = c2026["team_games"] + c2025["team_games"]
+    rates_2026 = V2.lagged_team_rates(mixed_rows, 2026, 3)
+    assert rates_2026["IND"]["off"]["sack"] == pytest.approx(2 / 30)
+    assert rates_2026["IND"]["off"]["explosive"] == pytest.approx(6 / 60)
+    # build_card_v2 refuses mismatched season metadata or foreign-season rows inside the file.
+    assert V2.build_card_v2("HOU", "IND", 2026, 3, c2025)["available"] is False
+    polluted = json.loads(json.dumps(c2026))
+    polluted["team_games"].append(c2025["team_games"][0])
+    polluted["n_team_games"] = len(polluted["team_games"])
+    assert V2.validate_counts(polluted) is None
+    assert V2.build_card_v2("HOU", "IND", 2026, 3, polluted)["available"] is False
+
+
+def test_intermediate_week_gap_omits_card():
+    gapped_weeks = [*range(1, 6), *range(7, 16)]  # week 6 missing
+    counts = _counts(gapped_weeks)
+    assert V2.validate_counts(counts) is None
+    card = V2.build_card_v2("HOU", "IND", 2026, 16, counts)
+    assert card["available"] is False
+    assert card["coverage_complete"] is False
+
+
+def test_inconsistent_metadata_is_rejected():
+    base = _counts([1, 2, 3])
+    assert V2.validate_counts(base) is not None
+
+    bad_max = {**base, "max_week_included": 2}
+    assert V2.validate_counts(bad_max) is None
+    assert V2.build_card_v2("HOU", "IND", 2026, 4, bad_max)["available"] is False
+
+    bad_count = {**base, "n_team_games": len(base["team_games"]) + 1}
+    assert V2.validate_counts(bad_count) is None
+    assert V2.build_card_v2("HOU", "IND", 2026, 4, bad_count)["available"] is False
+
+    extra_week_row = json.loads(json.dumps(base))
+    extra_week_row["team_games"].append(_row(4, "IND", "HOU"))
+    extra_week_row["n_team_games"] = len(extra_week_row["team_games"])
+    assert V2.validate_counts(extra_week_row) is None
+
+    declared_extra_week = {**base, "weeks": [1, 2, 3, 4], "max_week_included": 4}
+    assert V2.validate_counts(declared_extra_week) is None
+
+
+def test_duplicate_season_week_team_is_rejected():
+    base = _counts([1, 2])
+    dup = json.loads(json.dumps(base))
+    dup["team_games"].append(_row(2, "IND", "HOU", n_sacks=9))
+    dup["n_team_games"] = len(dup["team_games"])
+    assert V2.validate_counts(dup) is None
+    assert V2.build_card_v2("HOU", "IND", 2026, 3, dup)["available"] is False
+
+
+def test_future_week_beyond_counts_omits_card():
+    doc = V2.load_counts(COUNTS)
+    assert doc is not None
+    assert doc["max_week_included"] == 15
+    w16 = V2.build_card_v2("HOU", "IND", 2026, 16, doc)
+    assert w16["available"] is True
+    assert w16["target_through_week"] == 15
+    assert w16["actual_through_week"] == 15
+    assert w16["coverage_complete"] is True
+    w17 = V2.build_card_v2("HOU", "IND", 2026, 17, doc)
+    assert w17["available"] is False
+    assert w17["target_through_week"] == 16
+    assert w17["actual_through_week"] == 15
+    assert w17["coverage_complete"] is False
 
 
 def _minimal_doc(week: int = 12) -> dict:
@@ -197,9 +296,13 @@ def _pages(out: Path, week: int = 12) -> dict[str, str]:
 
 
 def test_committed_counts_cover_published_weeks():
-    doc = json.loads(COUNTS.read_text(encoding="utf-8"))
+    doc = V2.load_counts(COUNTS)
+    assert doc is not None
     assert doc["season"] == 2026
     assert doc["weeks"] == list(range(1, 16))
+    assert doc["max_week_included"] == 15
+    assert doc["n_team_games"] == 448
+    assert len(doc["team_games"]) == 448
     weeks_rendered = []
     for week in range(11, 17):
         card = V2.build_card_v2("HOU", "IND", 2026, week, doc)
@@ -219,11 +322,24 @@ def test_card_renders_in_both_languages_with_credit_and_disclaimer(tmp_path, mon
     assert "6,7" in es and "6.7" in en
     assert STRINGS["es"]["mu2.disclaimer"] in es
     assert STRINGS["en"]["mu2.disclaimer"] in en
+    assert (
+        "<strong>No entran en la probabilidad de victoria ni en el margen del modelo.</strong>"
+        in es
+    )
+    assert "<strong>They do not enter the model's win probability or margin.</strong>" in en
+    assert 'class="fit mu2-table"' in es and 'class="fit mu2-table"' in en
+    assert 'class="stack mu2-table"' not in es and 'class="stack mu2-table"' not in en
+    # CC BY 4.0 attribution and transformation notice in both languages.
     assert 'href="https://github.com/nflverse"' in es and 'href="https://github.com/nflverse"' in en
     assert 'href="https://creativecommons.org/licenses/by/4.0/"' in es
     assert 'href="https://creativecommons.org/licenses/by/4.0/"' in en
     assert "CC BY 4.0" in es and "CC BY 4.0" in en
-    assert "nflverse" in es and "nflverse" in en
+    assert "agregados por equipo y jornada para calcular tasas históricas descriptivas" in es
+    assert "aggregated by team and week to compute descriptive historical rates" in en
+    # Corrected explosive-play polarity and Spanish lede.
+    assert "produjo o sufrió" in es
+    assert "jugada explosiva permitida, un valor más bajo" not in es
+    assert "explosive plays allowed, a lower offensive value" not in en
     for html in (es, en):
         low = re.sub(r"<[^>]+>", " ", html).lower()
         for banned in (
