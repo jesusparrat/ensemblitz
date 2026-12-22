@@ -81,7 +81,7 @@ def test_fetch_weather_retries_429_with_exponential_backoff_and_succeeds():
     assert sleeps == [1.0, 2.0]
 
 
-def test_fetch_weather_honours_retry_after_and_clamps_to_max_wait():
+def test_fetch_weather_honours_retry_after_within_max_wait():
     payload = weather_body()
     sleeps: list[float] = []
     calls = {"n": 0}
@@ -91,7 +91,7 @@ def test_fetch_weather_honours_retry_after_and_clamps_to_max_wait():
         if calls["n"] == 1:
             raise _http_error(429, "Too Many Requests", retry_after="5")
         if calls["n"] == 2:
-            raise _http_error(429, "Too Many Requests", retry_after="120")
+            raise _http_error(429, "Too Many Requests", retry_after="30")
         return _FakeResponse(payload)
 
     got = fetch.fetch_weather(
@@ -107,6 +107,30 @@ def test_fetch_weather_honours_retry_after_and_clamps_to_max_wait():
     assert got == payload
     assert calls["n"] == 3
     assert sleeps == [5.0, 30.0]
+
+
+def test_fetch_weather_raises_immediately_when_retry_after_exceeds_max_wait():
+    sleeps: list[float] = []
+    calls = {"n": 0}
+
+    def fake_open(_req, timeout=None):
+        calls["n"] += 1
+        raise _http_error(429, "Too Many Requests", retry_after="120")
+
+    with pytest.raises(urllib.error.HTTPError) as exc_info:
+        fetch.fetch_weather(
+            39.05,
+            -94.48,
+            KICKOFF,
+            opener=fake_open,
+            sleep=sleeps.append,
+            max_retries=4,
+            backoff_base_s=1.0,
+            max_wait_s=30.0,
+        )
+    assert exc_info.value.code == 429
+    assert calls["n"] == 1
+    assert sleeps == []
 
 
 def test_fetch_weather_raises_429_when_retries_exhausted():

@@ -146,7 +146,7 @@ jobs:
           import os
           import subprocess
           from pathlib import Path
-          from ensemblitz.pit.capture import format_failure_summary
+          from ensemblitz.pit.capture import format_failure_summary, format_failure_warnings
 
           pit_root = Path("pit")
           logs = sorted(pit_root.glob("*/execution_log.jsonl"))
@@ -164,13 +164,10 @@ jobs:
                   if line.strip():
                       new_rows.append(json.loads(line))
 
+          for warning in format_failure_warnings(new_rows):
+              print(warning)
           summary = format_failure_summary(new_rows)
           if summary:
-              for row in new_rows:
-                  if row.get("status") == "failed":
-                      print(
-                          f"::warning::PIT fail-soft failure ({row.get('source')}): {row.get('error')}"
-                      )
               dest = os.environ.get("GITHUB_STEP_SUMMARY")
               if dest:
                   with Path(dest).open("a", encoding="utf-8") as fh:

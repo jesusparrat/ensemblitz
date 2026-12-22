@@ -321,15 +321,39 @@ def test_format_failure_summary_renders_only_failed_rows():
                 "attempted_at_utc": "2026-12-08T19:12:00Z",
                 "season": 2026,
                 "week": None,
-                "source": "infer_week",
+                "source": "infer|week\r\nalt",
                 "status": "failed",
                 "fail_soft": True,
-                "error": "ConnectionError: no route | retry",
+                "error": "ConnectionError: 100% failed\rline2\nno route | retry",
             },
         ]
     )
     assert md is not None
     assert "WARNING: PIT capture recorded fail-soft failure(s)" in md
     assert "`weather`" in md and "429" in md
-    assert "`infer_week`" in md and "no route \\| retry" in md
+    assert "`infer\\|week alt`" in md
+    assert "`ConnectionError: 100% failed line2 no route \\| retry`" in md
     assert "starting_qb" not in md
+    # Every table row stays on a single line (header + separator + 2 failed rows).
+    table_rows = [line for line in md.splitlines() if line.startswith("|")]
+    assert len(table_rows) == 4
+
+
+def test_format_failure_warnings_escapes_workflow_command_chars():
+    from ensemblitz.pit.capture import format_failure_warnings
+
+    assert format_failure_warnings([{"status": "written", "source": "weather"}]) == []
+    warnings = format_failure_warnings(
+        [
+            {"status": "unchanged", "source": "starting_qb"},
+            {
+                "status": "failed",
+                "source": "weather%1\r\nfoo",
+                "error": "100% fail\rline2\n::error::injected | pipe",
+            },
+        ]
+    )
+    assert warnings == [
+        "::warning::PIT fail-soft failure (weather%251%0D%0Afoo): "
+        "100%25 fail%0Dline2%0A::error::injected | pipe"
+    ]

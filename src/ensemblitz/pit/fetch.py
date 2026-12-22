@@ -116,8 +116,12 @@ def fetch_weather(
                 raise
             header = exc.headers.get("Retry-After") if exc.headers is not None else None
             parsed = retry_after_seconds(header)
-            exp_delay = backoff_base_s * (2**attempt)
-            delay = min(parsed if parsed is not None else exp_delay, max_wait_s)
+            if parsed is not None:
+                if parsed > max_wait_s:
+                    raise
+                delay = parsed
+            else:
+                delay = min(backoff_base_s * (2**attempt), max_wait_s)
             log.warning(
                 "pit: Open-Meteo HTTP 429, retrying in %.1fs (attempt %d/%d)",
                 delay,

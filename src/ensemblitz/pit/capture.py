@@ -323,6 +323,28 @@ def run_capture(
     return result
 
 
+def _escape_workflow_command(value: object) -> str:
+    """Escape GitHub Actions workflow command characters (%, CR, LF)."""
+    return str(value).replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+
+
+def _sanitize_md_cell(value: object) -> str:
+    """Keep a single Markdown table cell on one line and escape pipe separators."""
+    return str(value).replace("\r\n", " ").replace("\r", " ").replace("\n", " ").replace("|", "\\|")
+
+
+def format_failure_warnings(rows: list[dict]) -> list[str]:
+    """GitHub Actions ``::warning::`` lines for any ``failed`` rows, safely escaped."""
+    warnings: list[str] = []
+    for row in rows:
+        if row.get("status") != "failed":
+            continue
+        source = _escape_workflow_command(row.get("source") or "")
+        error = _escape_workflow_command(row.get("error") or "")
+        warnings.append(f"::warning::PIT fail-soft failure ({source}): {error}")
+    return warnings
+
+
 def format_failure_summary(rows: list[dict]) -> str | None:
     """Markdown warning table for any ``failed`` execution-log rows, or None when all succeeded."""
     failed = [row for row in rows if row.get("status") == "failed"]
@@ -335,13 +357,14 @@ def format_failure_summary(rows: list[dict]) -> str | None:
         "|---|---:|---:|---|---|---|",
     ]
     for row in failed:
-        err = str(row.get("error") or "").replace("\n", " ").replace("|", "\\|")
-        week = row.get("week")
-        season = row.get("season")
+        attempted = _sanitize_md_cell(row.get("attempted_at_utc") or "")
+        season = _sanitize_md_cell("-" if row.get("season") is None else row.get("season"))
+        week = _sanitize_md_cell("-" if row.get("week") is None else row.get("week"))
+        source = _sanitize_md_cell(row.get("source") or "")
+        fail_soft_str = _sanitize_md_cell(str(bool(row.get("fail_soft"))).lower())
+        err = _sanitize_md_cell(row.get("error") or "")
         lines.append(
-            f"| `{row.get('attempted_at_utc') or ''}` | {season if season is not None else '-'} | "
-            f"{week if week is not None else '-'} | `{row.get('source') or ''}` | "
-            f"{str(bool(row.get('fail_soft'))).lower()} | `{err}` |"
+            f"| `{attempted}` | {season} | {week} | `{source}` | {fail_soft_str} | `{err}` |"
         )
     return "\n".join(lines) + "\n"
 
@@ -352,6 +375,7 @@ __all__ = [
     "append_execution_log",
     "execution_log_path",
     "format_failure_summary",
+    "format_failure_warnings",
     "infer_week",
     "is_forward_only",
     "log_infer_week_failure",

@@ -96,6 +96,6 @@ def test_fail_soft_summary_step_reports_failures():
     assert cap_i < sum_i < commit_i
     step = steps[sum_i]
     assert "format_failure_summary" in step
+    assert "format_failure_warnings" in step
     assert "execution_log.jsonl" in step
     assert "unresolved_execution_log.jsonl" in step
-    assert "::warning::" in step
