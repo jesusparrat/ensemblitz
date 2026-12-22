@@ -145,23 +145,27 @@ def run_capture(
         sha256: str | None = None,
         reason: str | None = None,
         error: str | None = None,
+        unchanged_game_ids: list[str] | None = None,
+        empty_game_ids: list[str] | None = None,
     ) -> None:
-        append_execution_log(
-            log_path,
-            {
-                "attempted_at_utc": normalize.fmt_utc(captured),
-                "season": season,
-                "week": week,
-                "source": source,
-                "game_id": game_id,
-                "status": status,
-                "artifact_path": artifact_path,
-                "sha256": sha256,
-                "fail_soft": fail_soft,
-                "reason": reason,
-                "error": error,
-            },
-        )
+        record: dict[str, object] = {
+            "attempted_at_utc": normalize.fmt_utc(captured),
+            "season": season,
+            "week": week,
+            "source": source,
+            "game_id": game_id,
+            "status": status,
+            "artifact_path": artifact_path,
+            "sha256": sha256,
+            "fail_soft": fail_soft,
+            "reason": reason,
+            "error": error,
+        }
+        if unchanged_game_ids is not None:
+            record["unchanged_game_ids"] = sorted(unchanged_game_ids)
+        if empty_game_ids is not None:
+            record["empty_game_ids"] = sorted(empty_game_ids)
+        append_execution_log(log_path, record)
 
     try:
         games = normalize.games_for_week(fetchers.schedule(season), season, week)
@@ -197,6 +201,9 @@ def run_capture(
         empty_status: ExecutionStatus = "unavailable",
         empty_reason: str | None = None,
     ) -> None:
+        _, unchanged_ids, empty_ids = store.classify_games(
+            out_dir, record_type, season, week, per_game
+        )
         try:
             path = store.append_capture(
                 out_dir, raw_dir, record_type, season, week, captured, per_game
@@ -207,8 +214,13 @@ def run_capture(
             raise
         if path is None:
             result.unchanged.append(record_type)
-            if any(recs for recs, _raw in per_game.values()):
-                log_attempt(source=record_type, status="unchanged")
+            if unchanged_ids:
+                log_attempt(
+                    source=record_type,
+                    status="unchanged",
+                    unchanged_game_ids=unchanged_ids,
+                    empty_game_ids=empty_ids,
+                )
             else:
                 log_attempt(source=record_type, status=empty_status, reason=empty_reason)
             return
@@ -218,6 +230,8 @@ def run_capture(
             status="written",
             artifact_path=path.relative_to(out_dir).as_posix(),
             sha256=normalize.sha256_hex(path.read_bytes()),
+            unchanged_game_ids=unchanged_ids,
+            empty_game_ids=empty_ids,
         )
 
     def run(
@@ -309,11 +323,59 @@ def run_capture(
     return result
 
 
+def _escape_workflow_command(value: object) -> str:
+    """Escape GitHub Actions workflow command characters (%, CR, LF)."""
+    return str(value).replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+
+
+def _sanitize_md_cell(value: object) -> str:
+    """Keep a single Markdown table cell on one line and escape pipe separators."""
+    return str(value).replace("\r\n", " ").replace("\r", " ").replace("\n", " ").replace("|", "\\|")
+
+
+def format_failure_warnings(rows: list[dict]) -> list[str]:
+    """GitHub Actions ``::warning::`` lines for any ``failed`` rows, safely escaped."""
+    warnings: list[str] = []
+    for row in rows:
+        if row.get("status") != "failed":
+            continue
+        source = _escape_workflow_command(row.get("source") or "")
+        error = _escape_workflow_command(row.get("error") or "")
+        warnings.append(f"::warning::PIT fail-soft failure ({source}): {error}")
+    return warnings
+
+
+def format_failure_summary(rows: list[dict]) -> str | None:
+    """Markdown warning table for any ``failed`` execution-log rows, or None when all succeeded."""
+    failed = [row for row in rows if row.get("status") == "failed"]
+    if not failed:
+        return None
+    lines = [
+        "### WARNING: PIT capture recorded fail-soft failure(s)",
+        "",
+        "| Attempted (UTC) | Season | Week | Source | Fail-soft | Error |",
+        "|---|---:|---:|---|---|---|",
+    ]
+    for row in failed:
+        attempted = _sanitize_md_cell(row.get("attempted_at_utc") or "")
+        season = _sanitize_md_cell("-" if row.get("season") is None else row.get("season"))
+        week = _sanitize_md_cell("-" if row.get("week") is None else row.get("week"))
+        source = _sanitize_md_cell(row.get("source") or "")
+        fail_soft_str = _sanitize_md_cell(str(bool(row.get("fail_soft"))).lower())
+        err = _sanitize_md_cell(row.get("error") or "")
+        lines.append(
+            f"| `{attempted}` | {season} | {week} | `{source}` | {fail_soft_str} | `{err}` |"
+        )
+    return "\n".join(lines) + "\n"
+
+
 __all__ = [
     "EXECUTION_STATUSES",
     "CaptureResult",
     "append_execution_log",
     "execution_log_path",
+    "format_failure_summary",
+    "format_failure_warnings",
     "infer_week",
     "is_forward_only",
     "log_infer_week_failure",

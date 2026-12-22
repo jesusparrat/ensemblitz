@@ -86,3 +86,16 @@ def test_no_new_secrets():
     assert "ODDS_API_KEY" not in PIT
     assert "THE_ODDS_API_KEY" not in PIT
     assert "ensemblitz odds" not in PIT
+
+
+def test_fail_soft_summary_step_reports_failures():
+    steps = _steps(PIT)
+    cap_i = next(i for i, s in enumerate(steps) if "pit-capture" in s)
+    sum_i = next(i for i, s in enumerate(steps) if "GITHUB_STEP_SUMMARY" in s)
+    commit_i = next(i for i, s in enumerate(steps) if "git commit" in s)
+    assert cap_i < sum_i < commit_i
+    step = steps[sum_i]
+    assert "format_failure_summary" in step
+    assert "format_failure_warnings" in step
+    assert "execution_log.jsonl" in step
+    assert "unresolved_execution_log.jsonl" in step

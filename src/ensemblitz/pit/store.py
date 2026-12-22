@@ -52,6 +52,29 @@ def fingerprint(records: list[dict]) -> list[bytes]:
     return sorted(keep)
 
 
+def classify_games(
+    out_dir: Path,
+    record_type: str,
+    season: int,
+    week: int,
+    per_game: dict[str, tuple[list[dict], bytes]],
+) -> tuple[list[str], list[str], list[str]]:
+    """Split open games into sorted ``(written, unchanged, empty)`` game_id lists."""
+    previous = latest_state(out_dir, season, week, record_type)
+    written: list[str] = []
+    unchanged: list[str] = []
+    empty: list[str] = []
+    for game_id in sorted(per_game):
+        recs, _raw = per_game[game_id]
+        if not recs:
+            empty.append(game_id)
+        elif fingerprint(recs) == fingerprint(previous.get(game_id, [])):
+            unchanged.append(game_id)
+        else:
+            written.append(game_id)
+    return written, unchanged, empty
+
+
 def write_raw(raw_dir: Path, season: int, week: int, data: bytes) -> Path:
     """Content-addressed raw artifact. An existing file with the same hash is left as is."""
     folder = raw_dir / str(season) / f"week{week:02d}"
