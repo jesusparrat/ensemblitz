@@ -677,6 +677,30 @@ ES: dict[str, str] = {
     "og.alt_game": "ensemblitz: {away} en {home}, jornada {week} de {season}",
     "og.alt_history": "ensemblitz: historial de picks guardados antes del saque",
     "og.alt_method": "ensemblitz: método, backtest y límites",
+    "feed.title": "ensemblitz: pronósticos NFL",
+    "feed.description": (
+        "Jornadas publicadas de la NFL, con el número de partidos y el recuento de aciertos "
+        "cuando la jornada ya está jugada."
+    ),
+    "feed.item_title": "Jornada {week} ({season}): {n} partidos",
+    "feed.item_desc": (
+        "Pronósticos publicados de la jornada {week} de {season}: {n} partidos. "
+        "El detalle está en la página de la jornada."
+    ),
+    "feed.item_title_partial": "Jornada {week} ({season}): {played} de {n} partidos jugados",
+    "feed.item_desc_partial": (
+        "Jornada {week} de {season}: {n} partidos publicados, {played} ya jugados, "
+        "{ok} aciertos del modelo en {graded} partidos decididos."
+    ),
+    "feed.item_title_tied": "Jornada {week} ({season}): aciertos {ok} de {graded} decididos",
+    "feed.item_desc_tied": (
+        "Resultado de la jornada {week} de {season}: {n} partidos jugados, empates: {ties}. "
+        "El modelo acertó {ok} de {graded} partidos decididos."
+    ),
+    "feed.item_title_graded": "Jornada {week} ({season}): {ok} aciertos en {n} partidos",
+    "feed.item_desc_graded": (
+        "Resultado de la jornada {week} de {season}: el modelo acertó {ok} de {n} partidos."
+    ),
     "og.desc_week": (
         "Pronósticos NFL de la jornada {week} ({season}): probabilidades del modelo sin mercado, "
         "puntos esperados, margen y total."
@@ -1517,6 +1541,30 @@ EN: dict[str, str] = {
     "og.alt_game": "ensemblitz: {away} at {home}, Week {week}, {season}",
     "og.alt_history": "ensemblitz: record of picks saved before kickoff",
     "og.alt_method": "ensemblitz: method, backtest and limits",
+    "feed.title": "ensemblitz: NFL predictions",
+    "feed.description": (
+        "Published NFL weeks, with the number of games and the hit count once the week has "
+        "been played."
+    ),
+    "feed.item_title": "Week {week} ({season}): {n} games",
+    "feed.item_desc": (
+        "Published predictions for week {week} of {season}: {n} games. "
+        "The week page has the detail."
+    ),
+    "feed.item_title_partial": "Week {week} ({season}): {played} of {n} games played",
+    "feed.item_desc_partial": (
+        "Week {week} of {season}: {n} published games, {played} already played, "
+        "{ok} model hits in {graded} decided games."
+    ),
+    "feed.item_title_tied": "Week {week} ({season}): {ok} of {graded} decided games correct",
+    "feed.item_desc_tied": (
+        "Result for week {week} of {season}: {n} games played, ties: {ties}. "
+        "The model called {ok} of {graded} decided games correctly."
+    ),
+    "feed.item_title_graded": "Week {week} ({season}): {ok} of {n} correct",
+    "feed.item_desc_graded": (
+        "Result for week {week} of {season}: the model called {ok} of {n} games correctly."
+    ),
     "og.desc_week": (
         "Week {week} ({season}) NFL predictions: model-only win probabilities, expected points, "
         "margin and total."
