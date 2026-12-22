@@ -98,7 +98,7 @@ def test_semantic_state_tokens_are_registered_and_guarded(tmp_path):
         for bg in ("paper", "surface"):
             assert (tok, bg) in registered
     css = check_site.CSS.read_text()
-    broken = css.replace("--warn: #8A5200", "--warn: #F0C060", 1)
+    broken = css.replace("--warn: #8A4B08", "--warn: #F0C060", 1)
     assert broken != css
     errs = []
     orig = check_site.CSS

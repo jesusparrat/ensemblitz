@@ -49,6 +49,8 @@
 <p class="small"><b>{{ t('verify.cli_snapshot_label') }}</b></p>
 <pre class="cmd"><code>gh attestation verify {{ sample_snapshot }} --repo {{ repo_slug }}</code></pre>
 <p class="small">{{ t('verify.cli_note') }} <a href="{{ repo }}/blob/main/docs/LEDGER.md">docs/LEDGER.md</a>.</p>
+<p class="small">{{ t('verify.hash_cli') }}</p>
+<pre class="cmd"><code>sha256sum {{ sample_snapshot }}</code></pre>
 
 <h2>{{ t('verify.manifest_h') }}</h2>
 <p>{{ t('verify.manifest_lede') }}</p>
