@@ -41,7 +41,6 @@
     <p class="proof-sub">{{ t('proof.snap_scope') }}</p>
   </details>
   <p class="proof-links"><a href="{{ u('history') }}">{{ t('proof.link_hist') }}</a> <a href="{{ u('verify') }}">{{ t('proof.link_verify') }}</a></p>
-  {{ read_metrics() }}
 </section>
 </div>
 {% endif %}
@@ -67,8 +66,23 @@
 
 <div class="tools">
   <p class="legend">{{ t('week.legend') }}{% if flagged %} <span class="sig-swatch" aria-hidden="true"></span> {{ t('week.legend_flag', n=flag_pts) }}{% endif %}</p>
+  <div class="controls">
+    {% if team_options %}<div class="team-ctrl">
+      <label for="fav-team">{{ t('team.label') }}</label>
+      <select id="fav-team" class="team-select" name="team">
+        <option value="">{{ t('team.none') }}</option>
+        {% for abbr, name in team_options %}<option value="{{ abbr }}">{{ name }}</option>{% endfor %}
+      </select>
+    </div>{% endif %}
+    {% if flagged %}<div class="chips" role="group" aria-label="{{ tx('filter.label') }}">
+      <button class="chip" type="button" data-f="all" aria-pressed="true">{{ t('filter.all') }}<span class="n">{{ games|length }}</span></button>
+      <button class="chip" type="button" data-f="flag" aria-pressed="false">{{ t('filter.flags') }}<span class="n">{{ flagged|length }}</span></button>
+      <button class="chip" type="button" data-f="team" aria-pressed="false" hidden>{{ t('filter.team') }}<span class="n">0</span></button>
+    </div>{% endif %}
+  </div>
   {{ read_metrics() }}
 </div>
+<p class="filter-empty empty" id="filter-empty" role="status" aria-live="polite" hidden>{{ t('filter.empty') }}</p>
 
 {% for d in days %}
 <section class="daygroup" aria-labelledby="{{ d.id }}">

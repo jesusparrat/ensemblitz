@@ -212,7 +212,8 @@ def test_card_renders_in_both_languages_with_n_k_and_no_script(tmp_path):
     assert "Kalman filter ratings, not DecayedMean" in en
     assert "nflverse" in es.split("Cara a cara", 1)[1] and "nflverse" in en
     assert 'class="epa-div"' in es and 'class="epa-div"' in en
-    assert "0.00" in es and "0.00" in en
+    assert "0,00" in es and "0.00" in en
+    assert "0.00" not in es
     assert "? Cómo leer estas métricas" in es and "? How to read these metrics" in en
 
 

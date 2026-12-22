@@ -5,8 +5,8 @@ text in CSS/SVG, zero pills or eyebrow kickers, no beige/purple palette tokens, 
 language markers on every page, jargon and old widgets on the week pages, bookmaker and exchange
 names, half-translated team names, empty filter groups, ET on /en/ (no Madrid), no false closing
 labels outside method pages, no duplicate gap text on flagged cards, reconciled population
-counts on method pages, glossary anchors, metric details, diverging EPA bars, 375px CSS, and no
-site JavaScript.
+counts on method pages, glossary anchors, metric details, diverging EPA bars, 375px CSS, and a
+parseable RSS 2.0 feed with autodiscovery links.
 
 Usage: python scripts/check_site.py [output_dir]   (default: site/_build)
 Exits with code 1 if anything fails.
@@ -16,6 +16,8 @@ from __future__ import annotations
 
 import re
 import sys
+import xml.etree.ElementTree as ET
+from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -46,6 +48,7 @@ PAIRS = [
     ("cell-off", "paper", 1.0),  # decorative; the value is always in text
     ("model", "cell-off", 3.0),  # reliability observed bar (non-text)
     ("ink", "cell-off", 3.0),  # reliability predicted tick (non-text)
+    ("bar-other", "paper", 3.0),  # non-picked histogram bars (non-text)
 ]
 
 # Words that belong on the method page, never on a week page.
@@ -162,13 +165,13 @@ def _tokens(block: str) -> dict[str, str]:
 
 def themes(css: str) -> dict[str, dict[str, str]]:
     light = _tokens(re.search(r":root\s*\{(.*?)\}", css, re.S).group(1))
-    dark_m = re.search(
-        r"@media\s*\(prefers-color-scheme:\s*dark\)\s*\{\s*:root\s*\{(.*?)\}",
-        css,
-        re.S,
-    )
+    dark_m = re.search(r':root\[data-theme="dark"\]\s*\{(.*?)\}', css, re.S)
     if dark_m is None:
-        dark_m = re.search(r':root\[data-theme="dark"\]\s*\{(.*?)\}', css, re.S)
+        dark_m = re.search(
+            r"@media\s*\(prefers-color-scheme:\s*dark\)\s*\{\s*:root(?:\:not\(\[data-theme=\"light\"\]\))?\s*\{(.*?)\}",
+            css,
+            re.S,
+        )
     if dark_m is None:
         raise ValueError("dark theme tokens missing")
     return {"light": light, "dark": {**light, **_tokens(dark_m.group(1))}}
@@ -178,8 +181,6 @@ def check_contrast() -> list[str]:
     errors = []
     for name, toks in themes(CSS.read_text()).items():
         for fg, bg, minimum in PAIRS:
-            if name == "light" and fg == "flag":
-                continue
             r = ratio(toks[fg], toks[bg])
             if r < minimum:
                 errors.append(f"contrast {name}: {fg} on {bg} = {r:.2f} (minimum {minimum})")
@@ -473,12 +474,13 @@ def check_not_found(out: Path) -> list[str]:
 
 
 GLOSSARY_IDS = ("glossary", "spread", "epa", "log-loss", "brier", "consenso")
-SITE_JS = re.compile(r"assets/(?:app|theme)\.js", re.I)
 GAME_PAGES = re.compile(r"(?:^|/)(?:partido|en/game)/.+\.html$")
+FEED_FILES = {"feed.xml": "es", "en/feed.xml": "en"}
+RSS_SELF = "{http://www.w3.org/2005/Atom}link"
 
 
 def check_redesign(out: Path) -> list[str]:
-    """Direction A guards: glossary anchors, metric details, EPA bars, 375px CSS, no site JS."""
+    """Direction A guards: glossary anchors, metric details, EPA bars, 375px CSS."""
     errors = []
     css = CSS.read_text(encoding="utf-8")
     if "IBM Plex Sans" not in css or "Paper Mono" not in css:
@@ -494,8 +496,8 @@ def check_redesign(out: Path) -> list[str]:
     assets = out / "assets"
     if assets.exists():
         for name in ("app.js", "theme.js"):
-            if (assets / name).exists():
-                errors.append(f"assets/{name}: site JavaScript is forbidden")
+            if not (assets / name).exists():
+                errors.append(f"assets/{name}: progressive-enhancement script missing")
         for font in (
             "fonts/ibm-plex-sans-latin-400-normal.woff2",
             "fonts/paper-mono-latin-600-normal.woff2",
@@ -521,15 +523,112 @@ def check_redesign(out: Path) -> list[str]:
     for page in sorted(out.rglob("*.html")):
         rel = page.relative_to(out).as_posix()
         text = page.read_text(encoding="utf-8")
-        if SITE_JS.search(text):
-            errors.append(f"{rel}: site JavaScript reference")
         if _is_week_page(page.relative_to(out)):
             lang = _lang_of(page.relative_to(out))
             how = "? Cómo leer estas métricas" if lang == "es" else "? How to read these metrics"
             if 'class="read-metrics"' not in text or how not in text:
                 errors.append(f"{rel}: metric details card missing")
+            if text.count('class="read-metrics"') != 1:
+                errors.append(f"{rel}: metric details card must appear once")
         if GAME_PAGES.search(rel) and 'class="mu-table"' in text and 'class="epa-div"' not in text:
             errors.append(f"{rel}: matchup card missing diverging EPA bars")
+    return errors
+
+
+def check_feed(out: Path) -> list[str]:
+    """RSS 2.0 files exist, parse, carry items, and keep the public-copy guards."""
+    errors = []
+    for rel, lang in FEED_FILES.items():
+        path = out / rel
+        if not path.exists():
+            errors.append(f"{rel}: RSS feed missing")
+            continue
+        text = path.read_text(encoding="utf-8")
+        if EM_DASH in text:
+            errors.append(f"{rel}: em dash")
+        if BOOKS.search(text):
+            errors.append(f"{rel}: bookmaker or exchange name ({BOOKS.search(text).group(0)})")
+        if SPANISH_TEAMS.search(text):
+            errors.append(f"{rel}: Spanish team name ({SPANISH_TEAMS.search(text).group(0)})")
+        hit = INTERNAL_COPY.search(text)
+        if hit:
+            errors.append(f"{rel}: internal reference ({hit.group(0)})")
+        try:
+            root = ET.fromstring(text)
+        except ET.ParseError as exc:
+            errors.append(f"{rel}: invalid XML ({exc})")
+            continue
+        if root.tag != "rss" or root.get("version") != "2.0":
+            errors.append(f"{rel}: root must be RSS 2.0")
+            continue
+        channel = root.find("channel")
+        if channel is None:
+            errors.append(f"{rel}: missing channel")
+            continue
+        language = (channel.findtext("language") or "").strip()
+        if language != lang:
+            errors.append(f"{rel}: language should be {lang!r}")
+        self_links = [
+            el
+            for el in channel.findall(RSS_SELF)
+            if el.get("rel") == "self" and el.get("type") == "application/rss+xml"
+        ]
+        if not self_links or not (self_links[0].get("href") or "").startswith("http"):
+            errors.append(f"{rel}: missing absolute atom:link rel=self")
+        items = channel.findall("item")
+        if not items:
+            errors.append(f"{rel}: feed has no items")
+            continue
+        guids: list[str] = []
+        weeks: list[tuple[int, int]] = []
+        for item in items:
+            title = (item.findtext("title") or "").strip()
+            link = (item.findtext("link") or "").strip()
+            guid = (item.findtext("guid") or "").strip()
+            pub = (item.findtext("pubDate") or "").strip()
+            if not title or not link or not guid:
+                errors.append(f"{rel}: item missing title, link or guid")
+            if guid:
+                guids.append(guid)
+            if not link.startswith("http"):
+                errors.append(f"{rel}: item link is not absolute ({link})")
+            try:
+                parsedate_to_datetime(pub)
+            except (TypeError, ValueError, IndexError):
+                errors.append(f"{rel}: pubDate is not RFC 822 ({pub!r})")
+            marker = ":week:"
+            if marker in guid:
+                try:
+                    season_s, rest = guid.split(":week:", 1)
+                    season = int(season_s.rsplit(":", 1)[-1])
+                    week = int(rest.split(":", 1)[0])
+                    weeks.append((season, week))
+                except ValueError:
+                    errors.append(f"{rel}: guid is not a season/week key ({guid})")
+        if len(guids) != len(set(guids)):
+            errors.append(f"{rel}: duplicate guid")
+        if len(weeks) != len(set(weeks)):
+            errors.append(f"{rel}: duplicate season/week")
+        if weeks and weeks != sorted(weeks, reverse=True):
+            errors.append(f"{rel}: items are not newest week first")
+    pages = sorted(out.rglob("*.html"))
+    for page in pages:
+        rel = page.relative_to(out).as_posix()
+        if rel == NOT_FOUND_PAGE:
+            continue
+        html = page.read_text(encoding="utf-8")
+        lang = _lang_of(page.relative_to(out))
+        match = re.search(
+            r'<link rel="alternate" type="application/rss\+xml" title="[^"]*" href="([^"]+)"',
+            html,
+        )
+        if not match:
+            errors.append(f"{rel}: missing RSS autodiscovery link")
+            continue
+        href = match.group(1)
+        want = "/en/feed.xml" if lang == "en" else "/feed.xml"
+        if not href.endswith(want) or (lang == "es" and href.endswith("/en/feed.xml")):
+            errors.append(f"{rel}: RSS autodiscovery does not point at {want.lstrip('/')}")
     return errors
 
 
@@ -558,6 +657,7 @@ def main() -> int:
         + check_not_found(out)
         + check_internal_copy(out)
         + check_redesign(out)
+        + check_feed(out)
     )
     for e in errors:
         print("FAIL:", e)

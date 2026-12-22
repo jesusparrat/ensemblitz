@@ -11,6 +11,7 @@
 <link rel="alternate" hreflang="es" href="{{ alt_abs.es }}">
 <link rel="alternate" hreflang="en" href="{{ alt_abs.en }}">
 <link rel="alternate" hreflang="x-default" href="{{ alt_abs.es }}">
+<link rel="alternate" type="application/rss+xml" title="{{ feed_title }}" href="{{ feed_url }}">
 <meta property="og:site_name" content="ensemblitz">
 <meta property="og:locale" content="{{ 'es_ES' if lang == 'es' else 'en_US' }}">
 <meta property="og:type" content="website">
@@ -31,11 +32,12 @@
 <link rel="preload" href="{{ rel }}assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ rel }}assets/fonts/paper-mono-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ rel }}assets/style.css">
+<script src="{{ rel }}assets/theme.js"></script>
 </head>
 <body>
 <a class="skip" href="#content">{{ t('nav.skip') }}</a>
 <header class="top"><div class="wrap">
-  <a class="brand" href="{{ u('home') }}" aria-label="{{ tx('nav.home_aria') }}"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><rect x="0" y="10" width="5" height="12" fill="currentColor"/><rect x="7" y="10" width="5" height="12" fill="currentColor"/><rect x="14" y="10" width="5" height="12" fill="currentColor"/><rect x="21" y="0" width="5" height="22" fill="#0B3D91"/><rect x="28" y="10" width="5" height="12" fill="currentColor"/></svg>ensemblitz</a>
+  <a class="brand" href="{{ u('home') }}" aria-label="{{ tx('nav.home_aria') }}"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><rect x="0" y="10" width="5" height="12" fill="currentColor"/><rect x="7" y="10" width="5" height="12" fill="currentColor"/><rect x="14" y="10" width="5" height="12" fill="currentColor"/><rect x="21" y="0" width="5" height="22" fill="var(--model)"/><rect x="28" y="10" width="5" height="12" fill="currentColor"/></svg>ensemblitz</a>
   <nav class="nav" aria-label="{{ tx('nav.aria') }}">
     <a href="{{ u('home') }}"{% if nav == 'home' %} aria-current="page"{% elif nav == 'game' %} class="parent"{% endif %}>{{ t('nav.week') }}</a>
     <a href="{{ u('playoffs') }}"{% if nav == 'playoffs' %} aria-current="page"{% endif %}>{{ t('nav.playoffs') }}</a>
@@ -45,6 +47,7 @@
   </nav>
   <div class="right"><span class="stamp">{{ t('nav.data_of', when=data_at) }}</span>
     <a class="lang" href="{{ alt[other] }}" hreflang="{{ other }}" lang="{{ other }}" data-lang="{{ other }}" aria-label="{{ tx('nav.lang_aria') }}">{{ other|upper }}</a>
+    <button class="theme" type="button" aria-label="{{ tx('nav.theme_aria') }}"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg></button>
   </div>
 </div></header>
 {% block hero %}{% endblock %}
@@ -55,6 +58,7 @@
   <span>{{ t('foot.generated', when=generated_at) }}</span>
   <span>{{ t('nav.code') }}: <a href="{{ repo }}">github.com/jesusparrat/ensemblitz</a>. {{ t('foot.license') }}</span>
 </footer>
+<script src="{{ rel }}assets/app.js" defer></script>
 {% if goatcounter_code %}<script data-goatcounter="https://{{ goatcounter_code }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 {% endif %}</body>
 </html>

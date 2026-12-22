@@ -979,6 +979,8 @@ class Site:
             for c in LANGS  # absolute twin URLs for canonical/hreflang/sitemap
         }
         canonical_url = abs_url(self.base_url, dest)
+        from ensemblitz.feed import feed_self_url
+
         image_rel = og_image_rel or og.home_card_rel(L.code)
         disc = disc_fields(L)
 
@@ -1011,6 +1013,8 @@ class Site:
             alt=alt,
             alt_abs=alt_abs,
             canonical_url=canonical_url,
+            feed_url=feed_self_url(self.base_url, L.code),
+            feed_title=L.text("feed.title"),
             og_title=og_title or f"{L.text('site.title')} | ensemblitz",
             og_description=og_description or L.text("site.description"),
             og_image_url=abs_url(self.base_url, image_rel),
@@ -1080,6 +1084,9 @@ class Site:
         self._write_404()
         self._write_sitemap()
         self._write_robots()
+        from ensemblitz.feed import write_feeds
+
+        write_feeds(self.root, out, self.base_url)
         (out / ".nojekyll").write_text("", encoding="utf-8")
         return out
 

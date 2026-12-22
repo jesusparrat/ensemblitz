@@ -21,6 +21,27 @@
   <p>{{ t('verify.scope_attest') }}</p>
 </div>
 
+<h2>{{ t('verify.checker_h') }}</h2>
+<p>{{ t('verify.checker_lede') }}</p>
+<div class="verify-box" id="verify-checker"
+  data-match="{{ tx('verify.status_match') }}"
+  data-mismatch="{{ tx('verify.status_mismatch') }}"
+  data-error="{{ tx('verify.status_error') }}"
+  data-unsupported="{{ tx('verify.status_unsupported') }}"
+  data-lbl-file="{{ tx('verify.res_file') }}"
+  data-lbl-sha="{{ tx('verify.res_sha') }}"
+  data-lbl-paths="{{ tx('verify.res_paths') }}"
+  data-match-note="{{ tx('verify.res_match_note') }}"
+  data-mismatch-note="{{ tx('verify.res_mismatch_note') }}">
+  <label class="verify-label" for="verify-file">{{ t('verify.file_label') }}</label>
+  <input class="verify-input" id="verify-file" type="file" accept=".json,application/json">
+  <noscript><p class="small">{{ t('verify.noscript') }}</p></noscript>
+  <div class="verify-result" id="verify-result" role="status" aria-live="polite">
+    <p class="small">{{ t('verify.idle') }}</p>
+  </div>
+</div>
+<script type="application/json" id="manifest-data">{{ manifest_json|safe }}</script>
+
 <h2>{{ t('verify.cli_h') }}</h2>
 <p>{{ t('verify.cli_lede') }}</p>
 <p class="small"><b>{{ t('verify.cli_manifest_label') }}</b></p>

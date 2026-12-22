@@ -231,8 +231,8 @@ def test_site_builds_both_languages(tmp_path):
     assert 'href="en/index.html"' in home
     game_en = _text(out, "en/game/2026_11_IND_HOU.html")
     assert 'href="../../partido/2026_11_IND_HOU.html"' in game_en
-    assert not (out / "assets/theme.js").exists()
-    assert not (out / "assets/app.js").exists()
+    assert (out / "assets/theme.js").exists()
+    assert (out / "assets/app.js").exists()
     assert "IBM Plex Sans" in (out / "assets/style.css").read_text()
     assert "Paper Mono" in (out / "assets/style.css").read_text()
 
@@ -719,8 +719,8 @@ def test_gap_warning_two_levels_only_at_or_above_threshold(tmp_path):
 
     warn = {"es": STRINGS["es"]["week.gap_warn"], "en": STRINGS["en"]["week.gap_warn"]}
     warn = {k: v.format(n=DISC["threshold_pp"]) for k, v in warn.items()}
-    assert warn["es"].startswith("Dónde discrepamos fuerte con el mercado")
-    assert warn["en"].startswith("Where we strongly disagree with the market")
+    assert warn["es"] == "Discrepancia fuerte con el mercado: 10 puntos o más"
+    assert warn["en"] == "Strong disagreement with the market: 10 points or more"
 
     _, below = _gap_build(tmp_path / "a", 0.55, "b9")  # 64% vs 55%: +9, not flagged
     for page in ("index.html", "en/index.html"):
@@ -1069,9 +1069,10 @@ def test_verify_page_lists_manifest_and_discloses_browser_and_attestation_scope(
             "gh attestation verify predictions/2026/week11/20261118T214136Z.json"
             " --repo jesusparrat/ensemblitz" in html
         )
-        assert 'id="verify-file"' not in html
+        assert 'id="verify-file"' in html
+        assert 'id="verify-checker"' in html
         assert "sha256sum" in html
-        assert "<script" not in html or "goatcounter" in html
+        assert "assets/app.js" in html
 
     # Explicit Safeguard D disclosures: browser does NOT verify Sigstore signatures;
     # attestations prove artifact integrity and provenance, NOT statistical correctness.
@@ -1081,9 +1082,9 @@ def test_verify_page_lists_manifest_and_discloses_browser_and_attestation_scope(
     assert "do not prove statistical correctness" in en_v
 
     # Safeguard H privacy disclosure on both method and verify pages.
-    for html in (es_v, en_v, _text(out, "metodo.html"), _text(out, "en/method.html")):
-        assert "ens-theme" not in html and "ens-lang" not in html and "ens-team" not in html
-        assert "localStorage" not in html
+    for html in (es_v, en_v):
+        assert "ens-theme" in html and "ens-lang" in html and "ens-team" in html
+        assert "localStorage" in html
     assert "No usar cookies no equivale a carecer de obligaciones" in es_v
     assert "Using zero cookies does not mean zero privacy obligations" in en_v
 
@@ -1112,15 +1113,14 @@ def test_favorite_team_select_copy_link_and_hero_lede(tmp_path: Path) -> None:
     es_home = _text(out, "index.html")
     en_home = _text(out, "en/index.html")
     for html in (es_home, en_home):
-        assert 'id="fav-team"' not in html
-        assert "data-copy-url" not in html
+        assert 'id="fav-team"' in html
         assert 'data-home="HOU"' in html and 'data-away="IND"' in html
 
     es_game = _text(out, "partido/2026_11_IND_HOU.html")
     en_game = _text(out, "en/game/2026_11_IND_HOU.html")
-    assert "data-copy-url" not in es_game and "Copiar enlace" not in es_game
-    assert "data-copy-url" not in en_game and "Copy link" not in en_game
-    assert not (out / "assets/app.js").exists()
+    assert "data-copy-url" in es_game and "Copiar enlace" in es_game
+    assert "data-copy-url" in en_game and "Copy link" in en_game
+    assert (out / "assets/app.js").exists()
 
     # Refined homepage hero lede is 2 clear sentences preserving season context.
     for html in (es_home, en_home):
@@ -1835,9 +1835,14 @@ def test_direction_a_glossary_details_epa_bars_and_375px_css(tmp_path):
     assert "menor = mejor" in es_m and "lower = better" in en_m
     assert "? Cómo leer estas métricas" in _text(out, "index.html")
     assert "? How to read these metrics" in _text(out, "en/index.html")
-    assert 'class="read-metrics"' in _text(out, "index.html")
+    home = _text(out, "index.html")
+    assert 'class="read-metrics"' in home
+    assert home.count('class="read-metrics"') == 1
     es_game = _text(out, "partido/2026_11_IND_HOU.html")
     if 'class="mu-table"' in es_game:
         assert 'class="epa-div"' in es_game
-    assert not (out / "assets/app.js").exists()
-    assert not (out / "assets/theme.js").exists()
+        assert "0,00" in es_game
+        assert "0.00" in _text(out, "en/game/2026_11_IND_HOU.html")
+    assert (out / "assets/app.js").exists()
+    assert (out / "assets/theme.js").exists()
+    assert 'fill="var(--model)"' in home

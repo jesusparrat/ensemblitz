@@ -184,7 +184,7 @@ ES: dict[str, str] = {
         "mercado histórico ({market_lo} a {market_hi}). Esta marca indica desacuerdo entre "
         "lecturas, no una ventaja."
     ),
-    "week.gap_warn": "Dónde discrepamos fuerte con el mercado: {n} puntos o más de diferencia.",
+    "week.gap_warn": "Discrepancia fuerte con el mercado: {n} puntos o más",
     "game.gap_h": "Dónde discrepamos fuerte con el mercado: {n} puntos o más",
     "game.gap_stats_aria": "Acierto histórico con una discrepancia de {n} puntos o más",
     "game.gap_model": "Solo el modelo",
@@ -315,7 +315,7 @@ ES: dict[str, str] = {
     ),
     "mu.sr_gap": "La tasa de éxito aún no se guarda en el pick congelado, por eso la fila no aparece (n/d).",
     "mu.unavailable": "Este pick no guardó datos pre-partido para el cara a cara.",
-    "mu.epa_cue": "Las barras de EPA parten de 0.00, la media de la NFL. A la derecha, por encima; a la izquierda, por debajo.",
+    "mu.epa_cue": "Las barras de EPA parten de 0,00 (media NFL). A la derecha (+) favorece al ataque; a la izquierda (−) favorece a la defensa (en defensa permitida, un valor negativo es mejor).",
     "mu.calc_h": "Detalle del cálculo",
     "game.absences_cutoff": (
         "Diagnóstico de contexto de nflverse (corte {when}); no entra en ninguna probabilidad ni margen."
@@ -492,7 +492,7 @@ ES: dict[str, str] = {
     "metrics.how": "? Cómo leer estas métricas",
     "metrics.how_body": (
         "Log loss y Brier miden el error de las probabilidades: un valor más bajo es mejor. "
-        "El EPA por jugada se lee respecto a 0.00, la media de la NFL. El spread es la línea "
+        "El EPA por jugada se lee respecto a 0,00, la media de la NFL. El spread es la línea "
         "de hándicap del mercado, distinta del margen previsto por el modelo. El consenso es "
         "la probabilidad agregada sin margen, tomada al guardar el pick."
     ),
@@ -652,7 +652,7 @@ ES: dict[str, str] = {
     "method.gloss_epa_t": "EPA",
     "method.gloss_epa": (
         "Puntos esperados añadidos por jugada respecto al estado previo de down y distancia. "
-        "0.00 es la media de la NFL. No son puntos reales del marcador ni una prueba causal."
+        "0,00 es la media de la NFL. No son puntos reales del marcador ni una prueba causal."
     ),
     "method.gloss_brier_t": "Brier",
     "method.gloss_brier": (
@@ -711,6 +711,30 @@ ES: dict[str, str] = {
     "og.alt_game": "ensemblitz: {away} en {home}, jornada {week} de {season}",
     "og.alt_history": "ensemblitz: historial de picks guardados antes del saque",
     "og.alt_method": "ensemblitz: método, backtest y límites",
+    "feed.title": "ensemblitz: pronósticos NFL",
+    "feed.description": (
+        "Jornadas publicadas de la NFL, con el número de partidos y el recuento de aciertos "
+        "cuando la jornada ya está jugada."
+    ),
+    "feed.item_title": "Jornada {week} ({season}): {n} partidos",
+    "feed.item_desc": (
+        "Pronósticos publicados de la jornada {week} de {season}: {n} partidos. "
+        "El detalle está en la página de la jornada."
+    ),
+    "feed.item_title_partial": "Jornada {week} ({season}): {played} de {n} partidos jugados",
+    "feed.item_desc_partial": (
+        "Jornada {week} de {season}: {n} partidos publicados, {played} ya jugados, "
+        "{ok} aciertos del modelo en {graded} partidos decididos."
+    ),
+    "feed.item_title_tied": "Jornada {week} ({season}): aciertos {ok} de {graded} decididos",
+    "feed.item_desc_tied": (
+        "Resultado de la jornada {week} de {season}: {n} partidos jugados, empates: {ties}. "
+        "El modelo acertó {ok} de {graded} partidos decididos."
+    ),
+    "feed.item_title_graded": "Jornada {week} ({season}): {ok} aciertos en {n} partidos",
+    "feed.item_desc_graded": (
+        "Resultado de la jornada {week} de {season}: el modelo acertó {ok} de {n} partidos."
+    ),
     "og.desc_week": (
         "Pronósticos NFL de la jornada {week} ({season}): probabilidades del modelo sin mercado, "
         "puntos esperados, margen y total."
@@ -725,14 +749,20 @@ ES: dict[str, str] = {
     # privacy and local storage
     "privacy.h": "Privacidad",
     "privacy.storage": (
-        "Este sitio no instala cookies de seguimiento y no guarda preferencias en el "
-        "almacenamiento local del navegador. El tema claro u oscuro sigue el ajuste del sistema."
+        "Este sitio no instala cookies de seguimiento. Solo guarda hasta tres preferencias en el "
+        "almacenamiento local de tu navegador (<code>localStorage</code>): <code>ens-theme</code> "
+        "(tema claro u oscuro), <code>ens-lang</code> (idioma español o inglés) y "
+        "<code>ens-team</code> (tu equipo seguido de la NFL). Esos valores permanecen en tu "
+        "dispositivo, no se envían a ningún servidor y puedes borrarlos en cualquier momento "
+        "desde los ajustes del navegador."
     ),
     "privacy.hosting": (
         "No usar cookies no equivale a carecer de obligaciones o consideraciones de privacidad. "
         "Las páginas estáticas se sirven desde GitHub Pages, que como proveedor de alojamiento "
         "puede procesar metadatos técnicos estándar de la petición HTTP (como la dirección IP o "
-        "el agente de usuario) conforme a la declaración de privacidad de GitHub."
+        "el agente de usuario) conforme a la declaración de privacidad de GitHub. El comprobador "
+        "SHA-256 de la página de verificación procesa el archivo íntegramente en tu navegador sin "
+        "enviarlo a ningún servidor."
     ),
     # verify page
     "verify.title": "Verificar",
@@ -742,16 +772,16 @@ ES: dict[str, str] = {
     ),
     "verify.lede": (
         "Cada jornada se publica como un archivo JSON inmutable registrado en "
-        "predictions/MANIFEST.json. Aquí figuran las huellas SHA-256 y los comandos para "
-        "comprobarlas en terminal, junto con la procedencia de GitHub CLI."
+        "predictions/MANIFEST.json. Aquí puedes calcular el SHA-256 en el navegador o en "
+        "terminal, y comprobar la procedencia con GitHub CLI."
     ),
     "verify.read_aria": "Resumen de verificación",
     "verify.read_count": "archivos registrados en MANIFEST.json",
     "verify.scope_h": "Qué prueba cada comprobación",
     "verify.scope_browser": (
-        "<b>SHA-256 publicado:</b> esta página lista la huella de cada archivo registrado en "
-        "<code>predictions/MANIFEST.json</code>. Puedes recalcularla en terminal con "
-        "<code>sha256sum</code> y compararla con la tabla. <b>No verifica firmas Sigstore ni "
+        "<b>En el navegador (solo SHA-256):</b> esta página calcula únicamente la huella "
+        "criptográfica SHA-256 del archivo que selecciones y la compara con la copia incrustada "
+        "de <code>predictions/MANIFEST.json</code>. <b>No verifica firmas Sigstore ni "
         "atestaciones de GitHub en el navegador.</b>"
     ),
     "verify.scope_attest": (
@@ -1066,7 +1096,7 @@ EN: dict[str, str] = {
         "of the time (95% CI: {model_lo} to {model_hi}) against {market_acc} for the historical "
         "market ({market_lo} to {market_hi}). This mark flags a reading disagreement, not an edge."
     ),
-    "week.gap_warn": "Where we strongly disagree with the market: a gap of {n} points or more.",
+    "week.gap_warn": "Strong disagreement with the market: {n} points or more",
     "game.gap_h": "Where we strongly disagree with the market: {n} points or more",
     "game.gap_stats_aria": "Historical accuracy when the gap is {n} points or more",
     "game.gap_model": "Model alone",
@@ -1194,7 +1224,7 @@ EN: dict[str, str] = {
     ),
     "mu.sr_gap": "Success rate is not stored in the frozen pick yet, so the row is left out (n/a).",
     "mu.unavailable": "This pick did not store pre-game data for the head to head.",
-    "mu.epa_cue": "EPA bars start at 0.00, the NFL average. Right of centre is above average; left is below.",
+    "mu.epa_cue": "EPA bars start at 0.00 (NFL average). To the right (+) favours the offense; to the left (−) favours the defense (for EPA allowed, a negative value is better).",
     "mu.calc_h": "How these numbers were built",
     "game.absences_cutoff": (
         "Contextual diagnostic from nflverse (cutoff {when}); not included in any probability or margin."
@@ -1580,6 +1610,30 @@ EN: dict[str, str] = {
     "og.alt_game": "ensemblitz: {away} at {home}, Week {week}, {season}",
     "og.alt_history": "ensemblitz: record of picks saved before kickoff",
     "og.alt_method": "ensemblitz: method, backtest and limits",
+    "feed.title": "ensemblitz: NFL predictions",
+    "feed.description": (
+        "Published NFL weeks, with the number of games and the hit count once the week has "
+        "been played."
+    ),
+    "feed.item_title": "Week {week} ({season}): {n} games",
+    "feed.item_desc": (
+        "Published predictions for week {week} of {season}: {n} games. "
+        "The week page has the detail."
+    ),
+    "feed.item_title_partial": "Week {week} ({season}): {played} of {n} games played",
+    "feed.item_desc_partial": (
+        "Week {week} of {season}: {n} published games, {played} already played, "
+        "{ok} model hits in {graded} decided games."
+    ),
+    "feed.item_title_tied": "Week {week} ({season}): {ok} of {graded} decided games correct",
+    "feed.item_desc_tied": (
+        "Result for week {week} of {season}: {n} games played, ties: {ties}. "
+        "The model called {ok} of {graded} decided games correctly."
+    ),
+    "feed.item_title_graded": "Week {week} ({season}): {ok} of {n} correct",
+    "feed.item_desc_graded": (
+        "Result for week {week} of {season}: the model called {ok} of {n} games correctly."
+    ),
     "og.desc_week": (
         "Week {week} ({season}) NFL predictions: model-only win probabilities, expected points, "
         "margin and total."
@@ -1593,14 +1647,18 @@ EN: dict[str, str] = {
     ),
     "privacy.h": "Privacy",
     "privacy.storage": (
-        "This site sets no tracking cookies and stores no preferences in the browser's local "
-        "storage. Light or dark appearance follows the system setting."
+        "This site sets no tracking cookies. It only stores up to three preferences in your "
+        "browser's local storage (<code>localStorage</code>): <code>ens-theme</code> (light or "
+        "dark theme), <code>ens-lang</code> (Spanish or English language) and "
+        "<code>ens-team</code> (your followed NFL team). Those values stay on your device, are "
+        "never sent to any server, and can be cleared at any time in your browser settings."
     ),
     "privacy.hosting": (
         "Using zero cookies does not mean zero privacy obligations or considerations. The static "
         "pages are hosted on GitHub Pages, which as hosting infrastructure may process standard "
         "HTTP request metadata (such as IP address or user agent) under GitHub's privacy "
-        "statement."
+        "statement. The SHA-256 checker on the verification page hashes the chosen file strictly "
+        "inside your browser without uploading it to any server."
     ),
     "verify.title": "Verify",
     "verify.description": (
@@ -1609,17 +1667,17 @@ EN: dict[str, str] = {
     ),
     "verify.lede": (
         "Every week is published as an immutable JSON snapshot indexed in "
-        "predictions/MANIFEST.json. This page lists the SHA-256 digests and the terminal "
-        "commands to recompute them, plus GitHub CLI provenance checks."
+        "predictions/MANIFEST.json. Compute a SHA-256 digest in the browser or in a terminal, "
+        "and check provenance with GitHub CLI."
     ),
     "verify.read_aria": "Verification summary",
     "verify.read_count": "artifacts indexed in MANIFEST.json",
     "verify.scope_h": "What each check proves",
     "verify.scope_browser": (
-        "<b>Published SHA-256:</b> this page lists the digest of every artifact indexed in "
-        "<code>predictions/MANIFEST.json</code>. Recompute it in a terminal with "
-        "<code>sha256sum</code> and compare it with the table. <b>It does not verify Sigstore "
-        "signatures or GitHub attestations in the browser.</b>"
+        "<b>In the browser (SHA-256 only):</b> this page computes only the SHA-256 digest of the "
+        "file you pick and compares it against the embedded copy of "
+        "<code>predictions/MANIFEST.json</code>. <b>It does not verify Sigstore signatures or "
+        "GitHub attestations in the browser.</b>"
     ),
     "verify.scope_attest": (
         "<b>With <code>gh attestation verify</code> (integrity and provenance):</b> GitHub "

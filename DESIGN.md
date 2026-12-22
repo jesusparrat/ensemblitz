@@ -15,7 +15,7 @@ An NFL forecast sheet read as a printed telemetry panel: games first, figures in
   - **No nested cards:** game rows sit on 1px hairlines; flagged games lift onto `--surface` with a `4px` left vertical `--model` bar rather than boxes inside boxes.
   - **No beige and no purple:** cool-white paper (`#F4F6F8`) and slate dark mode (`#0C1016`).
   - **No official NFL logos or derivatives.**
-  - **Zero JavaScript on the reading path:** pages are static HTML and CSS. Optional GoatCounter remains off unless `ENSEMBLITZ_GOATCOUNTER_CODE` is set.
+  - **Zero JavaScript on the reading path:** every page reads in full as static HTML and CSS. Optional `app.js` and `theme.js` add filters, theme, copy-link and the browser SHA-256 checker. GoatCounter remains off unless `ENSEMBLITZ_GOATCOUNTER_CODE` is set.
 
 ## 2. Typography (self-hosted SIL OFL 1.1 woff2, no CDN)
 
@@ -41,7 +41,7 @@ WCAG 2.x contrast is enforced in CI by `scripts/check_site.py`. Every registered
 | `--ink-3` | `#4A5564` | `#9AA6B4` | Metadata, 1px inner hairlines |
 | `--rule` | `#C5CDD6` | `#2A3340` | Hairline borders, SVG gridlines |
 | `--cell-off` | `#D5DCE3` | `#2C3542` | Probability bar track (decorative) |
-| `--bar-other` | `#8B95A3` | `#5A6574` | Non-picked histogram bars |
+| `--bar-other` | `#6E7A88` | `#5A6574` | Non-picked histogram bars |
 | `--model` | `#0B3D91` | `#7BA4E8` | Model figures, EPA bars to the right of `0.00`, disagreement mark |
 | `--mkt` | `#4A5568` | `#A8B3C2` | Market figures and EPA bars to the left of `0.00` |
 | `--flag` | `#0B3D91` | `#7BA4E8` | Same cobalt as `--model`; left signal on flagged rows |
@@ -62,7 +62,7 @@ Rules:
 - **Borders:** `2px` structural borders on the top bar, hero, tables, and alerts; `1px` inner hairlines between rows.
 - **Spacing scale (px):** `4, 8, 12, 16, 24, 32, 48, 64`.
 - **Game row:** time | team codes in `Paper Mono` with full names | winner, probability, bar, market | expected points | margin | total. Flagged rows (`>= 10` points from market on the warning copy; the row mark still uses `FLAG_PP`) carry a `4px` left `--model` rule.
-- **Matchup Card:** pure-CSS diverging EPA bars centred at `0.00`. Positive EPA grows right in `--model`; negative EPA grows left in `--mkt`.
+- **Matchup Card:** pure-CSS diverging EPA bars centred at `0.00` (`0,00` on `/es/`). Positive EPA grows right in `--model`; negative EPA grows left in `--mkt`.
 - **Metric explanations:** Layer 1 inline cues (`menor = mejor` / `lower = better`); Layer 2 native `<details>` (`? Cómo leer estas métricas` / `? How to read these metrics`); Layer 3 glossary anchors on `/metodo` and `/en/method`: `#spread`, `#epa`, `#log-loss`, `#brier`, `#consenso`.
 - **Mobile tables (`<= 640px`):** zero horizontal scroll site-wide. Narrow tables fit (`table.fit`); wide tables stack into `data-label` blocks (`table.stack`).
 - **Breakpoints:** `1100px`, `900px`, `640px`. Minimum touch target `44px`.
@@ -79,8 +79,9 @@ Honours `prefers-reduced-motion`. Hover and focus only. No loops, pulses, parall
 - Market gap: integer difference computed from the two displayed percentages.
 - Times: `Europe/Madrid` (24-hour clock) on `/es/`, `America/New_York` (12-hour AM/PM ET) on `/en/`.
 - Empty states: plain human text, zero repository paths, zero bookmaker prices or EV.
+- **Sportsbooks:** the site never names a sportsbook or an exchange, never shows an individual price, and never shows expected value. The only market figure is the consensus. `scripts/check_site.py` rejects bookmaker and exchange names.
 - Shrinkage constants, DecayedMean versus Kalman caveats, and provenance disclaimers sit in `<details>` or on `/metodo`, not on the primary game cards.
 
 ## 7. Delivery gate
 
-`scripts/check_site.py` (contrast of every registered pair, `<= 2` font families, zero `< 13px`, zero pills/kickers, no beige/purple, em dashes, language parity, ET on `/en/`, glossary anchors, `<details>` metric cards, pure-CSS EPA bars, 375px overflow guards, no bookmaker names) plus the bilingual HTML build.
+`scripts/check_site.py` (contrast of every registered pair, `<= 2` font families, zero `< 13px`, zero pills/kickers, no beige/purple, em dashes, language parity, ET on `/en/`, glossary anchors, `<details>` metric cards, pure-CSS EPA bars, 375px overflow guards, unique RSS guids and season/week pairs, no bookmaker names) plus the bilingual HTML build.
