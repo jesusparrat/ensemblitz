@@ -13,7 +13,7 @@
 <p>{{ t('method.number_2') }}</p>
 {% if bl %}
 <table class="fit">
-<thead><tr><th>{{ t('method.col_source') }}</th><th>{{ t('method.col_acc') }}</th><th>{{ t('method.col_brier') }}</th><th>{{ t('method.col_ll') }}</th></tr></thead>
+<thead><tr><th>{{ t('method.col_source') }}</th><th>{{ t('method.col_acc') }}</th><th>{{ t('method.col_brier') }} <span class="cue">{{ t('metrics.lower_better') }}</span></th><th>{{ t('method.col_ll') }} <span class="cue">{{ t('metrics.lower_better') }}</span></th></tr></thead>
 <tbody>
 {% for k, lab in (('model_only', t('comp_ensemble_model_only')), ('ens', t('comp_ensemble')), ('market', t('comp_market'))) %}{% set r = bl.overall[k] %}
 <tr{% if k == 'model_only' %} class="hl"{% endif %}><td>{{ lab }}</td><td>{{ pct(r.accuracy, 1) }}</td><td>{{ n(r.brier, 3) }}</td><td>{{ n(r.log_loss, 3) }}</td></tr>
@@ -53,7 +53,7 @@
 <p>{{ t('method.hist_1', n=pop_scored, played=pop_played, ties=pop_ties, a=hs[0], b=hs[1]) }}</p>
 {% if bt %}
 <table class="stack">
-<thead><tr><th>{{ t('method.col_source') }}</th><th>{{ t('method.col_acc') }}</th><th>{{ t('method.col_brier') }}</th><th>{{ t('method.col_ll') }}</th><th>{{ t('method.col_mae') }}</th><th>{{ t('method.col_ats') }}</th></tr></thead>
+<thead><tr><th>{{ t('method.col_source') }}</th><th>{{ t('method.col_acc') }}</th><th>{{ t('method.col_brier') }} <span class="cue">{{ t('metrics.lower_better') }}</span></th><th>{{ t('method.col_ll') }} <span class="cue">{{ t('metrics.lower_better') }}</span></th><th>{{ t('method.col_mae') }}</th><th>{{ t('method.col_ats') }}</th></tr></thead>
 <tbody>
 {% for c in ['market','elo','kf','lgbm','lgbm_mkt','sim','ens'] %}{% set r = bt.overall[c] %}
 <tr{% if c == 'ens' %} class="hl"{% endif %}><td data-label="{{ tx('method.col_source') }}">{{ model_labels[c] }}</td><td data-label="{{ tx('method.col_acc') }}">{{ pct(r.accuracy, 1) }}</td><td data-label="{{ tx('method.col_brier') }}">{{ n(r.brier, 3) }}</td><td data-label="{{ tx('method.col_ll') }}">{{ n(r.log_loss, 3) }}</td><td data-label="{{ tx('method.col_mae') }}">{{ n(r.mae_margin, 2) }}</td><td data-label="{{ tx('method.col_ats') }}">{% if c == 'market' %}{{ t('na') }}{% else %}{{ pct(r.ats.win_pct, 1) }}{% endif %}</td></tr>
@@ -100,15 +100,22 @@
   <li>{{ t('method.limit_5') }}</li>
 </ul>
 
-<h2>{{ t('method.gloss_h') }}</h2>
-<dl class="facts">
-  <dt>Brier</dt><dd>{{ t('method.gloss_brier') }}</dd>
-  <dt>{{ t('method.gloss_ll_t') }}</dt><dd>{{ t('method.gloss_ll') }}</dd>
+<h2 id="glossary">{{ t('method.gloss_h') }}</h2>
+<dl class="facts gloss">
+  <dt id="spread">{{ t('method.gloss_spread_t') }}</dt><dd>{{ t('method.gloss_spread') }}</dd>
+  <dt id="epa">{{ t('method.gloss_epa_t') }}</dt><dd>{{ t('method.gloss_epa') }}</dd>
+  <dt id="log-loss">{{ t('method.gloss_ll_t') }} <span class="cue">{{ t('metrics.lower_better') }}</span></dt><dd>{{ t('method.gloss_ll') }}</dd>
+  <dt id="brier">{{ t('method.gloss_brier_t') }} <span class="cue">{{ t('metrics.lower_better') }}</span></dt><dd>{{ t('method.gloss_brier') }}</dd>
+  <dt id="consenso">{{ t('method.gloss_cons_t') }}</dt><dd>{{ t('method.gloss_cons') }}</dd>
   <dt>{{ t('method.gloss_ens_t') }}</dt><dd>{{ t('method.gloss_ens') }}</dd>
   <dt>{{ t('method.gloss_sim_t') }}</dt><dd>{{ t('method.gloss_sim') }}</dd>
   <dt>{{ t('method.gloss_pp_t') }}</dt><dd>{{ t('method.gloss_pp') }}</dd>
   <dt>{{ t('method.gloss_shin_t') }}</dt><dd>{{ t('method.gloss_shin') }}</dd>
 </dl>
+<details class="read-metrics">
+  <summary>{{ t('metrics.how') }}</summary>
+  <p>{{ t('metrics.how_body') }}</p>
+</details>
 
 <h2 id="privacy">{{ t('privacy.h') }}</h2>
 <p>{{ t('privacy.storage') }}</p>

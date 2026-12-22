@@ -176,3 +176,53 @@ def test_check_feed_requires_files_xml_and_items(tmp_path: Path) -> None:
     (tmp_path / "en").mkdir()
     (tmp_path / "en" / "feed.xml").write_text("<rss>", encoding="utf-8")
     assert any("invalid XML" in e for e in check_site.check_feed(tmp_path))
+
+
+def _rss(items: str, lang: str = "es") -> str:
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>'
+        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">'
+        "<channel>"
+        f"<language>{lang}</language>"
+        '<atom:link rel="self" type="application/rss+xml" href="https://example.org/nfl/feed.xml"/>'
+        f"{items}"
+        "</channel></rss>"
+    )
+
+
+def _item(guid: str, week: int) -> str:
+    return (
+        "<item>"
+        f"<title>Jornada {week}</title>"
+        f"<link>https://example.org/nfl/jornada/{week}.html</link>"
+        f'<guid isPermaLink="false">{guid}</guid>'
+        "<pubDate>Tue, 17 Nov 2026 20:00:00 GMT</pubDate>"
+        "</item>"
+    )
+
+
+def test_check_feed_rejects_duplicate_guid_and_season_week(tmp_path: Path) -> None:
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location(
+        "check_site", Path(__file__).resolve().parents[1] / "scripts" / "check_site.py"
+    )
+    check_site = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(check_site)
+    (tmp_path / "en").mkdir()
+    dup_guid = _item("ensemblitz:2026:week:12:es", 12) + _item("ensemblitz:2026:week:12:es", 11)
+    (tmp_path / "feed.xml").write_text(_rss(dup_guid), encoding="utf-8")
+    (tmp_path / "en" / "feed.xml").write_text(
+        _rss(_item("ensemblitz:2026:week:12:en", 12), lang="en").replace(
+            "https://example.org/nfl/feed.xml", "https://example.org/nfl/en/feed.xml"
+        ),
+        encoding="utf-8",
+    )
+    errs = " ".join(check_site.check_feed(tmp_path))
+    assert "duplicate guid" in errs
+    assert "duplicate season/week" in errs
+    same_week = _item("ensemblitz:2026:week:12:es", 12) + _item("ensemblitz:2026:week:12:alt", 12)
+    (tmp_path / "feed.xml").write_text(_rss(same_week), encoding="utf-8")
+    errs = " ".join(check_site.check_feed(tmp_path))
+    assert "duplicate season/week" in errs
+    assert "duplicate guid" not in errs

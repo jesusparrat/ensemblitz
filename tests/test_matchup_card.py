@@ -211,6 +211,10 @@ def test_card_renders_in_both_languages_with_n_k_and_no_script(tmp_path):
     assert "filtro Kalman, no de DecayedMean" in es
     assert "Kalman filter ratings, not DecayedMean" in en
     assert "nflverse" in es.split("Cara a cara", 1)[1] and "nflverse" in en
+    assert 'class="epa-div"' in es and 'class="epa-div"' in en
+    assert "0,00" in es and "0.00" in en
+    assert "0.00" not in es
+    assert "? Cómo leer estas métricas" in es and "? How to read these metrics" in en
 
 
 def test_card_renders_fractional_qb_n_to_one_decimal(tmp_path):
@@ -255,7 +259,7 @@ def test_card_without_explanation_or_with_a_stale_week_says_so(tmp_path):
         es, en = _pages(out)["es"], _pages(out)["en"]
         assert STRINGS["es"]["mu.unavailable"] in es
         assert STRINGS["en"]["mu.unavailable"] in en
-        assert "mu-table" not in es.split("<details", 1)[0]
+        assert "mu-table" not in es.split('<details class="tech">', 1)[0]
 
 
 def test_card_keeps_the_market_derived_label_and_the_gap_alert(tmp_path):
@@ -263,7 +267,7 @@ def test_card_keeps_the_market_derived_label_and_the_gap_alert(tmp_path):
     for lang, html in _pages(out).items():
         assert 'class="gap-alert"' in html
         assert STRINGS[lang]["game.ens_margin_label"] in html
-        card = html[html.index(STRINGS[lang]["mu.h"]) : html.index("<details")]
+        card = html[html.index(STRINGS[lang]["mu.h"]) : html.index('<details class="tech">')]
         assert "ensemble" not in card.lower()
         assert STRINGS[lang]["game.ens_margin_label"] not in card
         assert html.index("gap-alert") < html.index(STRINGS[lang]["mu.h"])

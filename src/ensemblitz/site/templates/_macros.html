@@ -29,3 +29,18 @@
 
 {% macro scroll_start(label) -%}<div class="scroll" role="region" aria-label="{{ label }}" tabindex="0">{%- endmacro %}
 {% macro scroll_end() -%}</div><p class="hint">{{ t('table.hint') }}</p>{%- endmacro %}
+
+{# Diverging EPA bar centred at 0.00. Width is half the track, capped at the metric scale. #}
+{% macro epa_div(v, scale=0.25) -%}
+{%- if v is not none -%}
+{%- set pct = [((v|abs) / scale * 50), 50]|min -%}
+<span class="epa-div" aria-hidden="true">{% if v < 0 %}<i class="neg" style="width:{{ pct|round(1) }}%"></i>{% elif v > 0 %}<i class="pos" style="width:{{ pct|round(1) }}%"></i>{% endif %}</span>
+{%- endif -%}
+{%- endmacro %}
+
+{% macro read_metrics() -%}
+<details class="read-metrics">
+  <summary>{{ t('metrics.how') }}</summary>
+  <p>{{ t('metrics.how_body') }} <a href="{{ u('method') }}#glossary">{{ t('metrics.gloss_link') }}</a></p>
+</details>
+{%- endmacro %}
