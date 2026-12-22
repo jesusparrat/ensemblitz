@@ -1,6 +1,13 @@
 # DESIGN.md, ensemblitz
 
-Status: Direction A (Field Telemetry / Swiss Press) requested for Step 0 of the visual and UX redesign. Cool-white paper, IBM Plex Sans for prose, Paper Mono for figures, 2px structural borders, and cobalt versus slate to separate Model from Market. Implemented in `src/ensemblitz/site/`. Agent rules live in `AGENTS.md` and `.cursor/rules/antislop.mdc`.
+Status: Direction A (Field Telemetry / Swiss Press) is locked by Jesús as the Step 0 visual direction on 22 Dec 2026 and is implemented in `src/ensemblitz/site/`. Cool-white paper, IBM Plex Sans for prose, Paper Mono for figures, 2px structural borders, and cobalt versus slate to separate Model from Market. Any further change of visual direction requires Jesús's approval (antislop R-37). Agent rules live in `AGENTS.md` and `.cursor/rules/antislop.mdc`.
+
+## 0. Step 0 decisions (22 Dec 2026)
+
+Locked-in product and visual direction. Direction A is live on the site.
+
+- **Visual Direction A: Field Telemetry / Swiss Press.** Games first, figures in monospace, prose in a clean sans.
+- **Sportsbooks and betting operators:** Jesús confirmed on 22 Dec 2026, as a deliberate Step 0 product decision, that the exclusion stays. This is a confirmed product choice, not a silent omission. No sportsbook recommendations, no betting-operator recommendations, no individual bookmaker prices, and no expected value. The only market figure is the consensus.
 
 ## 1. Design direction
 
@@ -79,7 +86,7 @@ Honours `prefers-reduced-motion`. Hover and focus only. No loops, pulses, parall
 - Market gap: integer difference computed from the two displayed percentages.
 - Times: `Europe/Madrid` (24-hour clock) on `/es/`, `America/New_York` (12-hour AM/PM ET) on `/en/`.
 - Empty states: plain human text, zero repository paths, zero bookmaker prices or EV.
-- **Sportsbooks:** the site never names a sportsbook or an exchange, never shows an individual price, and never shows expected value. The only market figure is the consensus. `scripts/check_site.py` rejects bookmaker and exchange names.
+- **Sportsbooks and betting operators:** Jesús confirmed on 22 Dec 2026, as a deliberate Step 0 product decision, that the exclusion stays. This is a confirmed product choice, not a silent omission. The site never names a sportsbook or an exchange, never shows an individual price, and never shows expected value. No sportsbook recommendations and no betting-operator recommendations. The only market figure is the consensus. `scripts/check_site.py` rejects bookmaker and exchange names.
 - Shrinkage constants, DecayedMean versus Kalman caveats, and provenance disclaimers sit in `<details>` or on `/metodo`, not on the primary game cards.
 
 ## 7. Delivery gate
