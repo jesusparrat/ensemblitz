@@ -1,14 +1,14 @@
 # Línea base 2018 a 2025
 
-Generado el 2026-11-26T23:04:47+00:00. 2133 partidos de temporada regular (2018 a 2025, empates fuera). Datos en `reports/baseline_2018_2025.json`, gráfico en `reports/baseline_calibration.png`. Este documento lo genera `ensemblitz baseline`; no se edita a mano.
+Generado el 2026-12-22T16:49:39+00:00. 2133 partidos de temporada regular (2018 a 2025, empates fuera). Datos en `reports/baseline_2018_2025.json`, gráfico en `reports/baseline_calibration.png`. Este documento lo genera `ensemblitz baseline`; no se edita a mano.
 
 ## Conclusiones en lenguaje llano
 
-1. **El modelo propio, sin mirar el mercado, está por detrás de las casas.** Su log loss es 0,634 frente a 0,610 del cierre sin comisión: una diferencia de +0,0247 con intervalo del 95 % [+0,0173; +0,0324], que no incluye el cero. Acierta 64,8 % de los partidos frente al 66,4 % del mercado.
-2. **El ensemble publicado casi copia al mercado y no lo mejora.** Log loss 0,611 contra 0,610 (+0,0016, IC 95 % en bloques de 2 semanas [+0,0001; +0,0030]): el punto estimado es peor que el mercado, pero la diferencia es mínima y sensible al tamaño de bloque (en Brier cruza cero en 1, 2 y 4 semanas, y en log loss cruza cero con bloques de 1 semana). Los pesos le dan al mercado de media un 75 % del total (87 % contando el LightGBM que corrige al mercado), así que no aporta información propia demostrable.
-3. **Contra el spread, el modelo propio no llega al punto de equilibrio.** Apostando el lado que prefiere contra la línea de cierre: 1024-1057-52 (49,2 %, IC 95 % 47,1 % a 51,4 %). Para ganar dinero con una comisión típica hace falta un 52,38 %. Cuando el modelo discrepa 3 puntos o más del spread: 283-276-8 (50,6 %, IC 95 % 46,5 % a 54,8 %).
-4. **La calibración no falla de forma grave.** La pendiente de calibración del ensemble es 0,99 (1 es perfecto) y en los favoritos del 75 % o más apenas está 0,7 puntos por encima de lo real. El modelo sin mercado es el que se pasa de confiado: 0,93 de pendiente. El tramo con mayor desviación del ensemble (con 100 partidos o más) es 65-70%: prevé 67,5 % y ocurre 61,9 % (294 partidos); con tan pocos partidos por tramo hay que leerlo con cautela.
-5. **El extremizar existe, pero aquí no hace daño.** Los pesos del ensemble suman más de 1 en el 100 % de los reajustes (media 1,09). Con los pesos limitados a suma 1 el log loss baja 0,0006 y sin sesgo ni extremizar baja 0,0009, pero esa mejora no es estadísticamente distinguible de cero. No hay base para decir que las versiones restringidas calibren mejor fuera de muestra; tampoco para defender el extremizar.
+1. **El modelo propio, sin mirar el mercado, está por detrás de las casas.** Su log loss es 0,634 frente a 0,610 del cierre sin comisión: una diferencia de +0,0240 con intervalo del 95 % [+0,0166; +0,0316], que no incluye el cero. Acierta 64,7 % de los partidos frente al 66,4 % del mercado.
+2. **El ensemble publicado casi copia al mercado y no lo mejora.** Log loss 0,611 contra 0,610 (+0,0014, IC 95 % en bloques de 2 semanas [−0,0001; +0,0029]): el punto estimado es peor que el mercado, pero la diferencia es mínima y sensible al tamaño de bloque (en Brier cruza cero en 1, 2 y 4 semanas, y en log loss cruza cero con bloques de 1 semana). Los pesos le dan al mercado de media un 74 % del total (88 % contando el LightGBM que corrige al mercado), así que no aporta información propia demostrable.
+3. **Contra el spread, el modelo propio no llega al punto de equilibrio.** Apostando el lado que prefiere contra la línea de cierre: 1020-1061-52 (49,0 %, IC 95 % 46,9 % a 51,2 %). Para ganar dinero con una comisión típica hace falta un 52,38 %. Cuando el modelo discrepa 3 puntos o más del spread: 284-276-7 (50,7 %, IC 95 % 46,6 % a 54,8 %).
+4. **La calibración no falla de forma grave.** La pendiente de calibración del ensemble es 0,99 (1 es perfecto) y en los favoritos del 75 % o más apenas está 0,7 puntos por encima de lo real. El modelo sin mercado es el que se pasa de confiado: 0,93 de pendiente. El tramo con mayor desviación del ensemble (con 100 partidos o más) es 65-70%: prevé 67,6 % y ocurre 62,0 % (284 partidos); con tan pocos partidos por tramo hay que leerlo con cautela.
+5. **El extremizar existe, pero aquí no hace daño.** Los pesos del ensemble suman más de 1 en el 100 % de los reajustes (media 1,09). Con los pesos limitados a suma 1 el log loss baja 0,0006 y sin sesgo ni extremizar baja 0,0008, pero esa mejora no es estadísticamente distinguible de cero. No hay base para decir que las versiones restringidas calibren mejor fuera de muestra; tampoco para defender el extremizar.
 
 ## Reconciliación de población
 
@@ -36,41 +36,41 @@ Partidos excluidos y motivo:
 | Fuente | Acierto (IC 95 %) | Brier (IC 95 %) | Log loss (IC 95 %) | Pendiente calibración |
 |---|---|---|---|---|
 | Mercado (cierre sin comisión) | 66,4 % [64,5; 68,4] | 0,211 [0,204; 0,218] | 0,610 [0,594; 0,625] | 1,06 |
-| Solo modelo (sin mercado) | 64,8 % [63,2; 66,4] | 0,222 [0,215; 0,228] | 0,634 [0,620; 0,649] | 0,93 |
-| Ensemble publicado | 66,2 % [64,4; 68,1] | 0,212 [0,204; 0,219] | 0,611 [0,595; 0,627] | 0,99 |
+| Solo modelo (sin mercado) | 64,7 % [63,0; 66,3] | 0,221 [0,215; 0,228] | 0,634 [0,619; 0,648] | 0,93 |
+| Ensemble publicado | 66,3 % [64,5; 68,2] | 0,212 [0,204; 0,219] | 0,611 [0,594; 0,627] | 0,99 |
 
 Diferencia con el mercado (negativo = mejor que el mercado), bootstrap emparejado en bloques contiguos de 2 semanas estratificados por temporada (sin cruzar fronteras de temporada): 72 bloques en 8 temporadas, 10000 remuestreos, semilla 20260, IC percentil del 95 %.
 
 | Fuente menos mercado | Δ log loss | IC 95 % | Δ Brier | IC 95 % |
 |---|---|---|---|---|
-| Solo modelo (sin mercado) | +0,0247 | [+0,0173; +0,0324] | +0,0106 | [+0,0072; +0,0140] |
-| Ensemble publicado | +0,0016 | [+0,0001; +0,0030] | +0,0006 | [−0,0001; +0,0012] |
-| Ensemble, pesos con suma ≤ 1 | +0,0009 | [−0,0001; +0,0020] | +0,0003 | [−0,0002; +0,0008] |
-| Ensemble, suma = 1 y sin sesgo (sin extremizar) | +0,0007 | [−0,0003; +0,0017] | +0,0003 | [−0,0002; +0,0007] |
+| Solo modelo (sin mercado) | +0,0240 | [+0,0166; +0,0316] | +0,0103 | [+0,0069; +0,0137] |
+| Ensemble publicado | +0,0014 | [−0,0001; +0,0029] | +0,0005 | [−0,0002; +0,0011] |
+| Ensemble, pesos con suma ≤ 1 | +0,0008 | [−0,0003; +0,0019] | +0,0002 | [−0,0003; +0,0007] |
+| Ensemble, suma = 1 y sin sesgo (sin extremizar) | +0,0006 | [−0,0004; +0,0015] | +0,0002 | [−0,0003; +0,0006] |
 
 Sensibilidad al tamaño de bloque (estratificado por temporada):
 
 | Esquema | Fuente menos mercado | Δ log loss | IC 95 % | Δ Brier | IC 95 % |
 |---|---|---|---|---|---|
-| 1 sem. (144 bloques) | Solo modelo (sin mercado) | +0,0247 | [+0,0173; +0,0323] | +0,0106 | [+0,0073; +0,0139] |
-| 1 sem. (144 bloques) | Ensemble publicado | +0,0016 | [−0,0001; +0,0032] | +0,0006 | [−0,0001; +0,0012] |
-| 2 sem. (72 bloques) | Solo modelo (sin mercado) | +0,0247 | [+0,0173; +0,0324] | +0,0106 | [+0,0072; +0,0140] |
-| 2 sem. (72 bloques) | Ensemble publicado | +0,0016 | [+0,0001; +0,0030] | +0,0006 | [−0,0001; +0,0012] |
-| 4 sem. (40 bloques) | Solo modelo (sin mercado) | +0,0247 | [+0,0181; +0,0317] | +0,0106 | [+0,0077; +0,0137] |
-| 4 sem. (40 bloques) | Ensemble publicado | +0,0016 | [+0,0001; +0,0030] | +0,0006 | [−0,0000; +0,0012] |
+| 1 sem. (144 bloques) | Solo modelo (sin mercado) | +0,0240 | [+0,0167; +0,0314] | +0,0103 | [+0,0070; +0,0135] |
+| 1 sem. (144 bloques) | Ensemble publicado | +0,0014 | [−0,0003; +0,0031] | +0,0005 | [−0,0002; +0,0012] |
+| 2 sem. (72 bloques) | Solo modelo (sin mercado) | +0,0240 | [+0,0166; +0,0316] | +0,0103 | [+0,0069; +0,0137] |
+| 2 sem. (72 bloques) | Ensemble publicado | +0,0014 | [−0,0001; +0,0029] | +0,0005 | [−0,0002; +0,0011] |
+| 4 sem. (40 bloques) | Solo modelo (sin mercado) | +0,0240 | [+0,0175; +0,0309] | +0,0103 | [+0,0074; +0,0133] |
+| 4 sem. (40 bloques) | Ensemble publicado | +0,0014 | [−0,0001; +0,0029] | +0,0005 | [−0,0001; +0,0011] |
 
 ## Por temporada
 
 | Temporada | Partidos | Mercado (acierto / log loss) | Solo modelo | Ensemble | ATS solo modelo |
 |---|---|---|---|---|---|
-| 2018 | 258 | 66,3 % / 0,615 | 63,6 % / 0,632 | 65,5 % / 0,618 | 52,6 % |
-| 2019 | 259 | 63,7 % / 0,619 | 64,9 % / 0,643 | 63,7 % / 0,623 | 49,4 % |
-| 2020 | 261 | 67,8 % / 0,589 | 66,7 % / 0,617 | 66,7 % / 0,588 | 53,3 % |
-| 2021 | 271 | 62,4 % / 0,622 | 63,1 % / 0,646 | 62,4 % / 0,624 | 50,2 % |
-| 2022 | 269 | 65,8 % / 0,609 | 62,8 % / 0,638 | 66,5 % / 0,610 | 46,3 % |
-| 2023 | 272 | 68,4 % / 0,627 | 65,1 % / 0,654 | 67,6 % / 0,629 | 45,7 % |
-| 2024 | 272 | 71,3 % / 0,587 | 67,6 % / 0,606 | 72,1 % / 0,587 | 49,6 % |
-| 2025 | 271 | 65,7 % / 0,609 | 64,6 % / 0,638 | 65,3 % / 0,611 | 46,7 % |
+| 2018 | 258 | 66,3 % / 0,615 | 63,2 % / 0,633 | 65,5 % / 0,618 | 52,6 % |
+| 2019 | 259 | 63,7 % / 0,619 | 63,7 % / 0,642 | 64,1 % / 0,623 | 47,8 % |
+| 2020 | 261 | 67,8 % / 0,589 | 66,7 % / 0,617 | 67,0 % / 0,588 | 52,9 % |
+| 2021 | 271 | 62,4 % / 0,622 | 63,5 % / 0,644 | 62,7 % / 0,623 | 50,9 % |
+| 2022 | 269 | 65,8 % / 0,609 | 63,2 % / 0,638 | 66,5 % / 0,610 | 45,2 % |
+| 2023 | 272 | 68,4 % / 0,627 | 64,3 % / 0,654 | 67,6 % / 0,628 | 46,1 % |
+| 2024 | 272 | 71,3 % / 0,587 | 67,3 % / 0,606 | 72,1 % / 0,586 | 49,6 % |
+| 2025 | 271 | 65,7 % / 0,609 | 65,3 % / 0,637 | 64,9 % / 0,611 | 47,0 % |
 
 Con unos 270 partidos por temporada, una diferencia de 0,01 en log loss entre fuentes es ruido. Por eso lo que cuenta es el total y su intervalo.
 
@@ -99,30 +99,30 @@ Diez grupos de igual tamaño según la probabilidad prevista de victoria local. 
 
 | Decil | Partidos | Prevista | Real | Real menos prevista |
 |---|---|---|---|---|
-| 1 | 214 | 24,5 % | 29,9 % | +5,4 pp |
-| 2 | 214 | 35,7 % | 30,8 % | −4,8 pp |
-| 3 | 214 | 42,3 % | 41,6 % | −0,7 pp |
-| 4 | 213 | 48,4 % | 41,8 % | −6,6 pp |
-| 5 | 213 | 54,0 % | 52,1 % | −1,9 pp |
-| 6 | 213 | 59,0 % | 59,2 % | +0,2 pp |
-| 7 | 213 | 63,4 % | 62,9 % | −0,5 pp |
-| 8 | 213 | 68,5 % | 65,7 % | −2,7 pp |
-| 9 | 213 | 74,1 % | 72,3 % | −1,8 pp |
-| 10 | 213 | 83,3 % | 82,6 % | −0,7 pp |
+| 1 | 214 | 24,4 % | 30,8 % | +6,4 pp |
+| 2 | 214 | 35,6 % | 32,7 % | −2,9 pp |
+| 3 | 214 | 42,3 % | 36,0 % | −6,3 pp |
+| 4 | 213 | 48,3 % | 46,0 % | −2,3 pp |
+| 5 | 213 | 54,0 % | 51,6 % | −2,4 pp |
+| 6 | 213 | 59,0 % | 58,7 % | −0,3 pp |
+| 7 | 213 | 63,4 % | 60,6 % | −2,9 pp |
+| 8 | 213 | 68,4 % | 69,0 % | +0,6 pp |
+| 9 | 213 | 74,0 % | 70,4 % | −3,6 pp |
+| 10 | 213 | 83,3 % | 83,1 % | −0,2 pp |
 
 **Ensemble publicado**
 
 | Decil | Partidos | Prevista | Real | Real menos prevista |
 |---|---|---|---|---|
-| 1 | 214 | 20,9 % | 20,6 % | −0,4 pp |
-| 2 | 214 | 32,1 % | 33,6 % | +1,5 pp |
+| 1 | 214 | 20,9 % | 21,0 % | +0,1 pp |
+| 2 | 214 | 32,2 % | 33,2 % | +1,0 pp |
 | 3 | 214 | 39,4 % | 35,5 % | −3,9 pp |
 | 4 | 213 | 46,2 % | 48,4 % | +2,2 pp |
-| 5 | 213 | 53,9 % | 51,6 % | −2,3 pp |
-| 6 | 213 | 59,2 % | 56,8 % | −2,4 pp |
-| 7 | 213 | 64,1 % | 63,8 % | −0,2 pp |
-| 8 | 213 | 70,2 % | 65,3 % | −4,9 pp |
-| 9 | 213 | 76,0 % | 78,4 % | +2,4 pp |
+| 5 | 213 | 54,0 % | 51,2 % | −2,8 pp |
+| 6 | 213 | 59,2 % | 58,7 % | −0,5 pp |
+| 7 | 213 | 64,1 % | 62,4 % | −1,6 pp |
+| 8 | 213 | 70,2 % | 64,8 % | −5,4 pp |
+| 9 | 213 | 76,1 % | 78,9 % | +2,8 pp |
 | 10 | 213 | 84,8 % | 85,0 % | +0,2 pp |
 
 ## Favoritos: ¿hay exceso de confianza?
@@ -145,25 +145,25 @@ Calibración del lado que cada fuente considera favorito, por tramos de su proba
 
 | Tramo | Partidos | Prevista | Real | IC 95 % del real |
 |---|---|---|---|---|
-| 50-55% | 362 | 52,5 % | 53,3 % | 48,4 % a 57,9 % |
-| 55-60% | 416 | 57,6 % | 57,9 % | 53,6 % a 62,2 % |
-| 60-65% | 391 | 62,5 % | 65,0 % | 61,1 % a 68,9 % |
-| 65-70% | 305 | 67,5 % | 66,6 % | 62,0 % a 71,0 % |
-| 70-75% | 263 | 72,3 % | 71,5 % | 66,5 % a 76,3 % |
-| 75-80% | 187 | 77,1 % | 69,5 % | 63,7 % a 75,1 % |
-| 80%+ | 209 | 84,2 % | 82,8 % | 77,9 % a 87,3 % |
+| 50-55% | 355 | 52,5 % | 51,8 % | 46,8 % a 56,5 % |
+| 55-60% | 420 | 57,5 % | 58,1 % | 54,1 % a 62,2 % |
+| 60-65% | 398 | 62,6 % | 66,3 % | 62,0 % a 70,7 % |
+| 65-70% | 301 | 67,6 % | 65,8 % | 61,1 % a 70,1 % |
+| 70-75% | 266 | 72,3 % | 68,4 % | 63,1 % a 73,5 % |
+| 75-80% | 185 | 77,2 % | 72,4 % | 66,1 % a 78,5 % |
+| 80%+ | 208 | 84,2 % | 83,2 % | 78,4 % a 87,7 % |
 
 **Ensemble publicado**
 
 | Tramo | Partidos | Prevista | Real | IC 95 % del real |
 |---|---|---|---|---|
-| 50-55% | 282 | 52,8 % | 48,2 % | 42,7 % a 53,7 % |
-| 55-60% | 372 | 57,6 % | 60,5 % | 55,7 % a 65,4 % |
-| 60-65% | 378 | 62,4 % | 61,6 % | 57,5 % a 65,7 % |
-| 65-70% | 294 | 67,5 % | 61,9 % | 56,9 % a 67,0 % |
-| 70-75% | 282 | 72,3 % | 75,9 % | 70,6 % a 80,8 % |
-| 75-80% | 258 | 77,3 % | 77,5 % | 72,0 % a 82,6 % |
-| 80%+ | 267 | 85,2 % | 83,5 % | 79,0 % a 87,9 % |
+| 50-55% | 280 | 52,8 % | 49,6 % | 44,1 % a 55,4 % |
+| 55-60% | 370 | 57,5 % | 59,7 % | 55,1 % a 64,4 % |
+| 60-65% | 389 | 62,4 % | 61,4 % | 57,4 % a 65,5 % |
+| 65-70% | 284 | 67,6 % | 62,0 % | 56,7 % a 67,2 % |
+| 70-75% | 287 | 72,3 % | 76,0 % | 70,6 % a 81,1 % |
+| 75-80% | 257 | 77,4 % | 78,6 % | 73,1 % a 83,8 % |
+| 80%+ | 266 | 85,2 % | 82,7 % | 78,2 % a 87,2 % |
 
 
 ### Cada fuente: sus favoritos al 75 % o más
@@ -171,18 +171,18 @@ Calibración del lado que cada fuente considera favorito, por tramos de su proba
 | Fuente | N | Prevista | Real | Prevista menos real | IC 95 % de la brecha |
 |---|---|---|---|---|---|
 | Mercado (cierre sin comisión) | 470 | 80,9 % | 82,3 % | −1,41 pp | [−5,04; +2,26] pp |
-| Solo modelo (sin mercado) | 396 | 80,9 % | 76,5 % | +4,35 pp | [+0,60; +8,04] pp |
-| Ensemble publicado | 525 | 81,3 % | 80,6 % | +0,74 pp | [−2,58; +4,07] pp |
+| Solo modelo (sin mercado) | 393 | 80,9 % | 78,1 % | +2,79 pp | [−1,22; +6,78] pp |
+| Ensemble publicado | 523 | 81,4 % | 80,7 % | +0,68 pp | [−2,72; +4,13] pp |
 
-En los 525 partidos en que el ensemble da al favorito 75 % o más (mismos partidos para todas las fuentes): real 80,6 % (IC 95 % en bloques de 2 semanas 77,3 % a 83,8 %).
+En los 523 partidos en que el ensemble da al favorito 75 % o más (mismos partidos para todas las fuentes): real 80,7 % (IC 95 % en bloques de 2 semanas 77,3 % a 84,0 %).
 
 | Fuente | Prevista (media) | Prevista menos real | Log loss |
 |---|---|---|---|
-| Mercado (cierre sin comisión) | 80,1 % | −0,5 pp | 0,480 |
-| Solo modelo (sin mercado) | 76,8 % | −3,7 pp | 0,510 |
-| Ensemble publicado | 81,3 % | +0,7 pp | 0,484 |
-| Ensemble, pesos con suma ≤ 1 | 79,7 % | −0,9 pp | 0,482 |
-| Ensemble, suma = 1 y sin sesgo (sin extremizar) | 79,7 % | −0,9 pp | 0,481 |
+| Mercado (cierre sin comisión) | 80,1 % | −0,6 pp | 0,479 |
+| Solo modelo (sin mercado) | 76,9 % | −3,8 pp | 0,507 |
+| Ensemble publicado | 81,4 % | +0,7 pp | 0,482 |
+| Ensemble, pesos con suma ≤ 1 | 79,7 % | −1,0 pp | 0,481 |
+| Ensemble, suma = 1 y sin sesgo (sin extremizar) | 79,7 % | −1,0 pp | 0,480 |
 
 Un valor positivo es exceso de confianza. El real queda dentro del intervalo de las previsiones del ensemble: no hay sobreconfianza demostrable en los favoritos claros.
 
@@ -196,22 +196,22 @@ Coeficientes del primer reajuste de cada temporada (entrenado solo con temporada
 
 | Temporada | Ensemble: pesos | Suma | Sesgo | Solo modelo: pesos (Elo, Kalman, LightGBM) | Suma |
 |---|---|---|---|---|---|
-| 2018 | 0,88, 0,27, 0,05, 0,00, 0,00 | 1,19 | −0,00 | 0,72, 0,30, 0,17 | 1,18 |
-| 2019 | 0,85, 0,21, 0,06, 0,00, 0,00 | 1,12 | 0,03 | 0,53, 0,42, 0,20 | 1,15 |
-| 2020 | 0,83, 0,20, 0,00, 0,00, 0,05 | 1,08 | −0,02 | 0,55, 0,29, 0,25 | 1,08 |
-| 2021 | 0,80, 0,16, 0,00, 0,00, 0,15 | 1,12 | −0,06 | 0,55, 0,18, 0,35 | 1,09 |
-| 2022 | 0,81, 0,09, 0,00, 0,00, 0,16 | 1,06 | −0,07 | 0,50, 0,11, 0,42 | 1,03 |
-| 2023 | 0,83, 0,07, 0,00, 0,00, 0,17 | 1,07 | −0,05 | 0,48, 0,12, 0,43 | 1,03 |
-| 2024 | 0,82, 0,02, 0,00, 0,00, 0,20 | 1,04 | −0,03 | 0,42, 0,15, 0,44 | 1,01 |
-| 2025 | 0,83, 0,06, 0,00, 0,00, 0,19 | 1,08 | −0,04 | 0,45, 0,11, 0,47 | 1,04 |
+| 2018 | 0,88, 0,27, 0,05, 0,00, 0,00 | 1,20 | −0,00 | 0,72, 0,29, 0,16 | 1,18 |
+| 2019 | 0,85, 0,21, 0,06, 0,00, 0,00 | 1,12 | 0,03 | 0,55, 0,44, 0,16 | 1,14 |
+| 2020 | 0,83, 0,19, 0,00, 0,00, 0,05 | 1,08 | −0,02 | 0,55, 0,28, 0,25 | 1,08 |
+| 2021 | 0,80, 0,16, 0,00, 0,00, 0,16 | 1,12 | −0,06 | 0,55, 0,18, 0,37 | 1,09 |
+| 2022 | 0,79, 0,09, 0,00, 0,00, 0,19 | 1,06 | −0,07 | 0,48, 0,09, 0,46 | 1,04 |
+| 2023 | 0,81, 0,07, 0,00, 0,00, 0,20 | 1,07 | −0,05 | 0,46, 0,10, 0,47 | 1,04 |
+| 2024 | 0,79, 0,01, 0,00, 0,00, 0,24 | 1,05 | −0,03 | 0,40, 0,13, 0,48 | 1,01 |
+| 2025 | 0,79, 0,06, 0,00, 0,00, 0,24 | 1,09 | −0,04 | 0,43, 0,09, 0,52 | 1,04 |
 
 Variantes restringidas, mismas pérdida y regularización (fuera de muestra, mismo walk-forward):
 
 | Variante | Log loss | Brier | Pendiente | Δ log loss vs publicado | IC 95 % |
 |---|---|---|---|---|---|
 | Ensemble publicado | 0,611 | 0,212 | 0,99 | base | n/d |
-| Ensemble, pesos con suma ≤ 1 | 0,611 | 0,211 | 1,08 | −0,0006 | [−0,0021; +0,0008] |
-| Ensemble, suma = 1 y sin sesgo (sin extremizar) | 0,610 | 0,211 | 1,08 | −0,0009 | [−0,0023; +0,0006] |
+| Ensemble, pesos con suma ≤ 1 | 0,610 | 0,211 | 1,08 | −0,0006 | [−0,0021; +0,0009] |
+| Ensemble, suma = 1 y sin sesgo (sin extremizar) | 0,610 | 0,211 | 1,09 | −0,0008 | [−0,0023; +0,0006] |
 
 **Veredicto.** Las variantes sin extremizar tienen log loss y Brier algo menores y corrigen el signo del exceso en favoritos, pero la mejora cabe dentro del ruido (el intervalo incluye el cero) y su pendiente de calibración se aleja de 1 por el otro lado (el mercado está ligeramente infraconfiado). Conclusión práctica: el extremizar no está estropeando la calibración, tampoco aporta. En la Fase 1 se evaluará la versión con suma de pesos igual a 1 como candidata, sin cambiar la producción ahora.
 
@@ -219,8 +219,8 @@ Variantes restringidas, mismas pérdida y regularización (fuera de muestra, mis
 
 | Muestra | G-P-E | % ganadas | IC 95 % | p-valor frente a 52,38 % |
 |---|---|---|---|---|
-| Todos los partidos | 1024-1057-52 | 49,2 % | 47,1 % a 51,4 % | 0,004 |
-| Discrepa 3 puntos o más | 283-276-8 | 50,6 % | 46,5 % a 54,8 % | 0,421 |
+| Todos los partidos | 1020-1061-52 | 49,0 % | 46,9 % a 51,2 % | 0,002 |
+| Discrepa 3 puntos o más | 284-276-7 | 50,7 % | 46,6 % a 54,8 % | 0,446 |
 
 ATS = apostar el lado que el modelo sin mercado prefiere contra el spread de cierre. El 52,38 % es el punto de equilibrio con cuota 1,91 (-110).
 

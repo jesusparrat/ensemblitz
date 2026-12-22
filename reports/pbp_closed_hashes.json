@@ -1,6 +1,134 @@
 {
-  "baseline_components_sha256": "b25826889c288cf0766b73ff52807c9036c845bbcbd99d27511b6dc2c50eecd6",
+  "baseline_components_sha256": "d497500e3c47329fab0dd40ca1537a761b894af1a9ce3d25682f405cafdf358a",
   "uv_lock_sha256": "8a8f898d1a905e71fe2fd9ba126da96b05b88b9d247a7dd68cb40f7f27112d5b",
-  "note": "No per-season hashes pinned yet: the vintage of nflverse PBP behind the committed cache is not recorded, so every season is unpinned. Run `python scripts/check_baseline.py --full --write-pbp-manifest` only against a cache known to match baseline_components.parquet.",
-  "seasons": []
+  "note": "Pinned 2015-2025 PBP hashes for the candidate baseline cache. Adoption is current code + environment + data vintage, not a PBP-only attribution.",
+  "seasons": [
+    {
+      "season": 2015,
+      "source": "nflverse_pbp",
+      "schema_hash": "82accb216a792c15",
+      "sha256": "cc425bb801a576a0adee6cd5a9c0d919cc8c7343e3ead31e7437f3ccf3b871bc",
+      "file_sha256": "8be9506f8179f16b55527c46aaa4e23243635597a2fa7da5b53b56daa4723936",
+      "file_mtime_utc": "2026-12-22T16:42:50Z",
+      "file_size": 631716,
+      "row_count": 48122
+    },
+    {
+      "season": 2016,
+      "source": "nflverse_pbp",
+      "schema_hash": "82accb216a792c15",
+      "sha256": "b432286790327a7e90d547ba2ebc3df9f274ba24bbddb3b06773c92fe0e9d3a5",
+      "file_sha256": "ec5918036ae021414a18e478793352709972ab355798fde5285590e5ebf1ee03",
+      "file_mtime_utc": "2026-12-22T16:42:51Z",
+      "file_size": 615156,
+      "row_count": 47651
+    },
+    {
+      "season": 2017,
+      "source": "nflverse_pbp",
+      "schema_hash": "82accb216a792c15",
+      "sha256": "963634488b683124a4763f3c5fc6102c5210721774b52778c647de9bc0436deb",
+      "file_sha256": "4c740bda6d657b3abce4ff0176c1b15f44abf61e979eebdf1199bfeed1957cdc",
+      "file_mtime_utc": "2026-12-22T16:42:51Z",
+      "file_size": 611853,
+      "row_count": 47245
+    },
+    {
+      "season": 2018,
+      "source": "nflverse_pbp",
+      "schema_hash": "82accb216a792c15",
+      "sha256": "5d33e1162a436e7d44517706bce30c37347717ed9759d3be2e7091146ef196e6",
+      "file_sha256": "aecf9d5e4271526ac98cc562fc02708e8d89e7ee9f63f8a4b903507812191e09",
+      "file_mtime_utc": "2026-12-22T16:42:52Z",
+      "file_size": 608162,
+      "row_count": 47109
+    },
+    {
+      "season": 2019,
+      "source": "nflverse_pbp",
+      "schema_hash": "82accb216a792c15",
+      "sha256": "e39aa5b0d07704e269cce11356c2ba260e7d76e299fc661d10cb9d5308b03513",
+      "file_sha256": "2670687bd6510010923fc2f654d601ccf5ceff13abe1d02791244564a7c3fe42",
+      "file_mtime_utc": "2026-12-22T16:42:52Z",
+      "file_size": 608925,
+      "row_count": 47260
+    },
+    {
+      "season": 2020,
+      "source": "nflverse_pbp",
+      "schema_hash": "82accb216a792c15",
+      "sha256": "9d4a2f85fffadfe4e51385b27794772ab040d18f40c7728a1b52487cdfb34854",
+      "file_sha256": "6ea6dc9cafeb57081e1315da894850f3f51698a154e98dde444c710dec0e7214",
+      "file_mtime_utc": "2026-12-22T16:42:53Z",
+      "file_size": 612019,
+      "row_count": 47705
+    },
+    {
+      "season": 2021,
+      "source": "nflverse_pbp",
+      "schema_hash": "82accb216a792c15",
+      "sha256": "23991f84dbd4729c74868e1ad5686b1f3ede1b244cefc25a73cb4cbfcd7a7306",
+      "file_sha256": "eb2ed0a57284e0f77190a87ce54ff776dd9321c9757caea1f3986a2565684c26",
+      "file_mtime_utc": "2026-12-22T16:42:53Z",
+      "file_size": 642038,
+      "row_count": 49922
+    },
+    {
+      "season": 2022,
+      "source": "nflverse_pbp",
+      "schema_hash": "82accb216a792c15",
+      "sha256": "072f1e596f95cbf415b7d9d03fb9d37d4dee514d5246d10030c254338f67c88e",
+      "file_sha256": "55f6fe611f5dc68f20e22839b3ccfdf7e51e396d271ce7d691d3fb55143d9101",
+      "file_mtime_utc": "2026-12-22T16:42:54Z",
+      "file_size": 635325,
+      "row_count": 49434
+    },
+    {
+      "season": 2023,
+      "source": "nflverse_pbp",
+      "schema_hash": "82accb216a792c15",
+      "sha256": "004f2e37929db32b6ee58d547677c5801d7a8e6b283eb10445100dc8921a4199",
+      "file_sha256": "40639dd9677d93202d6c76b936777c40c19b17921bd5c4ba2b0118ec71b48ac5",
+      "file_mtime_utc": "2026-12-22T16:42:54Z",
+      "file_size": 637977,
+      "row_count": 49665
+    },
+    {
+      "season": 2024,
+      "source": "nflverse_pbp",
+      "schema_hash": "82accb216a792c15",
+      "sha256": "b497a94234088a57528b1ddc5b50e1acc532d31005372fd9d32d0dd4bb34fe5b",
+      "file_sha256": "06d38ba8c30357dff7182c3391abfd8f265f73e0ac1e3f121a15e14e2573c7a1",
+      "file_mtime_utc": "2026-12-22T16:42:55Z",
+      "file_size": 634957,
+      "row_count": 49492
+    },
+    {
+      "season": 2025,
+      "source": "nflverse_pbp",
+      "schema_hash": "82accb216a792c15",
+      "sha256": "308b376ba9aca897cbf31b84c222a974e3418d94e382778480a272935a3978fa",
+      "file_sha256": "5dbc82e9f183c3fe5dc11cb103754c1eda5befa6e3733680ac0f69b99a95d504",
+      "file_mtime_utc": "2026-12-22T16:42:55Z",
+      "file_size": 638584,
+      "row_count": 48771
+    }
+  ],
+  "pbp_vintage_id": "nflverse-pbp-2015-2025-2ba7582de4753104",
+  "code_commit": "30928e4729b46fe947c784aa32c022e0f28f9a48",
+  "libraries": {
+    "python": "3.12.3",
+    "lightgbm": "4.7.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1"
+  },
+  "inputs": {
+    "schedules_sha256": "8e1e8f0c92348bd0168cd484343c29f883e557aa1a9c4780c98d4e7d76fdf815",
+    "schedules_rows": 3300,
+    "injuries_sha256": "761182bd9ba7875b47a2ccb051d140c1045fe0ff957dbb7c5891f248d816b5d2",
+    "injuries_rows": 65653,
+    "kf_params_sha256": "dc2c3ee7f46589d37e0ca2538128d2e9b0db4fba00483db4bb4f9a672404a6bd",
+    "uv_lock_sha256": "8a8f898d1a905e71fe2fd9ba126da96b05b88b9d247a7dd68cb40f7f27112d5b"
+  }
 }

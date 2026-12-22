@@ -8,7 +8,7 @@ GitHub **#44**, `fix(tests): handle partial mid-week results in playoff and site
 
 ## Maintenance
 
-`scripts/check_baseline.py --full` (GitHub **#36**) prints per-column drift with the worst cell and checks closed-season PBP hashes against `reports/pbp_closed_hashes.json` (no seasons pinned yet; `reports/baseline_components.parquet` unchanged). Controlled adoption of vintage `nflverse-pbp-2015-2025-af7d6ab19259fb2a` is Priority 1 in `docs/ROADMAP.md`.
+`scripts/check_baseline.py --full` pins closed-season PBP hashes for 2015-2025 in `reports/pbp_closed_hashes.json` and writes the cache only after diagnostics and the gate pass. Adopted vintage `nflverse-pbp-2015-2025-2ba7582de4753104` is current code + environment + data, not a PBP-only attribution (`docs/audit/pbp-vintage-phase-b.md`). E2 (**#38**) and P3.1 (**#43**) stay immutable under the prior vintage.
 
 ## Last weekly publication
 
@@ -21,7 +21,7 @@ All work through GitHub **#45** is closed on `main`; see reconciled `docs/ROADMA
 ## Next authorized phases
 
 Ordered with entry and exit gates in `docs/ROADMAP.md`:
-1. **Priority 1 - Controlled PBP vintage adoption** (`nflverse-pbp-2015-2025-af7d6ab19259fb2a`): Phase A isolated parity report (`market`/`elo`/`kf` `max_abs = 0`, PBP-dependent diffs explained per `game_id`/column) before Phase B cache and manifest update with `check_baseline.py --full` green. Blocks all future `P3.x`.
+1. **Priority 1 - Controlled PBP vintage adoption:** Phase A (**#52**) and Phase B prep (**#54**) are on `main`. Phase B cache and 2015-2025 manifest for `nflverse-pbp-2015-2025-2ba7582de4753104` need `check_baseline.py --full` green. Blocks all future `P3.x` until that adoption is on `main`.
 2. **Priority 2 - PIT consumers:** per-attempt outcomes are appended to `pit/<season>/execution_log.jsonl` (`written`, `unchanged`, `failed`, `unavailable`, `skipped`, `post_kickoff`). `P4.3` still waits on `>= 2` clean PIT weeks and a verified multi-snapshot cadence (else RSS-only). `P2c` stays behind that gate. The post-4-to-6-week PIT check is a quality/coverage audit only (modeling moves to 2027).
 3. **Priority 3 - Conditioned P3.2 (team unit strength):** single pre-registered experiment only after Priority 1 and a LightGBM unit-feature overlap + non-QB `#40` residual audit (same `n = 2,133`, 2-week bootstrap, CI `< 0` and Holm `p < 0.05` gate as `#43`).
 

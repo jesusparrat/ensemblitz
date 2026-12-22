@@ -131,7 +131,10 @@ def test_manifest_schema_and_compute(tmp_path):
     assert entry["source"] == "nflverse_pbp"
     committed = json.loads((ROOT / CB.MANIFEST_REL).read_text())
     assert {"baseline_components_sha256", "uv_lock_sha256", "note", "seasons"} <= set(committed)
-    assert committed["seasons"] == []
+    assert [row["season"] for row in committed["seasons"]] == list(range(2015, 2026))
+    for row in committed["seasons"]:
+        assert {"schema_hash", "sha256", "file_sha256", "row_count", "file_size"} <= set(row)
+    assert committed["pbp_vintage_id"].startswith("nflverse-pbp-2015-2025-")
     assert "retrieved_at_utc" not in json.dumps(committed)
 
 
