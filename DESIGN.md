@@ -1,8 +1,18 @@
 # DESIGN.md, ensemblitz
 
-Status: PR 4 visual identity approved by Jesús. Editorial sports-data panel on neutral cool grey (`#F3F4F6`), two self-hosted typefaces (`Archivo` and `IBM Plex Mono`), full-bleed hero band without eyebrow kickers, and a left vertical yellow signal bar for market disagreement. Implemented in `src/ensemblitz/site/`. Any change of visual direction requires Jesús's approval (antislop R-37). Agent rules live in `AGENTS.md` and `.cursor/rules/antislop.mdc`.
+Status: Step 0 decisions locked by Jesús on 22 Dec 2026. Visual Direction A (Field Telemetry / Swiss Press) is the approved direction. The live site still ships the PR 4 pair (`Archivo` and `IBM Plex Mono`) until a later implementation PR updates tokens, fonts, and `scripts/check_site.py`. Any further change of visual direction requires Jesús's approval (antislop R-37). Agent rules live in `AGENTS.md` and `.cursor/rules/antislop.mdc`.
 
-## 1. Design direction
+## 0. Step 0 decisions (22 Dec 2026)
+
+Locked-in direction. Implementation is a later site PR. This section does not change published probabilities or site output by itself.
+
+- **Visual Direction A: Field Telemetry / Swiss Press.** Editorial sports-data panel: compact figures, press-like hierarchy, telemetry timestamps. Dial remains **ENERGY 3 / RHYTHM 3 / MOTION 2**.
+- **Type pairing for the next implementation:** `Paper Mono` strictly for data, tables, tags, and timestamps. Clean sans (`IBM Plex Sans` or `Public Sans`) for prose. Until that PR lands, CI still enforces `Archivo` and `IBM Plex Mono`.
+- **Games-first homepage:** above the fold, a compact live record, the weekly games, and the top-3 playoff leverage. Defensive or method prose folds into native `<details>` or lives on `/metodo`.
+- **Metric explanations:** 3-layer, zero-JS, plain-language copy, plus pure-CSS diverging EPA bars.
+- **Sportsbooks and betting operators:** the exclusion stays. No sportsbook recommendations, no betting-operator recommendations, no individual bookmaker prices, and no expected value. The only market figure is the consensus.
+
+## 1. Design direction (currently shipped PR 4)
 
 An NFL forecast panel read on desktop and phone, combining the sobriety of an editorial stat sheet with clear hierarchy. Dial: **ENERGY 3 / RHYTHM 3 / MOTION 2**.
 

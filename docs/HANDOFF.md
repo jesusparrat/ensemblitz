@@ -4,33 +4,34 @@ Short, factual status of `main`. This is the shared state entry point for agents
 
 ## Last functional merge
 
-GitHub **#44**, `fix(tests): handle partial mid-week results in playoff and site tests` (tests only, zero `src/` change; a partial result record now fails with its `game_id`, and the week-page leverage test follows the projection cutoff week). Latest docs merge: GitHub **#45**, `docs(agents): scope and verification rules for agents`. Last `src/` change: GitHub **#42**, `fix(grade): skip rewriting graded weeks that differ only by float jitter`. Wave P4 (`#37`, `#39`, `#41`) is complete; `grade.py` skips rewriting a graded week whose only change is float jitter within `1e-12` or a run timestamp (validated live on the Saturday 2026-12-05 catch-up cron, GitHub **#23**).
+GitHub **#51**, `fix: method copy, duplicate metrics, and a root bilingual 404` (last `src/` change). GitHub **#49**, `fix(pit): audit infer_week failures in unresolved execution log`. GitHub **#52**, `diag: Phase A PBP vintage parity (read-only)`, closed Phase A with a limited GO (`docs/audit/pbp-vintage-phase-a.md`). GitHub **#50**, `diag: weather imputation in MODEL_ONLY (read-only)` (`docs/audit/weather-imputation.md`). GitHub **#47** (`feat: append a per-attempt pit execution log`) and **#48** (`fix(site): state playoff coverage, freeze time, and market source`) are on `main`.
 
 ## Maintenance
 
-`scripts/check_baseline.py --full` (GitHub **#36**) prints per-column drift with the worst cell and checks closed-season PBP hashes against `reports/pbp_closed_hashes.json` (no seasons pinned yet; `reports/baseline_components.parquet` unchanged). Controlled adoption of vintage `nflverse-pbp-2015-2025-af7d6ab19259fb2a` is Priority 1 in `docs/ROADMAP.md`.
+`scripts/check_baseline.py --full` (GitHub **#36**) prints per-column drift and checks closed-season PBP hashes against `reports/pbp_closed_hashes.json` (no seasons pinned; cache unchanged). Phase B waits on a read-only attribution prep audit: real `ensemble` path, `2015` warm-up check, and `schedules` isolation.
 
 ## Last weekly publication
 
-`79c101f` (2026-12-02T03:45:14Z), automated `weekly.yml` commit: `chore: weekly predictions and results [skip ci]`. Graded all 16 week-12 games and published week-13 snapshot `predictions/2026/week13/20261202T034349Z.json` (subsequent automated `[skip ci]` runs refreshed week 13 without modifying this file).
+`79c101f` (2026-12-02T03:45:14Z), automated `weekly.yml` commit: `chore: weekly predictions and results [skip ci]`. Graded all 16 week-12 games. Live `main` has graded weeks 13-15 and live week-16 snapshot `predictions/2026/week16/20261222T144132Z.json`. Week 15 stored 3 intra-week prediction snapshots. Automated `[skip ci]` runs do not modify this file.
 
 ## Active phase
 
-All work through GitHub **#45** is closed on `main`; see reconciled `docs/ROADMAP.md` for the `#31`-#45 decision log, live Week 13 / Week 14 operational checks, and parked or dropped items. `run_capture` appends `pit/<season>/execution_log.jsonl` for every attempt (`written`, `unchanged`, `failed`, `unavailable`, `skipped`, `post_kickoff`). When `pit-capture` omits `--week` and `infer_week` fails before `run_capture`, one execution-level `failed` line with `source: infer_week` appends to `pit/unresolved_execution_log.jsonl` (`week: null`). `--fail-soft` still exits 0 when logging succeeds; a logging I/O error exits non-zero. Earlier captures are not backfilled. **P3.1 (GitHub #43, `audit: P3.1 QB valuation pre-registered offline experiment (NO-GO)`) is closed NO-GO on `main`** (`docs/audit/p3-1-qb-valuation.md`, zero `src/` change: best delta `-0.0002`, all unadjusted 95% CI upper bounds `> 0`, Holm `p = 1.0000`, none surviving the prior-game carry-forward starter baseline). **P3.0b / E2 (GitHub #38) is closed FAIL** (`-0.0005`, 95% CI `[-0.0034, +0.0023]`, zero `src/` change; `docs/audit/e2-margin-model.md`). **P2b.1 (#34)**, **P2b.2 (#33, #35)**, **#40** error decomposition, and **P4.1 / P4.2a / P4.2b (#37, #39, #41)** are complete.
+Work through GitHub **#52** is on `main`. `run_capture` appends `pit/<season>/execution_log.jsonl` (`written`, `unchanged`, `failed`, `unavailable`, `skipped`, `post_kickoff`). If `infer_week` fails before `run_capture`, one `failed` line goes to `pit/unresolved_execution_log.jsonl`. A second PIT status manifest is not planned; extend `execution_log.jsonl` if a later consumer needs more fields. `P3.1` (#43) remains NO-GO. `P3.0b` / E2 (#38) remains FAIL.
 
 ## Next authorized phases
 
 Ordered with entry and exit gates in `docs/ROADMAP.md`:
-1. **Priority 1 - Controlled PBP vintage adoption** (`nflverse-pbp-2015-2025-af7d6ab19259fb2a`): Phase A isolated parity report (`market`/`elo`/`kf` `max_abs = 0`, PBP-dependent diffs explained per `game_id`/column) before Phase B cache and manifest update with `check_baseline.py --full` green. Blocks all future `P3.x`.
-2. **Priority 2 - PIT consumers:** per-attempt outcomes are appended to `pit/<season>/execution_log.jsonl` (`written`, `unchanged`, `failed`, `unavailable`, `skipped`, `post_kickoff`). `P4.3` still waits on `>= 2` clean PIT weeks and a verified multi-snapshot cadence (else RSS-only). `P2c` stays behind that gate. The post-4-to-6-week PIT check is a quality/coverage audit only (modeling moves to 2027).
-3. **Priority 3 - Conditioned P3.2 (team unit strength):** single pre-registered experiment only after Priority 1 and a LightGBM unit-feature overlap + non-QB `#40` residual audit (same `n = 2,133`, 2-week bootstrap, CI `< 0` and Holm `p < 0.05` gate as `#43`).
+1. **Priority 1 Phase B prep:** read-only attribution audit (real `ensemble` path, `2015` warm-up, `schedules` isolation) before regenerating the baseline cache. Blocks `P3.x`.
+2. **Weather temporal-validity and train/serve consistency audit**, separate from parked `P3.4` (`#50`: 2026 outdoor missing weather `56.6%` vs `5.9%` in 2015-2025; nflverse `temp`/`wind` lack a pre-game timestamp).
+3. **P4.3a** static `/feed.xml` RSS. **P4.3b** scoped PIT timeline for `starting_qb` and `weather` with captured-at timestamps. Injury timeline waits for `>= 2` multi-capture weeks. `P2c` stays gated.
+4. **Priority 3 - Conditioned P3.2** after Phase B and the LightGBM overlap plus non-QB `#40` residual audit.
 
 ## Site
 
-Playoff coverage uses `proj.cutoff_week` and the games that projection ingested, so a partial open week is named with the completed count. The record shows the earliest pre-kickoff publication separately from the results-file grading time. The 2026 log loss label names the model alone. The week page's market is the pre-game consensus; the record's market is the line saved with the pick. Method pages state that 2026 weather columns use default values and do not print repository paths. One root `404.html` carries Spanish and English, with links to `/` and `/en/`, and is absent from `sitemap.xml`. A success-rate row is omitted when every cell is `n/d` or `n/a`.
+Playoff coverage uses `proj.cutoff_week` and the games that projection ingested. The record shows earliest pre-kickoff publication separately from grading time. The 2026 log loss label names the model alone. Week-page market is the pre-game consensus; the record market is the line saved with the pick. Method pages state that 2026 weather columns use default values and print no repository paths. One root `404.html` is bilingual and absent from `sitemap.xml`. A success-rate row is omitted when every cell is `n/d` or `n/a`. Step 0 visual direction is locked in `DESIGN.md` and is not yet implemented on the site.
 
 ## Token
 
 `ENSEMBLITZ_GITHUB_TOKEN` is a fine-grained PAT scoped to this repo. It expires 2027-02-26. Renew it before then.
 
-Last updated: 2026-12-17
+Last updated: 2026-12-22
