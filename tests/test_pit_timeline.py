@@ -117,6 +117,11 @@ def test_single_snapshot_shows_captured_at_in_both_languages(tmp_path: Path) -> 
     assert " ET" in en
     assert "Changed since" not in en
     assert '<details class="pit-timeline">' not in es
+    for html in (es, en):
+        assert 'href="https://open-meteo.com/"' in html
+        assert 'href="https://creativecommons.org/licenses/by/4.0/"' in html
+        assert "creativecommons.org/licenses/by/4.0/?" not in html
+    assert "°C, km/h" in es and "°C, km/h" in en
 
 
 def test_qb_and_weather_movement_renders_a_timeline(tmp_path: Path) -> None:
@@ -192,3 +197,70 @@ def test_injury_captures_stay_off_the_timeline(tmp_path: Path) -> None:
     assert "Nico Collins" not in html
     assert "Capturas previas al saque" not in html
     assert PIT.SCOPED_TYPES == ("starting_qb", "weather")
+
+
+def test_qb_only_capture_omits_the_open_meteo_credit(tmp_path: Path) -> None:
+    root = _repo(tmp_path, with_odds=False, with_backtest=False)
+    gid = "2026_11_IND_HOU"
+    captured = "2026-11-18T20:00:00Z"
+    folder = root / "pit" / "2026" / "week11"
+    _write_jsonl(
+        folder / "starting_qb" / f"{_stamp_name(captured)}.jsonl",
+        [
+            _envelope(gid, "starting_qb", captured, _qb("IND", "Anthony Richardson")),
+            _envelope(gid, "starting_qb", captured, _qb("HOU", "C.J. Stroud")),
+        ],
+    )
+    out = build_site(root=root, out=tmp_path / "out")
+    es = (out / "partido" / f"{gid}.html").read_text(encoding="utf-8")
+    en = (out / "en" / "game" / f"{gid}.html").read_text(encoding="utf-8")
+    assert "C.J. Stroud" in es
+    assert "open-meteo.com" not in es and "open-meteo.com" not in en
+    assert "creativecommons.org/licenses/by/4.0" not in es
+    assert "creativecommons.org/licenses/by/4.0" not in en
+
+
+def test_staggered_weather_is_not_attributed_to_a_later_qb_timestamp(tmp_path: Path) -> None:
+    root = _repo(tmp_path, with_odds=False, with_backtest=False)
+    gid = "2026_11_IND_HOU"
+    tuesday, wednesday = "2026-11-17T18:00:00Z", "2026-11-18T18:00:00Z"
+    folder = root / "pit" / "2026" / "week11"
+    _write_jsonl(
+        folder / "weather" / f"{_stamp_name(tuesday)}.jsonl",
+        [_envelope(gid, "weather", tuesday, _wx(50.0, 6.0))],
+    )
+    _write_jsonl(
+        folder / "starting_qb" / f"{_stamp_name(wednesday)}.jsonl",
+        [
+            _envelope(gid, "starting_qb", wednesday, _qb("IND", "Anthony Richardson")),
+            _envelope(gid, "starting_qb", wednesday, _qb("HOU", "C.J. Stroud")),
+        ],
+    )
+    tl = PIT.game_timeline(PIT.load_index(root), 2026, 11, gid, "HOU", "IND")
+    assert tl is not None and tl["mode"] == "movement"
+    assert [c["captured_at_utc"] for c in tl["captures"]] == [tuesday, wednesday]
+    assert tl["captures"][0]["wrote_weather"] is True
+    assert tl["captures"][0]["wrote_qb"] is False
+    assert tl["captures"][0]["weather"] is not None
+    assert tl["captures"][0]["qb"] is None
+    assert tl["captures"][1]["wrote_qb"] is True
+    assert tl["captures"][1]["wrote_weather"] is False
+    assert tl["captures"][1]["qb"] is not None
+    assert tl["captures"][1]["weather"] is None
+    out = build_site(root=root, out=tmp_path / "out")
+    es = (out / "partido" / f"{gid}.html").read_text(encoding="utf-8")
+    en = (out / "en" / "game" / f"{gid}.html").read_text(encoding="utf-8")
+    for html, weather_label, qb_label in (
+        (es, "Tiempo previsto", "QB previsto"),
+        (en, "Forecast weather", "Projected QB"),
+    ):
+        block = html[html.index('class="pit-timeline"') : html.index("</details>")]
+        steps = block.split("<li>")
+        weather_step = next(s for s in steps if weather_label in s)
+        qb_step = next(s for s in steps if qb_label in s)
+        assert weather_label in weather_step
+        assert qb_label not in weather_step
+        assert qb_label in qb_step
+        assert weather_label not in qb_step
+        assert "10 °C" in weather_step or "10\u202f°C" in weather_step
+        assert "10 °C" not in qb_step and "10\u202f°C" not in qb_step

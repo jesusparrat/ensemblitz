@@ -246,7 +246,11 @@ ES: dict[str, str] = {
     "pit.changed": "cambio respecto a la captura anterior",
     "pit.note": "Estas capturas son contexto y no entran en el número del modelo.",
     "pit.credit_qb": "QB previsto según el depth chart de nflverse.",
-    "pit.credit_wx": "Pronóstico de Open-Meteo.",
+    "pit.credit_wx": (
+        'Pronóstico de <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a>, '
+        'licencia <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">'
+        "CC BY 4.0</a>. Las unidades se convierten para mostrarlas (°C, km/h)."
+    ),
     "chart.line": "nflverse {v}",
     "chart.wins": "gana {team}",
     "chart.points": "puntos totales",
@@ -1172,7 +1176,11 @@ EN: dict[str, str] = {
     "pit.changed": "changed since the previous capture",
     "pit.note": "These captures are context and are not part of the model number.",
     "pit.credit_qb": "Projected QB from the nflverse depth chart.",
-    "pit.credit_wx": "Forecast from Open-Meteo.",
+    "pit.credit_wx": (
+        'Forecast from <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a>, '
+        'licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">'
+        "CC BY 4.0</a>. Units are converted for display (°C, km/h)."
+    ),
     "chart.line": "nflverse {v}",
     "chart.wins": "{team} wins",
     "chart.points": "total points",

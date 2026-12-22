@@ -183,7 +183,7 @@
   </ol>
 </details>
 {% endif %}
-<p class="small">{{ t('pit.note') }}{% if pit.captures[-1].qb %} {{ t('pit.credit_qb') }}{% endif %}{% if pit.captures[-1].weather %} {{ t('pit.credit_wx') }}{% endif %}</p>
+<p class="small">{{ t('pit.note') }}{% if pit.has_qb %} {{ t('pit.credit_qb') }}{% endif %}{% if pit.has_weather %} {{ t('pit.credit_wx') }}{% endif %}</p>
 {% endif %}
 
 {% if charts.margin or charts.total %}

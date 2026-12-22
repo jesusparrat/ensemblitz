@@ -171,16 +171,28 @@ def game_timeline(
                 wx_changed = True
                 moved = True
             last_wx = view
+        wrote_qb = captured in qb_by_time
+        wrote_weather = captured in wx_by_time
         captures.append(
             {
                 "captured_at_utc": captured,
-                "qb": last_qb,
-                "weather": last_wx,
+                # Only the source written at this timestamp. Carrying the other
+                # source forward would attribute it to the wrong capture time.
+                "qb": last_qb if wrote_qb else None,
+                "weather": last_wx if wrote_weather else None,
                 "qb_changed": qb_changed,
                 "weather_changed": wx_changed,
-                "wrote_qb": captured in qb_by_time,
-                "wrote_weather": captured in wx_by_time,
+                "wrote_qb": wrote_qb,
+                "wrote_weather": wrote_weather,
             }
         )
     mode = "single" if len(captures) == 1 else "movement"
-    return {"mode": mode, "captures": captures, "home": home, "away": away, "moved": moved}
+    return {
+        "mode": mode,
+        "captures": captures,
+        "home": home,
+        "away": away,
+        "moved": moved,
+        "has_qb": any(c["wrote_qb"] for c in captures),
+        "has_weather": any(c["wrote_weather"] for c in captures),
+    }
