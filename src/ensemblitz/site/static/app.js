@@ -339,6 +339,92 @@
     });
   });
 
+  // Chart tips: progressive enhancement (WCAG 2.2 SC 1.4.13). Rows stay readable with JS off.
+  const tipHosts = Array.from(document.querySelectorAll("[data-chart-tip]"));
+  if (tipHosts.length) {
+    const tip = document.createElement("div");
+    tip.id = "chart-tip-live";
+    tip.className = "chart-tip";
+    tip.hidden = true;
+    tip.setAttribute("role", "tooltip");
+    document.body.appendChild(tip);
+    let activeHost = null;
+    let hideTimer = null;
+    const cancelHide = () => {
+      if (hideTimer !== null) {
+        clearTimeout(hideTimer);
+        hideTimer = null;
+      }
+    };
+    const clearDescribedBy = () => {
+      if (activeHost && activeHost.getAttribute("aria-describedby") === tip.id) {
+        activeHost.removeAttribute("aria-describedby");
+      }
+      activeHost = null;
+    };
+    const hideNow = () => {
+      cancelHide();
+      tip.hidden = true;
+      clearDescribedBy();
+    };
+    const scheduleHide = () => {
+      cancelHide();
+      hideTimer = setTimeout(hideNow, 150);
+    };
+    const place = (x, y) => {
+      const pad = 12;
+      tip.hidden = false;
+      const w = tip.offsetWidth;
+      const h = tip.offsetHeight;
+      let left = x + 10;
+      let top = y + 10;
+      if (left + w > window.innerWidth - pad) left = x - w - 10;
+      if (top + h > window.innerHeight - pad) top = y - h - 10;
+      left = Math.max(pad, Math.min(left, window.innerWidth - w - pad));
+      top = Math.max(pad, Math.min(top, window.innerHeight - h - pad));
+      tip.style.left = left + "px";
+      tip.style.top = top + "px";
+    };
+    const fill = (el) => {
+      tip.textContent = "";
+      const match = document.createElement("p");
+      match.className = "tip-match";
+      match.textContent = el.dataset.tipMatch || "";
+      tip.appendChild(match);
+      ["tipModel", "tipMkt", "tipGap", "tipWhen"].forEach((k) => {
+        if (!el.dataset[k]) return;
+        const p = document.createElement("p");
+        p.textContent = el.dataset[k];
+        tip.appendChild(p);
+      });
+    };
+    const show = (el, ev) => {
+      cancelHide();
+      if (activeHost !== el) {
+        clearDescribedBy();
+        activeHost = el;
+        el.setAttribute("aria-describedby", tip.id);
+      }
+      fill(el);
+      const r = el.getBoundingClientRect();
+      const x = ev && typeof ev.clientX === "number" && ev.clientX ? ev.clientX : r.left + r.width / 2;
+      const y = ev && typeof ev.clientY === "number" && ev.clientY ? ev.clientY : r.bottom;
+      place(x, y);
+    };
+    tip.addEventListener("mouseenter", cancelHide);
+    tip.addEventListener("pointerenter", cancelHide);
+    tip.addEventListener("mouseleave", scheduleHide);
+    tip.addEventListener("pointerleave", scheduleHide);
+    tipHosts.forEach((el) => {
+      el.addEventListener("mouseenter", (ev) => show(el, ev));
+      el.addEventListener("mouseleave", scheduleHide);
+      el.addEventListener("focus", (ev) => show(el, ev));
+      el.addEventListener("blur", hideNow);
+    });
+    document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") hideNow(); });
+    window.addEventListener("scroll", hideNow, { passive: true });
+  }
+
   // Countdown to the next kickoff (the HTML already carries the kickoff time).
   const cd = document.querySelector("[data-kick]");
   if (cd) {

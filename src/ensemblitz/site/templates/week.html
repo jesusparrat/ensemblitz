@@ -64,6 +64,48 @@
 </section>
 {% endif %}
 
+{% if radar %}
+<section class="radar" aria-labelledby="radar-h">
+  <h2 id="radar-h">{{ t('radar.h') }}</h2>
+  <p class="small radar-lede">{{ t('radar.lede') }}</p>
+  <p class="radar-legend small">
+    <span class="radar-swatch radar-swatch-mkt" aria-hidden="true"></span>{{ t('radar.mkt') }}
+    <span class="radar-swatch radar-swatch-model" aria-hidden="true"></span>{{ t('radar.model') }}
+  </p>
+  <div class="radar-scale" aria-hidden="true">
+    <span class="radar-scale-lab"></span>
+    <span class="radar-scale-track"><span>0%</span><span class="radar-scale-mid">50%</span><span>100%</span></span>
+    <span class="radar-scale-gap">{{ t('radar.gap_h') }}</span>
+  </div>
+  <p class="small">{{ t('radar.axis_note') }}</p>
+  <ol class="radar-list">
+  {% for r in radar %}
+    <li class="radar-row{{ ' is-flagged' if r.flag }}">
+      <a href="{{ u('game', r.id) }}"
+         data-chart-tip
+         data-tip-match="{{ r.away }} {{ t('card.at') }} {{ r.home }}"
+         data-tip-model="{{ t('radar.tip_model', p=pct(r.p_home)) }}"
+         data-tip-mkt="{{ t('radar.tip_mkt', p=pct(r.mkt_home)) }}"
+         data-tip-gap="{{ t('radar.tip_gap', d=signed(r.home_gap, 0)) }}"
+         data-tip-when="{% if r.final %}{{ t('card.final', away=r.away, a=r.final.away, home=r.home, h=r.final.home) }}{% elif r.kick %}{{ r.kick.day }}, {{ r.kick.time }}{% if lang == 'en' %} ET{% endif %}{% endif %}"
+         aria-label="{{ tx('radar.row_aria', away=r.away, home=r.home, model=pct(r.p_home), mkt=pct(r.mkt_home), d=signed(r.home_gap, 0)) }}">
+        <span class="radar-lab"><span class="radar-away">{{ r.away }}</span> <em>{{ t('card.at') }}</em> <span class="radar-home">{{ r.home }}</span></span>
+        <span class="radar-track" aria-hidden="true">
+          <i class="radar-grid" style="left:25%"></i>
+          <i class="radar-grid" style="left:75%"></i>
+          <i class="radar-mid" style="left:50%"></i>
+          <i class="radar-link" style="left:{{ '%.2f'|format(r.link_x) }}%;width:{{ '%.2f'|format(r.link_w) }}%"></i>
+          <i class="radar-dot radar-dot-mkt" style="left:{{ '%.2f'|format(r.mkt_x) }}%"></i>
+          <i class="radar-dot radar-dot-model" style="left:{{ '%.2f'|format(r.model_x) }}%"></i>
+        </span>
+        <span class="radar-delta num">{{ signed(r.home_gap, 0) }}</span>
+      </a>
+    </li>
+  {% endfor %}
+  </ol>
+</section>
+{% endif %}
+
 <div class="tools">
   <p class="legend">{{ t('week.legend') }}{% if flagged %} <span class="sig-swatch" aria-hidden="true"></span> {{ t('week.legend_flag', n=flag_pts) }}{% endif %}</p>
   <div class="controls">

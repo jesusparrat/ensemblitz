@@ -412,6 +412,7 @@ def test_every_template_and_code_key_exists_in_both_languages():
         "status_",
         "fact.venue_",
         "grp_",
+        "grp_desc_",
         "unit_",
         "band.",
         "po.conf_",
@@ -427,6 +428,14 @@ def test_every_template_and_code_key_exists_in_both_languages():
         ("hist.src_", ["official", "model_only", "ensemble", "market"]),
         ("status_", ["out", "doubtful", "questionable", "returning", "other"]),
         ("fact.venue_", ["dome", "open", "open_nowx"]),
+        (
+            "grp_desc_",
+            ["pass_game", "rush_game", "efficiency", "qb", "team_strength", "situational"],
+        ),
+        (
+            "grp_",
+            ["pass_game", "rush_game", "efficiency", "qb", "team_strength", "situational"],
+        ),
         ("mu.m_", ["pass", "rush", "sr", "rating"]),
         ("mu.val_", ["games", "db"]),
         ("mu2.m_", ["sack", "qb_hit", "explosive", "third", "rz_td", "pace", "neutral"]),

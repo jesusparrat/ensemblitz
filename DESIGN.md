@@ -70,6 +70,9 @@ Rules:
 - **Spacing scale (px):** `4, 8, 12, 16, 24, 32, 48, 64`.
 - **Game row:** time | team codes in `Paper Mono` with full names | winner, probability, bar, market | expected points | margin | total. Flagged rows (`>= 10` points from market on the warning copy; the row mark still uses `FLAG_PP`) carry a `4px` left `--model` rule.
 - **Matchup Card:** pure-CSS diverging EPA bars centred at `0.00` (`0,00` on `/es/`). Positive EPA grows right in `--model`; negative EPA grows left in `--mkt`.
+- **Week radar:** full-width dumbbell above the day list. Axis is printed home-win probability `0%` to `100%`. Hollow `--mkt` ring is the market; filled `--model` dot is the model. Flagged rows keep the `4px` left `--flag` rule. Labels sit in HTML (`>= 13px`); the SVG draws only the track. Rows sort by `abs(diff)` from the same favourite-gap used on the cards.
+- **LightGBM waterfall:** horizontal SVG steps for `explanation.lgbm_shap` only (base, groups by `|contribution|`, prediction). Positive bars use `--model`, negative bars use `--mkt`; the printed sign carries the meaning. The stack blend under it uses the same diverging-bar language as the Matchup Card.
+- **Chart tooltip:** optional `app.js` surface, `--surface` with a `2px` `--ink` border, `2px` radius, no blur.
 - **Metric explanations:** Layer 1 inline cues (`menor = mejor` / `lower = better`); Layer 2 native `<details>` (`? Cómo leer estas métricas` / `? How to read these metrics`); Layer 3 glossary anchors on `/metodo` and `/en/method`: `#spread`, `#epa`, `#log-loss`, `#brier`, `#consenso`.
 - **Mobile tables (`<= 640px`):** zero horizontal scroll site-wide. Narrow tables fit (`table.fit`); wide tables stack into `data-label` blocks (`table.stack`).
 - **Breakpoints:** `1100px`, `900px`, `640px`. Minimum touch target `44px`.
