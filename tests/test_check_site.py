@@ -183,3 +183,74 @@ def test_record_and_week_pages_reject_internal_ids_and_the_mixed_log_loss_label(
     _page(tmp_path, "jornada/14.html", "<p>nflverse_line</p>")
     errs = " ".join(check_site.check_data_truth(tmp_path))
     assert "jornada/14.html" in errs and "nflverse_line" in errs
+
+
+def test_team_colors_live_css_passes():
+    assert check_site.check_team_colors() == []
+    assert check_site.check_css_rules() == []
+
+
+def test_team_colors_rejects_missing_and_typo_codes():
+    css = check_site.CSS.read_text(encoding="utf-8")
+    missing = css.replace('[data-team="ARI"] { --tm: #97233F; --tm-ink: #FFFFFF; }', "", 1)
+    assert any("missing" in e and "ARI" in e for e in check_site.check_team_colors(missing))
+
+    typo = css.replace('[data-team="LA"] {', '[data-team="LAR"] {', 1)
+    errs = " ".join(check_site.check_team_colors(typo))
+    assert "missing" in errs and "LA" in errs and "unknown" in errs and "LAR" in errs
+
+
+def test_team_colors_rejects_low_contrast_and_dark_mismatch():
+    css = check_site.CSS.read_text(encoding="utf-8")
+    low_ink = css.replace(
+        '[data-team="ARI"] { --tm: #97233F; --tm-ink: #FFFFFF; }',
+        '[data-team="ARI"] { --tm: #97233F; --tm-ink: #808080; }',
+        1,
+    )
+    assert any(
+        "ARI (light)" in e and "--tm-ink" in e for e in check_site.check_team_colors(low_ink)
+    )
+
+    low_bg = css.replace(
+        '[data-team="ARI"] { --tm: #97233F; --tm-ink: #FFFFFF; }',
+        '[data-team="ARI"] { --tm: #E8E8E8; --tm-ink: #0C1016; }',
+        1,
+    )
+    errs_bg = check_site.check_team_colors(low_bg)
+    assert any("ARI (light)" in e and "--paper" in e for e in errs_bg)
+    assert any("ARI (light)" in e and "--surface" in e for e in errs_bg)
+
+    mismatch = css.replace(
+        ':root[data-theme="dark"] [data-team="ARI"] { --tm: #E05A78; --tm-ink: #0C1016; }',
+        ':root[data-theme="dark"] [data-team="ARI"] { --tm: #E55A6B; --tm-ink: #0C1016; }',
+        1,
+    )
+    assert any("ARI" in e and "!=" in e for e in check_site.check_team_colors(mismatch))
+
+
+def test_base_palette_keeps_beige_purple_guard_while_team_accents_allow_bal_min():
+    css = check_site.CSS.read_text(encoding="utf-8")
+    # Live BAL and MIN purples inside [data-team] pass check_css_rules.
+    assert check_site.check_css_rules(css) == []
+    # Purple/beige on base :root still fails.
+    bad_purple = css.replace("--model: #0B3D91;", "--model: #6A3D9A;", 1)
+    assert any("purple" in e for e in check_site.check_css_rules(bad_purple))
+    bad_beige = css.replace("--paper: #F4F6F8;", "--paper: #F2E8D5;", 1)
+    assert any("beige" in e for e in check_site.check_css_rules(bad_beige))
+
+
+def test_pill_border_radius_allowed_only_on_allowlisted_chart_dots():
+    css = check_site.CSS.read_text(encoding="utf-8")
+    ok_dot = css + "\n.radar-dot { border-radius: 50%; }\n"
+    assert check_site.check_css_rules(ok_dot) == []
+
+    bad_chip = css + "\n.chip { border-radius: 999px; }\n"
+    assert any(
+        "pill border-radius forbidden" in e and ".chip" in e
+        for e in check_site.check_css_rules(bad_chip)
+    )
+    bad_tag = css + "\n.tag { border-radius: 50%; }\n"
+    assert any(
+        "pill border-radius forbidden" in e and ".tag" in e
+        for e in check_site.check_css_rules(bad_tag)
+    )

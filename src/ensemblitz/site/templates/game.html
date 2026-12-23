@@ -143,8 +143,8 @@
 {% endif %}
 
 {% if shap or blend %}
-<h2>{{ t('shap.h') }}</h2>
 {% if shap %}
+<h2>{{ t('shap.h') }}</h2>
 <p class="small shap-lede">{{ t('shap.lede', home=g.home, away=g.away) }}</p>
 {% if (shap.pred_margin - g.margin)|abs > 0.05 %}
 <p class="small">{{ t('shap.vs_headline', lgbm=signed(shap.pred_margin, 3), headline=signed(g.margin, 1), home=g.home, away=g.away) }}</p>
@@ -181,7 +181,11 @@
 {% endif %}
 
 {% if blend %}
+{% if shap %}
 <h3 class="sub-h">{{ t('blend.h') }}</h3>
+{% else %}
+<h2>{{ t('blend.h') }}</h2>
+{% endif %}
 <p class="small">{{ t('blend.lede') }}</p>
 <div class="blend-head" aria-hidden="true">
   <span>{{ t('blend.col_comp') }}</span>

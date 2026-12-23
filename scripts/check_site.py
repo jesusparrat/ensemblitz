@@ -241,15 +241,19 @@ def check_css_rules(css_text: str | None = None) -> list[str]:
         if sz < 13.0:
             errors.append(f"css: font shorthand below 13px ({m.group(0).strip()})")
 
-    # 3. No pills and no legacy .chipf badge boxes.
+    # 3. No pills and no legacy .chipf badge boxes; circular radii allowed on chart marks only.
     if re.search(r"\.chipf\b", css):
         errors.append("css: legacy .chipf badge selector still present")
-    for m in re.finditer(r"border-radius\s*:\s*(\d+(?:\.\d+)?)(px|%)", css, re.I):
-        val, unit = float(m.group(1)), m.group(2)
-        if (unit == "px" and val >= 20) or (unit == "%" and val >= 50):
-            errors.append(f"css: pill border-radius forbidden ({m.group(0)})")
+    for sel, body in re.findall(r"([^{}]+)\{([^{}]*)\}", css):
+        sel_clean = " ".join(sel.strip().split())
+        if sel_clean in ALLOWED_CIRCLE_SELECTORS:
+            continue
+        for m in re.finditer(r"border-radius\s*:\s*(\d+(?:\.\d+)?)(px|%)", body, re.I):
+            val, unit = float(m.group(1)), m.group(2)
+            if (unit == "px" and val >= 20) or (unit == "%" and val >= 50):
+                errors.append(f"css: pill border-radius forbidden on {sel_clean} ({m.group(0)})")
 
-    # 4. No beige or purple tokens in light/dark palettes.
+    # 4. No beige or purple tokens in base light/dark palettes.
     for mode, toks in themes(css).items():
         for name, hx in toks.items():
             if name == "flag":
@@ -262,6 +266,85 @@ def check_css_rules(css_text: str | None = None) -> list[str]:
             # Purple/violet: both red and blue clearly elevated above green.
             if (b - g) >= 10 and (r - g) >= 6:
                 errors.append(f"palette {mode}: purple token {name}={hx}")
+    return errors
+
+
+ALLOWED_CIRCLE_SELECTORS = frozenset({".radar-dot"})
+
+
+def _parse_team_rules(block: str, pattern: str) -> dict[str, dict[str, str]]:
+    out: dict[str, dict[str, str]] = {}
+    for code, body in re.findall(pattern, block):
+        out[code] = _tokens(body)
+    return out
+
+
+def check_team_colors(css_text: str | None = None) -> list[str]:
+    """Validate all 32 curated franchise accents in light, explicit dark, and system dark modes."""
+    from ensemblitz.site.names import TEAMS
+
+    css = CSS.read_text(encoding="utf-8") if css_text is None else css_text
+    base = themes(css)
+    expected = set(TEAMS.keys())
+    errors: list[str] = []
+
+    media_pat = re.compile(
+        r"@media\s*\(prefers-color-scheme:\s*dark\)\s*\{((?:[^{}]|\{[^{}]*\})*)\}",
+        re.S,
+    )
+    media_body = "\n".join(m.group(1) for m in media_pat.finditer(css))
+    css_no_media = media_pat.sub("", css)
+
+    light = _parse_team_rules(
+        css_no_media,
+        r'(?m)^\s*\[data-team="([A-Z]+)"\]\s*\{([^}]*)\}',
+    )
+    dark_explicit = _parse_team_rules(
+        css_no_media,
+        r'(?m)^\s*:root\[data-theme="dark"\]\s+\[data-team="([A-Z]+)"\]\s*\{([^}]*)\}',
+    )
+    dark_system = _parse_team_rules(
+        media_body,
+        r':root:not\(\[data-theme="light"\]\)\s+\[data-team="([A-Z]+)"\]\s*\{([^}]*)\}',
+    )
+
+    for label, group in (
+        ("light", light),
+        ("dark explicit", dark_explicit),
+        ("dark system", dark_system),
+    ):
+        missing = sorted(expected - set(group))
+        extra = sorted(set(group) - expected)
+        if missing:
+            errors.append(f"team colors ({label}): missing {missing}")
+        if extra:
+            errors.append(f"team colors ({label}): unknown team codes {extra}")
+
+    for code in sorted(expected):
+        l_tok = light.get(code, {})
+        d_tok = dark_explicit.get(code, {})
+        s_tok = dark_system.get(code, {})
+        if code in dark_explicit and code in dark_system and d_tok != s_tok:
+            errors.append(f"team colors {code}: dark explicit {d_tok} != dark system {s_tok}")
+        for mode, toks in (("light", l_tok), ("dark", d_tok)):
+            if not toks:
+                continue
+            tm = toks.get("tm")
+            tm_ink = toks.get("tm-ink")
+            if not tm or not tm_ink:
+                errors.append(f"team colors {code} ({mode}): missing --tm or --tm-ink")
+                continue
+            r_ink = ratio(tm_ink, tm)
+            if r_ink < 4.5:
+                errors.append(
+                    f"team colors {code} ({mode}): --tm-ink {tm_ink} on --tm {tm} = {r_ink:.2f} (< 4.5)"
+                )
+            for bg_name in ("paper", "surface"):
+                r_bg = ratio(tm, base[mode][bg_name])
+                if r_bg < 3.0:
+                    errors.append(
+                        f"team colors {code} ({mode}): --tm {tm} on --{bg_name} = {r_bg:.2f} (< 3.0)"
+                    )
     return errors
 
 
@@ -647,6 +730,7 @@ def main() -> int:
     errors = (
         check_contrast()
         + check_css_rules()
+        + check_team_colors()
         + check_output(out)
         + check_parity(out)
         + check_playoffs(out)
