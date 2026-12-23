@@ -18,6 +18,37 @@
 {% if not proj %}
 <div class="empty"><p>{{ t('po.empty') }}</p></div>
 {% else %}
+{% if leverage %}
+<section class="lev lev-chart" aria-labelledby="lev-h">
+  <h2 id="lev-h">{{ t('po.lev_h') }}</h2>
+  <p class="dim small">{{ t('po.lev_lede', week=cutoff_week) }} <a href="#pm">{{ t('po.method_h') }}</a></p>
+  <p class="lev-legend small" aria-hidden="true">
+    <span class="lev-key"><i class="lev-pt lev-pt-loss"></i>{{ t('po.lev_loss') }}</span>
+    <span class="lev-key"><i class="lev-pt lev-pt-win"></i>{{ t('po.lev_win') }}</span>
+  </p>
+  <ol class="lev-chart-list">
+  {% for x in leverage %}
+    <li class="lev-item">
+      <a class="lev-game" href="{{ u('game', x.id) }}">{{ x.away }} <em>{{ t('card.at') }}</em> {{ x.home }}</a>
+      <ul class="lev-sides">
+      {% for s in x.sides %}
+        {% set lo = s.loss if s.loss <= s.win else s.win %}
+        <li class="lev-side" data-team="{{ s.team }}">
+          <span class="tm-mark" data-team="{{ s.team }}" aria-hidden="true">{{ s.team }}</span>
+          <span class="lev-track" aria-hidden="true">
+            <i class="lev-span" style="left:{{ lo }}%;width:{{ s.swing }}%"></i>
+            <i class="lev-pt lev-pt-loss" style="left:{{ s.loss }}%"></i>
+            <i class="lev-pt lev-pt-win" style="left:{{ s.win }}%"></i>
+          </span>
+          <span class="lev-read num">{{ t('po.lev_side', loss=pct_int(s.loss), win=pct_int(s.win), swing=s.swing) }}</span>
+        </li>
+      {% endfor %}
+      </ul>
+    </li>
+  {% endfor %}
+  </ol>
+</section>
+{% endif %}
 {% for c in conferences %}
 <section class="proj-conf" aria-labelledby="c-{{ c.code }}">
 <h2 id="c-{{ c.code }}">{{ c.code }}<span class="sub">{{ t('po.conf_' + c.code) }}</span></h2>

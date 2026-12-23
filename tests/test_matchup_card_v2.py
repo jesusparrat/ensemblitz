@@ -433,7 +433,7 @@ def test_league_rates_are_pooled_and_strictly_lagged():
     }
     card = V2.build_card_v2("IND", "HOU", 2026, 2, counts)
     assert card["available"] is True
-    assert card["n_league_games"] == 2
+    assert card["n_league_team_games"] == 2
     assert card["league"]["sack"] == (1 + 8) / (10 + 40)
     assert card["league"]["qb_hit"] == (2 + 10) / (10 + 40)
     assert card["league"]["explosive"] == (2 + 10) / (20 + 60)
@@ -445,7 +445,7 @@ def test_league_rates_are_pooled_and_strictly_lagged():
     unavailable = V2.build_card_v2("IND", "HOU", 2026, 1, counts)
     assert unavailable["available"] is False
     assert unavailable["league"] is None
-    assert unavailable["n_league_games"] is None
+    assert unavailable["n_league_team_games"] is None
 
 
 def test_card_omitted_when_counts_are_absent(tmp_path, monkeypatch):

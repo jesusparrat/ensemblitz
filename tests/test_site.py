@@ -419,6 +419,7 @@ def test_every_template_and_code_key_exists_in_both_languages():
         "mu.m_",
         "mu.val_",
         "mu2.m_",
+        "stakes.",
     }
     missing = {k for k in used if k not in STRINGS["es"] and k not in dynamic}
     assert not missing, missing
@@ -1857,3 +1858,78 @@ def test_direction_a_glossary_details_epa_bars_and_375px_css(tmp_path):
     assert (out / "assets/app.js").exists()
     assert (out / "assets/theme.js").exists()
     assert 'fill="var(--model)"' in home
+
+
+def test_team_stakes_boundaries():
+    from types import SimpleNamespace
+
+    from ensemblitz.site.build import _team_stakes
+
+    probs = {
+        "T0": 0.0,
+        "T1": 0.05,
+        "T2": 0.051,
+        "T3": 0.50,
+        "T4": 0.949,
+        "T5": 0.95,
+        "T6": 1.0,
+    }
+    proj = SimpleNamespace(
+        cutoff_week=16,
+        teams={k: {"make_playoffs_prob": v} for k, v in probs.items()},
+    )
+    assert _team_stakes(proj, "T0")["bucket"] == "low"
+    assert _team_stakes(proj, "T1")["bucket"] == "low"
+    assert _team_stakes(proj, "T2")["bucket"] == "race"
+    assert _team_stakes(proj, "T3")["bucket"] == "race"
+    assert _team_stakes(proj, "T4")["bucket"] == "race"
+    assert _team_stakes(proj, "T5")["bucket"] == "high"
+    assert _team_stakes(proj, "T6")["bucket"] == "high"
+    assert _team_stakes(SimpleNamespace(cutoff_week=None, teams=proj.teams), "T3") is None
+
+
+def test_playoffs_leverage_chart_and_cutoff_stakes_zero_lookahead(tmp_path):
+    from ensemblitz import playoffs as PO
+    from ensemblitz.site.build import load_inputs
+
+    root = Path(__file__).resolve().parents[1]
+    inputs = load_inputs(root)
+    proj = PO.build_projection(root, inputs["preds"])
+    cutoff = proj.cutoff_week
+    if cutoff is None or not proj.leverage:
+        pytest.skip("no open week with leverage games in this checkout")
+    out = build_site(root=root, out=tmp_path / "_build")
+    po_es, po_en = _text(out, "playoffs.html"), _text(out, "en/playoffs.html")
+    assert 'class="lev lev-chart"' in po_es and 'class="lev lev-chart"' in po_en
+    assert 'class="lev-span"' in po_es and 'class="lev-pt lev-pt-loss"' in po_es
+    assert 'class="lev-pt lev-pt-win"' in po_es
+    assert "simulaciones condicionadas con desempates aproximados" in po_es
+    assert "conditional simulations with approximate tiebreakers" in po_en
+
+    es_w, en_w = _text(out, f"jornada/{cutoff}.html"), _text(out, f"en/week/{cutoff}.html")
+    assert 'class="stakes-line"' in es_w and 'class="stakes-line"' in en_w
+    assert 'class="stakes-line"' not in _text(out, f"jornada/{cutoff - 1}.html")
+    assert 'class="stakes-line"' not in _text(out, f"en/week/{cutoff - 1}.html")
+
+    top_id = proj.leverage[0]["id"]
+    es_g = _text(out, f"partido/{top_id}.html")
+    en_g = _text(out, f"en/game/{top_id}.html")
+    assert 'class="stakes-strip"' in es_g and 'class="stakes-strip"' in en_g
+    for page in (po_es, po_en, es_w, en_w, es_g, en_g):
+        low = page.lower()
+        for banned in (
+            "rest risk",
+            "resting starters",
+            "riesgo de descanso",
+            "descansará titulares",
+        ):
+            assert banned not in low, banned
+        assert "\u2014" not in page
+    for html, cls in (
+        (po_es, 'class="lev lev-chart"'),
+        (po_en, 'class="lev lev-chart"'),
+        (es_g, 'class="stakes-strip"'),
+        (en_g, 'class="stakes-strip"'),
+    ):
+        sec = html[html.index(cls) :].split("</section>", 1)[0]
+        assert "\u2013" not in sec

@@ -315,3 +315,64 @@ def test_tape_tick_halo_contrast_all_32_teams():
             tm = teams[code]["tm"]
             best = max(check_site.ratio(ink, tm), check_site.ratio(halo, tm))
             assert best >= 3.0, f"{mode} {code}: {best:.2f}:1"
+
+
+def test_lev_pt_markers_contrast_all_32_teams():
+    import re
+
+    from ensemblitz.site.names import TEAMS
+
+    css = check_site.CSS.read_text(encoding="utf-8")
+    assert re.search(
+        r"(?m)^\.lev-pt-win\s*\{[^}]*box-shadow:\s*0\s+0\s+0\s+1px\s+var\(--paper\)", css
+    )
+    assert re.search(
+        r"(?m)^\.lev-pt-loss\s*\{[^}]*background:\s*var\(--paper\)[^}]*border:\s*2px\s+solid\s+var\(--ink\)",
+        css,
+    )
+
+    base = check_site.themes(css)
+    media_pat = re.compile(
+        r"@media\s*\(prefers-color-scheme:\s*dark\)\s*\{((?:[^{}]|\{[^{}]*\})*)\}",
+        re.S,
+    )
+    media_body = "\n".join(mm.group(1) for mm in media_pat.finditer(css))
+    css_no_media = media_pat.sub("", css)
+
+    groups = (
+        (
+            "light",
+            base["light"],
+            check_site._parse_team_rules(
+                css_no_media, r'(?m)^\s*\[data-team="([A-Z]+)"\]\s*\{([^}]*)\}'
+            ),
+        ),
+        (
+            "dark_explicit",
+            base["dark"],
+            check_site._parse_team_rules(
+                css_no_media,
+                r'(?m)^\s*:root\[data-theme="dark"\]\s+\[data-team="([A-Z]+)"\]\s*\{([^}]*)\}',
+            ),
+        ),
+        (
+            "dark_system",
+            base["dark"],
+            check_site._parse_team_rules(
+                media_body,
+                r':root:not\(\[data-theme="light"\]\)\s+\[data-team="([A-Z]+)"\]\s*\{([^}]*)\}',
+            ),
+        ),
+    )
+
+    for mode, theme, teams in groups:
+        ink = theme["ink"]
+        paper = theme["paper"]
+        cell_off = theme["cell-off"]
+        assert check_site.ratio(ink, paper) >= 3.0, f"{mode}: --ink vs --paper"
+        assert max(check_site.ratio(ink, cell_off), check_site.ratio(paper, cell_off)) >= 3.0
+        assert set(teams) == set(TEAMS)
+        for code in TEAMS:
+            tm = teams[code]["tm"]
+            best = max(check_site.ratio(ink, tm), check_site.ratio(paper, tm))
+            assert best >= 3.0, f"{mode} {code}: {best:.2f}:1"

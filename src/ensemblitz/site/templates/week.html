@@ -139,6 +139,7 @@
       <h3><a href="{{ u('game', g.id) }}"><span class="tm-mark" data-team="{{ g.away }}" aria-hidden="true">{{ g.away }}</span> {{ g.away }} <em>{{ t('card.at') }}</em> <span class="tm-mark" data-team="{{ g.home }}" aria-hidden="true">{{ g.home }}</span> {{ g.home }}</a></h3>
       <div class="full">{{ g.away_name }} {{ t('card.at') }} {{ g.home_name }}</div>
       {% if g.final %}<div class="final">{{ t('card.final', away=g.away, a=g.final.away, home=g.home, h=g.final.home) }} {% if g.final.ok %}<span class="res is-hit">{{ t('card.hit') }}</span>{% else %}<span class="res is-miss">{{ t('card.miss') }}</span>{% endif %}</div>{% endif %}
+      {% if stakes_by_game and g.id in stakes_by_game %}{% set st = stakes_by_game[g.id] %}<p class="stakes-line">{{ st.away.team }}: {{ t('stakes.' + st.away.bucket) }} ({{ prob(st.away.prob) }}) · {{ st.home.team }}: {{ t('stakes.' + st.home.bucket) }} ({{ prob(st.home.prob) }})</p>{% endif %}
     </div>
     <div class="p">
       <div class="win"><span class="who">{{ t('card.wins', team=g.fav) }}</span><b class="board" role="img" aria-label="{{ tx('card.win_aria', team=g.fav, p=pct(g.p_win)) }}">{{ shown(g.p_win) }}</b><span class="pc" aria-hidden="true">%</span></div>

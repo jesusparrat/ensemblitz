@@ -268,7 +268,7 @@ def build_card_v2(
         "blocks": [],
         "pace": None,
         "league": None,
-        "n_league_games": None,
+        "n_league_team_games": None,  # counts team-game rows pooled
     }
     valid = validate_counts(counts)
     if valid is None or valid["season"] != season or target_through is None:
@@ -329,7 +329,7 @@ def build_card_v2(
         "n_away": away_r["n_games"],
         "blocks": blocks,
         "league": league,
-        "n_league_games": n_league,
+        "n_league_team_games": n_league,  # counts team-game rows pooled
         "pace": {
             "away": {
                 "plays": away_r["off"]["pace"],
