@@ -753,6 +753,65 @@ ES: dict[str, str] = {
         "metadatos de petición a un tercero y el responsable del sitio debe informar de ello y "
         "evaluar su base jurídica antes de habilitarla."
     ),
+    "method.cl_h": "Historial de decisiones e ideas descartadas",
+    "method.cl_intro": (
+        "Solo entra en producción un cambio que mejora el log loss del modelo propio frente a "
+        "su referencia con el intervalo de confianza del 95\u202f% estrictamente por debajo de "
+        "cero (y ajuste Holm-Bonferroni cuando se prueban varios brazos). Todo lo demás se "
+        "documenta como descartado."
+    ),
+    "method.cl_m1": (
+        "<b>Base adoptada (2015 a 2025):</b> temporadas cerradas fijadas por huella digital, "
+        "con solo modelo en 0,6337 de log loss (Brier 0,2213), mezcla en 0,6111 (0,2116) y "
+        "mercado de cierre en 0,6097 (0,2111) sobre 2133 partidos decididos."
+    ),
+    "method.cl_m2": (
+        "<b>Registro y verificación:</b> instantáneas inmutables antes del saque con firma "
+        "SHA-256, atestaciones Sigstore, tira de registro 2026, proyección de Playoffs "
+        "(10.000 simulaciones sin cuotas) y feed RSS estático."
+    ),
+    "method.cl_m3": (
+        "<b>Contexto visual y archivo previo al partido:</b> captura automática de QB titular "
+        "y previsión meteorológica (Open-Meteo, CC BY 4.0) y tarjeta de emparejamiento con "
+        "cinco familias de datos CC BY 4.0 retrasadas una semana."
+    ),
+    "method.cl_summary": "Ver tabla de hipótesis evaluadas y descartadas (NO-GO)",
+    "method.cl_col_cand": "Candidato",
+    "method.cl_col_delta": "Δ LL (IC 95\u202f%)",
+    "method.cl_col_res": "Estado",
+    "method.cl_r_inj": "Lesiones (con menos sin)",
+    "method.cl_r_inj_d": "−0,0028 [−0,0056; +0,0000]",
+    "method.cl_r_inj_s": "No cableado (toca cero)",
+    "method.cl_r_cap1": "Pesos suma ≤ 1 (mo_cap1)",
+    "method.cl_r_cap1_d": "−0,0007 [−0,00190; +0,00052]",
+    "method.cl_r_cap1_s": "No cableado (E3 excluido)",
+    "method.cl_r_pbp": "Simulador jugada a jugada",
+    "method.cl_r_pbp_d": "+0,0130 [+0,0046; +0,0214]",
+    "method.cl_r_pbp_s": "Descartado (empeora)",
+    "method.cl_r_e2": "Margen Stern-normal (E2)",
+    "method.cl_r_e2_d": "−0,0005 [−0,0034; +0,0023]",
+    "method.cl_r_e2_s": "FAIL (cosecha previa)",
+    "method.cl_r_p31": "Valoración de QB (P3.1, brazo C)",
+    "method.cl_r_p31_d": "−0,0002 [−0,0009; +0,0005]",
+    "method.cl_r_p31_s": "NO-GO (Holm p = 1,0000)",
+    "method.cl_r_p32": "Familia redundante de unidades (P3.2)",
+    "method.cl_r_p32_d": "Spearman [−0,032; +0,009]",
+    "method.cl_r_p32_s": "NO-GO (auditoría)",
+    "method.cl_r_wa": "Clima sin temp/viento (arm_a)",
+    "method.cl_r_wa_d": "+0,0002 [−0,0003; +0,0008]",
+    "method.cl_r_wa_s": "NO-GO (provisional)",
+    "method.cl_r_wb": "Clima relleno 58\u202fF / 7\u202fmph (arm_b)",
+    "method.cl_r_wb_d": "+0,0005 [+0,0001; +0,0008]",
+    "method.cl_r_wb_s": "NO-GO (provisional)",
+    "method.cl_r_p32b": "Tasas PBP (P3.2b) y datos CC BY-SA",
+    "method.cl_r_p32b_d": "ICs cruzan cero",
+    "method.cl_r_p32b_s": "NO-GO modelo (solo visual)",
+    "method.cl_note": (
+        "Evaluado sobre 2133 partidos decididos de 2018 a 2025 (2119 en el simulador jugada a "
+        "jugada), bootstrap por bloques de 2 semanas. Las auditorías E2 y P3.1 conservan la "
+        "cosecha previa de datos. Descanso y viaje (P3.3) también se descartaron en la "
+        "descomposición de errores."
+    ),
     "method.footer": 'Todo el código y los datos de salida están en <a href="{repo}">{repo}</a> bajo licencia MIT.',
     # Open Graph and SEO metadata
     "og.tagline": "Modelo propio sin mercado. Picks guardados antes del saque.",
@@ -1708,6 +1767,64 @@ EN: dict[str, str] = {
         "under the GDPR): when external analytics is enabled, the browser transmits request "
         "metadata to a third-party processor, and the site operator remains responsible for "
         "transparency notices and legal-basis assessment before turning it on."
+    ),
+    "method.cl_h": "Model changelog and rejected ideas",
+    "method.cl_intro": (
+        "A change enters production only when it lowers model-only log loss versus its "
+        "reference with the 95% confidence interval strictly below zero (and Holm-Bonferroni "
+        "adjustment across multi-arm tests). Everything else is documented as rejected."
+    ),
+    "method.cl_m1": (
+        "<b>Adopted baseline (2015 to 2025):</b> closed seasons pinned by digest, with model "
+        "only at 0.6337 log loss (Brier 0.2213), blended ensemble at 0.6111 (0.2116), and "
+        "closing market at 0.6097 (0.2111) across 2,133 decided games."
+    ),
+    "method.cl_m2": (
+        "<b>Ledger and verification:</b> immutable pre-kickoff snapshots with SHA-256 digests, "
+        "Sigstore attestations, the 2026 live record strip, Playoffs projection (10,000 "
+        "simulations without odds), and a static RSS feed."
+    ),
+    "method.cl_m3": (
+        "<b>Visual context and pre-game archive:</b> automated starting QB and weather "
+        "forecast capture (Open-Meteo, CC BY 4.0) plus a matchup card with five CC BY 4.0 "
+        "data families lagged by one week."
+    ),
+    "method.cl_summary": "View evaluated and rejected hypotheses (NO-GO)",
+    "method.cl_col_cand": "Candidate",
+    "method.cl_col_delta": "Δ LL (95% CI)",
+    "method.cl_col_res": "Status",
+    "method.cl_r_inj": "Injuries (with minus without)",
+    "method.cl_r_inj_d": "−0.0028 [−0.0056, +0.0000]",
+    "method.cl_r_inj_s": "Unwired (touches zero)",
+    "method.cl_r_cap1": "Weights sum ≤ 1 (mo_cap1)",
+    "method.cl_r_cap1_d": "−0.0007 [−0.00190, +0.00052]",
+    "method.cl_r_cap1_s": "Unwired (E3 excluded)",
+    "method.cl_r_pbp": "Play-by-play simulator",
+    "method.cl_r_pbp_d": "+0.0130 [+0.0046, +0.0214]",
+    "method.cl_r_pbp_s": "Rejected (worse)",
+    "method.cl_r_e2": "Stern-normal margin (E2)",
+    "method.cl_r_e2_d": "−0.0005 [−0.0034, +0.0023]",
+    "method.cl_r_e2_s": "FAIL (prior vintage)",
+    "method.cl_r_p31": "QB valuation (P3.1, arm C)",
+    "method.cl_r_p31_d": "−0.0002 [−0.0009, +0.0005]",
+    "method.cl_r_p31_s": "NO-GO (Holm p = 1.0000)",
+    "method.cl_r_p32": "Redundant unit family (P3.2)",
+    "method.cl_r_p32_d": "Spearman [−0.032, +0.009]",
+    "method.cl_r_p32_s": "NO-GO (audit)",
+    "method.cl_r_wa": "Weather drop temp/wind (arm_a)",
+    "method.cl_r_wa_d": "+0.0002 [−0.0003, +0.0008]",
+    "method.cl_r_wa_s": "NO-GO (provisional)",
+    "method.cl_r_wb": "Weather 58\u202fF / 7\u202fmph fill (arm_b)",
+    "method.cl_r_wb_d": "+0.0005 [+0.0001, +0.0008]",
+    "method.cl_r_wb_s": "NO-GO (provisional)",
+    "method.cl_r_p32b": "PBP rates (P3.2b) and CC BY-SA data",
+    "method.cl_r_p32b_d": "CIs cross zero",
+    "method.cl_r_p32b_s": "NO-GO model (display only)",
+    "method.cl_note": (
+        "Evaluated on 2,133 decided games from 2018 to 2025 (2,119 for the play-by-play "
+        "simulator) with a 2-week block bootstrap. E2 and P3.1 audits stay immutable under "
+        "the prior data vintage. Rest and travel (P3.3) were also dropped in the error "
+        "decomposition."
     ),
     "method.footer": 'All the code and output data are at <a href="{repo}">{repo}</a> under the MIT license.',
     # Open Graph and SEO metadata

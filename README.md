@@ -1,105 +1,127 @@
 # ensemblitz
 
-NFL game predictions from several models and a score simulator, with picks frozen before kickoff in an append-only SHA-256 ledger so they can be graded for real. The site is bilingual (Spanish at the root, English under `/en/`).
+NFL game predictions from three statistical models and a possession-level score simulator, with picks frozen before kickoff in an append-only SHA-256 ledger and attested via Sigstore so they can be graded honestly. The static site is bilingual (Spanish at `/`, English under `/en/`), follows **Direction A** (Field Telemetry / Swiss Press: `IBM Plex Sans` + `Paper Mono`, cobalt vs slate), and reads in full with zero JavaScript on the core reading path.
 
-**Status: v0.2.** Walk-forward pipeline, canonical v1 prediction contract (`docs/CONTRACT.md`), append-only ledger (`docs/LEDGER.md`), statistical audit (`docs/audit/pr2-statistical-audit.md`), and bilingual static site deployed to GitHub Pages.
+**Status:** Walk-forward pipeline on adopted PBP vintage `nflverse-pbp-2015-2025-2ba7582de4753104` (PRs `#9` through `#65` merged), canonical v1 prediction contract ([`docs/CONTRACT.md`](docs/CONTRACT.md)), append-only ledger ([`docs/LEDGER.md`](docs/LEDGER.md)), Direction A static site on GitHub Pages ([`DESIGN.md`](DESIGN.md)), point-in-time capture archive (`pit/`), and live 2026 grading. No edge over the closing line is claimed.
 
-## What it does
+## What is in production
 
-- Downloads [nflverse](https://github.com/nflverse) data (schedules with lines, play-by-play, injuries, snaps, player stats) via `nflreadpy` and caches it as Parquet. Data from nflverse is licensed under CC-BY 4.0.
-- Computes ratings **without information leakage** (only what was known before each game): EPA per play (pass and rush) and success rate adjusted for opponent, with exponential decay and regression to the mean between seasons, margin-of-victory Elo, QB ratings, rest, travel, division, roof and weather.
-- Three models and the market:
-  1. **Kalman** (state space): each team's offensive and defensive strength evolves week by week, with uncertainty. Hyper-parameters by maximum likelihood on past seasons only.
-  2. **LightGBM**, small and heavily regularised (margin), with and without the pre-game line as an input (the market variant learns the residual over the spread).
-  3. **Elo** with margin of victory.
-  4. **Market**: probability without the bookmaker margin from the pre-game/closing line (or The Odds API consensus for upcoming games).
-- **Headline number: the model on its own.** A logistic stack of Elo, Kalman and LightGBM (no market input), with a Platt-style bias and a margin and total blend, refitted every week using earlier out-of-sample predictions only.
-- **Blended ensemble** (models plus market): computed and stored for comparison and for the record of earlier picks. In the 2018 to 2025 audit (`reports/BASELINE.md` and `docs/audit/pr2-statistical-audit.md`), the blend ties with the closing market and the model alone trails it.
-- **Monte Carlo simulator** at possession level (NumPy, vectorised): expected points per team with an 80% range (q10 to q90), margin and total distributions, and an illustrative example score.
-- **Sportsbook odds** (`odds` module, optional): The Odds API, de-vigging (Shin), and aggregate consensus comparison against the model. Neither the site nor the public reports publish individual bookmaker prices or expected value.
+- **Leak-free data and features:** Downloads [nflverse](https://github.com/nflverse) data (schedules with lines, play-by-play, injuries, snaps, player stats) via `nflreadpy` under CC BY 4.0 and caches closed seasons 2015-2025 pinned by SHA-256 in `reports/pbp_closed_hashes.json`. Pre-game features include opponent-adjusted EPA (pass, rush, success rate) with exponential decay, margin-of-victory Elo, QB ratings, rest, travel, division, roof, and weather.
+- **Headline number: the model on its own.** A walk-forward logistic stack of **Elo**, **Kalman** (state-space team strength with per-season MLE hyper-parameters), and **LightGBM** (heavily regularised margin trees), refitted weekly on earlier out-of-sample predictions only with zero market input.
+- **Reference market and blended ensemble:** The pre-game consensus probability is displayed only as a reference. Individual bookmaker prices, operator names, and expected value are deliberately excluded by product decision ([`DESIGN.md`](DESIGN.md)). The market-blended ensemble stays in the prediction records for comparison and historical grading.
+- **Score simulator:** Vectorised NumPy possession-level Monte Carlo producing expected points per team with 80% ranges (q10 to q90), margin and total distributions, and 11-band `outcome_bands` (7-band legacy records still validate and grade).
+- **Playoffs projection:** Deterministic 10,000-trial regular-season Monte Carlo (`src/ensemblitz/playoffs.py`, seed `20260`, zero odds) using locked results, frozen `model_only` probabilities for the first unplayed week, and Elo + home field thereafter, with documented simplified tiebreakers.
+- **Matchup Card v1 and v2 (display-only):** v1 compares ingested opponent-adjusted unit and QB metrics with effective sample size `n` and shrinkage. v2 adds 5 lagged CC BY 4.0 PBP rate families (`src/ensemblitz/site/matchup_v2.py`, pure-CSS `table.fit`, native `<details>`, zero new JS) with strict full-coverage omission when lagged counts are incomplete.
+- **Point-in-time archive and timeline:** Automated `pit.v1` capture (`src/ensemblitz/pit/`) records keyless nflverse `starting_qb` and Open-Meteo `weather` (CC BY 4.0) with per-attempt execution logs (`pit/<season>/execution_log.jsonl`) and bounded HTTP 429 retry/backoff. `game.html` renders a read-only PIT timeline for `starting_qb` and `weather`; `injury` stays deferred until enough multi-capture weeks exist.
+- **Bilingual Direction A site and feeds:** Spanish at `/` (Europe/Madrid times, decimal commas, C and km/h) and English at `/en/` (ET times, decimal points, F and mph). Includes the homepage 2026 Proof Strip, History ledger, Verify page, bilingual `404.html`, and static RSS 2.0 feeds (`/feed.xml` and `/en/feed.xml`) with strict `:week:` `<guid>` validation. Optional `app.js` and `theme.js` add progressive enhancements only.
+- **Immutable ledger and CI gates:** Weekly runs (`weekly.yml`) freeze started games per kickoff, append SHA-256 digests to `predictions/MANIFEST.json`, and write Sigstore-backed SLSA attestations. Every PR is gated by `ruff`, `pytest`, `scripts/check_site.py`, `scripts/validate_outputs.py`, `scripts/verify_integrity.py`, and `scripts/check_baseline.py`.
 
 ```mermaid
 flowchart LR
-  NV[nflverse CC-BY 4.0<br/>schedules, pbp, injuries] --> D[data/ Parquet]
+  NV[nflverse CC BY 4.0<br/>schedules, pbp, injuries] --> D[data/ Parquet<br/>2015-2025 pinned]
   D --> F[leak-free features<br/>EPA, Elo, QB, rest, travel, weather]
-  F --> K[Kalman<br/>dynamic strength]
+  F --> K[Kalman]
   F --> G[LightGBM]
   F --> E[Elo]
   K --> MO[Model only<br/>logistic stack, no market]
   G --> MO
   E --> MO
-  D --> M[Market<br/>de-vigged line]
-  MO --> S[Blended ensemble<br/>comparison]
+  D --> M[Market consensus<br/>reference only]
+  MO --> S[Blended ensemble<br/>comparison record]
   M --> S
-  MO --> SIM[Monte Carlo simulator<br/>points, margin, total]
-  MO --> P[predictions/YYYY/weekWW/<br/>append-only ledger + MANIFEST.json]
+  MO --> SIM[Monte Carlo simulator<br/>points, bands, margin, total]
+  MO --> P[predictions/YYYY/weekWW/<br/>append-only ledger + SHA-256 + Sigstore]
   S --> P
   SIM --> P
   P --> GR[grade, results/]
-  OA[The Odds API<br/>optional] --> OD[odds: Shin consensus]
-  P --> OD
-  P --> W[static site<br/>ES and EN]
+  P --> PO[playoffs.py<br/>10,000-trial MC]
+  OM[Open-Meteo CC BY 4.0<br/>+ nflverse starting_qb] --> PIT[pit/ v1 archive<br/>execution_log.jsonl]
+  P --> W[Direction A static site<br/>ES / EN, RSS, zero core JS]
+  GR --> W
+  PO --> W
+  PIT --> W
 ```
+
+## Backtest baseline (2018 to 2025)
+
+Strict walk-forward over **2,133 decided regular-season games** (2,141 played; 8 ties excluded from probabilistic scoring) on adopted PBP vintage `nflverse-pbp-2015-2025-2ba7582de4753104` ([`reports/BASELINE.md`](reports/BASELINE.md), [`reports/baseline_2018_2025.json`](reports/baseline_2018_2025.json)):
+
+| Source | Accuracy | Brier | Log loss |
+|---|---:|---:|---:|
+| Model only (no market, headline) | 64.7% | 0.2213 | 0.6337 |
+| Blended ensemble (models + market) | 66.3% | 0.2116 | 0.6111 |
+| Market (historical closing, no vig) | 66.4% | 0.2111 | 0.6097 |
+
+Paired difference vs closing market (2-week stratified block bootstrap, 10,000 reps, seed `20260`):
+
+- **Model only minus market:** delta log loss `+0.0240`, 95% CI `[+0.0166, +0.0316]`; delta Brier `+0.0103`, 95% CI `[+0.0069, +0.0137]`.
+- **Blended ensemble minus market:** delta log loss `+0.0014`, 95% CI `[-0.0001, +0.0029]`; delta Brier `+0.0005`, 95% CI `[-0.0002, +0.0011]`.
+- Against the spread, the model alone goes `1020-1061-52` (`49.0%`, 95% CI `46.9%` to `51.2%`), below the `52.38%` break-even mark at `-110`.
+- The prior unpinned baseline (`0.6344` / `0.2217` model-only, `0.6113` / `0.2117` ensemble) was superseded by the controlled Phase B adoption in PR `#57` ([`docs/audit/pbp-vintage-phase-b.md`](docs/audit/pbp-vintage-phase-b.md)).
+
+## What we tested and rejected (NO-GO)
+
+Under [`AGENTS.md`](AGENTS.md), a model candidate is wired into production only when its paired log-loss difference (`candidate - reference`) clears zero with the 95% CI upper bound strictly below `0.0000` (plus Holm-Bonferroni `p < 0.05` across pre-registered arms). Every candidate below was evaluated offline and left unwired:
+
+| Candidate / audit | PR | Paired delta LL | 95% CI | Reference / outcome |
+|---|---|---:|---|---|
+| Phase 1 injuries ([`reports/PHASE1.md`](reports/PHASE1.md)) | n/a | `-0.0028` | `[-0.0056, +0.0000]` | Model margin without injuries (`n = 2,133`); CI touches zero, shown as context only |
+| PR 5b / E3 `mo_cap1` (`sum(w) <= 1`) ([audit](docs/audit/pr5b-calibration-experiment.md)) | `#16` | `-0.0007` | `[-0.00190, +0.00052]` | `model_only` (`n = 2,133`, 2-week block); not wired; E3 recalibration excluded |
+| Play-by-play simulator ([`reports/PBP_SIM.md`](reports/PBP_SIM.md)) | n/a | `+0.0130` | `[+0.0046, +0.0214]` | `model_only` (`n = 2,119`, seed `202603`); strictly worse, ineligible as predictor |
+| E2 `stern_normal` margin model ([audit](docs/audit/e2-margin-model.md)) | `#38` | `-0.0005` | `[-0.0034, +0.0023]` | `model_only` (`n = 2,133`, seed `20260`, prior vintage `af7d6ab19259fb2a`); **FAIL** |
+| P3.1 QB valuation, best arm C ([audit](docs/audit/p3-1-qb-valuation.md)) | `#43` | `-0.0002` | `[-0.0009, +0.0005]` | `model_only` (`n = 2,133`, Holm `p = 1.0000`, prior vintage `af7d6ab19259fb2a`); **NO-GO** |
+| P3.2 redundant unit family ([audit](docs/audit/p3-2-feature-overlap-residuals.md)) | `#58` | n/a | Spearman `[-0.032, +0.009]` | Read-only audit (`n = 2,133`, adopted vintage); stable-QB slice `n = 1,666` carries `56.5%` of excess (`+0.0174`); **NO-GO** for redundant pass/rush/SR copies |
+| Weather temporal validity ([audit](docs/audit/weather-temporal-validity.md)) | `#59` | n/a | n/a | Read-only audit; confirmed historical PFR lookahead and 2026 outdoor missingness (`56.25%`); `P3.4` parked |
+| Weather ablation: `arm_a` drop `temp`/`wind` ([audit](docs/audit/weather-ablation.md)) | `#63` | `+0.0002` | `[-0.0003, +0.0008]` | `model_only` (`n = 2,133`, adopted vintage); **NO-GO** (keep provisionally) |
+| Weather ablation: `arm_b` `58 F / 7 mph` fill ([audit](docs/audit/weather-ablation.md)) | `#63` | `+0.0005` | `[+0.0001, +0.0008]` | `model_only` (`n = 2,133`, adopted vintage); **NO-GO** (keep provisionally) |
+| P3.2b PBP rates & CC BY-SA families ([audit](docs/audit/matchup-signals-audit.md)) | `#64` | n/a | All 95% CIs cross zero | Read-only audit; **NO-GO** for `P3.2b` modeling and CC BY-SA families (`true pressure`, `man/zone`, `coverage shell`, `blitz`); display-only GO for 5 CC BY 4.0 families (`#65`) |
+
+In addition, `#40` ([error decomposition](docs/audit/model-only-error-decomposition.md)) found no support for extra rest/travel features (`P3.3`, dropped: short-week games carry `9.0%` of excess log loss).
 
 ## Usage
 
 ```bash
-make install                    # uv sync --frozen: Python 3.12 (.python-version) + uv.lock
+make install                    # uv lock --check && uv sync --frozen --extra dev (Python 3.12)
 source .venv/bin/activate       # or prefix each command with `uv run --frozen`
-ensemblitz update               # download nflverse 2015 to today
-ensemblitz backtest             # walk-forward backtest 2018-2025 -> reports/backtest.md/.json
-ensemblitz predict              # next unplayed week -> predictions/<year>/weekWW/<YYYYMMDDTHHMMSSZ>.json
-ensemblitz predict --week 11    # one specific week
-ensemblitz grade                # grade picks saved before kickoff -> results/
-ensemblitz odds                 # compare with sportsbook consensus (needs ODDS_API_KEY)
+ensemblitz update               # download nflverse data 2015 to today
+ensemblitz backtest             # walk-forward backtest 2018-2025
+ensemblitz predict              # next unplayed week -> predictions/<year>/weekWW/<UTC>.json
+ensemblitz grade                # grade frozen picks saved before kickoff -> results/
+ensemblitz pit-capture          # capture pit.v1 starting_qb + weather (--fail-soft)
 ensemblitz site                 # build the static site into site/_build
-make check                      # lint, format, tests, site guards, outputs, integrity, baseline
+make check                      # lock-check, ruff, pytest, site, check_site, validate_outputs, check_baseline
 ```
 
-`ensemblitz backtest` takes a few minutes the first time because it fits the Kalman hyper-parameters year by year; afterwards it uses `models/kf_params.json` (`--refit` recomputes).
+Mandatory verification gates (exact CI order):
 
-### Prediction records and ledger
-
-Each run writes an immutable v1 snapshot under `predictions/<year>/week<WW>/<YYYYMMDDTHHMMSSZ>.json` and extends `predictions/MANIFEST.json` with its SHA-256 digest (see [`docs/CONTRACT.md`](docs/CONTRACT.md) and [`docs/LEDGER.md`](docs/LEDGER.md)). Legacy v0 files (`predictions/2026/week11.json`, `week12.json` and their historical versions) remain untouched on disk and are read through `contract_io.py`.
-
-Each game carries:
-
-- `headline`: the picked team, win probability, margin, total, expected points and simulated distribution (80% ranges, histogram and illustrative example score).
-- `ensemble`: the market-blended probability, margin and total kept for comparison.
-- `market`: win-probability consensus (`odds_api_consensus` or `nflverse_line`) with explicit `source` and observation timestamp, plus the separate pre-game nflverse spread/total reference line.
-- `provenance`: `schema_version`, `model_version`, `code_sha`, `data_cutoff_utc` and input dataset hashes.
-
-## Backtest results (2018 to 2025)
-
-Strict walk-forward over **2,133 decided regular-season games** (2,141 regular-season games played; 8 ties excluded from probabilistic scoring). Every rating, Kalman filter, LightGBM tree and ensemble weight is fitted only on games from earlier weeks. Full metrics and stratified 2-week block bootstrap confidence intervals live in [`reports/BASELINE.md`](reports/BASELINE.md) and [`docs/audit/pr2-statistical-audit.md`](docs/audit/pr2-statistical-audit.md).
-
-| Source | Accuracy | Brier | Log loss |
-|---|---:|---:|---:|
-| Model only (no market) | 64.8% | 0.2217 | 0.6344 |
-| Model blended with the market | 66.2% | 0.2117 | 0.6113 |
-| Market (historical closing, margin removed) | 66.4% | 0.2108 | 0.6100 |
-
-- The model alone trails the closing line across 1-, 2- and 4-week block bootstraps (`+0.024` log loss). The market-blended ensemble ties with the closing line without a robust edge.
-- Against the spread, no model clears the 52.38% break-even threshold at -110.
-- Injuries were audited in Phase 1 (`reports/PHASE1.md`): the paired 95% confidence interval against the no-injury baseline did not clear zero, so injuries are not wired into the probabilities and are shown as context (`impact.notable_absences`).
-
-## Site
-
-`ensemblitz site` renders `predictions/`, `results/` and `reports/` into `site/_build`: Spanish at the root (Europe/Madrid times, decimal commas), English under `/en/` (ET times, decimal points). All user-facing strings live in `src/ensemblitz/site/strings.py`. Visual rules and automated guards are documented in [`DESIGN.md`](DESIGN.md) and enforced by `scripts/check_site.py`.
+```bash
+uv run --frozen ruff check .
+uv run --frozen ruff format --check .
+uv run --frozen pytest -q
+uv run --frozen ensemblitz site
+uv run --frozen python scripts/check_site.py
+uv run --frozen python scripts/validate_outputs.py --site site/_build
+uv run --frozen python scripts/verify_integrity.py --base-ref origin/main
+uv run --frozen python scripts/check_baseline.py --ref origin/main
+```
 
 ## Limitations
 
-- Realistic target for public data: **65 to 70% straight-up accuracy**.
-- There is **no demonstrated edge over the closing line**; the headline model is also slightly overconfident on heavy favourites (`>= 75%`, documented in PR 2).
-- The starting QB in future games is the expected starter from the schedule; injury reports arrive after the Tuesday run.
-- The simulator works at possession level (no safeties, defensive touchdowns, clock or in-game injuries).
+- Realistic ceiling on public data is roughly **65 to 70% straight-up accuracy**; there is **no demonstrated edge over the closing line**.
+- Historical nflverse `temp` and `wind` are retrospective observations with unknown pre-game timestamps; 2026 outdoor unplayed games use default values (`58 F / 7 mph`). This is documented as known technical debt (`#59`, `#63`).
+- Starting QBs on future weeks come from the schedule until kickoff; late Thursday to Sunday changes arrive after the Tuesday run.
+- The simulator models possessions, not individual plays (no safeties, defensive touchdowns, clock management, or in-game injuries).
+- Matchup Card v2 requires regenerating `src/ensemblitz/site/matchup_v2_counts.json` before publishing Week 17+ so lagged `1..week-1` coverage stays complete.
 
-## Roadmap
+## Documentation and forward plan
 
-1. **PR 5:** Real "why" explanations (Kalman unit contributions, LightGBM attributions, player absence value from nflverse CC-BY 4.0) and key matchups per game (`v1.1` contract).
-2. **PR 5b:** Isolated walk-forward calibration experiment for heavy favourites (`>= 75%`), gated by paired log-loss CI.
-3. **PR 6:** Per-game kickoff locking (allowing Friday injury-report updates for Sunday/Monday games), external hash anchoring (Sigstore/OpenTimestamps), Open Graph cards, privacy-friendly analytics and Actions data caching.
-4. **PR 7:** Walk-forward historical explorer (2018-2025, strictly separated from the live pre-kickoff ledger) and offseason editorial landing page.
+All merged history, measured exclusions, and active maintenance gates live in the canonical docs:
+
+- [`docs/ROADMAP.md`](docs/ROADMAP.md): complete PR log (`#9` through `#65`), operational checks, and parked/dropped items (`P3.4`, `P3.0a/E1`, `P4.4`, `P2c`).
+- [`docs/CONTRACT.md`](docs/CONTRACT.md): prediction contract v1, `pit.v1`, and Matchup Card v2 contracts.
+- [`docs/LEDGER.md`](docs/LEDGER.md): append-only snapshot procedure, SHA-256 manifest, and Sigstore attestations.
+- [`DESIGN.md`](DESIGN.md): locked Direction A visual tokens, typography, and Step 0 exclusions.
+- [`docs/HANDOFF.md`](docs/HANDOFF.md): short operational state entry point.
 
 ## Layout
 
@@ -108,18 +130,25 @@ src/ensemblitz/
   data/         download, pbp aggregation, stadiums
   features/     leak-free ratings (EPA, Elo, QB) and the feature table
   models/       kalman, gbm, market, ensemble
-  sim/          possession-level Monte Carlo simulator
-  odds/         The Odds API, Shin de-vig, aggregate consensus report
-  site/         static site: build.py, i18n.py, strings.py, charts.py, templates/, static/
+  pit/          pit.v1 capture, validation, storage, execution log
+  sim/          possession-level Monte Carlo simulator (and PBP research code)
+  odds/         optional Shin de-vig consensus report (no individual prices)
+  site/         Direction A static site: build.py, i18n.py, strings.py,
+                matchup.py, matchup_v2.py, pit_timeline.py, charts.py, og.py,
+                templates/, static/
   contract.py   canonical v1 schema validation and provenance
   contract_io.py unified v0/v1 reader
   ledger.py     append-only snapshot writer and SHA-256 manifest
+  playoffs.py   deterministic 10,000-trial season projection
+  feed.py       static RSS 2.0 feed generator (/feed.xml, /en/feed.xml)
   backtest.py   baseline.py   phase1.py   predict.py   grade.py   cli.py
-docs/           CONTRACT.md, LEDGER.md, audit/
+docs/           CONTRACT.md, LEDGER.md, ROADMAP.md, HANDOFF.md, audit/
 models/         kf_params.json (Kalman hyper-parameters per season, past data only)
 predictions/    immutable snapshots and MANIFEST.json
+pit/            live point-in-time JSONL archive and execution_log.jsonl
 results/        graded live picks
-reports/        baseline, backtest, Phase 1 and aggregate odds reports
+reports/        baseline, backtest, Phase 1, PBP hashes, audit JSONs
+scripts/        CI checks (check_site, validate_outputs, verify_integrity, check_baseline)
 ```
 
-MIT license. NFL data from [nflverse](https://github.com/nflverse) under CC-BY 4.0.
+MIT license. NFL data from [nflverse](https://github.com/nflverse) under CC BY 4.0. Weather archive from [Open-Meteo](https://open-meteo.com/) under CC BY 4.0.
