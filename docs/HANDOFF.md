@@ -4,11 +4,11 @@ Short, factual status of `main`. This is the shared state entry point for agents
 
 ## Last functional merge
 
-GitHub **#65**, `feat(site): display-only Matchup Card v2 lagged PBP rates` (last `src/` change; live on `game.html`). GitHub **#64**, `diag: Matchup Card v2 data-source, license, and signal audit (read-only)`. GitHub **#63**, `diag: offline weather feature ablation under the adopted PBP vintage`. GitHub **#61**, `fix(pit): add per-game execution log lists, Open-Meteo 429 retry/backoff, and step summary warnings`.
+GitHub **#68**, `docs(site): refresh README and add /metodo NO-GO changelog` (last `src/` change; live on `/metodo` and `/en/method`). GitHub **#70**, `diag(baseline): read-only audit of 14 wild-card games in baseline cache`. GitHub **#69**, `diag: offline playoff-leverage audit of late-season MODEL_ONLY error`. GitHub **#67**, `chore(site): add reproducible script to refresh Matchup Card v2 counts`.
 
 ## Maintenance
 
-`scripts/check_baseline.py --full` pins closed-season PBP hashes for 2015-2025 in `reports/pbp_closed_hashes.json` (adopted vintage `nflverse-pbp-2015-2025-2ba7582de4753104`, `docs/audit/pbp-vintage-phase-b.md`); E2 (**#38**) and P3.1 (**#43**) stay immutable under the prior vintage. Before publishing Week 17+, regenerate `src/ensemblitz/site/matchup_v2_counts.json` with completed PBP through Week 16 (and similarly before Week 18) or Matchup Card v2 omits incomplete weeks.
+`scripts/check_baseline.py --full` pins closed-season PBP hashes for 2015-2025 in `reports/pbp_closed_hashes.json` (adopted vintage `nflverse-pbp-2015-2025-2ba7582de4753104`, `docs/audit/pbp-vintage-phase-b.md`); E2 (**#38**) and P3.1 (**#43**) stay immutable under the prior vintage. Before publishing Week 17+, run `scripts/build_matchup_v2_counts.py --season 2026 --through-week 16 --out src/ensemblitz/site/matchup_v2_counts.json` (and `--through-week 17` before Week 18) or Matchup Card v2 omits incomplete weeks.
 
 ## Last weekly publication
 
@@ -16,21 +16,22 @@ GitHub **#65**, `feat(site): display-only Matchup Card v2 lagged PBP rates` (las
 
 ## Active phase
 
-Work through GitHub **#65** is on `main`: offline weather ablation (**#63**, NO-GO to production changes; `temp`/`wind` kept provisionally and historical PFR lookahead recorded as known technical debt that future PIT does not retroactively fix), matchup signals audit (**#64**, NO-GO to `P3.2b` and CC BY-SA families `true pressure`, `man/zone`, `coverage shell`, `blitz`; display-only GO for 5 CC BY 4.0 PBP families), and Matchup Card v2 (**#65**). `run_capture` logs per-game `unchanged_game_ids`/`empty_game_ids`, retries Open-Meteo 429 with bounded backoff (aborting if `Retry-After > 30 s`), and posts sanitized fail-soft warnings to `$GITHUB_STEP_SUMMARY`. `P3.1` (#43), `P3.2` redundant family (#58), `P3.2b` (#64), and weather ablation (#63) are NO-GO; `P3.0b` / E2 (#38) is FAIL.
+Work through GitHub **#70** is on `main`: reproducible Matchup Card v2 refresh script (**#67**, offline tests), `README.md` 2,133 vs 2,119 reconciliation plus bilingual `#changelog` NO-GO summary (**#68**), read-only playoff-leverage audit (**#69**, Display-only GO as approximate context, Modeling NO-GO; H1 `+0.0347`, H2 `-0.0290` driven by `eliminated_no_stakes`, H3 `+0.0766` `p < 0.0001`), and read-only 14 wild-card audit (**#70**, genuine 2018-2020 `WC` rows 4+4+6, 122 non-`REG` rows kept in cache/training, deltas vs market unchanged `+0.0240` vs `+0.0241` and `+0.0014` vs `+0.0014`, frozen baseline untouched). Closed NO-GO lines: `P3.1` (#43), `P3.2` redundant family (#58), weather ablation (#63), `P3.2b` (#64), playoff-leverage modeling (#69); `P3.0b` / E2 (#38) is FAIL.
 
 ## Next authorized phases
 
 Ordered with entry and exit gates in `docs/ROADMAP.md`:
-1. **Operational maintenance before Week 17+:** regenerate `src/ensemblitz/site/matchup_v2_counts.json` with PBP through Week 16 so Matchup Card v2 renders with complete lagged coverage.
-2. **PIT follow-ups:** post-4-to-6-week read-only PIT data-quality/coverage checkpoint; `injury` timeline waits for `>= 2` multi-capture weeks; `P2c` stays gated on an explicit contract/schema design review.
-3. **Parked until 2027 / offseason:** `P3.4` weather modeling, `P3.0a/E1`, further QB valuation, and `P4.4` explainer simulator.
+1. **Operational maintenance before Week 17/18:** run `scripts/build_matchup_v2_counts.py --season 2026 --through-week 16` before Week 17 publication (and `--through-week 17` before Week 18) to refresh `src/ensemblitz/site/matchup_v2_counts.json`.
+2. **Optional display-only site PR:** approximate Playoff Stakes / Rest-Risk flag from **#69** (GO for display-only context, not official clinch/elimination).
+3. **PIT follow-ups:** post-4-to-6-week read-only PIT data-quality/coverage checkpoint; `injury` timeline waits for `>= 2` multi-capture weeks; `P2c` stays gated on an explicit contract/schema design review.
+4. **Post-2026 / offseason:** versioned v2 baseline scoring `game_type == "REG"` only (**#70**), `P3.4` weather modeling, `P3.0a/E1`, further QB valuation, and `P4.4` explainer simulator.
 
 ## Site
 
-Direction A is live (IBM Plex Sans, Paper Mono, cobalt vs slate, games-first pages, `<details>` metric cards, `/metodo` glossary anchors, pure-CSS EPA bars, optional `app.js`/`theme.js`, bilingual `404.html`, static RSS at `/feed.xml` and `/en/feed.xml` with strict `:week:` `<guid>` check). `game.html` renders both a read-only PIT timeline (`starting_qb` + `weather` with per-source timestamps and Open-Meteo CC BY 4.0 credit; `injury` deferred) and display-only Matchup Card v2 (5 CC BY 4.0 PBP families, zero new JS, offline via `src/ensemblitz/site/matchup_v2_counts.json`, strict full-coverage omission, independent contract in `docs/CONTRACT.md`).
+Direction A is live (IBM Plex Sans, Paper Mono, cobalt vs slate, games-first pages, `<details>` metric cards, `/metodo` and `/en/method` glossary anchors plus `#changelog` NO-GO summary, pure-CSS EPA bars, optional `app.js`/`theme.js`, bilingual `404.html`, static RSS at `/feed.xml` and `/en/feed.xml` with strict `:week:` `<guid>` check). `game.html` renders a read-only PIT timeline (`starting_qb` + `weather`, Open-Meteo CC BY 4.0 credit; `injury` deferred) and display-only Matchup Card v2 (5 CC BY 4.0 PBP families, zero new JS, offline via `src/ensemblitz/site/matchup_v2_counts.json`, strict full-coverage omission, independent contract in `docs/CONTRACT.md`).
 
 ## Token
 
 `ENSEMBLITZ_GITHUB_TOKEN` is a fine-grained PAT scoped to this repo. It expires 2027-02-26. Renew it before then.
 
-Last updated: 2026-12-22
+Last updated: 2026-12-23
