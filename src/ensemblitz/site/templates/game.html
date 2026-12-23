@@ -28,6 +28,17 @@
 
 {% if g.legacy %}<p class="note-legacy">{{ icon('info') }}<span>{{ t('game.legacy') }}</span></p>{% endif %}
 {% if g.final %}<p class="empty"><b>{{ t('card.final', away=g.away, a=g.final.away, home=g.home, h=g.final.home) }}</b> {% if g.final.ok %}<span class="res is-hit">{{ t('card.hit') }}</span>{% else %}<span class="res is-miss">{{ t('card.miss') }}</span>{% endif %}</p>{% endif %}
+{% if stakes %}
+<section class="stakes-strip" aria-labelledby="stakes-h">
+  <h2 id="stakes-h">{{ t('stakes.h', week=stakes_week) }}</h2>
+  <ul class="stakes-list">
+  {% for side, s in (('away', stakes.away), ('home', stakes.home)) %}
+    <li class="stakes-item"><span class="tm-mark" data-team="{{ s.team }}" aria-hidden="true">{{ s.team }}</span> <span><b>{{ s.team }}:</b> {{ t('stakes.' + s.bucket) }} ({{ prob(s.prob) }}){% if s.bucket == 'high' %}, {{ t('stakes.high_note') }}{% endif %}</span></li>
+  {% endfor %}
+  </ul>
+  <p class="small">{{ t('stakes.note', week=stakes_week) }} <a href="{{ u('playoffs') }}">{{ t('stakes.link') }}</a></p>
+</section>
+{% endif %}
 
 {% if g.flag %}
 <section class="gap-alert" aria-labelledby="gap-h">

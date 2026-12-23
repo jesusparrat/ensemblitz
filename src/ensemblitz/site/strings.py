@@ -354,7 +354,7 @@ ES: dict[str, str] = {
     "mu2.m_third": "Conversión de tercer down",
     "mu2.m_rz_td": "Touchdown en viaje a zona roja",
     "mu2.league_avg": "Media liga",
-    "mu2.scale_note": "Cada fila usa la misma escala de 0 hasta el valor máximo mostrado; la marca vertical es la media de la liga con partidos previos.",
+    "mu2.scale_note": "Cada fila va de 0 al mayor valor entre su mínimo fijo y el máximo mostrado; la marca vertical es la media de la liga con partidos previos.",
     "mu2.pace_h": "Ritmo",
     "mu2.m_pace": "Jugadas de scrimmage por partido",
     "mu2.m_neutral": "Jugadas neutrales por partido",
@@ -1048,6 +1048,25 @@ ES: dict[str, str] = {
         "puntos porcentuales)."
     ),
     "lev.link": "Ver la proyección completa de la temporada",
+    "po.lev_h": "Qué se juega esta jornada",
+    "po.lev_lede": (
+        "Los 8 partidos de la semana {week} que más mueven la probabilidad simulada de llegar a "
+        "playoffs. Cada barra va de si pierde (círculo hueco) a si gana (punto relleno); son "
+        "simulaciones condicionadas con desempates aproximados."
+    ),
+    "po.lev_loss": "Si pierde",
+    "po.lev_win": "Si gana",
+    "po.lev_side": "{loss} si pierde, {win} si gana (+{swing} pp)",
+    "stakes.h": "Contexto de playoffs (semana {week})",
+    "stakes.low": "Sin opciones relevantes",
+    "stakes.race": "En plena lucha",
+    "stakes.high": "Posición relativamente asegurada",
+    "stakes.high_note": "el puesto o el descanso aún pueden cambiar",
+    "stakes.note": (
+        "Simulación condicionada con corte en la semana {week} y desempates aproximados. "
+        "No es una clasificación ni eliminación matemática oficial."
+    ),
+    "stakes.link": "Ver proyección de playoffs",
     "radar.h": "Modelo y mercado, partido a partido",
     "radar.lede": (
         "Cada fila es un partido. El eje es la probabilidad de victoria del local, de 0\u202f% a "
@@ -1467,7 +1486,7 @@ EN: dict[str, str] = {
     "mu2.m_third": "Third-down conversion",
     "mu2.m_rz_td": "Red-zone trip touchdown rate",
     "mu2.league_avg": "League avg",
-    "mu2.scale_note": "Each row uses one scale from 0 to the largest value shown; the vertical tick is the league average over prior games.",
+    "mu2.scale_note": "Each row runs from 0 to the larger of its fixed floor and the largest value shown; the vertical tick is the league average over prior games.",
     "mu2.pace_h": "Pace",
     "mu2.m_pace": "Scrimmage plays per game",
     "mu2.m_neutral": "Neutral-situation plays per game",
@@ -2137,6 +2156,25 @@ EN: dict[str, str] = {
         "{swing} percentage points)."
     ),
     "lev.link": "See the full season projection",
+    "po.lev_h": "What is at stake this week",
+    "po.lev_lede": (
+        "The 8 week {week} games that move simulated playoff odds the most. Each bar runs from "
+        "if-loss (hollow circle) to if-win (filled dot); these are conditional simulations with "
+        "approximate tiebreakers."
+    ),
+    "po.lev_loss": "If loss",
+    "po.lev_win": "If win",
+    "po.lev_side": "{loss} if loss, {win} if win (+{swing} pp)",
+    "stakes.h": "Playoff context (week {week})",
+    "stakes.low": "Out of contention",
+    "stakes.race": "In the race",
+    "stakes.high": "Playoff spot likely secured",
+    "stakes.high_note": "seed or bye may still move",
+    "stakes.note": (
+        "Conditional simulation through week {week} with approximate tiebreakers. "
+        "Not an official mathematical clinch or elimination determination."
+    ),
+    "stakes.link": "See playoff projection",
     "radar.h": "Model and market, game by game",
     "radar.lede": (
         "Each row is one game. The axis is the home team's win probability, from 0% to 100%. "

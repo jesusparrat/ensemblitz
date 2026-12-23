@@ -93,7 +93,7 @@ def prob_text(L: Lang, p: float) -> str:
     return L.pct(p)
 
 
-def _leverage_view(proj: PO.Projection, games: list[dict]) -> list[dict]:
+def _leverage_view(proj: PO.Projection, games: list[dict], limit: int = LEVERAGE_TOP) -> list[dict]:
     """Top games of the published week by playoff swing, in printed whole percentages."""
     kick = {g["id"]: g["kick_utc"] for g in games}
     out = []
@@ -111,7 +111,30 @@ def _leverage_view(proj: PO.Projection, games: list[dict]) -> list[dict]:
             continue
         shown = [sides[0]] + [x for x in sides[1:] if x["swing"] >= LEVERAGE_SECOND_SIDE_PTS]
         out.append({"id": lv["id"], "home": lv["home"], "away": lv["away"], "sides": shown})
-    return out[:LEVERAGE_TOP]
+    return out[:limit]
+
+
+def _team_stakes(proj: PO.Projection, team: str) -> dict | None:
+    """Display-only playoff contention context for one team from the current-cutoff projection."""
+    if proj.cutoff_week is None:
+        return None
+    row = proj.teams.get(team)
+    if not row or row.get("make_playoffs_prob") is None:
+        return None
+    p = float(row["make_playoffs_prob"])
+    if p <= 0.05:
+        bucket = "low"
+    elif p >= 0.95:
+        bucket = "high"
+    else:
+        bucket = "race"
+    return {
+        "team": team,
+        "bucket": bucket,
+        "prob": p,
+        "division": row.get("win_division_prob"),
+        "seed1": row.get("first_seed_prob"),
+    }
 
 
 def _projection_view(proj: PO.Projection, L: Lang) -> list[dict]:
@@ -1157,6 +1180,14 @@ class Site:
                 g["kick"] = L.kick(g["kick_utc"])
             pred = inputs["preds"][key]
             flagged = [g for g in games if g["flag"]]
+            is_cutoff = proj.cutoff_week is not None and key == (proj.season, proj.cutoff_week)
+            stakes_by_game = {}
+            if is_cutoff:
+                for g in games:
+                    away_s = _team_stakes(proj, g["away"])
+                    home_s = _team_stakes(proj, g["home"])
+                    if away_s and home_s:
+                        stakes_by_game[g["id"]] = {"away": away_s, "home": home_s}
             ctx = {
                 "season": key[0],
                 "week": key[1],
@@ -1174,9 +1205,10 @@ class Site:
                 "team_options": TEAM_OPTIONS,
                 "proof": proof,
                 "first_published": (inputs.get("freeze") or {}).get("weeks", {}).get(key),
-                "leverage": _leverage_view(proj, games)
-                if proj.cutoff_week is not None and key == (proj.season, proj.cutoff_week)
-                else [],
+                "leverage": _leverage_view(proj, games) if is_cutoff else [],
+                "stakes_by_game": stakes_by_game,
+                "stakes_week": proj.cutoff_week if is_cutoff else None,
+                "prob": lambda p: prob_text(L, p),
             }
             week_img = og.week_card_rel(key[0], key[1], L.code)
             self.render(
@@ -1243,6 +1275,9 @@ class Site:
                     card_v2=MU2.build_card_v2(
                         g["home"], g["away"], key[0], key[1], self.matchup_v2_counts
                     ),
+                    stakes=stakes_by_game.get(g["id"]),
+                    stakes_week=proj.cutoff_week if is_cutoff else None,
+                    prob=lambda p: prob_text(L, p),
                     season=key[0],
                     week=key[1],
                     facts=[fact_text(L, f) for f in g["facts"]],
@@ -1274,6 +1309,12 @@ class Site:
             og_description=L.text("po.desc"),
             proj=proj if has_season else None,
             conferences=_projection_view(proj, L) if has_season else [],
+            leverage=(
+                _leverage_view(proj, week_pages.get((proj.season, proj.cutoff_week), []), limit=8)
+                if has_season and proj.cutoff_week is not None
+                else []
+            ),
+            cutoff_week=proj.cutoff_week if has_season else None,
             prob=lambda p: prob_text(L, p),
             sims=count(proj.n_sims),
             games_left=proj.remaining_games,
