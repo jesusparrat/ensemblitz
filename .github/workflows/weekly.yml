@@ -195,3 +195,36 @@ jobs:
           if ! git push; then
             git fetch origin main && git rebase origin/main && git push
           fi
+  matchup:
+    # downstream of predict: display-only counts. continue-on-error keeps the
+    # workflow conclusion successful so pages.yml still deploys on workflow_run.
+    needs: predict
+    if: github.ref == 'refs/heads/main'
+    continue-on-error: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: main
+          persist-credentials: true  # job token (contents: write) for the counts push
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
+      - run: uv lock --check
+      - run: uv sync --frozen
+      - name: Refresh Matchup Card v2 counts from completed REG weeks
+        timeout-minutes: 10
+        run: uv run python scripts/refresh_matchup_v2_counts.py --fail-soft
+      - name: Commit matchup v2 counts
+        run: |
+          git config user.name "ensemblitz-bot"
+          git config user.email "ensemblitz-bot@users.noreply.github.com"
+          git add src/ensemblitz/site/matchup_v2_counts.json
+          if git diff --cached --quiet; then
+            echo "No matchup v2 count changes"
+            exit 0
+          fi
+          git commit -m "chore: weekly matchup v2 counts [skip ci]"
+          git fetch origin main && git rebase origin/main
+          if ! git push; then
+            git fetch origin main && git rebase origin/main && git push
+          fi

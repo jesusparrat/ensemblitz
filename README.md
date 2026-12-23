@@ -111,7 +111,7 @@ uv run --frozen python scripts/check_baseline.py --ref origin/main
 - Historical nflverse `temp` and `wind` are retrospective observations with unknown pre-game timestamps; 2026 outdoor unplayed games use default values (`58 F / 7 mph`). This is documented as known technical debt (`#59`, `#63`).
 - Starting QBs on future weeks come from the schedule until kickoff; late Thursday to Sunday changes arrive after the Tuesday run.
 - The simulator models possessions, not individual plays (no safeties, defensive touchdowns, clock management, or in-game injuries).
-- Matchup Card v2 requires regenerating `src/ensemblitz/site/matchup_v2_counts.json` before publishing Week 17+ so lagged `1..week-1` coverage stays complete.
+- Matchup Card v2 reads `src/ensemblitz/site/matchup_v2_counts.json`. The isolated `matchup` job in `weekly.yml` refreshes that file after every fully completed regular-season week so lagged `1..week-1` coverage stays complete.
 
 ## Documentation and forward plan
 
