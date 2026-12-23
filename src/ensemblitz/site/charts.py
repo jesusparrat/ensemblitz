@@ -211,3 +211,155 @@ def histogram_from_counts(
     return histogram(
         values, lo, hi, pick_side, marker, marker_label, left_label, right_label, label, split
     )
+
+
+def _shown_pct(x: float) -> int:
+    """Same whole-percent rounding the week cards print (``build.shown_pct``)."""
+    return int(f"{x * 100:.0f}")
+
+
+def week_radar(games: list[dict]) -> list[dict] | None:
+    """Home-win dumbbell rows, largest model-versus-market gap first.
+
+    ``p_win`` / ``mkt_win`` on the week cards are favourite probabilities. The radar
+    plots the matching home probabilities so every dot sits on a 0-100 home-win axis.
+    The printed gap is the subtraction of those two printed home percentages.
+    """
+    rows: list[dict] = []
+    for g in games:
+        p_home, mkt_home = g.get("p_home"), g.get("mkt_home")
+        if p_home is None or mkt_home is None:
+            continue
+        model_pct = _shown_pct(float(p_home))
+        mkt_pct = _shown_pct(float(mkt_home))
+        rows.append(
+            {
+                "id": g["id"],
+                "home": g["home"],
+                "away": g["away"],
+                "p_home": float(p_home),
+                "mkt_home": float(mkt_home),
+                "model_pct": model_pct,
+                "mkt_pct": mkt_pct,
+                "home_gap": model_pct - mkt_pct,
+                "diff": g.get("diff"),
+                "flag": bool(g.get("flag")),
+                "kick": g.get("kick"),
+                "final": g.get("final"),
+                "model_x": float(model_pct),
+                "mkt_x": float(mkt_pct),
+            }
+        )
+    if not rows:
+        return None
+    rows.sort(
+        key=lambda r: (
+            -(abs(r["diff"]) if r["diff"] is not None else abs(r["home_gap"])),
+            r["id"],
+        )
+    )
+    return rows
+
+
+def shap_waterfall(shap: dict | None) -> dict | None:
+    """Cumulative LightGBM margin steps: base, groups by |contribution|, prediction."""
+    if not isinstance(shap, dict):
+        return None
+    if shap.get("base_margin") is None or shap.get("pred_margin") is None:
+        return None
+    groups = shap.get("groups") or {}
+    if not isinstance(groups, dict):
+        return None
+    base = float(shap["base_margin"])
+    pred = float(shap["pred_margin"])
+    ordered = sorted(
+        ((str(k), float(v)) for k, v in groups.items()),
+        key=lambda kv: (-abs(kv[1]), kv[0]),
+    )
+    steps: list[dict] = [
+        {"kind": "base", "key": "base", "start": 0.0, "delta": base, "end": base},
+    ]
+    cum = base
+    for key, delta in ordered:
+        steps.append(
+            {"kind": "group", "key": key, "start": cum, "delta": delta, "end": cum + delta}
+        )
+        cum += delta
+    residue = pred - cum
+    if abs(residue) > 0.01:
+        steps.append(
+            {
+                "kind": "round",
+                "key": "round",
+                "start": cum,
+                "delta": residue,
+                "end": pred,
+            }
+        )
+        cum = pred
+    steps.append({"kind": "pred", "key": "pred", "start": 0.0, "delta": pred, "end": pred})
+    vals = [0.0]
+    for step in steps:
+        vals.extend((step["start"], step["end"]))
+    lo, hi = min(vals), max(vals)
+    pad = max(0.4, 0.08 * ((hi - lo) or 1.0))
+    lo, hi = lo - pad, hi + pad
+    span = hi - lo or 1.0
+
+    def xpos(v: float) -> float:
+        return 100.0 * (v - lo) / span
+
+    for step in steps:
+        x0, x1 = xpos(step["start"]), xpos(step["end"])
+        step["x"] = min(x0, x1)
+        step["w"] = abs(x1 - x0)
+        step["x_end"] = x1
+        step["positive"] = step["delta"] >= 0
+    return {
+        "steps": steps,
+        "base_margin": base,
+        "pred_margin": pred,
+        "group_sum": base + sum(delta for _, delta in ordered),
+        "residue": residue,
+        "zero_x": xpos(0.0),
+        "lo": lo,
+        "hi": hi,
+    }
+
+
+def stack_blend(stack: dict | None, headline_margin: float | None = None) -> dict | None:
+    """Margin weights and contributions for the no-market stack that builds the headline."""
+    if not isinstance(stack, dict):
+        return None
+    comps = stack.get("components") or []
+    weights = stack.get("margin_weights") or []
+    contribs = stack.get("margin_contributions") or {}
+    if not comps or len(weights) != len(comps):
+        return None
+    rows = []
+    for i, key in enumerate(comps):
+        if key not in contribs:
+            return None
+        contrib = float(contribs[key])
+        rows.append(
+            {
+                "key": str(key),
+                "weight": float(weights[i]),
+                "contrib": contrib,
+                "positive": contrib >= 0,
+            }
+        )
+    total = sum(r["contrib"] for r in rows)
+    peak = max((abs(r["contrib"]) for r in rows), default=0.0) or 1.0
+    for row in rows:
+        row["bar_pct"] = min(50.0, 50.0 * abs(row["contrib"]) / peak)
+    headline_gap = None
+    if headline_margin is not None:
+        headline_gap = float(headline_margin) - total
+    return {
+        "rows": rows,
+        "sum": total,
+        "prob_bias": stack.get("prob_bias"),
+        "headline_margin": headline_margin,
+        "headline_gap": headline_gap,
+    }

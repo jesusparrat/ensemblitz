@@ -1046,6 +1046,82 @@ ES: dict[str, str] = {
         "puntos porcentuales)."
     ),
     "lev.link": "Ver la proyección completa de la temporada",
+    "radar.h": "Modelo y mercado, partido a partido",
+    "radar.lede": (
+        "Cada fila es un partido. El eje es la probabilidad de victoria del local, de 0\u202f% a "
+        "100\u202f%. El punto hueco es el mercado; el punto lleno es el modelo. Orden: mayor "
+        "diferencia primero."
+    ),
+    "radar.mkt": "Mercado",
+    "radar.model": "Modelo",
+    "radar.gap_h": "Dif.",
+    "radar.axis_note": (
+        "Por encima de 50\u202f% el local es favorito; por debajo, el visitante. El código de la "
+        "derecha es el local. La cifra final es la resta de los dos porcentajes impresos."
+    ),
+    "radar.tip_model": "Modelo, victoria local {p}",
+    "radar.tip_mkt": "Mercado, victoria local {p}",
+    "radar.tip_gap": "Diferencia {d} puntos",
+    "radar.row_aria": (
+        "{away} en {home}: modelo {model} de victoria local, mercado {mkt}, diferencia {d} puntos"
+    ),
+    "shap.h": "De dónde sale el margen de LightGBM",
+    "shap.lede": (
+        "Solo el margen LightGBM, local menos visitante: positivo empuja hacia {home}, "
+        "negativo hacia {away}. No es el margen del titular ni la línea de mercado."
+    ),
+    "shap.vs_headline": (
+        "El margen LightGBM es {lgbm} puntos ({home} menos {away}). El margen impreso del "
+        "titular es {headline}."
+    ),
+    "shap.news_note": (
+        "Hay un ajuste de noticias aplicado a la mezcla con mercado. No entra en este "
+        "desglose de LightGBM ni en el número del titular."
+    ),
+    "shap.base": "Base (ventaja de campo)",
+    "shap.pred": "Predicción LightGBM",
+    "shap.round": "Redondeo",
+    "shap.base_desc": "Margen de partida de LightGBM antes de las variables del partido.",
+    "shap.pred_desc": "Margen final del componente LightGBM, local menos visitante.",
+    "shap.round_desc": "Residuo entre la suma de los grupos y el margen predicho, por redondeo.",
+    "shap.extra_desc": "Grupo de variables de LightGBM.",
+    "shap.tip_delta": "Aporte {d} puntos",
+    "shap.tip_cum": "Margen acumulado {v}",
+    "shap.fav_home": "Empuja hacia {team}",
+    "shap.fav_away": "Empuja hacia {team}",
+    "shap.read": (
+        "Las barras avanzan desde el total anterior. El cero está marcado. Positivo favorece "
+        "a {home}; negativo, a {away}."
+    ),
+    "shap.residue": "La suma y la predicción difieren en {v} por redondeo.",
+    "shap.raw_h": "Cifras exactas en el detalle técnico",
+    "shap.raw_note": (
+        "Las tablas exactas de LightGBM y del stack siguen en el detalle técnico, al final de la página."
+    ),
+    "grp_desc_pass_game": "Aporte del juego aéreo, medido con EPA de pase.",
+    "grp_desc_rush_game": "Aporte del juego terrestre, medido con EPA de carrera.",
+    "grp_desc_efficiency": "Aporte de la tasa de éxito de cada equipo.",
+    "grp_desc_qb": "Aporte del quarterback: EPA por dropback y cambios de titular.",
+    "grp_desc_team_strength": "Aporte de la fuerza previa de cada equipo, según Kalman y Elo.",
+    "grp_desc_situational": "Aporte de descanso, viaje, campo y clima.",
+    "blend.h": "Cómo se mezclan Elo, Kalman y LightGBM",
+    "blend.lede": (
+        "El margen del stack sin mercado es la suma de tres aportes. Cada aporte es el peso "
+        "del componente por su propio margen, local menos visitante. El margen impreso del "
+        "titular sale de los puntos esperados ya redondeados."
+    ),
+    "blend.tip_contrib": "Aporte al margen {d}",
+    "blend.tip_weight": "Peso {w}",
+    "blend.tip_sum": "Suma de aportes {v}",
+    "blend.sum": "Suma de aportes: {v} ({home} menos {away}).",
+    "blend.vs_printed": (
+        "El margen impreso del titular es {printed}, calculado con los puntos esperados ya "
+        "redondeados. La suma del stack es {sum}."
+    ),
+    "blend.prob_note": (
+        "La probabilidad del titular usa otra mezcla, en logit, más un sesgo. Esa cuenta está "
+        "en el detalle técnico."
+    ),
 }
 
 EN: dict[str, str] = {
@@ -2048,6 +2124,80 @@ EN: dict[str, str] = {
         "{swing} percentage points)."
     ),
     "lev.link": "See the full season projection",
+    "radar.h": "Model and market, game by game",
+    "radar.lede": (
+        "Each row is one game. The axis is the home team's win probability, from 0% to 100%. "
+        "The hollow dot is the market; the filled dot is the model. Largest gap first."
+    ),
+    "radar.mkt": "Market",
+    "radar.model": "Model",
+    "radar.gap_h": "Gap",
+    "radar.axis_note": (
+        "Above 50% the home team is favoured; below 50% the away team is. The code on the "
+        "right is the home team. The last figure is the subtraction of the two printed "
+        "percentages."
+    ),
+    "radar.tip_model": "Model, home win {p}",
+    "radar.tip_mkt": "Market, home win {p}",
+    "radar.tip_gap": "Gap {d} points",
+    "radar.row_aria": ("{away} at {home}: model {model} home win, market {mkt}, gap {d} points"),
+    "shap.h": "Where the LightGBM margin comes from",
+    "shap.lede": (
+        "LightGBM component margin only, home minus away: positive pushes toward {home}, "
+        "negative toward {away}. It is not the headline margin and not the market line."
+    ),
+    "shap.vs_headline": (
+        "The LightGBM margin is {lgbm} points ({home} minus {away}). The printed headline "
+        "margin is {headline}."
+    ),
+    "shap.news_note": (
+        "A news adjustment is applied to the market-anchored blend. It is not part of this "
+        "LightGBM breakdown or of the headline number."
+    ),
+    "shap.base": "Base (home-field baseline)",
+    "shap.pred": "LightGBM prediction",
+    "shap.round": "Rounding",
+    "shap.base_desc": "LightGBM starting margin before the game features.",
+    "shap.pred_desc": "Final LightGBM component margin, home minus away.",
+    "shap.round_desc": "Leftover between the group sum and the predicted margin, from rounding.",
+    "shap.extra_desc": "LightGBM feature group.",
+    "shap.tip_delta": "Contribution {d} points",
+    "shap.tip_cum": "Running margin {v}",
+    "shap.fav_home": "Pushes toward {team}",
+    "shap.fav_away": "Pushes toward {team}",
+    "shap.read": (
+        "Each bar starts at the previous total. Zero is marked. Positive favours {home}; "
+        "negative favours {away}."
+    ),
+    "shap.residue": "The sum and the prediction differ by {v} because of rounding.",
+    "shap.raw_h": "Exact figures in the technical detail",
+    "shap.raw_note": (
+        "The exact LightGBM and stack tables stay in the technical detail at the bottom of the page."
+    ),
+    "grp_desc_pass_game": "Contribution of the passing game, measured with pass EPA.",
+    "grp_desc_rush_game": "Contribution of the rushing game, measured with rush EPA.",
+    "grp_desc_efficiency": "Contribution of each team's success rate.",
+    "grp_desc_qb": "Contribution of the quarterback: EPA per dropback and starter changes.",
+    "grp_desc_team_strength": "Contribution of each team's prior strength, from Kalman and Elo.",
+    "grp_desc_situational": "Contribution of rest, travel, venue, and weather.",
+    "blend.h": "How Elo, Kalman, and LightGBM combine",
+    "blend.lede": (
+        "The no-market stack margin is the sum of three contributions. Each contribution is "
+        "the component weight times that component's own margin, home minus away. The printed "
+        "headline margin comes from the already rounded expected points."
+    ),
+    "blend.tip_contrib": "Margin contribution {d}",
+    "blend.tip_weight": "Weight {w}",
+    "blend.tip_sum": "Sum of contributions {v}",
+    "blend.sum": "Sum of contributions: {v} ({home} minus {away}).",
+    "blend.vs_printed": (
+        "The printed headline margin is {printed}, taken from the already rounded expected "
+        "points. The stack sum is {sum}."
+    ),
+    "blend.prob_note": (
+        "The headline win probability uses a separate logit mix plus a bias. That arithmetic "
+        "is in the technical detail."
+    ),
 }
 
 STRINGS = {"es": ES, "en": EN}

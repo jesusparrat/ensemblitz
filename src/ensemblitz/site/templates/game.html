@@ -142,6 +142,79 @@
 <p class="small">{{ t('game.qb_note') }}</p>
 {% endif %}
 
+{% if shap or blend %}
+<h2>{{ t('shap.h') }}</h2>
+{% if shap %}
+<p class="small shap-lede">{{ t('shap.lede', home=g.home, away=g.away) }}</p>
+{% if (shap.pred_margin - g.margin)|abs > 0.05 %}
+<p class="small">{{ t('shap.vs_headline', lgbm=signed(shap.pred_margin, 3), headline=signed(g.margin, 1), home=g.home, away=g.away) }}</p>
+{% endif %}
+{% if g.news_adjustment and g.news_adjustment.applied %}
+<p class="small">{{ t('shap.news_note') }}</p>
+{% endif %}
+<ol class="shap-list">
+{% for s in shap.steps %}
+  <li class="shap-row shap-{{ s.kind }}{{ ' is-pos' if s.positive else ' is-neg' }}"
+      data-chart-tip
+      tabindex="0"
+      data-tip-match="{% if s.kind == 'base' %}{{ t('shap.base') }}{% elif s.kind == 'pred' %}{{ t('shap.pred') }}{% elif s.kind == 'round' %}{{ t('shap.round') }}{% elif s.key in ('pass_game', 'rush_game', 'efficiency', 'qb', 'team_strength', 'situational') %}{{ t('grp_' + s.key) }}{% else %}{{ s.key }}{% endif %}"
+      data-tip-model="{{ t('shap.tip_delta', d=signed(s.delta, 3)) }}"
+      data-tip-mkt="{{ t('shap.tip_cum', v=signed(s.end, 3)) }}"
+      data-tip-gap="{% if s.end > 0.005 %}{{ t('shap.fav_home', team=g.home) }}{% elif s.end < -0.005 %}{{ t('shap.fav_away', team=g.away) }}{% else %}{{ t('even') }}{% endif %}"
+      data-tip-when="{% if s.kind == 'group' and s.key in ('pass_game', 'rush_game', 'efficiency', 'qb', 'team_strength', 'situational') %}{{ t('grp_desc_' + s.key) }}{% elif s.kind == 'base' %}{{ t('shap.base_desc') }}{% elif s.kind == 'pred' %}{{ t('shap.pred_desc') }}{% elif s.kind == 'round' %}{{ t('shap.round_desc') }}{% else %}{{ t('shap.extra_desc') }}{% endif %}">
+    <span class="shap-lab">{% if s.kind == 'base' %}{{ t('shap.base') }}{% elif s.kind == 'pred' %}{{ t('shap.pred') }}{% elif s.kind == 'round' %}{{ t('shap.round') }}{% elif s.key in ('pass_game', 'rush_game', 'efficiency', 'qb', 'team_strength', 'situational') %}{{ t('grp_' + s.key) }}{% else %}{{ s.key }}{% endif %}</span>
+    <svg class="shap-svg" viewBox="0 0 200 26" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+      <line class="shap-zero" x1="{{ '%.2f'|format(shap.zero_x * 2) }}" x2="{{ '%.2f'|format(shap.zero_x * 2) }}" y1="1" y2="25"/>
+      {% if not loop.last and s.kind != 'pred' %}
+      <line class="shap-join" x1="{{ '%.2f'|format(s.x_end * 2) }}" x2="{{ '%.2f'|format(s.x_end * 2) }}" y1="16" y2="26"/>
+      {% endif %}
+      <rect class="shap-bar" x="{{ '%.2f'|format(s.x * 2) }}" y="7" width="{{ '%.2f'|format([s.w * 2, 1.2]|max) }}" height="12"/>
+    </svg>
+    <span class="shap-val num">{{ signed(s.delta, 3) }}</span>
+  </li>
+{% endfor %}
+</ol>
+<p class="small">{{ t('shap.read', away=g.away, home=g.home) }}</p>
+{% if shap.residue|abs > 0.01 %}
+<p class="small">{{ t('shap.residue', v=signed(shap.residue, 3)) }}</p>
+{% endif %}
+{% endif %}
+
+{% if blend %}
+<h3 class="sub-h">{{ t('blend.h') }}</h3>
+<p class="small">{{ t('blend.lede') }}</p>
+<ul class="blend-list">
+{% for r in blend.rows %}
+  <li class="blend-row{{ ' is-pos' if r.positive else ' is-neg' }}"
+      data-chart-tip
+      tabindex="0"
+      data-tip-match="{{ t('comp_' + r.key) }}"
+      data-tip-model="{{ t('blend.tip_contrib', d=signed(r.contrib, 3)) }}"
+      data-tip-mkt="{{ t('blend.tip_weight', w=n(r.weight, 3)) }}"
+      data-tip-gap="{% if r.contrib > 0.0005 %}{{ t('shap.fav_home', team=g.home) }}{% elif r.contrib < -0.0005 %}{{ t('shap.fav_away', team=g.away) }}{% else %}{{ t('even') }}{% endif %}"
+      data-tip-when="{{ t('blend.tip_sum', v=signed(blend.sum, 3)) }}">
+    <span class="blend-lab">{{ t('comp_' + r.key) }}</span>
+    <span class="blend-track" aria-hidden="true">
+      {% if r.contrib < 0 %}<i class="neg" style="width:{{ '%.1f'|format(r.bar_pct) }}%"></i>{% elif r.contrib > 0 %}<i class="pos" style="width:{{ '%.1f'|format(r.bar_pct) }}%"></i>{% endif %}
+    </span>
+    <span class="blend-w num">{{ n(r.weight, 3) }}</span>
+    <span class="blend-c num">{{ signed(r.contrib, 3) }}</span>
+  </li>
+{% endfor %}
+</ul>
+<p class="small">{{ t('blend.sum', v=signed(blend.sum, 3), home=g.home, away=g.away) }}</p>
+{% if blend.headline_gap is not none and blend.headline_gap|abs > 0.05 %}
+<p class="small">{{ t('blend.vs_printed', printed=n(g.margin, 1), sum=n(blend.sum, 3)) }}</p>
+{% endif %}
+<p class="small">{{ t('blend.prob_note') }}</p>
+{% endif %}
+
+<details class="method-note">
+  <summary>{{ t('shap.raw_h') }}</summary>
+  <p class="small">{{ t('shap.raw_note') }}</p>
+</details>
+{% endif %}
+
 <h2>{{ t('game.market_h') }}</h2>
 <div class="cols2"><div>
   <dl class="facts">
@@ -240,7 +313,7 @@
   </dl>
   <p class="small">{{ t('game.ens_margin_note') }}</p>
   {% endif %}
-  {% if g.explanation %}
+  {% if g.explanation and g.explanation.stack and g.explanation.lgbm_shap %}
   {% set ex = g.explanation %}
   <h3 class="sub-h">{{ t('game.tech_stack_h') }}</h3>
   <table class="stack">

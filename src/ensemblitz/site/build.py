@@ -381,6 +381,7 @@ def _game(
         "legacy": legacy,
         "fav": fav,
         "pick_home": pick_home,
+        "p_home": ph,
         "p_win": p_win,
         "pts_home": hp,
         "pts_away": ap,
@@ -388,6 +389,7 @@ def _game(
         "margin_ok": agree,
         "total": total_d,
         "range": rng,
+        "mkt_home": mkt_home,
         "mkt_win": mkt_win,
         "mkt_n": mkt_n,
         "mkt_source": mkt_source,
@@ -402,6 +404,7 @@ def _game(
         "market": market_view,
         "why": _why(g, home, away, pick_home, abs(margin_d)),
         "explanation": expl,
+        "news_adjustment": g.get("news_adjustment"),
         "injury_cutoff_utc": inj_ctx["cutoff_utc"] if inj_ctx is not None else None,
         "facts": _facts(g),
         "absences": [
@@ -1167,6 +1170,7 @@ class Site:
                 "graded": [g for g in games if g["final"]],
                 "is_current": key == current,
                 "legacy": any(g["legacy"] for g in games),
+                "radar": charts.week_radar(games),
                 "team_options": TEAM_OPTIONS,
                 "proof": proof,
                 "first_published": (inputs.get("freeze") or {}).get("weeks", {}).get(key),
@@ -1222,6 +1226,17 @@ class Site:
                     ),
                     g=g,
                     charts=game_charts(g, L),
+                    shap=charts.shap_waterfall(
+                        (g.get("explanation") or {}).get("lgbm_shap")
+                        if isinstance(g.get("explanation"), dict)
+                        else None
+                    ),
+                    blend=charts.stack_blend(
+                        (g.get("explanation") or {}).get("stack")
+                        if isinstance(g.get("explanation"), dict)
+                        else None,
+                        g.get("margin"),
+                    ),
                     card=build_card(
                         g["explanation"], g["home"], g["away"], key[0], key[1], self.schedule
                     ),
