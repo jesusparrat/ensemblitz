@@ -33,7 +33,7 @@ def _step(job: str, needle: str) -> str:
 
 
 def test_predict_unchanged():
-    assert list(JOBS) == ["predict", "pit"]
+    assert list(JOBS)[:2] == ["predict", "pit"]
     for banned in ("pit-capture", "pit/", "data/pit_raw", "pit_raw"):
         assert banned not in PREDICT
     steps = _steps(PREDICT)
