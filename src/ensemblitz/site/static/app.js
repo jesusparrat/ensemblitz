@@ -339,23 +339,47 @@
     });
   });
 
-  // Chart tips: progressive enhancement. Rows stay readable with JS off.
+  // Chart tips: progressive enhancement (WCAG 2.2 SC 1.4.13). Rows stay readable with JS off.
   const tipHosts = Array.from(document.querySelectorAll("[data-chart-tip]"));
   if (tipHosts.length) {
     const tip = document.createElement("div");
+    tip.id = "chart-tip-live";
     tip.className = "chart-tip";
     tip.hidden = true;
     tip.setAttribute("role", "tooltip");
     document.body.appendChild(tip);
-    const place = (el, x, y) => {
+    let activeHost = null;
+    let hideTimer = null;
+    const cancelHide = () => {
+      if (hideTimer !== null) {
+        clearTimeout(hideTimer);
+        hideTimer = null;
+      }
+    };
+    const clearDescribedBy = () => {
+      if (activeHost && activeHost.getAttribute("aria-describedby") === tip.id) {
+        activeHost.removeAttribute("aria-describedby");
+      }
+      activeHost = null;
+    };
+    const hideNow = () => {
+      cancelHide();
+      tip.hidden = true;
+      clearDescribedBy();
+    };
+    const scheduleHide = () => {
+      cancelHide();
+      hideTimer = setTimeout(hideNow, 150);
+    };
+    const place = (x, y) => {
       const pad = 12;
       tip.hidden = false;
       const w = tip.offsetWidth;
       const h = tip.offsetHeight;
-      let left = x + 14;
-      let top = y + 14;
-      if (left + w > window.innerWidth - pad) left = x - w - 14;
-      if (top + h > window.innerHeight - pad) top = y - h - 14;
+      let left = x + 10;
+      let top = y + 10;
+      if (left + w > window.innerWidth - pad) left = x - w - 10;
+      if (top + h > window.innerHeight - pad) top = y - h - 10;
       left = Math.max(pad, Math.min(left, window.innerWidth - w - pad));
       top = Math.max(pad, Math.min(top, window.innerHeight - h - pad));
       tip.style.left = left + "px";
@@ -375,22 +399,30 @@
       });
     };
     const show = (el, ev) => {
+      cancelHide();
+      if (activeHost !== el) {
+        clearDescribedBy();
+        activeHost = el;
+        el.setAttribute("aria-describedby", tip.id);
+      }
       fill(el);
       const r = el.getBoundingClientRect();
-      const x = ev && ev.clientX ? ev.clientX : r.left + r.width / 2;
-      const y = ev && ev.clientY ? ev.clientY : r.bottom;
-      place(el, x, y);
+      const x = ev && typeof ev.clientX === "number" && ev.clientX ? ev.clientX : r.left + r.width / 2;
+      const y = ev && typeof ev.clientY === "number" && ev.clientY ? ev.clientY : r.bottom;
+      place(x, y);
     };
-    const hide = () => { tip.hidden = true; };
+    tip.addEventListener("mouseenter", cancelHide);
+    tip.addEventListener("pointerenter", cancelHide);
+    tip.addEventListener("mouseleave", scheduleHide);
+    tip.addEventListener("pointerleave", scheduleHide);
     tipHosts.forEach((el) => {
       el.addEventListener("mouseenter", (ev) => show(el, ev));
-      el.addEventListener("mousemove", (ev) => { if (!tip.hidden) place(el, ev.clientX, ev.clientY); });
-      el.addEventListener("mouseleave", hide);
+      el.addEventListener("mouseleave", scheduleHide);
       el.addEventListener("focus", (ev) => show(el, ev));
-      el.addEventListener("blur", hide);
+      el.addEventListener("blur", hideNow);
     });
-    document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") hide(); });
-    window.addEventListener("scroll", hide, { passive: true });
+    document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") hideNow(); });
+    window.addEventListener("scroll", hideNow, { passive: true });
   }
 
   // Countdown to the next kickoff (the HTML already carries the kickoff time).

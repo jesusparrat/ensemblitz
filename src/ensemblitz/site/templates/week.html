@@ -74,7 +74,7 @@
   </p>
   <div class="radar-scale" aria-hidden="true">
     <span class="radar-scale-lab"></span>
-    <span class="radar-scale-track"><span>0%</span><span>50%</span><span>100%</span></span>
+    <span class="radar-scale-track"><span>0%</span><span class="radar-scale-mid">50%</span><span>100%</span></span>
     <span class="radar-scale-gap">{{ t('radar.gap_h') }}</span>
   </div>
   <p class="small">{{ t('radar.axis_note') }}</p>
@@ -90,14 +90,14 @@
          data-tip-when="{% if r.final %}{{ t('card.final', away=r.away, a=r.final.away, home=r.home, h=r.final.home) }}{% elif r.kick %}{{ r.kick.day }}, {{ r.kick.time }}{% if lang == 'en' %} ET{% endif %}{% endif %}"
          aria-label="{{ tx('radar.row_aria', away=r.away, home=r.home, model=pct(r.p_home), mkt=pct(r.mkt_home), d=signed(r.home_gap, 0)) }}">
         <span class="radar-lab"><span class="radar-away">{{ r.away }}</span> <em>{{ t('card.at') }}</em> <span class="radar-home">{{ r.home }}</span></span>
-        <svg class="radar-svg" viewBox="0 0 200 28" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
-          <line class="radar-grid" x1="50" x2="50" y1="4" y2="24"/>
-          <line class="radar-grid" x1="150" x2="150" y1="4" y2="24"/>
-          <line class="radar-mid" x1="100" x2="100" y1="2" y2="26"/>
-          <line class="radar-link" x1="{{ '%.2f'|format(r.mkt_x * 2) }}" x2="{{ '%.2f'|format(r.model_x * 2) }}" y1="14" y2="14"/>
-          <circle class="radar-dot-mkt" cx="{{ '%.2f'|format(r.mkt_x * 2) }}" cy="14" r="5"/>
-          <circle class="radar-dot-model" cx="{{ '%.2f'|format(r.model_x * 2) }}" cy="14" r="5.5"/>
-        </svg>
+        <span class="radar-track" aria-hidden="true">
+          <i class="radar-grid" style="left:25%"></i>
+          <i class="radar-grid" style="left:75%"></i>
+          <i class="radar-mid" style="left:50%"></i>
+          <i class="radar-link" style="left:{{ '%.2f'|format(r.link_x) }}%;width:{{ '%.2f'|format(r.link_w) }}%"></i>
+          <i class="radar-dot radar-dot-mkt" style="left:{{ '%.2f'|format(r.mkt_x) }}%"></i>
+          <i class="radar-dot radar-dot-model" style="left:{{ '%.2f'|format(r.model_x) }}%"></i>
+        </span>
         <span class="radar-delta num">{{ signed(r.home_gap, 0) }}</span>
       </a>
     </li>

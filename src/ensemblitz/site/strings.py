@@ -1078,10 +1078,12 @@ ES: dict[str, str] = {
         "Hay un ajuste de noticias aplicado a la mezcla con mercado. No entra en este "
         "desglose de LightGBM ni en el número del titular."
     ),
-    "shap.base": "Base (ventaja de campo)",
+    "shap.base": "Valor base de LightGBM",
     "shap.pred": "Predicción LightGBM",
     "shap.round": "Redondeo",
-    "shap.base_desc": "Margen de partida de LightGBM antes de las variables del partido.",
+    "shap.base_desc": (
+        "Valor de partida de la predicción de LightGBM antes de sumar los aportes de las variables."
+    ),
     "shap.pred_desc": "Margen final del componente LightGBM, local menos visitante.",
     "shap.round_desc": "Residuo entre la suma de los grupos y el margen predicho, por redondeo.",
     "shap.extra_desc": "Grupo de variables de LightGBM.",
@@ -1109,6 +1111,13 @@ ES: dict[str, str] = {
         "El margen del stack sin mercado es la suma de tres aportes. Cada aporte es el peso "
         "del componente por su propio margen, local menos visitante. El margen impreso del "
         "titular sale de los puntos esperados ya redondeados."
+    ),
+    "blend.col_comp": "Componente",
+    "blend.col_weight": "Peso",
+    "blend.col_contrib": "Aporte",
+    "blend.bar_note": (
+        "Las barras muestran la magnitud relativa entre los tres componentes, no porcentajes del "
+        "margen final."
     ),
     "blend.tip_contrib": "Aporte al margen {d}",
     "blend.tip_weight": "Peso {w}",
@@ -2154,10 +2163,10 @@ EN: dict[str, str] = {
         "A news adjustment is applied to the market-anchored blend. It is not part of this "
         "LightGBM breakdown or of the headline number."
     ),
-    "shap.base": "Base (home-field baseline)",
+    "shap.base": "LightGBM baseline",
     "shap.pred": "LightGBM prediction",
     "shap.round": "Rounding",
-    "shap.base_desc": "LightGBM starting margin before the game features.",
+    "shap.base_desc": "LightGBM starting prediction value before adding feature contributions.",
     "shap.pred_desc": "Final LightGBM component margin, home minus away.",
     "shap.round_desc": "Leftover between the group sum and the predicted margin, from rounding.",
     "shap.extra_desc": "LightGBM feature group.",
@@ -2185,6 +2194,13 @@ EN: dict[str, str] = {
         "The no-market stack margin is the sum of three contributions. Each contribution is "
         "the component weight times that component's own margin, home minus away. The printed "
         "headline margin comes from the already rounded expected points."
+    ),
+    "blend.col_comp": "Component",
+    "blend.col_weight": "Weight",
+    "blend.col_contrib": "Contrib.",
+    "blend.bar_note": (
+        "The bars show relative magnitude among the three components, not percentages of the "
+        "final margin."
     ),
     "blend.tip_contrib": "Margin contribution {d}",
     "blend.tip_weight": "Weight {w}",
