@@ -44,7 +44,7 @@ flowchart LR
 
 ## Backtest baseline (2018 to 2025)
 
-Strict walk-forward over **2,133 decided regular-season games** (2,141 played; 8 ties excluded from probabilistic scoring) on adopted PBP vintage `nflverse-pbp-2015-2025-2ba7582de4753104` ([`reports/BASELINE.md`](reports/BASELINE.md), [`reports/baseline_2018_2025.json`](reports/baseline_2018_2025.json)):
+Strict walk-forward using the historical cache `reports/baseline_components.parquet`, which holds **2,133 decided games** from 2018-2025 (2,141 played; 8 ties excluded from probabilistic scoring), including 14 wild-card games from 2018-2020 (4 in 2018, 4 in 2019, 6 in 2020) entered via the historical `week <= 18` filter. Analyses restricted to regular season exclude those 14 games and use 2,119 decided games; the frozen baseline is untouched pending a separate read-only impact audit. Adopted PBP vintage: `nflverse-pbp-2015-2025-2ba7582de4753104` ([`reports/BASELINE.md`](reports/BASELINE.md), [`reports/baseline_2018_2025.json`](reports/baseline_2018_2025.json)):
 
 | Source | Accuracy | Brier | Log loss |
 |---|---:|---:|---:|
