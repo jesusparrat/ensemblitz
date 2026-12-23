@@ -270,24 +270,41 @@ def test_partial_or_unreconciled_explanation_hides_only_affected_chart(tmp_path)
 
     full = _sample_explanation()
 
-    # stack only -> blend renders, waterfall omitted.
+    # stack only -> blend renders with h2=blend.h, no shap.h, no duplicate h3.
     stack_payload = {k: v for k, v in full.items() if k != "lgbm_shap"}
-    stack_only, _, _ = _build_v1_game(tmp_path, "stack_only", stack_payload)
+    stack_only, stack_only_en, _ = _build_v1_game(tmp_path, "stack_only", stack_payload)
     assert 'class="blend-list"' in stack_only
     assert 'class="shap-list"' not in stack_only
+    assert "<h2>Cómo se mezclan Elo, Kalman y LightGBM</h2>" in stack_only
+    assert "De dónde sale el margen de LightGBM" not in stack_only
+    assert '<h3 class="sub-h">Cómo se mezclan Elo, Kalman y LightGBM</h3>' not in stack_only
+    assert "<h2>How Elo, Kalman, and LightGBM combine</h2>" in stack_only_en
+    assert "Where the LightGBM margin comes from" not in stack_only_en
 
-    # lgbm_shap only -> waterfall renders, blend omitted.
+    # lgbm_shap only -> waterfall renders with h2=shap.h, blend omitted.
     shap_payload = {k: v for k, v in full.items() if k != "stack"}
     shap_only, _, _ = _build_v1_game(tmp_path, "shap_only", shap_payload)
     assert 'class="shap-list"' in shap_only
     assert 'class="blend-list"' not in shap_only
+    assert "<h2>De dónde sale el margen de LightGBM</h2>" in shap_only
 
-    # Unreconciled lgbm_shap (residue > SHAP_ROUNDING_TOL) + valid stack -> only waterfall omitted.
+    # Unreconciled lgbm_shap (residue > SHAP_ROUNDING_TOL) + valid stack -> only waterfall omitted,
+    # and blend heading promotes to h2 with no duplicate h3.
     bad_shap = dict(full["lgbm_shap"], pred_margin=full["lgbm_shap"]["pred_margin"] + 0.5)
     mixed_payload = dict(full, lgbm_shap=bad_shap)
     mixed, _, _ = _build_v1_game(tmp_path, "bad_shap", mixed_payload)
     assert 'class="blend-list"' in mixed
     assert 'class="shap-list"' not in mixed
+    assert "<h2>Cómo se mezclan Elo, Kalman y LightGBM</h2>" in mixed
+    assert "De dónde sale el margen de LightGBM" not in mixed
+    assert '<h3 class="sub-h">Cómo se mezclan Elo, Kalman y LightGBM</h3>' not in mixed
+
+    # Both shap and blend -> h2=shap.h and h3=blend.h.
+    both_es, both_en, _ = _build_v1_game(tmp_path, "both_ok", full)
+    assert "<h2>De dónde sale el margen de LightGBM</h2>" in both_es
+    assert '<h3 class="sub-h">Cómo se mezclan Elo, Kalman y LightGBM</h3>' in both_es
+    assert "<h2>Where the LightGBM margin comes from</h2>" in both_en
+    assert '<h3 class="sub-h">How Elo, Kalman, and LightGBM combine</h3>' in both_en
 
 
 def test_chart_copy_has_no_em_dash():

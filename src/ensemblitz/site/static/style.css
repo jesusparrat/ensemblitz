@@ -30,6 +30,112 @@
     --hit: #5FBF8A; --miss: #EE7C84; --warn: #D98E1F; --mkt: #A8B3C2; --model: #7BA4E8; color-scheme: dark;
   }
 }
+
+/* Curated 32-team franchise accents (exempt from base UI anti-beige/anti-purple; checked by check_team_colors). */
+[data-team="ARI"] { --tm: #97233F; --tm-ink: #FFFFFF; }
+[data-team="ATL"] { --tm: #A71930; --tm-ink: #FFFFFF; }
+[data-team="BAL"] { --tm: #241773; --tm-ink: #FFFFFF; }
+[data-team="BUF"] { --tm: #00338D; --tm-ink: #FFFFFF; }
+[data-team="CAR"] { --tm: #006A96; --tm-ink: #FFFFFF; }
+[data-team="CHI"] { --tm: #0B162A; --tm-ink: #FFFFFF; }
+[data-team="CIN"] { --tm: #B83B0A; --tm-ink: #FFFFFF; }
+[data-team="CLE"] { --tm: #311D00; --tm-ink: #FFFFFF; }
+[data-team="DAL"] { --tm: #041E42; --tm-ink: #FFFFFF; }
+[data-team="DEN"] { --tm: #B83A14; --tm-ink: #FFFFFF; }
+[data-team="DET"] { --tm: #005A8B; --tm-ink: #FFFFFF; }
+[data-team="GB"] { --tm: #203731; --tm-ink: #FFFFFF; }
+[data-team="HOU"] { --tm: #03202F; --tm-ink: #FFFFFF; }
+[data-team="IND"] { --tm: #002C5F; --tm-ink: #FFFFFF; }
+[data-team="JAX"] { --tm: #006778; --tm-ink: #FFFFFF; }
+[data-team="KC"] { --tm: #B8152E; --tm-ink: #FFFFFF; }
+[data-team="LA"] { --tm: #003594; --tm-ink: #FFFFFF; }
+[data-team="LAC"] { --tm: #0065A8; --tm-ink: #FFFFFF; }
+[data-team="LV"] { --tm: #3E4348; --tm-ink: #FFFFFF; }
+[data-team="MIA"] { --tm: #006F78; --tm-ink: #FFFFFF; }
+[data-team="MIN"] { --tm: #4F2683; --tm-ink: #FFFFFF; }
+[data-team="NE"] { --tm: #002244; --tm-ink: #FFFFFF; }
+[data-team="NO"] { --tm: #78613A; --tm-ink: #FFFFFF; }
+[data-team="NYG"] { --tm: #0B2265; --tm-ink: #FFFFFF; }
+[data-team="NYJ"] { --tm: #125740; --tm-ink: #FFFFFF; }
+[data-team="PHI"] { --tm: #004C54; --tm-ink: #FFFFFF; }
+[data-team="PIT"] { --tm: #2C2C2E; --tm-ink: #FFFFFF; }
+[data-team="SEA"] { --tm: #002244; --tm-ink: #FFFFFF; }
+[data-team="SF"] { --tm: #AA0000; --tm-ink: #FFFFFF; }
+[data-team="TB"] { --tm: #A31C24; --tm-ink: #FFFFFF; }
+[data-team="TEN"] { --tm: #0C2340; --tm-ink: #FFFFFF; }
+[data-team="WAS"] { --tm: #5A1414; --tm-ink: #FFFFFF; }
+
+:root[data-theme="dark"] [data-team="ARI"] { --tm: #E05A78; --tm-ink: #0C1016; }
+:root[data-theme="dark"] [data-team="ATL"] { --tm: #E55A6B; --tm-ink: #0C1016; }
+:root[data-theme="dark"] [data-team="BAL"] { --tm: #8B7BE0; --tm-ink: #0C1016; }
+:root[data-theme="dark"] [data-team="BUF"] { --tm: #5E95EC; --tm-ink: #0C1016; }
+:root[data-theme="dark"] [data-team="CAR"] { --tm: #33A6D6; --tm-ink: #0C1016; }
+:root[data-theme="dark"] [data-team="CHI"] { --tm: #E07A3F; --tm-ink: #0C1016; }
+:root[data-theme="dark"] [data-team="CIN"] { --tm: #F0703B; --tm-ink: #0C1016; }
+:root[data-theme="dark"] [data-team="CLE"] { --tm: #E37438; --tm-ink: #0C1016; }
+:root[data-theme="dark"] [data-team="DAL"] { --tm: #6A94CE; --tm-ink: #0C1016; }
+:root[data-theme="dark"] [data-team="DEN"] { --tm: #F2743D; --tm-ink: #0C1016; }
+:root[data-theme="dark"] [data-team="DET"] { --tm: #4CA6D8; --tm-ink: #0C1016; }
+:root[data-theme="dark"] [data-team="GB"] { --tm: #5FA88A; --tm-ink: #0C1016; }
+:root[data-theme="dark"] [data-team="HOU"] { --tm: #E05A66; --tm-ink: #0C1016; }
+:root[data-theme="dark"] [data-team="IND"] { --tm: #5C95D6; --tm-ink: #0C1016; }
+:root[data-theme="dark"] [data-team="JAX"] { --tm: #38A8B8; --tm-ink: #0C1016; }
+:root[data-theme="dark"] [data-team="KC"] { --tm: #EC5A6E; --tm-ink: #0C1016; }
+:root[data-theme="dark"] [data-team="LA"] { --tm: #6397E8; --tm-ink: #0C1016; }
+:root[data-theme="dark"] [data-team="LAC"] { --tm: #46A7E0; --tm-ink: #0C1016; }
+:root[data-theme="dark"] [data-team="LV"] { --tm: #A5ACB5; --tm-ink: #0C1016; }
+:root[data-theme="dark"] [data-team="MIA"] { --tm: #32AEB8; --tm-ink: #0C1016; }
+:root[data-theme="dark"] [data-team="MIN"] { --tm: #A882DC; --tm-ink: #0C1016; }
+:root[data-theme="dark"] [data-team="NE"] { --tm: #6493C8; --tm-ink: #0C1016; }
+:root[data-theme="dark"] [data-team="NO"] { --tm: #C9AC74; --tm-ink: #0C1016; }
+:root[data-theme="dark"] [data-team="NYG"] { --tm: #688CE0; --tm-ink: #0C1016; }
+:root[data-theme="dark"] [data-team="NYJ"] { --tm: #4CA884; --tm-ink: #0C1016; }
+:root[data-theme="dark"] [data-team="PHI"] { --tm: #459DA6; --tm-ink: #0C1016; }
+:root[data-theme="dark"] [data-team="PIT"] { --tm: #D4A72C; --tm-ink: #0C1016; }
+:root[data-theme="dark"] [data-team="SEA"] { --tm: #68B358; --tm-ink: #0C1016; }
+:root[data-theme="dark"] [data-team="SF"] { --tm: #E6605A; --tm-ink: #0C1016; }
+:root[data-theme="dark"] [data-team="TB"] { --tm: #E65C63; --tm-ink: #0C1016; }
+:root[data-theme="dark"] [data-team="TEN"] { --tm: #5BA6DA; --tm-ink: #0C1016; }
+:root[data-theme="dark"] [data-team="WAS"] { --tm: #CF6C68; --tm-ink: #0C1016; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) [data-team="ARI"] { --tm: #E05A78; --tm-ink: #0C1016; }
+  :root:not([data-theme="light"]) [data-team="ATL"] { --tm: #E55A6B; --tm-ink: #0C1016; }
+  :root:not([data-theme="light"]) [data-team="BAL"] { --tm: #8B7BE0; --tm-ink: #0C1016; }
+  :root:not([data-theme="light"]) [data-team="BUF"] { --tm: #5E95EC; --tm-ink: #0C1016; }
+  :root:not([data-theme="light"]) [data-team="CAR"] { --tm: #33A6D6; --tm-ink: #0C1016; }
+  :root:not([data-theme="light"]) [data-team="CHI"] { --tm: #E07A3F; --tm-ink: #0C1016; }
+  :root:not([data-theme="light"]) [data-team="CIN"] { --tm: #F0703B; --tm-ink: #0C1016; }
+  :root:not([data-theme="light"]) [data-team="CLE"] { --tm: #E37438; --tm-ink: #0C1016; }
+  :root:not([data-theme="light"]) [data-team="DAL"] { --tm: #6A94CE; --tm-ink: #0C1016; }
+  :root:not([data-theme="light"]) [data-team="DEN"] { --tm: #F2743D; --tm-ink: #0C1016; }
+  :root:not([data-theme="light"]) [data-team="DET"] { --tm: #4CA6D8; --tm-ink: #0C1016; }
+  :root:not([data-theme="light"]) [data-team="GB"] { --tm: #5FA88A; --tm-ink: #0C1016; }
+  :root:not([data-theme="light"]) [data-team="HOU"] { --tm: #E05A66; --tm-ink: #0C1016; }
+  :root:not([data-theme="light"]) [data-team="IND"] { --tm: #5C95D6; --tm-ink: #0C1016; }
+  :root:not([data-theme="light"]) [data-team="JAX"] { --tm: #38A8B8; --tm-ink: #0C1016; }
+  :root:not([data-theme="light"]) [data-team="KC"] { --tm: #EC5A6E; --tm-ink: #0C1016; }
+  :root:not([data-theme="light"]) [data-team="LA"] { --tm: #6397E8; --tm-ink: #0C1016; }
+  :root:not([data-theme="light"]) [data-team="LAC"] { --tm: #46A7E0; --tm-ink: #0C1016; }
+  :root:not([data-theme="light"]) [data-team="LV"] { --tm: #A5ACB5; --tm-ink: #0C1016; }
+  :root:not([data-theme="light"]) [data-team="MIA"] { --tm: #32AEB8; --tm-ink: #0C1016; }
+  :root:not([data-theme="light"]) [data-team="MIN"] { --tm: #A882DC; --tm-ink: #0C1016; }
+  :root:not([data-theme="light"]) [data-team="NE"] { --tm: #6493C8; --tm-ink: #0C1016; }
+  :root:not([data-theme="light"]) [data-team="NO"] { --tm: #C9AC74; --tm-ink: #0C1016; }
+  :root:not([data-theme="light"]) [data-team="NYG"] { --tm: #688CE0; --tm-ink: #0C1016; }
+  :root:not([data-theme="light"]) [data-team="NYJ"] { --tm: #4CA884; --tm-ink: #0C1016; }
+  :root:not([data-theme="light"]) [data-team="PHI"] { --tm: #459DA6; --tm-ink: #0C1016; }
+  :root:not([data-theme="light"]) [data-team="PIT"] { --tm: #D4A72C; --tm-ink: #0C1016; }
+  :root:not([data-theme="light"]) [data-team="SEA"] { --tm: #68B358; --tm-ink: #0C1016; }
+  :root:not([data-theme="light"]) [data-team="SF"] { --tm: #E6605A; --tm-ink: #0C1016; }
+  :root:not([data-theme="light"]) [data-team="TB"] { --tm: #E65C63; --tm-ink: #0C1016; }
+  :root:not([data-theme="light"]) [data-team="TEN"] { --tm: #5BA6DA; --tm-ink: #0C1016; }
+  :root:not([data-theme="light"]) [data-team="WAS"] { --tm: #CF6C68; --tm-ink: #0C1016; }
+}
+
+.tm-mark { display: inline-grid; place-items: center; width: 26px; height: 26px; background: var(--tm); color: var(--tm-ink); border-radius: var(--r-s); font: 700 13px/1 var(--font-mono); letter-spacing: -.03em; flex: none; }
+.tm-bar { border-left: 4px solid var(--tm); }
+
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 16px; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 15px/1.5 var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
