@@ -44,6 +44,24 @@
   const games = Array.from(document.querySelectorAll(".game"));
   const groups = Array.from(document.querySelectorAll(".daygroup"));
   const emptyMsg = document.getElementById("filter-empty");
+  const radarRows = Array.from(document.querySelectorAll(".radar-row[data-game-id]"));
+  const radarSection = document.querySelector(".radar");
+
+  // Bidirectional hover/focus link between Week Radar rows and game cards.
+  const linkPairs = (sel, other) => {
+    document.querySelectorAll(sel).forEach((el) => {
+      const toggle = (on) => {
+        const id = el.dataset.gameId;
+        document.querySelectorAll(other + '[data-game-id="' + id + '"]').forEach((o) => o.classList.toggle("is-linked", on));
+      };
+      el.addEventListener("mouseenter", () => toggle(true));
+      el.addEventListener("mouseleave", () => toggle(false));
+      el.addEventListener("focusin", () => toggle(true));
+      el.addEventListener("focusout", () => toggle(false));
+    });
+  };
+  linkPairs(".radar-row[data-game-id]", ".game");
+  linkPairs(".game[data-game-id]", ".radar-row");
 
   if (games.length) {
     const state = { flag: false, day: null, team: false };
@@ -57,14 +75,22 @@
 
     const applyFilters = () => {
       let visibleCount = 0;
+      const passes = (g) =>
+        (!state.flag || g.dataset.flag === "1") &&
+        (!state.day || g.dataset.day === state.day) &&
+        (!state.team || matchesTeam(g, favTeam));
       games.forEach((g) => {
-        const okFlag = !state.flag || g.dataset.flag === "1";
-        const okDay = !state.day || g.dataset.day === state.day;
-        const okTeam = !state.team || matchesTeam(g, favTeam);
-        const show = okFlag && okDay && okTeam;
+        const show = passes(g);
         g.hidden = !show;
         if (show) visibleCount += 1;
       });
+      let radarVisible = 0;
+      radarRows.forEach((r) => {
+        const show = passes(r);
+        r.hidden = !show;
+        if (show) radarVisible += 1;
+      });
+      if (radarSection) radarSection.hidden = radarRows.length > 0 && radarVisible === 0;
       groups.forEach((d) => {
         d.hidden = !Array.from(d.querySelectorAll(".game")).some((g) => !g.hidden);
       });

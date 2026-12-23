@@ -93,24 +93,42 @@
 <h2>{{ t('mu2.h') }}</h2>
 <p class="small">{{ t('mu2.lede', week=week, through=card_v2.through_week) }}</p>
 <p class="small">{{ t('mu2.disclaimer') }}</p>
+{% set floors = {'sack': 0.15, 'qb_hit': 0.25, 'explosive': 0.25, 'third': 0.65, 'rz_td': 0.90, 'pace': 75.0, 'neutral_pace': 50.0} %}
+{% macro tape_row(key, label, lt, lv, rt, rv, lg, is_pace) %}
+{% set vals = [floors[key]] %}{% for v in (lv, rv, lg) if v is not none %}{% set _ = vals.append(v) %}{% endfor %}
+{% set mx = vals|max %}
+<li class="tape-row">
+  <p class="tape-metric">{{ label }}</p>
+  {% for tm, v in ((lt, lv), (rt, rv)) %}
+  <div class="tape-side" data-team="{{ tm }}">
+    <span class="tape-team">{{ tm }}</span>
+    <span class="tape-track">{% if v is not none %}<i class="tape-bar" style="width:{{ '%.2f'|format(v / mx * 100) }}%"></i>{% endif %}{% if lg is not none %}<i class="tape-tick" style="left:{{ '%.2f'|format(lg / mx * 100) }}%"></i>{% endif %}</span>
+    <b class="tape-val num">{% if v is none %}{{ t('na') }}{% elif is_pace %}{{ n(v, 1) }}{% else %}{{ pct(v, 1) }}{% endif %}</b>
+  </div>
+  {% endfor %}
+  <p class="tape-lg small">{{ t('mu2.league_avg') }}: <b class="num">{% if lg is none %}{{ t('na') }}{% elif is_pace %}{{ n(lg, 1) }}{% else %}{{ pct(lg, 1) }}{% endif %}</b></p>
+</li>
+{% endmacro %}
+<p class="small tape-scale">{{ t('mu2.scale_note') }}</p>
 {% for b in card_v2.blocks %}
 <h3 class="sub-h">{{ t('mu.block', off=b.off_team, dfn=b.def_team) }}</h3>
-<table class="fit mu2-table">
-<thead><tr><th>{{ t('mu.col_metric') }}</th><th>{{ t('mu2.col_off', team=b.off_team) }}</th><th>{{ t('mu2.col_def', team=b.def_team) }}</th></tr></thead>
-<tbody>
-{% for r in b.rows %}
-<tr><td>{{ t('mu2.m_' + r.key) }}</td><td>{% if r.off is none %}{{ t('na') }}{% else %}{{ pct(r.off, 1) }}{% endif %}</td><td>{% if r.def is none %}{{ t('na') }}{% else %}{{ pct(r.def, 1) }}{% endif %}</td></tr>
-{% endfor %}
-</tbody></table>
+<div class="tape-head">
+  <span><span class="tm-mark" data-team="{{ b.off_team }}" aria-hidden="true">{{ b.off_team }}</span> {{ t('mu2.col_off', team=b.off_team) }} <small>({{ t('mu2.n_games') }}: {{ card_v2.n_away if b.off_side == 'away' else card_v2.n_home }})</small></span>
+  <span><span class="tm-mark" data-team="{{ b.def_team }}" aria-hidden="true">{{ b.def_team }}</span> {{ t('mu2.col_def', team=b.def_team) }} <small>({{ t('mu2.n_games') }}: {{ card_v2.n_away if b.def_side == 'away' else card_v2.n_home }})</small></span>
+</div>
+<ul class="tape-list">
+{% for r in b.rows %}{{ tape_row(r.key, t('mu2.m_' + r.key), b.off_team, r.off, b.def_team, r.def, card_v2.league[r.key], false) }}{% endfor %}
+</ul>
 {% endfor %}
 <h3 class="sub-h">{{ t('mu2.pace_h') }}</h3>
-<table class="fit mu2-table">
-<thead><tr><th>{{ t('mu.col_metric') }}</th><th>{{ card_v2.away }}</th><th>{{ card_v2.home }}</th></tr></thead>
-<tbody>
-<tr><td>{{ t('mu2.m_pace') }}</td><td>{% if card_v2.pace.away.plays is none %}{{ t('na') }}{% else %}{{ n(card_v2.pace.away.plays, 1) }}{% endif %}</td><td>{% if card_v2.pace.home.plays is none %}{{ t('na') }}{% else %}{{ n(card_v2.pace.home.plays, 1) }}{% endif %}</td></tr>
-<tr><td>{{ t('mu2.m_neutral') }}</td><td>{% if card_v2.pace.away.neutral is none %}{{ t('na') }}{% else %}{{ n(card_v2.pace.away.neutral, 1) }}{% endif %}</td><td>{% if card_v2.pace.home.neutral is none %}{{ t('na') }}{% else %}{{ n(card_v2.pace.home.neutral, 1) }}{% endif %}</td></tr>
-<tr><td>{{ t('mu2.n_games') }}</td><td>{{ card_v2.n_away }}</td><td>{{ card_v2.n_home }}</td></tr>
-</tbody></table>
+<div class="tape-head">
+  <span><span class="tm-mark" data-team="{{ card_v2.away }}" aria-hidden="true">{{ card_v2.away }}</span> {{ card_v2.away }} <small>({{ t('mu2.n_games') }}: {{ card_v2.n_away }})</small></span>
+  <span><span class="tm-mark" data-team="{{ card_v2.home }}" aria-hidden="true">{{ card_v2.home }}</span> {{ card_v2.home }} <small>({{ t('mu2.n_games') }}: {{ card_v2.n_home }})</small></span>
+</div>
+<ul class="tape-list">
+{{ tape_row('pace', t('mu2.m_pace'), card_v2.away, card_v2.pace.away.plays, card_v2.home, card_v2.pace.home.plays, card_v2.league.pace, true) }}
+{{ tape_row('neutral_pace', t('mu2.m_neutral'), card_v2.away, card_v2.pace.away.neutral, card_v2.home, card_v2.pace.home.neutral, card_v2.league.neutral_pace, true) }}
+</ul>
 <details class="method-note">
   <summary>{{ t('mu2.how_h') }}</summary>
   <p class="small">{{ t('mu2.how_body') }}</p>

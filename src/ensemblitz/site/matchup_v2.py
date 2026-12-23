@@ -231,6 +231,17 @@ def lagged_team_rates(team_games: list[dict], season: int, week: int) -> dict[st
     return out
 
 
+def league_rates(team_games: list[dict], season: int, week: int) -> tuple[dict, int]:
+    """Pooled league rates (sum of numerators over sum of denominators), weeks before ``week``."""
+    bucket = _empty_bucket()
+    for row in team_games:
+        if int(row.get("season", -1)) != season or int(row.get("week", 0)) >= week:
+            continue
+        _add(bucket, row)
+    rates = {k: _rate(bucket[num], bucket[den]) for k, (num, den) in RATE_SPEC.items()}
+    return rates, int(bucket["n_games"])
+
+
 def _row(key: str, off: float | None, dfn: float | None) -> dict:
     return {"key": key, "off": off, "def": dfn, "kind": "pace" if key in PACE_KEYS else "rate"}
 
@@ -256,6 +267,8 @@ def build_card_v2(
         "n_away": None,
         "blocks": [],
         "pace": None,
+        "league": None,
+        "n_league_games": None,
     }
     valid = validate_counts(counts)
     if valid is None or valid["season"] != season or target_through is None:
@@ -287,6 +300,7 @@ def build_card_v2(
             "actual_through_week": actual_through,
             "coverage_complete": True,
         }
+    league, n_league = league_rates(team_games, season, week)
     blocks = []
     for off_side, def_side, off_team, def_team in (
         ("away", "home", away, home),
@@ -314,6 +328,8 @@ def build_card_v2(
         "n_home": home_r["n_games"],
         "n_away": away_r["n_games"],
         "blocks": blocks,
+        "league": league,
+        "n_league_games": n_league,
         "pace": {
             "away": {
                 "plays": away_r["off"]["pace"],
