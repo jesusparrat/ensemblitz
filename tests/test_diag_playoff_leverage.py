@@ -163,3 +163,11 @@ def test_asymmetric_game_separates_clinched_and_eliminated():
     assert row["asymmetric_game"] is True
     assert row["clinched_rest_risk"] is True
     assert row["eliminated_no_stakes"] is False
+
+
+def test_fmt_p_avoids_literal_zero():
+    assert DIAG.fmt_p(0.0) == "< 0.0001"
+    assert DIAG.fmt_p(0.00005) == "< 0.0001"
+    assert DIAG.fmt_p(0.0001) == "0.0001"
+    assert DIAG.fmt_p(0.0014) == "0.0014"
+    assert DIAG.fmt_p(None) == "NA"

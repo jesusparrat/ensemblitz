@@ -1005,6 +1005,14 @@ def fmt(x: float | None, digits: int = 4) -> str:
     return f"{x:.{digits}f}"
 
 
+def fmt_p(p: float | None) -> str:
+    if p is None:
+        return "NA"
+    if p < 0.0001:
+        return "< 0.0001"
+    return f"{p:.4f}"
+
+
 def fmt_ci(ci: list[float] | None, digits: int = 4) -> str:
     if not ci:
         return "NA"
@@ -1110,17 +1118,20 @@ def render_md(p: dict) -> str:
         "| test | estimate | 95% CI | bootstrap p | Holm p | n |",
         "|---|---:|---|---:|---:|---|",
         f"| H1 late minus earlier delta LL | {fmt(h1['diff'])} | {fmt_ci(h1['ci95'])} | "
-        f"{fmt(h1['p_boot'])} | {fmt(p['holm']['h1_late_minus_earlier_delta_ll'])} | "
+        f"{fmt_p(h1['p_boot'])} | {fmt_p(p['holm']['h1_late_minus_earlier_delta_ll'])} | "
         f"{h1['n_a']} vs {h1['n_b']} |",
         f"| H2 asymmetric minus balanced, final 3 | {fmt(h2['diff'])} | {fmt_ci(h2['ci95'])} | "
-        f"{fmt(h2['p_boot'])} | {fmt(p['holm']['h2_asymmetric_minus_balanced_delta_ll'])} | "
+        f"{fmt_p(h2['p_boot'])} | {fmt_p(p['holm']['h2_asymmetric_minus_balanced_delta_ll'])} | "
         f"{h2['n_a']} vs {h2['n_b']} |",
         f"| H3 slope, market minus model, final 3 | {fmt(h3['slope'])} | {fmt_ci(h3['slope_ci95'])} | "
-        f"{fmt(h3['p_boot'])} | {fmt(p['holm']['h3_slope_lev_asym_on_market_minus_model'])} | "
+        f"{fmt_p(h3['p_boot'])} | {fmt_p(p['holm']['h3_slope_lev_asym_on_market_minus_model'])} | "
         f"{h3['n']} |",
         f"| H4 placebo slope, weeks 10-12 | {fmt(h4['slope'])} | {fmt_ci(h4['slope_ci95'])} | "
-        f"{fmt(h4['p_boot'])} | {fmt(p['holm']['h4_placebo_slope_lev_asym_on_market_minus_model'])} | "
+        f"{fmt_p(h4['p_boot'])} | {fmt_p(p['holm']['h4_placebo_slope_lev_asym_on_market_minus_model'])} | "
         f"{h4['n']} |",
+        "",
+        f"Note: with {N_BOOT:,} bootstrap resamples, a tail count of 0 is reported as `< 0.0001` "
+        "rather than literal zero probability.",
         "",
         f"H1 MDE at 80% power (from CI width): `{fmt(h1['mde_80'])}`.",
         f"H2 MDE at 80% power: `{fmt(h2['mde_80'])}`. Final-3 decided n is "
