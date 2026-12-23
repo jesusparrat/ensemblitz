@@ -180,9 +180,9 @@ code { font: 400 13px var(--font-mono); background: var(--surface); padding: 1px
 .head .when { margin: var(--s3) 0 0; color: var(--ink-2); font-size: 15px; }
 .read { display: grid; grid-template-columns: repeat(3, auto); gap: var(--s5); justify-content: end; align-items: start; }
 .read.four { grid-template-columns: repeat(2, auto); gap: var(--s5) var(--s6); }
-.read b { display: block; font-family: var(--font-mono); font-weight: 600; font-size: 36px; line-height: .95; letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.read b { display: block; font-family: var(--font-mono); font-weight: 600; font-size: 36px; line-height: 1.06; letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .read b i { font: 500 15px var(--font-mono); font-style: normal; margin-left: 4px; color: var(--ink-2); }
-.read span { display: block; margin-top: 8px; font-size: 13px; line-height: 1.35; color: var(--ink-2); max-width: 16ch; }
+.read span { display: block; margin-top: 10px; font-size: 13px; line-height: 1.35; color: var(--ink-2); max-width: 16ch; }
 .read .hot { border-left: 4px solid var(--model); padding-left: 12px; }
 .read .mkt-read b { color: var(--mkt); }
 .read .model-read b { color: var(--model); }
@@ -263,7 +263,7 @@ h3 { margin: 0; font-weight: 700; font-size: 17px; line-height: 1.25; }
 .res.is-miss { color: var(--miss); }
 .win { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
 .win .who { font-weight: 700; font-size: 15px; line-height: 1; margin-right: auto; }
-.board { font-family: var(--font-mono); font-weight: 600; font-size: 32px; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; color: var(--model); }
+.board { font-family: var(--font-mono); font-weight: 600; font-size: 32px; line-height: 1.06; letter-spacing: -.03em; font-variant-numeric: tabular-nums; color: var(--model); }
 .win .pc { font-family: var(--font-mono); font-size: 15px; font-weight: 500; color: var(--ink-2); }
 .pbar { position: relative; height: 8px; margin: 8px 0; background: var(--cell-off); border: 1px solid var(--rule); }
 .pbar i { position: absolute; inset: 0 auto 0 0; background: var(--model); }
@@ -594,6 +594,24 @@ table.ledger td, table.ledger th { white-space: nowrap; }
   .reliability td:last-child { width: auto; }
   table.stack.calib tbody td:last-child .calbar { flex: 1; max-width: 60%; }
 }
+
+.tape-scale { margin: 8px 0; }
+.tape-head { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 14px; margin: 8px 0; }
+.tape-head > span { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.tape-head small { font-size: 13px; color: var(--ink-2); }
+.tape-list { list-style: none; margin: 0 0 16px; padding: 0; border-top: 1px solid var(--rule); }
+.tape-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+.tape-metric { grid-column: 1 / -1; margin: 0; font-size: 14px; color: var(--ink); }
+.tape-side { display: grid; grid-template-columns: 3.2ch 1fr auto; align-items: center; gap: 8px; min-width: 0; }
+.tape-team { font: 700 13px/1 var(--font-mono); color: var(--ink-2); }
+.tape-track { position: relative; display: block; height: 12px; background: var(--cell-off); border: 1px solid var(--rule); }
+.tape-bar { position: absolute; inset: 0 auto 0 0; background: var(--tm); }
+.tape-tick { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; z-index: 1; background: var(--ink); box-shadow: 0 0 0 1px var(--paper); }
+.tape-val { font: 600 14px/1 var(--font-mono); font-variant-numeric: tabular-nums; min-width: 6ch; text-align: right; }
+.tape-lg { grid-column: 1 / -1; margin: 0; }
+.game.is-linked, .radar-row.is-linked { box-shadow: inset 0 1px 0 var(--ink), inset 0 -1px 0 var(--ink), inset -1px 0 0 var(--ink); }
+.game h3 .tm-mark { margin-right: 4px; vertical-align: middle; }
+@media (max-width: 640px) { .tape-head, .tape-row { grid-template-columns: 1fr; } }
 
 /* season projections and playoff leverage */
 .head.proj h1 { font-size: clamp(32px, 5.4vw, 56px); line-height: .95; }

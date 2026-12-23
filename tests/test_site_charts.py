@@ -240,6 +240,10 @@ def test_week_and_game_pages_render_charts_in_both_languages(tmp_path):
     assert "Model and market, game by game" in en
     assert 'href="partido/2026_11_IND_HOU.html"' in es
     assert "2026_11_IND_HOU.html" in en
+    assert 'data-game-id="2026_11_IND_HOU"' in es
+    assert 'id="g-2026_11_IND_HOU"' in es
+    assert 'data-flag="' in es and 'data-home="HOU"' in es and 'data-away="IND"' in es
+    assert 'class="tm-mark" data-team="IND"' in es and 'class="tm-mark" data-team="HOU"' in es
     assert es.count('class="read-metrics"') == 1
 
     html, html_en, week = _build_v1_game(tmp_path, "v1_full", _sample_explanation())

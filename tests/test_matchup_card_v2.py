@@ -327,8 +327,14 @@ def test_card_renders_in_both_languages_with_credit_and_disclaimer(tmp_path, mon
         in es
     )
     assert "<strong>They do not enter the model's win probability or margin.</strong>" in en
-    assert 'class="fit mu2-table"' in es and 'class="fit mu2-table"' in en
-    assert 'class="stack mu2-table"' not in es and 'class="stack mu2-table"' not in en
+    assert 'class="tape-list"' in es and 'class="tape-list"' in en
+    assert 'class="tape-tick"' in es and 'class="tape-tick"' in en
+    assert 'class="tm-mark"' in es and 'class="tm-mark"' in en
+    assert STRINGS["es"]["mu2.league_avg"] in es
+    assert STRINGS["en"]["mu2.league_avg"] in en
+    assert STRINGS["es"]["mu2.scale_note"] in es
+    assert STRINGS["en"]["mu2.scale_note"] in en
+    assert "mu2-table" not in es and "mu2-table" not in en
     # CC BY 4.0 attribution and transformation notice in both languages.
     assert 'href="https://github.com/nflverse"' in es and 'href="https://github.com/nflverse"' in en
     assert 'href="https://creativecommons.org/licenses/by/4.0/"' in es
@@ -354,7 +360,92 @@ def test_card_renders_in_both_languages_with_credit_and_disclaimer(tmp_path, mon
             assert not re.search(banned, low), banned
         assert "\u2014" not in html
         section = html[html.index(STRINGS["es" if html is es else "en"]["mu2.h"]) :]
-        assert "<script" not in section.split("<h2>", 1)[0]
+        mu2_section = section.split("<h2>", 1)[0]
+        assert "\u2013" not in mu2_section
+        assert "<script" not in mu2_section
+
+
+def test_league_rates_are_pooled_and_strictly_lagged():
+    # Two prior weeks with unequal dropbacks so pooled rate differs from mean-of-means.
+    rows = [
+        {
+            "game_id": "2026_01_HOU_IND",
+            "season": 2026,
+            "week": 1,
+            "team": "HOU",
+            "opp": "IND",
+            "n_dropbacks": 10,
+            "n_sacks": 1,
+            "n_qb_hits": 2,
+            "n_scrim": 20,
+            "n_explosive": 2,
+            "n_third": 4,
+            "n_third_conv": 1,
+            "n_rz_trips": 2,
+            "n_rz_td": 1,
+            "n_plays": 60,
+            "n_neutral": 30,
+        },
+        {
+            "game_id": "2026_01_HOU_IND",
+            "season": 2026,
+            "week": 1,
+            "team": "IND",
+            "opp": "HOU",
+            "n_dropbacks": 40,
+            "n_sacks": 8,
+            "n_qb_hits": 10,
+            "n_scrim": 60,
+            "n_explosive": 10,
+            "n_third": 12,
+            "n_third_conv": 6,
+            "n_rz_trips": 4,
+            "n_rz_td": 3,
+            "n_plays": 70,
+            "n_neutral": 40,
+        },
+        # Week 2 must be excluded when predicting week 2.
+        {
+            "game_id": "2026_02_HOU_IND",
+            "season": 2026,
+            "week": 2,
+            "team": "HOU",
+            "opp": "IND",
+            "n_dropbacks": 50,
+            "n_sacks": 25,
+            "n_qb_hits": 30,
+            "n_scrim": 50,
+            "n_explosive": 25,
+            "n_third": 10,
+            "n_third_conv": 10,
+            "n_rz_trips": 5,
+            "n_rz_td": 5,
+            "n_plays": 100,
+            "n_neutral": 80,
+        },
+    ]
+    counts = {
+        "season": 2026,
+        "weeks": [1, 2],
+        "max_week_included": 2,
+        "n_team_games": len(rows),
+        "team_games": rows,
+    }
+    card = V2.build_card_v2("IND", "HOU", 2026, 2, counts)
+    assert card["available"] is True
+    assert card["n_league_games"] == 2
+    assert card["league"]["sack"] == (1 + 8) / (10 + 40)
+    assert card["league"]["qb_hit"] == (2 + 10) / (10 + 40)
+    assert card["league"]["explosive"] == (2 + 10) / (20 + 60)
+    assert card["league"]["third"] == (1 + 6) / (4 + 12)
+    assert card["league"]["rz_td"] == (1 + 3) / (2 + 4)
+    assert card["league"]["pace"] == (60 + 70) / 2
+    assert card["league"]["neutral_pace"] == (30 + 40) / 2
+
+    unavailable = V2.build_card_v2("IND", "HOU", 2026, 1, counts)
+    assert unavailable["available"] is False
+    assert unavailable["league"] is None
+    assert unavailable["n_league_games"] is None
 
 
 def test_card_omitted_when_counts_are_absent(tmp_path, monkeypatch):
@@ -362,6 +453,7 @@ def test_card_omitted_when_counts_are_absent(tmp_path, monkeypatch):
     pages = _pages(_build(tmp_path, week=12))
     assert STRINGS["es"]["mu2.h"] not in pages["es"]
     assert STRINGS["en"]["mu2.h"] not in pages["en"]
+    assert "tape-list" not in pages["es"]
     assert "mu2-table" not in pages["es"]
 
 
@@ -369,6 +461,7 @@ def test_week_one_page_omits_the_card(tmp_path, monkeypatch):
     monkeypatch.setattr("ensemblitz.site.build.MU2.load_counts", lambda path=None: _counts([1]))
     pages = _pages(_build(tmp_path, week=1), week=1)
     assert STRINGS["es"]["mu2.h"] not in pages["es"]
+    assert "tape-list" not in pages["en"]
     assert "mu2-table" not in pages["en"]
 
 

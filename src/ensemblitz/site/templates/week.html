@@ -78,9 +78,10 @@
     <span class="radar-scale-gap">{{ t('radar.gap_h') }}</span>
   </div>
   <p class="small">{{ t('radar.axis_note') }}</p>
+  {% set day_of = {} %}{% for d in days %}{% for g in d.games %}{% set _ = day_of.update({g.id: d.id}) %}{% endfor %}{% endfor %}
   <ol class="radar-list">
   {% for r in radar %}
-    <li class="radar-row{{ ' is-flagged' if r.flag }}">
+    <li class="radar-row{{ ' is-flagged' if r.flag }}" data-game-id="{{ r.id }}" data-flag="{{ 1 if r.flag else 0 }}" data-day="{{ day_of.get(r.id, '') }}" data-home="{{ r.home }}" data-away="{{ r.away }}">
       <a href="{{ u('game', r.id) }}"
          data-chart-tip
          data-tip-match="{{ r.away }} {{ t('card.at') }} {{ r.home }}"
@@ -132,10 +133,10 @@
   <div class="cols" aria-hidden="true"><span>{{ t('cols.time') }}</span><span>{{ t('cols.game') }}</span><span>{{ t('cols.win') }}</span><span>{{ t('cols.points') }}</span><span class="r">{{ t('cols.margin') }}</span><span class="r">{{ t('cols.total') }}</span></div>
   <ol class="games">
   {% for g in d.games %}
-  <li class="game{{ ' is-flagged' if g.flag }}" data-flag="{{ 1 if g.flag else 0 }}" data-day="{{ d.id }}" data-home="{{ g.home }}" data-away="{{ g.away }}">
+  <li class="game{{ ' is-flagged' if g.flag }}" id="g-{{ g.id }}" data-game-id="{{ g.id }}" data-flag="{{ 1 if g.flag else 0 }}" data-day="{{ d.id }}" data-home="{{ g.home }}" data-away="{{ g.away }}">
     <div class="t">{{ g.kick.time }}<small>{{ g.kick.wd }}</small></div>
     <div class="m">
-      <h3><a href="{{ u('game', g.id) }}">{{ g.away }} <em>{{ t('card.at') }}</em> {{ g.home }}</a></h3>
+      <h3><a href="{{ u('game', g.id) }}"><span class="tm-mark" data-team="{{ g.away }}" aria-hidden="true">{{ g.away }}</span> {{ g.away }} <em>{{ t('card.at') }}</em> <span class="tm-mark" data-team="{{ g.home }}" aria-hidden="true">{{ g.home }}</span> {{ g.home }}</a></h3>
       <div class="full">{{ g.away_name }} {{ t('card.at') }} {{ g.home_name }}</div>
       {% if g.final %}<div class="final">{{ t('card.final', away=g.away, a=g.final.away, home=g.home, h=g.final.home) }} {% if g.final.ok %}<span class="res is-hit">{{ t('card.hit') }}</span>{% else %}<span class="res is-miss">{{ t('card.miss') }}</span>{% endif %}</div>{% endif %}
     </div>

@@ -254,3 +254,64 @@ def test_pill_border_radius_allowed_only_on_allowlisted_chart_dots():
         "pill border-radius forbidden" in e and ".tag" in e
         for e in check_site.check_css_rules(bad_tag)
     )
+
+
+def test_tape_tick_halo_contrast_all_32_teams():
+    import re
+
+    from ensemblitz.site.names import TEAMS
+
+    css = check_site.CSS.read_text(encoding="utf-8")
+    m = re.search(r"(?m)^\.tape-tick\s*\{([^}]*)\}", css)
+    assert m is not None, ".tape-tick rule missing"
+    body = m.group(1)
+    assert "z-index: 1" in body
+    halo_m = re.search(r"box-shadow:\s*0\s+0\s+0\s+1px\s+var\((--[a-z-]+)\)", body)
+    assert halo_m is not None, ".tape-tick must carry a 1px contrasting box-shadow halo"
+    halo_var = halo_m.group(1)
+
+    base = check_site.themes(css)
+    media_pat = re.compile(
+        r"@media\s*\(prefers-color-scheme:\s*dark\)\s*\{((?:[^{}]|\{[^{}]*\})*)\}",
+        re.S,
+    )
+    media_body = "\n".join(mm.group(1) for mm in media_pat.finditer(css))
+    css_no_media = media_pat.sub("", css)
+
+    groups = (
+        (
+            "light",
+            base["light"],
+            check_site._parse_team_rules(
+                css_no_media, r'(?m)^\s*\[data-team="([A-Z]+)"\]\s*\{([^}]*)\}'
+            ),
+        ),
+        (
+            "dark_explicit",
+            base["dark"],
+            check_site._parse_team_rules(
+                css_no_media,
+                r'(?m)^\s*:root\[data-theme="dark"\]\s+\[data-team="([A-Z]+)"\]\s*\{([^}]*)\}',
+            ),
+        ),
+        (
+            "dark_system",
+            base["dark"],
+            check_site._parse_team_rules(
+                media_body,
+                r':root:not\(\[data-theme="light"\]\)\s+\[data-team="([A-Z]+)"\]\s*\{([^}]*)\}',
+            ),
+        ),
+    )
+
+    for mode, theme, teams in groups:
+        ink = theme["ink"]
+        halo = theme[halo_var.lstrip("-")]
+        cell_off = theme["cell-off"]
+        assert check_site.ratio(ink, halo) >= 3.0, f"{mode}: --ink vs {halo_var}"
+        assert max(check_site.ratio(ink, cell_off), check_site.ratio(halo, cell_off)) >= 3.0
+        assert set(teams) == set(TEAMS)
+        for code in TEAMS:
+            tm = teams[code]["tm"]
+            best = max(check_site.ratio(ink, tm), check_site.ratio(halo, tm))
+            assert best >= 3.0, f"{mode} {code}: {best:.2f}:1"
