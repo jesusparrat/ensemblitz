@@ -1,0 +1,1412 @@
+{
+  "generated_at": "2026-12-23T11:56:42+00:00",
+  "read_only": true,
+  "odds_api_calls": 0,
+  "pbp_download": false,
+  "repository_commit_sha": "eb3a814b7d858e4b2cf810ab819d6a1811000dd6",
+  "provenance": {
+    "pbp_vintage_id": "nflverse-pbp-2015-2025-2ba7582de4753104",
+    "adopted_vintage_match": true,
+    "baseline_components_sha256": "d497500e3c47329fab0dd40ca1537a761b894af1a9ce3d25682f405cafdf358a",
+    "baseline_2018_2025_sha256": "323425ebe2b719b89d12eaf3849a4ece5cfb2628dd425ee52430b35fb3e045f5",
+    "pbp_closed_hashes_sha256": "97dccbb22245ebc61403317cc1d5b2a90ac979a5631e894a4cf07476c06af3f2",
+    "schedules_path": "data/raw/schedules.parquet",
+    "schedules_sha256": "ce8d6a452d0d89848991faf382dca7d0a3c48a85e8d4021086de853625877077",
+    "schedules_rows": 3300,
+    "schedules_source": "local_cache",
+    "phase_b_schedules_sha256": "8e1e8f0c92348bd0168cd484343c29f883e557aa1a9c4780c98d4e7d76fdf815",
+    "phase_b_schedules_rows": 3300,
+    "uv_lock_sha256": "8a8f898d1a905e71fe2fd9ba126da96b05b88b9d247a7dd68cb40f7f27112d5b",
+    "kf_params_sha256": "dc2c3ee7f46589d37e0ca2538128d2e9b0db4fba00483db4bb4f9a672404a6bd"
+  },
+  "reconciliation": {
+    "cache_rows": 2761,
+    "cache_unmatched_schedules": 0,
+    "scoring_frame_n": 2133,
+    "scoring_frame_sha256": "6c02e4792fce8c947492fc0d0e9db839b830b12f5cc712655ec55bc4d99cd144",
+    "proxy_mask_n_before_prob_checks": 2133,
+    "expected_scored_sha256": "6c02e4792fce8c947492fc0d0e9db839b830b12f5cc712655ec55bc4d99cd144",
+    "scored_sha_match": true,
+    "n_full": 2133,
+    "n_regular_season_only": 2119,
+    "n_wildcard": 14,
+    "wildcard_counts_by_season": {
+      "2018": 4,
+      "2019": 4,
+      "2020": 6
+    },
+    "all_14_are_genuine_wc_week_18": true,
+    "other_non_reg_in_scoring_frame": [],
+    "n_ties_in_scoring_window": 8,
+    "ties_in_scoring_window": [
+      {
+        "game_id": "2018_01_PIT_CLE",
+        "season": 2018,
+        "week": 1,
+        "game_type": "REG",
+        "result": 0.0
+      },
+      {
+        "game_id": "2018_02_MIN_GB",
+        "season": 2018,
+        "week": 2,
+        "game_type": "REG",
+        "result": 0.0
+      },
+      {
+        "game_id": "2019_01_DET_ARI",
+        "season": 2019,
+        "week": 1,
+        "game_type": "REG",
+        "result": 0.0
+      },
+      {
+        "game_id": "2020_03_CIN_PHI",
+        "season": 2020,
+        "week": 3,
+        "game_type": "REG",
+        "result": 0.0
+      },
+      {
+        "game_id": "2021_10_DET_PIT",
+        "season": 2021,
+        "week": 10,
+        "game_type": "REG",
+        "result": 0.0
+      },
+      {
+        "game_id": "2022_01_IND_HOU",
+        "season": 2022,
+        "week": 1,
+        "game_type": "REG",
+        "result": 0.0
+      },
+      {
+        "game_id": "2022_13_WAS_NYG",
+        "season": 2022,
+        "week": 13,
+        "game_type": "REG",
+        "result": 0.0
+      },
+      {
+        "game_id": "2025_04_GB_DAL",
+        "season": 2025,
+        "week": 4,
+        "game_type": "REG",
+        "result": 0.0
+      }
+    ],
+    "n_ties_in_cache": 10,
+    "ties_in_cache": [
+      {
+        "game_id": "2016_07_SEA_ARI",
+        "season": 2016,
+        "week": 7,
+        "game_type": "REG"
+      },
+      {
+        "game_id": "2016_08_WAS_CIN",
+        "season": 2016,
+        "week": 8,
+        "game_type": "REG"
+      },
+      {
+        "game_id": "2018_01_PIT_CLE",
+        "season": 2018,
+        "week": 1,
+        "game_type": "REG"
+      },
+      {
+        "game_id": "2018_02_MIN_GB",
+        "season": 2018,
+        "week": 2,
+        "game_type": "REG"
+      },
+      {
+        "game_id": "2019_01_DET_ARI",
+        "season": 2019,
+        "week": 1,
+        "game_type": "REG"
+      },
+      {
+        "game_id": "2020_03_CIN_PHI",
+        "season": 2020,
+        "week": 3,
+        "game_type": "REG"
+      },
+      {
+        "game_id": "2021_10_DET_PIT",
+        "season": 2021,
+        "week": 10,
+        "game_type": "REG"
+      },
+      {
+        "game_id": "2022_01_IND_HOU",
+        "season": 2022,
+        "week": 1,
+        "game_type": "REG"
+      },
+      {
+        "game_id": "2022_13_WAS_NYG",
+        "season": 2022,
+        "week": 13,
+        "game_type": "REG"
+      },
+      {
+        "game_id": "2025_04_GB_DAL",
+        "season": 2025,
+        "week": 4,
+        "game_type": "REG"
+      }
+    ],
+    "n_non_reg_in_scoring_window": 14,
+    "n_non_reg_in_cache": 122,
+    "cache_non_reg_by_type": {
+      "WC": 52,
+      "DIV": 40,
+      "CON": 20,
+      "SB": 10
+    },
+    "n_walk_forward_folds": 144,
+    "reg_id_matches_every_cache_game_id": true,
+    "why_the_proxy_leaks": "REG_ID is ^\\d{4}_\\d{2}_ and matches every nflverse game_id. week <= 18 is regular season only from 2021. In 2018-2020 week 18 is WC."
+  },
+  "wildcard_rows": [
+    {
+      "game_id": "2018_18_IND_HOU",
+      "season": 2018,
+      "week": 18,
+      "game_type": "WC",
+      "away_team": "IND",
+      "home_team": "HOU",
+      "result": -14.0,
+      "played": true,
+      "model_only": 0.5585656625878986,
+      "ens": 0.554348321406179,
+      "market": 0.5399277029247453
+    },
+    {
+      "game_id": "2018_18_LAC_BAL",
+      "season": 2018,
+      "week": 18,
+      "game_type": "WC",
+      "away_team": "LAC",
+      "home_team": "BAL",
+      "result": -6.0,
+      "played": true,
+      "model_only": 0.6024030721759313,
+      "ens": 0.6089435147972526,
+      "market": 0.5933014354066986
+    },
+    {
+      "game_id": "2018_18_PHI_CHI",
+      "season": 2018,
+      "week": 18,
+      "game_type": "WC",
+      "away_team": "PHI",
+      "home_team": "CHI",
+      "result": -1.0,
+      "played": true,
+      "model_only": 0.6478976068458843,
+      "ens": 0.7120406888705949,
+      "market": 0.7086409898223908
+    },
+    {
+      "game_id": "2018_18_SEA_DAL",
+      "season": 2018,
+      "week": 18,
+      "game_type": "WC",
+      "away_team": "SEA",
+      "home_team": "DAL",
+      "result": 2.0,
+      "played": true,
+      "model_only": 0.5329910756705981,
+      "ens": 0.5867178344551338,
+      "market": 0.5844112492697988
+    },
+    {
+      "game_id": "2019_18_BUF_HOU",
+      "season": 2019,
+      "week": 18,
+      "game_type": "WC",
+      "away_team": "BUF",
+      "home_team": "HOU",
+      "result": 3.0,
+      "played": true,
+      "model_only": 0.5797739974435412,
+      "ens": 0.5814139510390804,
+      "market": 0.5757997218358832
+    },
+    {
+      "game_id": "2019_18_MIN_NO",
+      "season": 2019,
+      "week": 18,
+      "game_type": "WC",
+      "away_team": "MIN",
+      "home_team": "NO",
+      "result": -6.0,
+      "played": true,
+      "model_only": 0.7134127632653712,
+      "ens": 0.757114355548608,
+      "market": 0.7573333333333334
+    },
+    {
+      "game_id": "2019_18_SEA_PHI",
+      "season": 2019,
+      "week": 18,
+      "game_type": "WC",
+      "away_team": "SEA",
+      "home_team": "PHI",
+      "result": -8.0,
+      "played": true,
+      "model_only": 0.5938334664918722,
+      "ens": 0.5398984460397964,
+      "market": 0.5305667495498585
+    },
+    {
+      "game_id": "2019_18_TEN_NE",
+      "season": 2019,
+      "week": 18,
+      "game_type": "WC",
+      "away_team": "TEN",
+      "home_team": "NE",
+      "result": -7.0,
+      "played": true,
+      "model_only": 0.6768041916880314,
+      "ens": 0.6703286887568736,
+      "market": 0.6640273913973893
+    },
+    {
+      "game_id": "2020_18_BAL_TEN",
+      "season": 2020,
+      "week": 18,
+      "game_type": "WC",
+      "away_team": "BAL",
+      "home_team": "TEN",
+      "result": -7.0,
+      "played": true,
+      "model_only": 0.44632578053422534,
+      "ens": 0.3796447613368508,
+      "market": 0.37073068125049297
+    },
+    {
+      "game_id": "2020_18_CHI_NO",
+      "season": 2020,
+      "week": 18,
+      "game_type": "WC",
+      "away_team": "CHI",
+      "home_team": "NO",
+      "result": 12.0,
+      "played": true,
+      "model_only": 0.8133688298623828,
+      "ens": 0.8330935532676816,
+      "market": 0.8215806113982332
+    },
+    {
+      "game_id": "2020_18_CLE_PIT",
+      "season": 2020,
+      "week": 18,
+      "game_type": "WC",
+      "away_team": "CLE",
+      "home_team": "PIT",
+      "result": -11.0,
+      "played": true,
+      "model_only": 0.613374943676925,
+      "ens": 0.6693105721440823,
+      "market": 0.6860820446337623
+    },
+    {
+      "game_id": "2020_18_IND_BUF",
+      "season": 2020,
+      "week": 18,
+      "game_type": "WC",
+      "away_team": "IND",
+      "home_team": "BUF",
+      "result": 3.0,
+      "played": true,
+      "model_only": 0.6873059092854972,
+      "ens": 0.7423367177924006,
+      "market": 0.7424632631419482
+    },
+    {
+      "game_id": "2020_18_LA_SEA",
+      "season": 2020,
+      "week": 18,
+      "game_type": "WC",
+      "away_team": "LA",
+      "home_team": "SEA",
+      "result": -10.0,
+      "played": true,
+      "model_only": 0.6474265960763733,
+      "ens": 0.6184490899339361,
+      "market": 0.6162961291050671
+    },
+    {
+      "game_id": "2020_18_TB_WAS",
+      "season": 2020,
+      "week": 18,
+      "game_type": "WC",
+      "away_team": "TB",
+      "home_team": "WAS",
+      "result": -8.0,
+      "played": true,
+      "model_only": 0.2372414717489882,
+      "ens": 0.1816956608724164,
+      "market": 0.20494824688154287
+    }
+  ],
+  "metrics": {
+    "full_cache_scoring_frame": {
+      "model_only": {
+        "n": 2133,
+        "accuracy": 0.6465072667604314,
+        "brier": 0.22134121763396455,
+        "log_loss": 0.633668692040869,
+        "calibration_intercept": -0.050130454629175106,
+        "calibration_slope": 0.9332309937663396
+      },
+      "ens": {
+        "n": 2133,
+        "accuracy": 0.6633849038912331,
+        "brier": 0.21156402730715165,
+        "log_loss": 0.6110811041344362,
+        "calibration_intercept": -0.0362789698822062,
+        "calibration_slope": 0.9914007723446392
+      },
+      "market": {
+        "n": 2133,
+        "accuracy": 0.6643225503984997,
+        "brier": 0.2110840486336629,
+        "log_loss": 0.609681478773615,
+        "calibration_intercept": -0.06408502215253925,
+        "calibration_slope": 1.0564378040608902
+      }
+    },
+    "regular_season_only": {
+      "model_only": {
+        "n": 2119,
+        "accuracy": 0.6479471448796602,
+        "brier": 0.2209194547990141,
+        "log_loss": 0.632817621634909,
+        "calibration_intercept": -0.04200419126863982,
+        "calibration_slope": 0.936401592781494
+      },
+      "ens": {
+        "n": 2119,
+        "accuracy": 0.6649362907031618,
+        "brier": 0.21109912084614812,
+        "log_loss": 0.6101173528035347,
+        "calibration_intercept": -0.027350200606693777,
+        "calibration_slope": 0.9955070054505489
+      },
+      "market": {
+        "n": 2119,
+        "accuracy": 0.6658801321378008,
+        "brier": 0.21062755775745445,
+        "log_loss": 0.6087238388610883,
+        "calibration_intercept": -0.05531213772036533,
+        "calibration_slope": 1.0607051945808066
+      }
+    },
+    "wildcard_only": {
+      "model_only": {
+        "n": 14,
+        "accuracy": 0.42857142857142855,
+        "brier": 0.2851780352953909,
+        "log_loss": 0.7624842770572494,
+        "calibration_intercept": -1.7053176342546108,
+        "calibration_slope": 1.5581504330979272
+      },
+      "ens": {
+        "n": 14,
+        "accuracy": 0.42857142857142855,
+        "brier": 0.28193094094046944,
+        "log_loss": 0.7569517520044399,
+        "calibration_intercept": -1.8985795890439305,
+        "calibration_slope": 1.6480980979936029
+      },
+      "market": {
+        "n": 14,
+        "accuracy": 0.42857142857142855,
+        "brier": 0.2801772033969237,
+        "log_loss": 0.7546271198196255,
+        "calibration_intercept": -1.8431010103202354,
+        "calibration_slope": 1.608801470037768
+      }
+    },
+    "delta_reg_minus_full": {
+      "model_only": {
+        "accuracy": 0.0014398781192288546,
+        "brier": -0.0004217628349504621,
+        "log_loss": -0.0008510704059599972,
+        "calibration_intercept": 0.008126263360535284,
+        "calibration_slope": 0.003170599015154485,
+        "n": -14
+      },
+      "ens": {
+        "accuracy": 0.00155138681192879,
+        "brier": -0.00046490646100352806,
+        "log_loss": -0.0009637513309014301,
+        "calibration_intercept": 0.008928769275512421,
+        "calibration_slope": 0.00410623310590974,
+        "n": -14
+      },
+      "market": {
+        "accuracy": 0.001557581739301095,
+        "brier": -0.000456490876208443,
+        "log_loss": -0.000957639912526731,
+        "calibration_intercept": 0.008772884432173923,
+        "calibration_slope": 0.004267390519916425,
+        "n": -14
+      }
+    }
+  },
+  "bootstrap_vs_closing_market": {
+    "full_cache_scoring_frame": {
+      "n": 2133,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2,
+      "n_blocks": 72,
+      "n_seasons": 8,
+      "diff_vs_market": {
+        "model_only": {
+          "log_loss": 0.02398721326725395,
+          "log_loss_ci": [
+            0.016623627873310117,
+            0.03158453902750765
+          ],
+          "bootstrap_share_log_loss_better_than_market": 0.0,
+          "brier": 0.010257169000301658,
+          "brier_ci": [
+            0.006931844905372008,
+            0.013671454233010553
+          ],
+          "log_loss_p": {
+            "n_le0": 0,
+            "n_ge0": 10000,
+            "n_exceedances": 0,
+            "p_label": "<0.0001"
+          },
+          "brier_p": {
+            "n_le0": 0,
+            "n_ge0": 10000,
+            "n_exceedances": 0,
+            "p_label": "<0.0001"
+          }
+        },
+        "ens": {
+          "log_loss": 0.0013996253608211662,
+          "log_loss_ci": [
+            -0.00014503367863419878,
+            0.002909413475305275
+          ],
+          "bootstrap_share_log_loss_better_than_market": 0.0374,
+          "brier": 0.0004799786734887568,
+          "brier_ci": [
+            -0.00015303422229240234,
+            0.0010887731399276518
+          ],
+          "log_loss_p": {
+            "n_le0": 374,
+            "n_ge0": 9626,
+            "n_exceedances": 374,
+            "p_label": "0.0748"
+          },
+          "brier_p": {
+            "n_le0": 665,
+            "n_ge0": 9335,
+            "n_exceedances": 665,
+            "p_label": "0.1330"
+          }
+        }
+      }
+    },
+    "regular_season_only": {
+      "n": 2119,
+      "n_boot": 10000,
+      "seed": 20260,
+      "block_weeks": 2,
+      "n_blocks": 72,
+      "n_seasons": 8,
+      "diff_vs_market": {
+        "model_only": {
+          "log_loss": 0.024093782773820682,
+          "log_loss_ci": [
+            0.01666631629021026,
+            0.031754425859768294
+          ],
+          "bootstrap_share_log_loss_better_than_market": 0.0,
+          "brier": 0.010291897041559639,
+          "brier_ci": [
+            0.00695287445453678,
+            0.013733208938930373
+          ],
+          "log_loss_p": {
+            "n_le0": 0,
+            "n_ge0": 10000,
+            "n_exceedances": 0,
+            "p_label": "<0.0001"
+          },
+          "brier_p": {
+            "n_le0": 0,
+            "n_ge0": 10000,
+            "n_exceedances": 0,
+            "p_label": "<0.0001"
+          }
+        },
+        "ens": {
+          "log_loss": 0.001393513942446467,
+          "log_loss_ci": [
+            -0.00014653613959862135,
+            0.0028943067713496497
+          ],
+          "bootstrap_share_log_loss_better_than_market": 0.0387,
+          "brier": 0.0004715630886936717,
+          "brier_ci": [
+            -0.00015723569290958668,
+            0.0010830516513356792
+          ],
+          "log_loss_p": {
+            "n_le0": 387,
+            "n_ge0": 9613,
+            "n_exceedances": 387,
+            "p_label": "0.0774"
+          },
+          "brier_p": {
+            "n_le0": 697,
+            "n_ge0": 9303,
+            "n_exceedances": 697,
+            "p_label": "0.1394"
+          }
+        }
+      }
+    }
+  },
+  "by_season": {
+    "2018": {
+      "season": 2018,
+      "n_full": 258,
+      "n_reg": 254,
+      "n_non_reg": 4,
+      "full": {
+        "model_only": {
+          "n": 258,
+          "accuracy": 0.6317829457364341,
+          "brier": 0.22222792800250857,
+          "log_loss": 0.6327367673138735,
+          "calibration_intercept": 0.11030653303318924,
+          "calibration_slope": 0.7941481585802752
+        },
+        "ens": {
+          "n": 258,
+          "accuracy": 0.6550387596899225,
+          "brier": 0.21483604557277955,
+          "log_loss": 0.6183684339017101,
+          "calibration_intercept": 0.09593214884000738,
+          "calibration_slope": 0.839502485730873
+        },
+        "market": {
+          "n": 258,
+          "accuracy": 0.6627906976744186,
+          "brier": 0.21305263714170647,
+          "log_loss": 0.6150328129583233,
+          "calibration_intercept": 0.12265523101352947,
+          "calibration_slope": 0.9328799337810021
+        }
+      },
+      "regular_season_only": {
+        "model_only": {
+          "n": 254,
+          "accuracy": 0.6377952755905512,
+          "brier": 0.2205592587381812,
+          "log_loss": 0.6292636204143155,
+          "calibration_intercept": 0.13230508745476002,
+          "calibration_slope": 0.8029400334545376
+        },
+        "ens": {
+          "n": 254,
+          "accuracy": 0.6614173228346457,
+          "brier": 0.21288102913839715,
+          "log_loss": 0.6142275106441865,
+          "calibration_intercept": 0.11969715719299379,
+          "calibration_slope": 0.8512516074049223
+        },
+        "market": {
+          "n": 254,
+          "accuracy": 0.6692913385826772,
+          "brier": 0.21121718819972082,
+          "log_loss": 0.611149849225177,
+          "calibration_intercept": 0.14717313687092895,
+          "calibration_slope": 0.9476320760381574
+        }
+      },
+      "delta_reg_minus_full": {
+        "model_only": {
+          "accuracy": 0.006012329854117038,
+          "brier": -0.001668669264327377,
+          "log_loss": -0.0034731468995580217,
+          "calibration_intercept": 0.021998554421570782,
+          "calibration_slope": 0.008791874874262362,
+          "n": -4
+        },
+        "ens": {
+          "accuracy": 0.006378563144723182,
+          "brier": -0.001955016434382395,
+          "log_loss": -0.004140923257523688,
+          "calibration_intercept": 0.023765008352986408,
+          "calibration_slope": 0.01174912167404929,
+          "n": -4
+        },
+        "market": {
+          "accuracy": 0.006500640908258637,
+          "brier": -0.0018354489419856457,
+          "log_loss": -0.0038829637331463385,
+          "calibration_intercept": 0.024517905857399477,
+          "calibration_slope": 0.014752142257155265,
+          "n": -4
+        }
+      },
+      "wildcard_game_ids": [
+        "2018_18_IND_HOU",
+        "2018_18_LAC_BAL",
+        "2018_18_PHI_CHI",
+        "2018_18_SEA_DAL"
+      ]
+    },
+    "2019": {
+      "season": 2019,
+      "n_full": 259,
+      "n_reg": 255,
+      "n_non_reg": 4,
+      "full": {
+        "model_only": {
+          "n": 259,
+          "accuracy": 0.637065637065637,
+          "brier": 0.22484882327646685,
+          "log_loss": 0.6423783173612274,
+          "calibration_intercept": -0.27941266396044634,
+          "calibration_slope": 0.919520832205277
+        },
+        "ens": {
+          "n": 259,
+          "accuracy": 0.640926640926641,
+          "brier": 0.2168445865032326,
+          "log_loss": 0.6229531871011434,
+          "calibration_intercept": -0.2008365499122611,
+          "calibration_slope": 0.9241794216288337
+        },
+        "market": {
+          "n": 259,
+          "accuracy": 0.637065637065637,
+          "brier": 0.21540130952703807,
+          "log_loss": 0.6188573506580578,
+          "calibration_intercept": -0.1904943879889835,
+          "calibration_slope": 0.9994995575535162
+        }
+      },
+      "regular_season_only": {
+        "model_only": {
+          "n": 255,
+          "accuracy": 0.6431372549019608,
+          "brier": 0.22250821750893393,
+          "log_loss": 0.6374535923273171,
+          "calibration_intercept": -0.2639632975277442,
+          "calibration_slope": 0.9391354379778586
+        },
+        "ens": {
+          "n": 255,
+          "accuracy": 0.6470588235294118,
+          "brier": 0.21440580624928646,
+          "log_loss": 0.6176527506920184,
+          "calibration_intercept": -0.1822308878656506,
+          "calibration_slope": 0.9457971167850735
+        },
+        "market": {
+          "n": 255,
+          "accuracy": 0.6431372549019608,
+          "brier": 0.21299218063324174,
+          "log_loss": 0.6136040671008756,
+          "calibration_intercept": -0.1715880344506501,
+          "calibration_slope": 1.025175390306129
+        }
+      },
+      "delta_reg_minus_full": {
+        "model_only": {
+          "accuracy": 0.006071617836323817,
+          "brier": -0.0023406057675329217,
+          "log_loss": -0.004924725033910282,
+          "calibration_intercept": 0.015449366432702116,
+          "calibration_slope": 0.01961460577258156,
+          "n": -4
+        },
+        "ens": {
+          "accuracy": 0.006132182602770819,
+          "brier": -0.0024387802539461434,
+          "log_loss": -0.005300436409125031,
+          "calibration_intercept": 0.018605662046610516,
+          "calibration_slope": 0.02161769515623979,
+          "n": -4
+        },
+        "market": {
+          "accuracy": 0.006071617836323817,
+          "brier": -0.002409128893796325,
+          "log_loss": -0.005253283557182242,
+          "calibration_intercept": 0.018906353538333392,
+          "calibration_slope": 0.02567583275261276,
+          "n": -4
+        }
+      },
+      "wildcard_game_ids": [
+        "2019_18_BUF_HOU",
+        "2019_18_MIN_NO",
+        "2019_18_SEA_PHI",
+        "2019_18_TEN_NE"
+      ]
+    },
+    "2020": {
+      "season": 2020,
+      "n_full": 261,
+      "n_reg": 255,
+      "n_non_reg": 6,
+      "full": {
+        "model_only": {
+          "n": 261,
+          "accuracy": 0.6666666666666666,
+          "brier": 0.21280528351436598,
+          "log_loss": 0.6165987504301219,
+          "calibration_intercept": -0.2742178466467009,
+          "calibration_slope": 1.09735199232858
+        },
+        "ens": {
+          "n": 261,
+          "accuracy": 0.6704980842911877,
+          "brier": 0.20080462299696403,
+          "log_loss": 0.5881980712062265,
+          "calibration_intercept": -0.19344775043954252,
+          "calibration_slope": 1.1417550867556594
+        },
+        "market": {
+          "n": 261,
+          "accuracy": 0.6781609195402298,
+          "brier": 0.20144091260763997,
+          "log_loss": 0.5891485525821392,
+          "calibration_intercept": -0.2116768972036836,
+          "calibration_slope": 1.2153743562706525
+        }
+      },
+      "regular_season_only": {
+        "model_only": {
+          "n": 255,
+          "accuracy": 0.6666666666666666,
+          "brier": 0.21317133322388232,
+          "log_loss": 0.6176311314442966,
+          "calibration_intercept": -0.24897013554338765,
+          "calibration_slope": 1.0794536903640253
+        },
+        "ens": {
+          "n": 255,
+          "accuracy": 0.6705882352941176,
+          "brier": 0.2012084670448411,
+          "log_loss": 0.589376722872597,
+          "calibration_intercept": -0.16719470433001146,
+          "calibration_slope": 1.131231844597612
+        },
+        "market": {
+          "n": 255,
+          "accuracy": 0.6784313725490196,
+          "brier": 0.20175664717213526,
+          "log_loss": 0.5900565227303127,
+          "calibration_intercept": -0.18508240126724676,
+          "calibration_slope": 1.2067009326359646
+        }
+      },
+      "delta_reg_minus_full": {
+        "model_only": {
+          "accuracy": 0.0,
+          "brier": 0.00036604970951634175,
+          "log_loss": 0.001032381014174688,
+          "calibration_intercept": 0.025247711103313253,
+          "calibration_slope": -0.017898301964554664,
+          "n": -6
+        },
+        "ens": {
+          "accuracy": 9.015100292986133e-05,
+          "brier": 0.00040384404787707773,
+          "log_loss": 0.0011786516663705449,
+          "calibration_intercept": 0.026253046109531053,
+          "calibration_slope": -0.010523242158047452,
+          "n": -6
+        },
+        "market": {
+          "accuracy": 0.00027045300878980605,
+          "brier": 0.0003157345644952958,
+          "log_loss": 0.0009079701481735647,
+          "calibration_intercept": 0.02659449593643684,
+          "calibration_slope": -0.008673423634687927,
+          "n": -6
+        }
+      },
+      "wildcard_game_ids": [
+        "2020_18_BAL_TEN",
+        "2020_18_CHI_NO",
+        "2020_18_CLE_PIT",
+        "2020_18_IND_BUF",
+        "2020_18_LA_SEA",
+        "2020_18_TB_WAS"
+      ]
+    }
+  },
+  "training_consumption": {
+    "cache_keeps_playoff_rows": true,
+    "slim_comment": "Playoff games stay: the production stacker trains on them too",
+    "n_non_reg_rows_in_cache": 122,
+    "non_reg_cache_by_type": {
+      "WC": 52,
+      "DIV": 40,
+      "CON": 20,
+      "SB": 10
+    },
+    "walk_forward_pool_filters_game_type": false,
+    "walk_forward_pool_rule": "earlier played games with a result and season >= warmup; no week or game_type cut",
+    "component_training_filters_game_type": false,
+    "component_training_rule": "Elo, Kalman and LightGBM update or refit on earlier played games, including playoffs",
+    "scoring_consumes_the_14": true,
+    "stacker_consumes_the_14": true,
+    "n_later_scored_reg_games": 1865,
+    "n_2018_reg_predictions_unchanged_when_14_dropped_from_stacker": 254,
+    "restack_without_14_in_cache": {
+      "n_reg_compared": 2119,
+      "model_only_n_changed": 1865,
+      "model_only_max_abs": 0.0056018168850230365,
+      "model_only_mean_abs": 0.0017782241848611523,
+      "ens_n_changed": 1865,
+      "ens_max_abs": 0.005187667648185901,
+      "ens_mean_abs": 0.0018853640347966368,
+      "metrics_on_remaining_scoring_frame": {
+        "model_only": {
+          "n": 2119,
+          "accuracy": 0.6465313827277017,
+          "brier": 0.22097424702568502,
+          "log_loss": 0.6329329208049167,
+          "calibration_intercept": -0.0486958913123459,
+          "calibration_slope": 0.9329633826868264
+        },
+        "ens": {
+          "n": 2119,
+          "accuracy": 0.6654082114204813,
+          "brier": 0.21114631829117042,
+          "log_loss": 0.6101931704764016,
+          "calibration_intercept": -0.03551792286135091,
+          "calibration_slope": 0.9916392006038722
+        },
+        "market": {
+          "n": 2119,
+          "accuracy": 0.6658801321378008,
+          "brier": 0.21062755775745445,
+          "log_loss": 0.6087238388610883,
+          "calibration_intercept": -0.05531213772036533,
+          "calibration_slope": 1.0607051945808066
+        }
+      },
+      "note": "Dropping the 14 rows removes them from later stacker pools. Component columns stay at cached values, so this isolates stacker consumption, not a full Elo/Kalman/LightGBM refit."
+    },
+    "verdict": "The 14 games are scored and they also enter later walk-forward pools. This is not a scoring-only leak."
+  },
+  "filter_hits": [
+    {
+      "path": "src/ensemblitz/backtest.py",
+      "line": 70,
+      "text": "reg = test[test[\"week\"] <= 18]",
+      "class": "evaluation"
+    },
+    {
+      "path": "src/ensemblitz/baseline.py",
+      "line": 36,
+      "text": "REG_ID = r\"^\\d{4}_\\d{2}_\"",
+      "class": "labeling"
+    },
+    {
+      "path": "src/ensemblitz/baseline.py",
+      "line": 143,
+      "text": "if season < first or week > 18:",
+      "class": "evaluation"
+    },
+    {
+      "path": "src/ensemblitz/baseline.py",
+      "line": 197,
+      "text": "d = d[d[\"played\"] & (d[\"week\"] <= 18) & d[\"game_id\"].str.contains(REG_ID)].dropna(",
+      "class": "evaluation"
+    },
+    {
+      "path": "src/ensemblitz/baseline.py",
+      "line": 209,
+      "text": "target = target[target[\"week\"].le(18) & target[\"game_id\"].str.contains(REG_ID)].copy()",
+      "class": "evaluation"
+    },
+    {
+      "path": "src/ensemblitz/baseline.py",
+      "line": 707,
+      "text": "d = scoring_frame(wf)",
+      "class": "evaluation"
+    },
+    {
+      "path": "src/ensemblitz/baseline.py",
+      "line": 923,
+      "text": "d = scoring_frame(wf)",
+      "class": "evaluation"
+    },
+    {
+      "path": "src/ensemblitz/impact.py",
+      "line": 27,
+      "text": "WEEKS_PER_SEASON = 18",
+      "class": "harmless"
+    },
+    {
+      "path": "src/ensemblitz/impact.py",
+      "line": 73,
+      "text": "return (season - SEASON0) * WEEKS_PER_SEASON + week",
+      "class": "harmless"
+    },
+    {
+      "path": "src/ensemblitz/impact.py",
+      "line": 158,
+      "text": "d = inj[inj[\"week\"] <= WEEKS_PER_SEASON].copy()",
+      "class": "evaluation"
+    },
+    {
+      "path": "src/ensemblitz/impact.py",
+      "line": 224,
+      "text": "if season < first_season or season > last_season or week > WEEKS_PER_SEASON:",
+      "class": "evaluation"
+    },
+    {
+      "path": "src/ensemblitz/phase1.py",
+      "line": 121,
+      "text": "if season < FIRST_FIT or week > 18:",
+      "class": "evaluation"
+    },
+    {
+      "path": "src/ensemblitz/phase1.py",
+      "line": 301,
+      "text": "d = d[d[\"played\"] & (d[\"week\"] <= 18) & d[\"game_id\"].str.contains(B.REG_ID)]",
+      "class": "evaluation"
+    },
+    {
+      "path": "src/ensemblitz/sim/pbp_eval.py",
+      "line": 144,
+      "text": "games = games[games[\"week\"] <= 18].dropna(",
+      "class": "evaluation"
+    },
+    {
+      "path": "scripts/audit_e2_margin_model.py",
+      "line": 258,
+      "text": "d = wf[wf[\"played\"] & wf[\"result\"].notna() & (wf[\"week\"] <= 18)]",
+      "class": "evaluation"
+    },
+    {
+      "path": "scripts/audit_e2_margin_model.py",
+      "line": 259,
+      "text": "return d[d[\"game_id\"].str.contains(B.REG_ID)]",
+      "class": "labeling"
+    },
+    {
+      "path": "scripts/audit_e2_margin_model.py",
+      "line": 439,
+      "text": "if season < first or week > 18:",
+      "class": "evaluation"
+    },
+    {
+      "path": "scripts/audit_e2_margin_model.py",
+      "line": 466,
+      "text": "d = d[d[\"played\"] & (d[\"week\"] <= 18) & d[\"game_id\"].str.contains(B.REG_ID)].dropna(",
+      "class": "evaluation"
+    },
+    {
+      "path": "scripts/audit_model_only_errors.py",
+      "line": 172,
+      "text": "if season < first or week > 18:",
+      "class": "evaluation"
+    },
+    {
+      "path": "scripts/audit_model_only_errors.py",
+      "line": 193,
+      "text": "d = d[d[\"played\"] & (d[\"week\"] <= 18) & d[\"game_id\"].str.contains(B.REG_ID)]",
+      "class": "evaluation"
+    },
+    {
+      "path": "scripts/audit_model_only_errors.py",
+      "line": 921,
+      "text": "frame = scoring_frame()",
+      "class": "evaluation"
+    },
+    {
+      "path": "scripts/audit_p3_1_qb_valuation.py",
+      "line": 525,
+      "text": "if season < first or week > 18:",
+      "class": "evaluation"
+    },
+    {
+      "path": "scripts/audit_p3_1_qb_valuation.py",
+      "line": 541,
+      "text": "d = d[d[\"played\"] & (d[\"week\"] <= 18) & d[\"game_id\"].str.contains(B.REG_ID)].dropna(",
+      "class": "evaluation"
+    },
+    {
+      "path": "scripts/audit_p3_1_qb_valuation.py",
+      "line": 564,
+      "text": "return scoring_frame(walk_forward_model_only(d))",
+      "class": "evaluation"
+    },
+    {
+      "path": "scripts/audit_p3_1_qb_valuation.py",
+      "line": 806,
+      "text": "& (sides[\"week\"] <= 18)",
+      "class": "evaluation"
+    },
+    {
+      "path": "scripts/audit_p3_1_qb_valuation.py",
+      "line": 807,
+      "text": "& sides[\"game_id\"].str.contains(B.REG_ID)",
+      "class": "labeling"
+    },
+    {
+      "path": "scripts/audit_p3_1_qb_valuation.py",
+      "line": 829,
+      "text": "\"(same REG_ID filter as the scoring frame). That window includes tied games \"",
+      "class": "labeling"
+    },
+    {
+      "path": "scripts/audit_p3_1_qb_valuation.py",
+      "line": 1392,
+      "text": "cache_frame = lab_mod.scoring_frame()",
+      "class": "evaluation"
+    },
+    {
+      "path": "scripts/audit_pr5b_calibration.py",
+      "line": 143,
+      "text": "ev = B.scoring_frame(df).copy()",
+      "class": "evaluation"
+    },
+    {
+      "path": "scripts/diag_matchup_signals_audit.py",
+      "line": 1184,
+      "text": "frame = P32.scoring_frame()",
+      "class": "evaluation"
+    },
+    {
+      "path": "scripts/diag_p3_2_feature_overlap.py",
+      "line": 264,
+      "text": "d = d[d[\"played\"] & (d[\"week\"] <= 18) & d[\"game_id\"].str.contains(B.REG_ID)]",
+      "class": "evaluation"
+    },
+    {
+      "path": "scripts/diag_p3_2_feature_overlap.py",
+      "line": 505,
+      "text": "frame = scoring_frame()",
+      "class": "evaluation"
+    },
+    {
+      "path": "scripts/diag_pbp_vintage_phase_a.py",
+      "line": 271,
+      "text": "if season < C.FIRST_BACKTEST_SEASON or week > 18:",
+      "class": "evaluation"
+    },
+    {
+      "path": "scripts/diag_pbp_vintage_phase_a.py",
+      "line": 292,
+      "text": "d = d[d[\"played\"] & (d[\"week\"] <= 18) & d[\"game_id\"].str.contains(B.REG_ID)]",
+      "class": "evaluation"
+    },
+    {
+      "path": "scripts/diag_pbp_vintage_phase_b_prep.py",
+      "line": 649,
+      "text": "c_score = B.scoring_frame(cached_wf)",
+      "class": "evaluation"
+    },
+    {
+      "path": "scripts/diag_pbp_vintage_phase_b_prep.py",
+      "line": 650,
+      "text": "f_score = B.scoring_frame(fresh_wf)",
+      "class": "evaluation"
+    },
+    {
+      "path": "scripts/diag_weather_ablation.py",
+      "line": 276,
+      "text": "scored = B.scoring_frame(walked)",
+      "class": "evaluation"
+    },
+    {
+      "path": "scripts/diag_weather_imputation.py",
+      "line": 363,
+      "text": "if season < C.FIRST_BACKTEST_SEASON or week > 18:",
+      "class": "evaluation"
+    },
+    {
+      "path": "scripts/diag_weather_imputation.py",
+      "line": 381,
+      "text": "d = d[d[\"played\"] & (d[\"week\"] <= 18) & d[\"game_id\"].str.contains(B.REG_ID)]",
+      "class": "evaluation"
+    },
+    {
+      "path": "scripts/diag_weather_imputation.py",
+      "line": 459,
+      "text": "base = scoring_frame(control)[cols].rename(columns={\"model_only_prob\": \"p_v0\"})",
+      "class": "evaluation"
+    },
+    {
+      "path": "scripts/diag_weather_imputation.py",
+      "line": 460,
+      "text": "s = scoring_frame(arm_s)[cols].rename(columns={\"model_only_prob\": \"p_s\"})",
+      "class": "evaluation"
+    },
+    {
+      "path": "scripts/diag_weather_imputation.py",
+      "line": 461,
+      "text": "d = scoring_frame(arm_d)[cols].rename(columns={\"model_only_prob\": \"p_d\"})",
+      "class": "evaluation"
+    },
+    {
+      "path": "tests/test_baseline.py",
+      "line": 64,
+      "text": "assert folds and all(f[\"season\"] >= 2018 and f[\"week\"] <= 18 for f in folds)",
+      "class": "evaluation"
+    },
+    {
+      "path": "tests/test_baseline.py",
+      "line": 120,
+      "text": "d = B.scoring_frame(wf)",
+      "class": "evaluation"
+    },
+    {
+      "path": "tests/test_baseline.py",
+      "line": 160,
+      "text": "d = B.scoring_frame(wf)",
+      "class": "evaluation"
+    },
+    {
+      "path": "tests/test_baseline.py",
+      "line": 242,
+      "text": "d = wf[(wf[\"season\"] >= 2018) & (wf[\"week\"] <= 18)].copy()",
+      "class": "evaluation"
+    }
+  ],
+  "cache_readers": [
+    {
+      "path": "AGENTS.md",
+      "kind": "other"
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "kind": "report"
+    },
+    {
+      "path": "docs/audit/e2-margin-model.md",
+      "kind": "report"
+    },
+    {
+      "path": "docs/audit/matchup-signals-audit.md",
+      "kind": "report"
+    },
+    {
+      "path": "docs/audit/model-only-error-decomposition.md",
+      "kind": "report"
+    },
+    {
+      "path": "docs/audit/p3-1-qb-valuation.md",
+      "kind": "report"
+    },
+    {
+      "path": "docs/audit/p3-2-feature-overlap-residuals.md",
+      "kind": "report"
+    },
+    {
+      "path": "docs/audit/pbp-vintage-phase-a.md",
+      "kind": "report"
+    },
+    {
+      "path": "docs/audit/pbp-vintage-phase-b-prep.md",
+      "kind": "report"
+    },
+    {
+      "path": "docs/audit/pbp-vintage-phase-b.md",
+      "kind": "report"
+    },
+    {
+      "path": "docs/audit/pr2-statistical-audit.md",
+      "kind": "report"
+    },
+    {
+      "path": "docs/audit/pr5b-calibration-experiment.md",
+      "kind": "report"
+    },
+    {
+      "path": "docs/audit/weather-ablation.md",
+      "kind": "report"
+    },
+    {
+      "path": "docs/audit/weather-imputation.md",
+      "kind": "report"
+    },
+    {
+      "path": "docs/audit/weather-temporal-validity.md",
+      "kind": "report"
+    },
+    {
+      "path": "reports/BASELINE.md",
+      "kind": "report"
+    },
+    {
+      "path": "reports/e2_margin_model_summary.json",
+      "kind": "report"
+    },
+    {
+      "path": "reports/matchup_signals_audit.json",
+      "kind": "report"
+    },
+    {
+      "path": "reports/model_only_error_decomposition.json",
+      "kind": "report"
+    },
+    {
+      "path": "reports/p3_1_qb_valuation.json",
+      "kind": "report"
+    },
+    {
+      "path": "reports/p3_2_feature_overlap_residuals.json",
+      "kind": "report"
+    },
+    {
+      "path": "reports/pbp_closed_hashes.json",
+      "kind": "report"
+    },
+    {
+      "path": "reports/weather_ablation.json",
+      "kind": "report"
+    },
+    {
+      "path": "reports/weather_temporal_validity.json",
+      "kind": "report"
+    },
+    {
+      "path": "scripts/audit_e2_margin_model.py",
+      "kind": "script"
+    },
+    {
+      "path": "scripts/audit_model_only_errors.py",
+      "kind": "script"
+    },
+    {
+      "path": "scripts/audit_p3_1_qb_valuation.py",
+      "kind": "script"
+    },
+    {
+      "path": "scripts/audit_pr2.py",
+      "kind": "script"
+    },
+    {
+      "path": "scripts/audit_pr5b_calibration.py",
+      "kind": "script"
+    },
+    {
+      "path": "scripts/check_baseline.py",
+      "kind": "script"
+    },
+    {
+      "path": "scripts/diag_matchup_signals_audit.py",
+      "kind": "script"
+    },
+    {
+      "path": "scripts/diag_p3_2_feature_overlap.py",
+      "kind": "script"
+    },
+    {
+      "path": "scripts/diag_pbp_vintage_phase_a.py",
+      "kind": "script"
+    },
+    {
+      "path": "scripts/diag_pbp_vintage_phase_b_prep.py",
+      "kind": "script"
+    },
+    {
+      "path": "scripts/diag_weather_ablation.py",
+      "kind": "script"
+    },
+    {
+      "path": "scripts/diag_weather_imputation.py",
+      "kind": "script"
+    },
+    {
+      "path": "scripts/diag_weather_temporal_validity.py",
+      "kind": "script"
+    },
+    {
+      "path": "src/ensemblitz/baseline.py",
+      "kind": "src"
+    },
+    {
+      "path": "src/ensemblitz/baseline_report.py",
+      "kind": "src"
+    },
+    {
+      "path": "src/ensemblitz/cli.py",
+      "kind": "src"
+    },
+    {
+      "path": "src/ensemblitz/phase1.py",
+      "kind": "src"
+    },
+    {
+      "path": "src/ensemblitz/sim/pbp_eval.py",
+      "kind": "src"
+    },
+    {
+      "path": "tests/test_baseline.py",
+      "kind": "test"
+    },
+    {
+      "path": "tests/test_check_baseline.py",
+      "kind": "test"
+    },
+    {
+      "path": "tests/test_diag_pbp_vintage_phase_b_prep.py",
+      "kind": "test"
+    },
+    {
+      "path": "tests/test_phase1.py",
+      "kind": "test"
+    },
+    {
+      "path": "tests/test_pr5b_calibration.py",
+      "kind": "test"
+    }
+  ],
+  "recommendation": {
+    "decision": "keep_frozen_baseline_untouched",
+    "next_window": "schedule_versioned_v2_baseline_after_2026_season",
+    "reason": "The 14 rows are genuine wild-card games. Removing them changes scored n and every pinned 2133-game hash. The frozen gate, cache and published baseline stay as they are until a versioned v2 after the 2026 season."
+  },
+  "protected_hashes_before": {
+    "reports/baseline_components.parquet": "d497500e3c47329fab0dd40ca1537a761b894af1a9ce3d25682f405cafdf358a",
+    "reports/baseline_2018_2025.json": "323425ebe2b719b89d12eaf3849a4ece5cfb2628dd425ee52430b35fb3e045f5",
+    "reports/BASELINE.md": "c70a68052384f368aaff7ac05a225405788942183cc7eeabaa23c3be5e41d2b2",
+    "reports/pbp_closed_hashes.json": "97dccbb22245ebc61403317cc1d5b2a90ac979a5631e894a4cf07476c06af3f2",
+    "docs/HANDOFF.md": "4d983f90c528710c30e3976941fea2bd355ebb37eb4aa7b11e3ce7b6a2bdc585",
+    "docs/ROADMAP.md": "094ac79afa92a553df1ee383341196658e9cf1d6525a59e489e653eb6efe8308",
+    "docs/CONTRACT.md": "bf6293413cd15ed04efb73c39d24d756dbebbba9e885cbe50b4b8cd9a53ba4be",
+    "DESIGN.md": "1062330e81dbb383fa7e7a837958ee9c1a402257aa848d26b3881c2c877baec7",
+    "README.md": "1ad72be255d867d656326dd818acd51acd1da1e14a6036b0c1d34f8c587bfdba"
+  },
+  "protected_hashes_after": {
+    "reports/baseline_components.parquet": "d497500e3c47329fab0dd40ca1537a761b894af1a9ce3d25682f405cafdf358a",
+    "reports/baseline_2018_2025.json": "323425ebe2b719b89d12eaf3849a4ece5cfb2628dd425ee52430b35fb3e045f5",
+    "reports/BASELINE.md": "c70a68052384f368aaff7ac05a225405788942183cc7eeabaa23c3be5e41d2b2",
+    "reports/pbp_closed_hashes.json": "97dccbb22245ebc61403317cc1d5b2a90ac979a5631e894a4cf07476c06af3f2",
+    "docs/HANDOFF.md": "4d983f90c528710c30e3976941fea2bd355ebb37eb4aa7b11e3ce7b6a2bdc585",
+    "docs/ROADMAP.md": "094ac79afa92a553df1ee383341196658e9cf1d6525a59e489e653eb6efe8308",
+    "docs/CONTRACT.md": "bf6293413cd15ed04efb73c39d24d756dbebbba9e885cbe50b4b8cd9a53ba4be",
+    "DESIGN.md": "1062330e81dbb383fa7e7a837958ee9c1a402257aa848d26b3881c2c877baec7",
+    "README.md": "1ad72be255d867d656326dd818acd51acd1da1e14a6036b0c1d34f8c587bfdba"
+  },
+  "protected_untouched": true
+}
