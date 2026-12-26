@@ -105,3 +105,17 @@ Honours `prefers-reduced-motion`. Hover and focus only. No loops, pulses, parall
 ## 7. Delivery gate
 
 `scripts/check_site.py` (contrast of every registered base pair and all 32 team accents in light and dark mode, `<= 2` font families, zero `< 13px`, allowlisted circular radii on chart marks only, no beige/purple on base UI tokens, em dashes, language parity, ET on `/en/`, glossary anchors, `<details>` metric cards, pure-CSS EPA bars, 375px overflow guards, unique RSS guids and season/week pairs, no bookmaker names) plus the bilingual HTML build.
+
+## 8. Chart and geometry defaults (review guidance)
+
+Review guidance only (not enforced as CI gates in `scripts/check_site.py`):
+
+- **Curves:** straight segments or monotone interpolation between measured points; never use splines that overshoot or invent peaks/troughs outside the data.
+- **Bars:** start at zero (or at the `0.00` center for diverging bars); no truncated axes.
+- **Labels and focus:** prefer direct labels on marks over separate legends; highlight one focal series and mute the rest; use a table when there are too many categories for a clean chart.
+- **Concentric radii:** nested containers use `innerRadius = max(0, outerRadius - padding)`.
+- **Column alignment:** icons, labels, and figures in repeated rows share fixed vertical columns.
+- **Card metric baselines:** in a row of cards or readouts, the key figure shares one horizontal baseline or top edge; reserve label height (or use CSS `subgrid`) when labels wrap to different lengths.
+- **Tooltips and overlays:** keep tooltips inside the viewport without covering the pointed-at mark or chart extremes (especially for future 2D team maps).
+- **Segmented SVG arcs:** if rounded-cap segmented arcs are ever used, trim `stroke-width / 2` off each arc end so gaps stay visible.
+- **Future self-hosted fonts:** any future self-hosted font must include full Spanish glyphs (`á é í ó ú ü ñ ¿ ¡`, `−`, `–`) and tabular figures (`tabular-nums`). This does not relax the `<= 2` font-family hard floor.
