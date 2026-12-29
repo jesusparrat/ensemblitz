@@ -1,0 +1,7132 @@
+{
+ "schema_version": "1",
+ "model_version": "0.2.0",
+ "git_sha": "b83d53585f83a28e7e6abb5c7791102fa3897649",
+ "reproducible": true,
+ "generated_at_utc": "2026-12-29T15:30:32Z",
+ "data_cutoff_utc": "2026-12-29T01:15:00Z",
+ "data_snapshot": {
+  "data/raw/injuries.parquet": "1f3d0c43a1520cb4a295766300e66c7fbe5461d6893fe54cca1a102843bf1970",
+  "data/raw/pbp_2015.parquet": "42c4422fba911fdcbbec84f87ad4d705b17b4de176fa23fe0a877367caf0cae7",
+  "data/raw/pbp_2016.parquet": "e2bcc822d450d2b889fce09f65fc5b7f051420640056595a0eca71b5065831c8",
+  "data/raw/pbp_2017.parquet": "5f1e1645ca5921ec4959b1a4e0bae2a46e77959358e72114a741dde32da53d80",
+  "data/raw/pbp_2018.parquet": "12e038d0bab611bfee84651b5c1b2da02ba02d8531d40f4172edcb72cb7c3539",
+  "data/raw/pbp_2019.parquet": "7a399c6e3c5c30f2b31369aa9a680cd37f8c91c1413fa08aa446b02746e9cdef",
+  "data/raw/pbp_2020.parquet": "11e12247644c1f5eaf0c38971b758d02f3089a3dd93722ad52b5e70da57749b1",
+  "data/raw/pbp_2021.parquet": "b5e8c60a7031dd1ee171a5a12e812924e4730adf1c6277c0eab8071aebacd6a9",
+  "data/raw/pbp_2022.parquet": "e3118f338be8b3d19851a29c73aa10ff87b5112fda782fe1792a56468aa5ee4c",
+  "data/raw/pbp_2023.parquet": "4f8e364864a4d1b5d49e8cb0bb55a18f87abf9775fb628a4b6972585bc2c3635",
+  "data/raw/pbp_2024.parquet": "61aaa22e02f859d7559483a4edffebdcefae625ad867007615c7807477360e3e",
+  "data/raw/pbp_2025.parquet": "38d369ec67e8512c847dec43a4592c94e70499bfd4f4b5c3a14b02bd5ebfd3d9",
+  "data/raw/pbp_2026.parquet": "d42a3316c456f2d41d7617775b95aacb22eb70839a67db1264eda1997c4d4111",
+  "data/raw/player_ids.parquet": "60bedb5709d431e799f98e65293b00b643b5538b4f5a8bee9208aa373311860f",
+  "data/raw/player_stats.parquet": "68055a3b7f73659af9ce19196b230be2be165475d489d74b5357cdd48700a71b",
+  "data/raw/schedules.parquet": "d70928a4d3a334d838b257379458481bcf2c742650e4dfa370ec582de694f50a",
+  "data/raw/schedules_history.parquet": "b81bd16f57e0f6916d6579f14cb10232606dafe529362da5686fd08f7343dfad",
+  "data/raw/snap_counts.parquet": "326545b967883b85fd0fb9626fea3c32873acc5f55d82f83888c9b0dae36cd52"
+ },
+ "season": 2026,
+ "week": 17,
+ "ensemble_weights": {
+  "with_market": {
+   "components": [
+    "market",
+    "elo",
+    "kf",
+    "lgbm",
+    "lgbm_mkt"
+   ],
+   "prob_weights": [
+    0.783,
+    0.069,
+    0.0,
+    0.0,
+    0.237
+   ],
+   "bias": -0.049,
+   "margin_weights": [
+    0.995,
+    0.0,
+    0.0,
+    0.0,
+    0.005
+   ]
+  },
+  "no_market": {
+   "components": [
+    "elo",
+    "kf",
+    "lgbm"
+   ],
+   "prob_weights": [
+    0.408,
+    0.138,
+    0.513
+   ],
+   "bias": -0.059,
+   "margin_weights": [
+    0.255,
+    0.324,
+    0.447
+   ]
+  }
+ },
+ "games": [
+  {
+   "game_id": "2026_17_BAL_CIN",
+   "home_team": "CIN",
+   "away_team": "BAL",
+   "kickoff_utc": "2027-01-01T01:15:00Z",
+   "generated_at_utc": "2026-12-29T15:30:32Z",
+   "headline": {
+    "home_win_prob": 0.7464,
+    "home_points": 30.73,
+    "away_points": 22.43,
+    "distribution": {
+     "n_sims": 20000,
+     "seed": 2026,
+     "p_home": 0.7168,
+     "home_points": [
+      17.0,
+      45.0
+     ],
+     "away_points": [
+      10.0,
+      36.0
+     ],
+     "margin_home": [
+      -10.0,
+      27.0
+     ],
+     "total": [
+      34.0,
+      73.0
+     ],
+     "histogram": {
+      "margin_home": {
+       "lo": -35,
+       "width": 1,
+       "counts": [
+        36,
+        15,
+        1,
+        9,
+        15,
+        10,
+        13,
+        43,
+        30,
+        23,
+        58,
+        47,
+        41,
+        55,
+        104,
+        92,
+        60,
+        139,
+        140,
+        84,
+        117,
+        232,
+        172,
+        143,
+        289,
+        311,
+        173,
+        291,
+        643,
+        276,
+        243,
+        499,
+        575,
+        267,
+        414,
+        7,
+        413,
+        327,
+        761,
+        638,
+        355,
+        517,
+        1097,
+        424,
+        340,
+        736,
+        590,
+        330,
+        500,
+        754,
+        384,
+        313,
+        614,
+        507,
+        258,
+        393,
+        495,
+        263,
+        240,
+        430,
+        320,
+        137,
+        250,
+        283,
+        149,
+        130,
+        259,
+        169,
+        88,
+        133,
+        736
+       ]
+      },
+      "total": {
+       "lo": 10,
+       "width": 1,
+       "counts": [
+        22,
+        1,
+        0,
+        16,
+        4,
+        5,
+        30,
+        28,
+        1,
+        31,
+        66,
+        36,
+        23,
+        111,
+        107,
+        33,
+        110,
+        194,
+        54,
+        119,
+        293,
+        219,
+        78,
+        303,
+        335,
+        140,
+        246,
+        516,
+        342,
+        195,
+        412,
+        656,
+        187,
+        417,
+        722,
+        460,
+        257,
+        668,
+        585,
+        302,
+        459,
+        752,
+        468,
+        363,
+        519,
+        702,
+        302,
+        473,
+        669,
+        416,
+        270,
+        584,
+        439,
+        269,
+        348,
+        491,
+        295,
+        282,
+        333,
+        376,
+        175,
+        228,
+        290,
+        191,
+        149,
+        265,
+        151,
+        105,
+        133,
+        148,
+        1031
+       ]
+      }
+     }
+    },
+    "example_score": {
+     "home": 31,
+     "away": 21,
+     "prob": 0.0039
+    }
+   },
+   "ensemble": {
+    "home_win_prob": 0.7904,
+    "margin_home": 8.5,
+    "total": 51.97
+   },
+   "components": {
+    "elo": 0.733,
+    "kf": 0.6887,
+    "lgbm": 0.7688,
+    "lgbm_mkt": 0.7542
+   },
+   "market": [
+    {
+     "source": "nflverse_line",
+     "captured_at_utc": "2026-12-29T15:30:32Z",
+     "is_closing": false,
+     "home_win_prob": 0.7906,
+     "margin_home": 8.5,
+     "total_line": 51.5,
+     "home_moneyline": -464.0,
+     "away_moneyline": 359.0
+    },
+    {
+     "source": "odds_api_consensus",
+     "captured_at_utc": "2026-12-29T15:30:31Z",
+     "is_closing": false,
+     "home_win_prob": 0.7905,
+     "margin_home": null,
+     "total_line": null,
+     "n_books": 42
+    }
+   ],
+   "context": {
+    "home_qb_change": false,
+    "away_qb_change": false,
+    "home_rest_days": 5,
+    "away_rest_days": 4,
+    "dome": false,
+    "weather_known": false,
+    "temp_f": null,
+    "wind_mph": null,
+    "home_out_lag": 3,
+    "away_out_lag": 3
+   },
+   "absences": {
+    "home": [],
+    "away": []
+   },
+   "news_adjustment": {
+    "applied": false,
+    "applies_to": "ensemble",
+    "margin_points": 0,
+    "home_points_lost": 0,
+    "away_points_lost": 0,
+    "home_win_prob_before": 0.7904,
+    "margin_home_before": 8.5,
+    "items": []
+   },
+   "outcome_bands": {
+    "n_sims": 20000,
+    "seed": 2026,
+    "bands": [
+     {
+      "id": "away_22p",
+      "prob": 0.0198
+     },
+     {
+      "id": "away_15_21",
+      "prob": 0.0368
+     },
+     {
+      "id": "away_8_14",
+      "prob": 0.0805
+     },
+     {
+      "id": "away_4_7",
+      "prob": 0.083
+     },
+     {
+      "id": "away_1_3",
+      "prob": 0.0628
+     },
+     {
+      "id": "tie",
+      "prob": 0.0003
+     },
+     {
+      "id": "home_1_3",
+      "prob": 0.0751
+     },
+     {
+      "id": "home_4_7",
+      "prob": 0.1303
+     },
+     {
+      "id": "home_8_14",
+      "prob": 0.1837
+     },
+     {
+      "id": "home_15_21",
+      "prob": 0.1482
+     },
+     {
+      "id": "home_22p",
+      "prob": 0.1794
+     }
+    ],
+    "top3": [
+     "home_8_14",
+     "home_22p",
+     "home_15_21"
+    ]
+   },
+   "explanation": {
+    "season_week": 17,
+    "summary": {
+     "lead_component": "lgbm",
+     "lead_component_margin_home": 4.436,
+     "top_matchup_id": "home_pass",
+     "lgbm_top_group": "team_strength",
+     "lgbm_top_group_margin_home": 4.738,
+     "qb_change_teams": []
+    },
+    "stack": {
+     "components": [
+      "elo",
+      "kf",
+      "lgbm"
+     ],
+     "prob_weights": [
+      0.4078,
+      0.1379,
+      0.5132
+     ],
+     "prob_bias": -0.0587,
+     "logit_contributions": {
+      "elo": 0.4118,
+      "kf": 0.1095,
+      "lgbm": 0.6167
+     },
+     "margin_weights": [
+      0.2551,
+      0.3238,
+      0.447
+     ],
+     "margin_contributions": {
+      "elo": 1.79,
+      "kf": 2.071,
+      "lgbm": 4.436
+     }
+    },
+    "lgbm_shap": {
+     "base_margin": 1.874,
+     "pred_margin": 9.923,
+     "groups": {
+      "pass_game": -0.251,
+      "rush_game": 0.1,
+      "efficiency": 0.517,
+      "qb": 2.261,
+      "team_strength": 4.738,
+      "situational": 0.683
+     }
+    },
+    "kalman": {
+     "margin": 6.394,
+     "hfa": 1.842,
+     "home_off": 4.09,
+     "away_def_allowed": 2.036,
+     "away_off": -0.108,
+     "home_def_allowed": 1.681,
+     "home_off_vs_away_def": 6.125,
+     "away_off_vs_home_def": 1.573
+    },
+    "elo": {
+     "margin": 7.017,
+     "team_margin": 5.097,
+     "hfa_margin": 1.92,
+     "home_rating": 1567.1,
+     "away_rating": 1439.6
+    },
+    "matchups": [
+     {
+      "id": "home_pass",
+      "unit": "pass",
+      "off_team": "CIN",
+      "def_team": "BAL",
+      "off_epa": 0.108,
+      "off_rank": 5,
+      "def_epa_allowed": 0.033,
+      "def_rank": 20,
+      "combined_epa": 0.141,
+      "favors": "CIN"
+     },
+     {
+      "id": "away_pass",
+      "unit": "pass",
+      "off_team": "BAL",
+      "def_team": "CIN",
+      "off_epa": -0.018,
+      "off_rank": 22,
+      "def_epa_allowed": 0.066,
+      "def_rank": 26,
+      "combined_epa": 0.048,
+      "favors": "BAL"
+     },
+     {
+      "id": "home_rush",
+      "unit": "rush",
+      "off_team": "CIN",
+      "def_team": "BAL",
+      "off_epa": -0.005,
+      "off_rank": 13,
+      "def_epa_allowed": -0.039,
+      "def_rank": 5,
+      "combined_epa": -0.044,
+      "favors": "BAL"
+     },
+     {
+      "id": "away_rush",
+      "unit": "rush",
+      "off_team": "BAL",
+      "def_team": "CIN",
+      "off_epa": -0.02,
+      "off_rank": 16,
+      "def_epa_allowed": -0.001,
+      "def_rank": 26,
+      "combined_epa": -0.02,
+      "favors": "CIN"
+     }
+    ],
+    "qb_matchup": {
+     "home_epa_per_dropback": 0.108,
+     "away_epa_per_dropback": -0.035,
+     "diff_epa_per_dropback": 0.143,
+     "home_dropbacks": 897.5,
+     "away_dropbacks": 813.0,
+     "home_qb_change": false,
+     "away_qb_change": false
+    },
+    "injury_context": {
+     "source": "nflverse_injuries",
+     "cutoff_utc": "2026-12-29T01:15:00Z",
+     "included_in_model": false,
+     "home": [],
+     "away": []
+    }
+   }
+  },
+  {
+   "game_id": "2026_17_WAS_JAX",
+   "home_team": "JAX",
+   "away_team": "WAS",
+   "kickoff_utc": "2027-01-02T21:30:00Z",
+   "generated_at_utc": "2026-12-29T15:30:32Z",
+   "headline": {
+    "home_win_prob": 0.7514,
+    "home_points": 26.06,
+    "away_points": 17.01,
+    "distribution": {
+     "n_sims": 20000,
+     "seed": 2026,
+     "p_home": 0.7475,
+     "home_points": [
+      13.0,
+      41.0
+     ],
+     "away_points": [
+      6.0,
+      30.0
+     ],
+     "margin_home": [
+      -8.0,
+      27.0
+     ],
+     "total": [
+      26.0,
+      62.0
+     ],
+     "histogram": {
+      "margin_home": {
+       "lo": -35,
+       "width": 1,
+       "counts": [
+        15,
+        2,
+        5,
+        6,
+        9,
+        7,
+        14,
+        28,
+        18,
+        17,
+        27,
+        58,
+        15,
+        22,
+        90,
+        65,
+        27,
+        105,
+        136,
+        60,
+        93,
+        241,
+        156,
+        75,
+        268,
+        286,
+        122,
+        234,
+        630,
+        249,
+        192,
+        560,
+        622,
+        210,
+        373,
+        27,
+        400,
+        246,
+        909,
+        691,
+        298,
+        501,
+        1195,
+        404,
+        373,
+        865,
+        667,
+        269,
+        550,
+        850,
+        407,
+        323,
+        685,
+        501,
+        208,
+        471,
+        567,
+        246,
+        231,
+        475,
+        334,
+        132,
+        292,
+        294,
+        131,
+        137,
+        279,
+        157,
+        66,
+        128,
+        654
+       ]
+      },
+      "total": {
+       "lo": 10,
+       "width": 1,
+       "counts": [
+        116,
+        0,
+        9,
+        103,
+        25,
+        16,
+        116,
+        190,
+        18,
+        113,
+        214,
+        118,
+        98,
+        386,
+        343,
+        81,
+        252,
+        624,
+        142,
+        225,
+        632,
+        527,
+        144,
+        584,
+        647,
+        322,
+        381,
+        835,
+        544,
+        283,
+        551,
+        902,
+        300,
+        462,
+        859,
+        564,
+        266,
+        666,
+        591,
+        333,
+        408,
+        649,
+        428,
+        269,
+        414,
+        515,
+        199,
+        310,
+        382,
+        271,
+        162,
+        307,
+        231,
+        170,
+        170,
+        246,
+        160,
+        110,
+        120,
+        141,
+        78,
+        87,
+        94,
+        54,
+        54,
+        87,
+        46,
+        30,
+        20,
+        34,
+        172
+       ]
+      }
+     }
+    },
+    "example_score": {
+     "home": 24,
+     "away": 17,
+     "prob": 0.0096
+    }
+   },
+   "ensemble": {
+    "home_win_prob": 0.729,
+    "margin_home": 7.0,
+    "total": 45.91
+   },
+   "components": {
+    "elo": 0.7739,
+    "kf": 0.7883,
+    "lgbm": 0.7188,
+    "lgbm_mkt": 0.6988
+   },
+   "market": [
+    {
+     "source": "nflverse_line",
+     "captured_at_utc": "2026-12-29T15:30:32Z",
+     "is_closing": false,
+     "home_win_prob": 0.7237,
+     "margin_home": 7.0,
+     "total_line": 45.5,
+     "home_moneyline": -304.0,
+     "away_moneyline": 248.0
+    },
+    {
+     "source": "odds_api_consensus",
+     "captured_at_utc": "2026-12-29T15:30:31Z",
+     "is_closing": false,
+     "home_win_prob": 0.7373,
+     "margin_home": null,
+     "total_line": null,
+     "n_books": 42
+    }
+   ],
+   "context": {
+    "home_qb_change": false,
+    "away_qb_change": false,
+    "home_rest_days": 6,
+    "away_rest_days": 7,
+    "dome": false,
+    "weather_known": false,
+    "temp_f": null,
+    "wind_mph": null,
+    "home_out_lag": 2,
+    "away_out_lag": 3
+   },
+   "absences": {
+    "home": [],
+    "away": []
+   },
+   "news_adjustment": {
+    "applied": false,
+    "applies_to": "ensemble",
+    "margin_points": 0,
+    "home_points_lost": 0,
+    "away_points_lost": 0,
+    "home_win_prob_before": 0.729,
+    "margin_home_before": 7.0,
+    "items": []
+   },
+   "outcome_bands": {
+    "n_sims": 20000,
+    "seed": 2026,
+    "bands": [
+     {
+      "id": "away_22p",
+      "prob": 0.0121
+     },
+     {
+      "id": "away_15_21",
+      "prob": 0.0288
+     },
+     {
+      "id": "away_8_14",
+      "prob": 0.0691
+     },
+     {
+      "id": "away_4_7",
+      "prob": 0.0815
+     },
+     {
+      "id": "away_1_3",
+      "prob": 0.0602
+     },
+     {
+      "id": "tie",
+      "prob": 0.0014
+     },
+     {
+      "id": "home_1_3",
+      "prob": 0.0777
+     },
+     {
+      "id": "home_4_7",
+      "prob": 0.1343
+     },
+     {
+      "id": "home_8_14",
+      "prob": 0.1989
+     },
+     {
+      "id": "home_15_21",
+      "prob": 0.1581
+     },
+     {
+      "id": "home_22p",
+      "prob": 0.1778
+     }
+    ],
+    "top3": [
+     "home_8_14",
+     "home_22p",
+     "home_15_21"
+    ]
+   },
+   "explanation": {
+    "season_week": 17,
+    "summary": {
+     "lead_component": "lgbm",
+     "lead_component_margin_home": 3.495,
+     "top_matchup_id": "away_rush",
+     "lgbm_top_group": "team_strength",
+     "lgbm_top_group_margin_home": 5.041,
+     "qb_change_teams": []
+    },
+    "stack": {
+     "components": [
+      "elo",
+      "kf",
+      "lgbm"
+     ],
+     "prob_weights": [
+      0.4078,
+      0.1379,
+      0.5132
+     ],
+     "prob_bias": -0.0587,
+     "logit_contributions": {
+      "elo": 0.5019,
+      "kf": 0.1813,
+      "lgbm": 0.4815
+     },
+     "margin_weights": [
+      0.2551,
+      0.3238,
+      0.447
+     ],
+     "margin_contributions": {
+      "elo": 2.182,
+      "kf": 3.373,
+      "lgbm": 3.495
+     }
+    },
+    "lgbm_shap": {
+     "base_margin": 1.874,
+     "pred_margin": 7.819,
+     "groups": {
+      "pass_game": 0.429,
+      "rush_game": -0.624,
+      "efficiency": -0.434,
+      "qb": 0.603,
+      "team_strength": 5.041,
+      "situational": 0.931
+     }
+    },
+    "kalman": {
+     "margin": 10.415,
+     "hfa": 1.842,
+     "home_off": 3.024,
+     "away_def_allowed": 0.049,
+     "away_off": -1.319,
+     "home_def_allowed": -4.181,
+     "home_off_vs_away_def": 3.073,
+     "away_off_vs_home_def": -5.5
+    },
+    "elo": {
+     "margin": 8.552,
+     "team_margin": 6.632,
+     "hfa_margin": 1.92,
+     "home_rating": 1652.4,
+     "away_rating": 1486.6
+    },
+    "matchups": [
+     {
+      "id": "away_rush",
+      "unit": "rush",
+      "off_team": "WAS",
+      "def_team": "JAX",
+      "off_epa": 0.002,
+      "off_rank": 10,
+      "def_epa_allowed": -0.104,
+      "def_rank": 1,
+      "combined_epa": -0.102,
+      "favors": "JAX"
+     },
+     {
+      "id": "home_pass",
+      "unit": "pass",
+      "off_team": "JAX",
+      "def_team": "WAS",
+      "off_epa": 0.026,
+      "off_rank": 17,
+      "def_epa_allowed": 0.04,
+      "def_rank": 22,
+      "combined_epa": 0.066,
+      "favors": "JAX"
+     },
+     {
+      "id": "away_pass",
+      "unit": "pass",
+      "off_team": "WAS",
+      "def_team": "JAX",
+      "off_epa": 0.008,
+      "off_rank": 19,
+      "def_epa_allowed": -0.058,
+      "def_rank": 3,
+      "combined_epa": -0.05,
+      "favors": "JAX"
+     },
+     {
+      "id": "home_rush",
+      "unit": "rush",
+      "off_team": "JAX",
+      "def_team": "WAS",
+      "off_epa": -0.002,
+      "off_rank": 12,
+      "def_epa_allowed": -0.025,
+      "def_rank": 13,
+      "combined_epa": -0.028,
+      "favors": "WAS"
+     }
+    ],
+    "qb_matchup": {
+     "home_epa_per_dropback": 0.05,
+     "away_epa_per_dropback": 0.014,
+     "diff_epa_per_dropback": 0.036,
+     "home_dropbacks": 815.6,
+     "away_dropbacks": 577.9,
+     "home_qb_change": false,
+     "away_qb_change": false
+    },
+    "injury_context": {
+     "source": "nflverse_injuries",
+     "cutoff_utc": "2026-12-29T01:15:00Z",
+     "included_in_model": false,
+     "home": [],
+     "away": []
+    }
+   }
+  },
+  {
+   "game_id": "2026_17_KC_LAC",
+   "home_team": "LAC",
+   "away_team": "KC",
+   "kickoff_utc": "2027-01-03T01:00:00Z",
+   "generated_at_utc": "2026-12-29T15:30:32Z",
+   "headline": {
+    "home_win_prob": 0.2596,
+    "home_points": 15.45,
+    "away_points": 22.94,
+    "distribution": {
+     "n_sims": 20000,
+     "seed": 2026,
+     "p_home": 0.2794,
+     "home_points": [
+      6.0,
+      27.0
+     ],
+     "away_points": [
+      10.0,
+      37.0
+     ],
+     "margin_home": [
+      -24.0,
+      9.0
+     ],
+     "total": [
+      22.0,
+      57.0
+     ],
+     "histogram": {
+      "margin_home": {
+       "lo": -35,
+       "width": 1,
+       "counts": [
+        403,
+        87,
+        59,
+        99,
+        202,
+        103,
+        91,
+        269,
+        218,
+        105,
+        260,
+        407,
+        206,
+        204,
+        604,
+        418,
+        198,
+        491,
+        708,
+        328,
+        321,
+        835,
+        604,
+        265,
+        683,
+        900,
+        350,
+        454,
+        1253,
+        556,
+        290,
+        758,
+        959,
+        297,
+        396,
+        61,
+        416,
+        268,
+        719,
+        550,
+        190,
+        313,
+        769,
+        226,
+        133,
+        328,
+        273,
+        96,
+        157,
+        235,
+        105,
+        73,
+        147,
+        102,
+        45,
+        84,
+        89,
+        35,
+        21,
+        42,
+        35,
+        13,
+        13,
+        22,
+        5,
+        8,
+        11,
+        9,
+        4,
+        2,
+        20
+       ]
+      },
+      "total": {
+       "lo": 10,
+       "width": 1,
+       "counts": [
+        242,
+        5,
+        26,
+        204,
+        47,
+        38,
+        244,
+        304,
+        34,
+        191,
+        403,
+        212,
+        128,
+        574,
+        491,
+        135,
+        352,
+        861,
+        207,
+        329,
+        819,
+        676,
+        190,
+        692,
+        763,
+        381,
+        445,
+        949,
+        597,
+        275,
+        571,
+        905,
+        264,
+        458,
+        752,
+        487,
+        245,
+        550,
+        497,
+        265,
+        307,
+        491,
+        333,
+        185,
+        292,
+        385,
+        147,
+        214,
+        281,
+        171,
+        90,
+        194,
+        153,
+        85,
+        94,
+        134,
+        73,
+        56,
+        56,
+        93,
+        25,
+        41,
+        73,
+        30,
+        26,
+        32,
+        20,
+        11,
+        14,
+        11,
+        75
+       ]
+      }
+     }
+    },
+    "example_score": {
+     "home": 14,
+     "away": 20,
+     "prob": 0.0057
+    }
+   },
+   "ensemble": {
+    "home_win_prob": 0.2442,
+    "margin_home": -7.0,
+    "total": 43.9
+   },
+   "components": {
+    "elo": 0.2685,
+    "kf": 0.2815,
+    "lgbm": 0.2934,
+    "lgbm_mkt": 0.3185
+   },
+   "market": [
+    {
+     "source": "nflverse_line",
+     "captured_at_utc": "2026-12-29T15:30:32Z",
+     "is_closing": false,
+     "home_win_prob": 0.2569,
+     "margin_home": -7.0,
+     "total_line": 43.5,
+     "home_moneyline": 274.0,
+     "away_moneyline": -341.0
+    },
+    {
+     "source": "odds_api_consensus",
+     "captured_at_utc": "2026-12-29T15:30:31Z",
+     "is_closing": false,
+     "home_win_prob": 0.2454,
+     "margin_home": null,
+     "total_line": null,
+     "n_books": 42
+    }
+   ],
+   "context": {
+    "home_qb_change": false,
+    "away_qb_change": false,
+    "home_rest_days": 6,
+    "away_rest_days": 6,
+    "dome": true,
+    "weather_known": false,
+    "temp_f": null,
+    "wind_mph": null,
+    "home_out_lag": 3,
+    "away_out_lag": 2
+   },
+   "absences": {
+    "home": [],
+    "away": []
+   },
+   "news_adjustment": {
+    "applied": false,
+    "applies_to": "ensemble",
+    "margin_points": 0,
+    "home_points_lost": 0,
+    "away_points_lost": 0,
+    "home_win_prob_before": 0.2442,
+    "margin_home_before": -7.0,
+    "items": []
+   },
+   "outcome_bands": {
+    "n_sims": 20000,
+    "seed": 2026,
+    "bands": [
+     {
+      "id": "away_22p",
+      "prob": 0.1356
+     },
+     {
+      "id": "away_15_21",
+      "prob": 0.1534
+     },
+     {
+      "id": "away_8_14",
+      "prob": 0.2046
+     },
+     {
+      "id": "away_4_7",
+      "prob": 0.1429
+     },
+     {
+      "id": "away_1_3",
+      "prob": 0.0826
+     },
+     {
+      "id": "tie",
+      "prob": 0.0031
+     },
+     {
+      "id": "home_1_3",
+      "prob": 0.0702
+     },
+     {
+      "id": "home_4_7",
+      "prob": 0.0911
+     },
+     {
+      "id": "home_8_14",
+      "prob": 0.0724
+     },
+     {
+      "id": "home_15_21",
+      "prob": 0.0323
+     },
+     {
+      "id": "home_22p",
+      "prob": 0.012
+     }
+    ],
+    "top3": [
+     "away_8_14",
+     "away_15_21",
+     "away_4_7"
+    ]
+   },
+   "explanation": {
+    "season_week": 17,
+    "summary": {
+     "lead_component": "lgbm",
+     "lead_component_margin_home": -3.281,
+     "top_matchup_id": "home_rush",
+     "lgbm_top_group": "team_strength",
+     "lgbm_top_group_margin_home": -6.613,
+     "qb_change_teams": []
+    },
+    "stack": {
+     "components": [
+      "elo",
+      "kf",
+      "lgbm"
+     ],
+     "prob_weights": [
+      0.4078,
+      0.1379,
+      0.5132
+     ],
+     "prob_bias": -0.0587,
+     "logit_contributions": {
+      "elo": -0.4087,
+      "kf": -0.1292,
+      "lgbm": -0.4512
+     },
+     "margin_weights": [
+      0.2551,
+      0.3238,
+      0.447
+     ],
+     "margin_contributions": {
+      "elo": -1.777,
+      "kf": -2.431,
+      "lgbm": -3.281
+     }
+    },
+    "lgbm_shap": {
+     "base_margin": 1.874,
+     "pred_margin": -7.338,
+     "groups": {
+      "pass_game": -0.048,
+      "rush_game": -0.294,
+      "efficiency": -0.134,
+      "qb": -1.865,
+      "team_strength": -6.613,
+      "situational": -0.258
+     }
+    },
+    "kalman": {
+     "margin": -7.508,
+     "hfa": 1.842,
+     "home_off": -2.777,
+     "away_def_allowed": -5.454,
+     "away_off": -0.432,
+     "home_def_allowed": 1.552,
+     "home_off_vs_away_def": -8.23,
+     "away_off_vs_home_def": 1.12
+    },
+    "elo": {
+     "margin": -6.964,
+     "team_margin": -8.884,
+     "hfa_margin": 1.92,
+     "home_rating": 1384.0,
+     "away_rating": 1606.1
+    },
+    "matchups": [
+     {
+      "id": "home_rush",
+      "unit": "rush",
+      "off_team": "LAC",
+      "def_team": "KC",
+      "off_epa": -0.067,
+      "off_rank": 30,
+      "def_epa_allowed": -0.067,
+      "def_rank": 4,
+      "combined_epa": -0.134,
+      "favors": "KC"
+     },
+     {
+      "id": "home_pass",
+      "unit": "pass",
+      "off_team": "LAC",
+      "def_team": "KC",
+      "off_epa": -0.042,
+      "off_rank": 25,
+      "def_epa_allowed": -0.066,
+      "def_rank": 2,
+      "combined_epa": -0.108,
+      "favors": "KC"
+     },
+     {
+      "id": "away_pass",
+      "unit": "pass",
+      "off_team": "KC",
+      "def_team": "LAC",
+      "off_epa": 0.048,
+      "off_rank": 10,
+      "def_epa_allowed": 0.029,
+      "def_rank": 19,
+      "combined_epa": 0.077,
+      "favors": "KC"
+     },
+     {
+      "id": "away_rush",
+      "unit": "rush",
+      "off_team": "KC",
+      "def_team": "LAC",
+      "off_epa": 0.027,
+      "off_rank": 5,
+      "def_epa_allowed": -0.005,
+      "def_rank": 22,
+      "combined_epa": 0.021,
+      "favors": "KC"
+     }
+    ],
+    "qb_matchup": {
+     "home_epa_per_dropback": -0.029,
+     "away_epa_per_dropback": 0.083,
+     "diff_epa_per_dropback": -0.112,
+     "home_dropbacks": 848.3,
+     "away_dropbacks": 922.7,
+     "home_qb_change": false,
+     "away_qb_change": false
+    },
+    "injury_context": {
+     "source": "nflverse_injuries",
+     "cutoff_utc": "2026-12-29T01:15:00Z",
+     "included_in_model": false,
+     "home": [],
+     "away": []
+    }
+   }
+  },
+  {
+   "game_id": "2026_17_BUF_MIA",
+   "home_team": "MIA",
+   "away_team": "BUF",
+   "kickoff_utc": "2027-01-03T18:00:00Z",
+   "generated_at_utc": "2026-12-29T15:30:32Z",
+   "headline": {
+    "home_win_prob": 0.1333,
+    "home_points": 17.18,
+    "away_points": 30.1,
+    "distribution": {
+     "n_sims": 20000,
+     "seed": 2026,
+     "p_home": 0.1756,
+     "home_points": [
+      6.0,
+      30.0
+     ],
+     "away_points": [
+      17.0,
+      45.0
+     ],
+     "margin_home": [
+      -31.0,
+      6.0
+     ],
+     "total": [
+      29.0,
+      66.0
+     ],
+     "histogram": {
+      "margin_home": {
+       "lo": -35,
+       "width": 1,
+       "counts": [
+        1252,
+        198,
+        133,
+        234,
+        358,
+        193,
+        187,
+        459,
+        387,
+        209,
+        420,
+        600,
+        301,
+        308,
+        708,
+        557,
+        285,
+        593,
+        794,
+        375,
+        385,
+        798,
+        618,
+        288,
+        640,
+        796,
+        342,
+        403,
+        1040,
+        506,
+        233,
+        543,
+        722,
+        270,
+        345,
+        16,
+        348,
+        174,
+        433,
+        364,
+        165,
+        193,
+        405,
+        151,
+        86,
+        206,
+        179,
+        53,
+        78,
+        126,
+        64,
+        55,
+        87,
+        76,
+        27,
+        45,
+        49,
+        19,
+        13,
+        32,
+        12,
+        10,
+        13,
+        17,
+        1,
+        4,
+        9,
+        1,
+        4,
+        1,
+        4
+       ]
+      },
+      "total": {
+       "lo": 10,
+       "width": 1,
+       "counts": [
+        48,
+        1,
+        6,
+        63,
+        18,
+        8,
+        76,
+        91,
+        10,
+        67,
+        143,
+        74,
+        53,
+        221,
+        203,
+        55,
+        194,
+        421,
+        98,
+        187,
+        457,
+        362,
+        133,
+        413,
+        526,
+        270,
+        320,
+        740,
+        478,
+        260,
+        553,
+        787,
+        308,
+        465,
+        762,
+        492,
+        301,
+        693,
+        624,
+        353,
+        478,
+        802,
+        471,
+        342,
+        485,
+        622,
+        268,
+        387,
+        576,
+        351,
+        193,
+        409,
+        333,
+        203,
+        213,
+        378,
+        190,
+        135,
+        195,
+        262,
+        115,
+        141,
+        157,
+        134,
+        77,
+        119,
+        85,
+        54,
+        67,
+        69,
+        355
+       ]
+      }
+     }
+    },
+    "example_score": {
+     "home": 17,
+     "away": 30,
+     "prob": 0.0045
+    }
+   },
+   "ensemble": {
+    "home_win_prob": 0.0763,
+    "margin_home": -17.5,
+    "total": 43.9
+   },
+   "components": {
+    "elo": 0.0917,
+    "kf": 0.1579,
+    "lgbm": 0.2209,
+    "lgbm_mkt": 0.0962
+   },
+   "market": [
+    {
+     "source": "nflverse_line",
+     "captured_at_utc": "2026-12-29T15:30:32Z",
+     "is_closing": false,
+     "home_win_prob": 0.0961,
+     "margin_home": -17.5,
+     "total_line": 43.5,
+     "home_moneyline": 900.0,
+     "away_moneyline": -1580.0
+    },
+    {
+     "source": "odds_api_consensus",
+     "captured_at_utc": "2026-12-29T15:30:31Z",
+     "is_closing": false,
+     "home_win_prob": 0.0778,
+     "margin_home": null,
+     "total_line": null,
+     "n_books": 42
+    }
+   ],
+   "context": {
+    "home_qb_change": false,
+    "away_qb_change": false,
+    "home_rest_days": 7,
+    "away_rest_days": 9,
+    "dome": false,
+    "weather_known": false,
+    "temp_f": null,
+    "wind_mph": null,
+    "home_out_lag": 3,
+    "away_out_lag": 4
+   },
+   "absences": {
+    "home": [],
+    "away": []
+   },
+   "news_adjustment": {
+    "applied": false,
+    "applies_to": "ensemble",
+    "margin_points": 0,
+    "home_points_lost": 0,
+    "away_points_lost": 0,
+    "home_win_prob_before": 0.0763,
+    "margin_home_before": -17.5,
+    "items": []
+   },
+   "outcome_bands": {
+    "n_sims": 20000,
+    "seed": 2026,
+    "bands": [
+     {
+      "id": "away_22p",
+      "prob": 0.262
+     },
+     {
+      "id": "away_15_21",
+      "prob": 0.1848
+     },
+     {
+      "id": "away_8_14",
+      "prob": 0.1943
+     },
+     {
+      "id": "away_4_7",
+      "prob": 0.1161
+     },
+     {
+      "id": "away_1_3",
+      "prob": 0.0669
+     },
+     {
+      "id": "tie",
+      "prob": 0.0008
+     },
+     {
+      "id": "home_1_3",
+      "prob": 0.0478
+     },
+     {
+      "id": "home_4_7",
+      "prob": 0.0563
+     },
+     {
+      "id": "home_8_14",
+      "prob": 0.044
+     },
+     {
+      "id": "home_15_21",
+      "prob": 0.0202
+     },
+     {
+      "id": "home_22p",
+      "prob": 0.007
+     }
+    ],
+    "top3": [
+     "away_22p",
+     "away_8_14",
+     "away_15_21"
+    ]
+   },
+   "explanation": {
+    "season_week": 17,
+    "summary": {
+     "lead_component": "lgbm",
+     "lead_component_margin_home": -4.643,
+     "top_matchup_id": "away_pass",
+     "lgbm_top_group": "team_strength",
+     "lgbm_top_group_margin_home": -7.779,
+     "qb_change_teams": []
+    },
+    "stack": {
+     "components": [
+      "elo",
+      "kf",
+      "lgbm"
+     ],
+     "prob_weights": [
+      0.4078,
+      0.1379,
+      0.5132
+     ],
+     "prob_bias": -0.0587,
+     "logit_contributions": {
+      "elo": -0.9353,
+      "kf": -0.2308,
+      "lgbm": -0.647
+     },
+     "margin_weights": [
+      0.2551,
+      0.3238,
+      0.447
+     ],
+     "margin_contributions": {
+      "elo": -4.066,
+      "kf": -4.211,
+      "lgbm": -4.643
+     }
+    },
+    "lgbm_shap": {
+     "base_margin": 1.874,
+     "pred_margin": -10.385,
+     "groups": {
+      "pass_game": 0.134,
+      "rush_game": -0.277,
+      "efficiency": -0.571,
+      "qb": -4.074,
+      "team_strength": -7.779,
+      "situational": 0.308
+     }
+    },
+    "kalman": {
+     "margin": -13.005,
+     "hfa": 1.842,
+     "home_off": -5.573,
+     "away_def_allowed": -0.953,
+     "away_off": 6.179,
+     "home_def_allowed": 2.141,
+     "home_off_vs_away_def": -6.526,
+     "away_off_vs_home_def": 8.321
+    },
+    "elo": {
+     "margin": -15.937,
+     "team_margin": -17.857,
+     "hfa_margin": 1.92,
+     "home_rating": 1287.9,
+     "away_rating": 1734.3
+    },
+    "matchups": [
+     {
+      "id": "away_pass",
+      "unit": "pass",
+      "off_team": "BUF",
+      "def_team": "MIA",
+      "off_epa": 0.14,
+      "off_rank": 2,
+      "def_epa_allowed": 0.097,
+      "def_rank": 28,
+      "combined_epa": 0.237,
+      "favors": "BUF"
+     },
+     {
+      "id": "home_pass",
+      "unit": "pass",
+      "off_team": "MIA",
+      "def_team": "BUF",
+      "off_epa": -0.063,
+      "off_rank": 27,
+      "def_epa_allowed": 0.014,
+      "def_rank": 15,
+      "combined_epa": -0.05,
+      "favors": "BUF"
+     },
+     {
+      "id": "away_rush",
+      "unit": "rush",
+      "off_team": "BUF",
+      "def_team": "MIA",
+      "off_epa": 0.042,
+      "off_rank": 2,
+      "def_epa_allowed": -0.002,
+      "def_rank": 25,
+      "combined_epa": 0.04,
+      "favors": "BUF"
+     },
+     {
+      "id": "home_rush",
+      "unit": "rush",
+      "off_team": "MIA",
+      "def_team": "BUF",
+      "off_epa": -0.059,
+      "off_rank": 28,
+      "def_epa_allowed": 0.026,
+      "def_rank": 31,
+      "combined_epa": -0.032,
+      "favors": "BUF"
+     }
+    ],
+    "qb_matchup": {
+     "home_epa_per_dropback": -0.101,
+     "away_epa_per_dropback": 0.112,
+     "diff_epa_per_dropback": -0.213,
+     "home_dropbacks": 179.2,
+     "away_dropbacks": 839.5,
+     "home_qb_change": false,
+     "away_qb_change": false
+    },
+    "injury_context": {
+     "source": "nflverse_injuries",
+     "cutoff_utc": "2026-12-29T01:15:00Z",
+     "included_in_model": false,
+     "home": [],
+     "away": []
+    }
+   }
+  },
+  {
+   "game_id": "2026_17_IND_CLE",
+   "home_team": "CLE",
+   "away_team": "IND",
+   "kickoff_utc": "2027-01-03T18:00:00Z",
+   "generated_at_utc": "2026-12-29T15:30:32Z",
+   "headline": {
+    "home_win_prob": 0.6315,
+    "home_points": 22.54,
+    "away_points": 18.26,
+    "distribution": {
+     "n_sims": 20000,
+     "seed": 2026,
+     "p_home": 0.6271,
+     "home_points": [
+      10.0,
+      36.0
+     ],
+     "away_points": [
+      7.0,
+      31.0
+     ],
+     "margin_home": [
+      -13.0,
+      21.0
+     ],
+     "total": [
+      23.0,
+      59.0
+     ],
+     "histogram": {
+      "margin_home": {
+       "lo": -35,
+       "width": 1,
+       "counts": [
+        37,
+        11,
+        5,
+        20,
+        29,
+        13,
+        17,
+        52,
+        49,
+        18,
+        61,
+        77,
+        38,
+        65,
+        117,
+        118,
+        61,
+        189,
+        251,
+        112,
+        179,
+        382,
+        252,
+        141,
+        394,
+        502,
+        206,
+        309,
+        912,
+        379,
+        206,
+        677,
+        846,
+        246,
+        471,
+        30,
+        438,
+        301,
+        1002,
+        753,
+        279,
+        561,
+        1243,
+        464,
+        320,
+        790,
+        620,
+        244,
+        502,
+        725,
+        298,
+        232,
+        600,
+        365,
+        182,
+        300,
+        395,
+        167,
+        163,
+        309,
+        194,
+        69,
+        180,
+        189,
+        64,
+        68,
+        125,
+        84,
+        26,
+        47,
+        229
+       ]
+      },
+      "total": {
+       "lo": 10,
+       "width": 1,
+       "counts": [
+        172,
+        0,
+        22,
+        154,
+        41,
+        27,
+        159,
+        258,
+        23,
+        147,
+        300,
+        159,
+        123,
+        478,
+        383,
+        98,
+        307,
+        684,
+        193,
+        284,
+        722,
+        585,
+        180,
+        638,
+        689,
+        373,
+        417,
+        893,
+        615,
+        280,
+        556,
+        910,
+        289,
+        492,
+        774,
+        572,
+        248,
+        651,
+        543,
+        305,
+        365,
+        635,
+        352,
+        273,
+        353,
+        434,
+        180,
+        259,
+        323,
+        230,
+        112,
+        272,
+        192,
+        114,
+        136,
+        170,
+        77,
+        61,
+        99,
+        118,
+        39,
+        54,
+        82,
+        46,
+        27,
+        49,
+        33,
+        24,
+        16,
+        21,
+        110
+       ]
+      }
+     }
+    },
+    "example_score": {
+     "home": 21,
+     "away": 17,
+     "prob": 0.0049
+    }
+   },
+   "ensemble": {
+    "home_win_prob": 0.6632,
+    "margin_home": 4.5,
+    "total": 40.87
+   },
+   "components": {
+    "elo": 0.6919,
+    "kf": 0.6322,
+    "lgbm": 0.5928,
+    "lgbm_mkt": 0.629
+   },
+   "market": [
+    {
+     "source": "nflverse_line",
+     "captured_at_utc": "2026-12-29T15:30:32Z",
+     "is_closing": false,
+     "home_win_prob": 0.6674,
+     "margin_home": 4.5,
+     "total_line": 40.5,
+     "home_moneyline": -227.0,
+     "away_moneyline": 189.0
+    },
+    {
+     "source": "odds_api_consensus",
+     "captured_at_utc": "2026-12-29T15:30:31Z",
+     "is_closing": false,
+     "home_win_prob": 0.6785,
+     "margin_home": null,
+     "total_line": null,
+     "n_books": 42
+    }
+   ],
+   "context": {
+    "home_qb_change": false,
+    "away_qb_change": false,
+    "home_rest_days": 7,
+    "away_rest_days": 8,
+    "dome": false,
+    "weather_known": false,
+    "temp_f": null,
+    "wind_mph": null,
+    "home_out_lag": 2,
+    "away_out_lag": 1
+   },
+   "absences": {
+    "home": [],
+    "away": []
+   },
+   "news_adjustment": {
+    "applied": false,
+    "applies_to": "ensemble",
+    "margin_points": 0,
+    "home_points_lost": 0,
+    "away_points_lost": 0,
+    "home_win_prob_before": 0.6632,
+    "margin_home_before": 4.5,
+    "items": []
+   },
+   "outcome_bands": {
+    "n_sims": 20000,
+    "seed": 2026,
+    "bands": [
+     {
+      "id": "away_22p",
+      "prob": 0.0246
+     },
+     {
+      "id": "away_15_21",
+      "prob": 0.0513
+     },
+     {
+      "id": "away_8_14",
+      "prob": 0.1093
+     },
+     {
+      "id": "away_4_7",
+      "prob": 0.1087
+     },
+     {
+      "id": "away_1_3",
+      "prob": 0.0781
+     },
+     {
+      "id": "tie",
+      "prob": 0.0015
+     },
+     {
+      "id": "home_1_3",
+      "prob": 0.0871
+     },
+     {
+      "id": "home_4_7",
+      "prob": 0.1418
+     },
+     {
+      "id": "home_8_14",
+      "prob": 0.1832
+     },
+     {
+      "id": "home_15_21",
+      "prob": 0.1186
+     },
+     {
+      "id": "home_22p",
+      "prob": 0.0957
+     }
+    ],
+    "top3": [
+     "home_8_14",
+     "home_4_7",
+     "home_15_21"
+    ]
+   },
+   "explanation": {
+    "season_week": 17,
+    "summary": {
+     "lead_component": "elo",
+     "lead_component_margin_home": 1.434,
+     "top_matchup_id": "away_pass",
+     "lgbm_top_group": "team_strength",
+     "lgbm_top_group_margin_home": 2.416,
+     "qb_change_teams": []
+    },
+    "stack": {
+     "components": [
+      "elo",
+      "kf",
+      "lgbm"
+     ],
+     "prob_weights": [
+      0.4078,
+      0.1379,
+      0.5132
+     ],
+     "prob_bias": -0.0587,
+     "logit_contributions": {
+      "elo": 0.3299,
+      "kf": 0.0747,
+      "lgbm": 0.1926
+     },
+     "margin_weights": [
+      0.2551,
+      0.3238,
+      0.447
+     ],
+     "margin_contributions": {
+      "elo": 1.434,
+      "kf": 1.425,
+      "lgbm": 1.416
+     }
+    },
+    "lgbm_shap": {
+     "base_margin": 1.874,
+     "pred_margin": 3.168,
+     "groups": {
+      "pass_game": -0.4,
+      "rush_game": -0.43,
+      "efficiency": -0.25,
+      "qb": -0.731,
+      "team_strength": 2.416,
+      "situational": 0.689
+     }
+    },
+    "kalman": {
+     "margin": 4.401,
+     "hfa": 1.842,
+     "home_off": -3.975,
+     "away_def_allowed": 2.903,
+     "away_off": -1.604,
+     "home_def_allowed": -2.026,
+     "home_off_vs_away_def": -1.072,
+     "away_off_vs_home_def": -3.631
+    },
+    "elo": {
+     "margin": 5.621,
+     "team_margin": 3.701,
+     "hfa_margin": 1.92,
+     "home_rating": 1458.8,
+     "away_rating": 1366.3
+    },
+    "matchups": [
+     {
+      "id": "away_pass",
+      "unit": "pass",
+      "off_team": "IND",
+      "def_team": "CLE",
+      "off_epa": -0.104,
+      "off_rank": 32,
+      "def_epa_allowed": -0.012,
+      "def_rank": 10,
+      "combined_epa": -0.116,
+      "favors": "CLE"
+     },
+     {
+      "id": "home_rush",
+      "unit": "rush",
+      "off_team": "CLE",
+      "def_team": "IND",
+      "off_epa": -0.047,
+      "off_rank": 23,
+      "def_epa_allowed": 0.006,
+      "def_rank": 28,
+      "combined_epa": -0.041,
+      "favors": "IND"
+     },
+     {
+      "id": "away_rush",
+      "unit": "rush",
+      "off_team": "IND",
+      "def_team": "CLE",
+      "off_epa": 0.016,
+      "off_rank": 9,
+      "def_epa_allowed": -0.028,
+      "def_rank": 10,
+      "combined_epa": -0.011,
+      "favors": "CLE"
+     },
+     {
+      "id": "home_pass",
+      "unit": "pass",
+      "off_team": "CLE",
+      "def_team": "IND",
+      "off_epa": -0.035,
+      "off_rank": 24,
+      "def_epa_allowed": 0.026,
+      "def_rank": 17,
+      "combined_epa": -0.008,
+      "favors": "IND"
+     }
+    ],
+    "qb_matchup": {
+     "home_epa_per_dropback": -0.057,
+     "away_epa_per_dropback": -0.07,
+     "diff_epa_per_dropback": 0.013,
+     "home_dropbacks": 291.0,
+     "away_dropbacks": 275.7,
+     "home_qb_change": false,
+     "away_qb_change": false
+    },
+    "injury_context": {
+     "source": "nflverse_injuries",
+     "cutoff_utc": "2026-12-29T01:15:00Z",
+     "included_in_model": false,
+     "home": [],
+     "away": []
+    }
+   }
+  },
+  {
+   "game_id": "2026_17_LA_TB",
+   "home_team": "TB",
+   "away_team": "LA",
+   "kickoff_utc": "2027-01-03T18:00:00Z",
+   "generated_at_utc": "2026-12-29T15:30:32Z",
+   "headline": {
+    "home_win_prob": 0.3764,
+    "home_points": 19.26,
+    "away_points": 22.39,
+    "distribution": {
+     "n_sims": 20000,
+     "seed": 2026,
+     "p_home": 0.4075,
+     "home_points": [
+      7.0,
+      31.0
+     ],
+     "away_points": [
+      10.0,
+      35.0
+     ],
+     "margin_home": [
+      -21.0,
+      14.0
+     ],
+     "total": [
+      24.0,
+      61.0
+     ],
+     "histogram": {
+      "margin_home": {
+       "lo": -35,
+       "width": 1,
+       "counts": [
+        221,
+        54,
+        31,
+        58,
+        104,
+        48,
+        83,
+        155,
+        142,
+        62,
+        169,
+        283,
+        160,
+        145,
+        372,
+        261,
+        139,
+        385,
+        481,
+        205,
+        302,
+        629,
+        458,
+        231,
+        611,
+        739,
+        338,
+        374,
+        1204,
+        522,
+        285,
+        795,
+        959,
+        323,
+        506,
+        34,
+        484,
+        292,
+        843,
+        704,
+        256,
+        436,
+        980,
+        334,
+        202,
+        539,
+        422,
+        153,
+        275,
+        403,
+        182,
+        113,
+        294,
+        219,
+        82,
+        125,
+        172,
+        61,
+        58,
+        103,
+        80,
+        29,
+        54,
+        52,
+        23,
+        19,
+        33,
+        19,
+        7,
+        20,
+        64
+       ]
+      },
+      "total": {
+       "lo": 10,
+       "width": 1,
+       "counts": [
+        154,
+        4,
+        26,
+        137,
+        29,
+        30,
+        176,
+        193,
+        15,
+        111,
+        236,
+        155,
+        106,
+        475,
+        381,
+        105,
+        254,
+        685,
+        165,
+        268,
+        696,
+        546,
+        185,
+        635,
+        663,
+        349,
+        420,
+        890,
+        577,
+        283,
+        530,
+        894,
+        251,
+        478,
+        815,
+        529,
+        235,
+        690,
+        557,
+        337,
+        359,
+        591,
+        407,
+        249,
+        338,
+        515,
+        151,
+        281,
+        362,
+        238,
+        145,
+        308,
+        223,
+        154,
+        125,
+        217,
+        119,
+        83,
+        100,
+        138,
+        50,
+        75,
+        88,
+        62,
+        28,
+        56,
+        31,
+        34,
+        36,
+        39,
+        133
+       ]
+      }
+     }
+    },
+    "example_score": {
+     "home": 17,
+     "away": 21,
+     "prob": 0.0052
+    }
+   },
+   "ensemble": {
+    "home_win_prob": 0.3575,
+    "margin_home": -3.5,
+    "total": 40.87
+   },
+   "components": {
+    "elo": 0.3781,
+    "kf": 0.4304,
+    "lgbm": 0.4017,
+    "lgbm_mkt": 0.4057
+   },
+   "market": [
+    {
+     "source": "nflverse_line",
+     "captured_at_utc": "2026-12-29T15:30:32Z",
+     "is_closing": false,
+     "home_win_prob": 0.3712,
+     "margin_home": -3.5,
+     "total_line": 40.5,
+     "home_moneyline": 159.0,
+     "away_moneyline": -189.0
+    },
+    {
+     "source": "odds_api_consensus",
+     "captured_at_utc": "2026-12-29T15:30:31Z",
+     "is_closing": false,
+     "home_win_prob": 0.3536,
+     "margin_home": null,
+     "total_line": null,
+     "n_books": 42
+    }
+   ],
+   "context": {
+    "home_qb_change": false,
+    "away_qb_change": false,
+    "home_rest_days": 7,
+    "away_rest_days": 9,
+    "dome": false,
+    "weather_known": false,
+    "temp_f": null,
+    "wind_mph": null,
+    "home_out_lag": 2,
+    "away_out_lag": 2
+   },
+   "absences": {
+    "home": [],
+    "away": []
+   },
+   "news_adjustment": {
+    "applied": false,
+    "applies_to": "ensemble",
+    "margin_points": 0,
+    "home_points_lost": 0,
+    "away_points_lost": 0,
+    "home_win_prob_before": 0.3575,
+    "margin_home_before": -3.5,
+    "items": []
+   },
+   "outcome_bands": {
+    "n_sims": 20000,
+    "seed": 2026,
+    "bands": [
+     {
+      "id": "away_22p",
+      "prob": 0.0858
+     },
+     {
+      "id": "away_15_21",
+      "prob": 0.1072
+     },
+     {
+      "id": "away_8_14",
+      "prob": 0.169
+     },
+     {
+      "id": "away_4_7",
+      "prob": 0.1403
+     },
+     {
+      "id": "away_1_3",
+      "prob": 0.0894
+     },
+     {
+      "id": "tie",
+      "prob": 0.0017
+     },
+     {
+      "id": "home_1_3",
+      "prob": 0.0809
+     },
+     {
+      "id": "home_4_7",
+      "prob": 0.1188
+     },
+     {
+      "id": "home_8_14",
+      "prob": 0.1164
+     },
+     {
+      "id": "home_15_21",
+      "prob": 0.0593
+     },
+     {
+      "id": "home_22p",
+      "prob": 0.0311
+     }
+    ],
+    "top3": [
+     "away_8_14",
+     "away_4_7",
+     "home_4_7"
+    ]
+   },
+   "explanation": {
+    "season_week": 17,
+    "summary": {
+     "lead_component": "lgbm",
+     "lead_component_margin_home": -1.503,
+     "top_matchup_id": "home_pass",
+     "lgbm_top_group": "team_strength",
+     "lgbm_top_group_margin_home": -4.298,
+     "qb_change_teams": []
+    },
+    "stack": {
+     "components": [
+      "elo",
+      "kf",
+      "lgbm"
+     ],
+     "prob_weights": [
+      0.4078,
+      0.1379,
+      0.5132
+     ],
+     "prob_bias": -0.0587,
+     "logit_contributions": {
+      "elo": -0.203,
+      "kf": -0.0387,
+      "lgbm": -0.2045
+     },
+     "margin_weights": [
+      0.2551,
+      0.3238,
+      0.447
+     ],
+     "margin_contributions": {
+      "elo": -0.883,
+      "kf": -0.74,
+      "lgbm": -1.503
+     }
+    },
+    "lgbm_shap": {
+     "base_margin": 1.874,
+     "pred_margin": -3.362,
+     "groups": {
+      "pass_game": 0.404,
+      "rush_game": -0.288,
+      "efficiency": -0.009,
+      "qb": -1.012,
+      "team_strength": -4.298,
+      "situational": -0.034
+     }
+    },
+    "kalman": {
+     "margin": -2.286,
+     "hfa": 1.842,
+     "home_off": -0.481,
+     "away_def_allowed": -3.509,
+     "away_off": 0.43,
+     "home_def_allowed": -0.292,
+     "home_off_vs_away_def": -3.99,
+     "away_off_vs_home_def": 0.138
+    },
+    "elo": {
+     "margin": -3.459,
+     "team_margin": -5.379,
+     "hfa_margin": 1.92,
+     "home_rating": 1451.1,
+     "away_rating": 1585.5
+    },
+    "matchups": [
+     {
+      "id": "home_pass",
+      "unit": "pass",
+      "off_team": "TB",
+      "def_team": "LA",
+      "off_epa": -0.023,
+      "off_rank": 23,
+      "def_epa_allowed": -0.026,
+      "def_rank": 6,
+      "combined_epa": -0.049,
+      "favors": "LA"
+     },
+     {
+      "id": "home_rush",
+      "unit": "rush",
+      "off_team": "TB",
+      "def_team": "LA",
+      "off_epa": 0.0,
+      "off_rank": 11,
+      "def_epa_allowed": -0.038,
+      "def_rank": 6,
+      "combined_epa": -0.037,
+      "favors": "LA"
+     },
+     {
+      "id": "away_rush",
+      "unit": "rush",
+      "off_team": "LA",
+      "def_team": "TB",
+      "off_epa": 0.044,
+      "off_rank": 1,
+      "def_epa_allowed": -0.015,
+      "def_rank": 17,
+      "combined_epa": 0.029,
+      "favors": "LA"
+     },
+     {
+      "id": "away_pass",
+      "unit": "pass",
+      "off_team": "LA",
+      "def_team": "TB",
+      "off_epa": 0.043,
+      "off_rank": 12,
+      "def_epa_allowed": -0.022,
+      "def_rank": 8,
+      "combined_epa": 0.022,
+      "favors": "LA"
+     }
+    ],
+    "qb_matchup": {
+     "home_epa_per_dropback": 0.002,
+     "away_epa_per_dropback": 0.079,
+     "diff_epa_per_dropback": -0.077,
+     "home_dropbacks": 830.6,
+     "away_dropbacks": 921.2,
+     "home_qb_change": false,
+     "away_qb_change": false
+    },
+    "injury_context": {
+     "source": "nflverse_injuries",
+     "cutoff_utc": "2026-12-29T01:15:00Z",
+     "included_in_model": false,
+     "home": [],
+     "away": []
+    }
+   }
+  },
+  {
+   "game_id": "2026_17_MIN_NYJ",
+   "home_team": "NYJ",
+   "away_team": "MIN",
+   "kickoff_utc": "2027-01-03T18:00:00Z",
+   "generated_at_utc": "2026-12-29T15:30:32Z",
+   "headline": {
+    "home_win_prob": 0.3975,
+    "home_points": 16.63,
+    "away_points": 18.97,
+    "distribution": {
+     "n_sims": 20000,
+     "seed": 2026,
+     "p_home": 0.435,
+     "home_points": [
+      6.0,
+      29.0
+     ],
+     "away_points": [
+      7.0,
+      31.0
+     ],
+     "margin_home": [
+      -18.0,
+      14.0
+     ],
+     "total": [
+      20.0,
+      53.0
+     ],
+     "histogram": {
+      "margin_home": {
+       "lo": -35,
+       "width": 1,
+       "counts": [
+        131,
+        35,
+        19,
+        42,
+        70,
+        41,
+        44,
+        130,
+        107,
+        60,
+        154,
+        215,
+        108,
+        117,
+        345,
+        239,
+        114,
+        307,
+        467,
+        206,
+        253,
+        643,
+        397,
+        204,
+        609,
+        800,
+        287,
+        384,
+        1280,
+        545,
+        290,
+        808,
+        1032,
+        277,
+        503,
+        73,
+        490,
+        328,
+        979,
+        779,
+        248,
+        491,
+        1055,
+        340,
+        246,
+        599,
+        458,
+        136,
+        296,
+        471,
+        151,
+        130,
+        294,
+        201,
+        68,
+        136,
+        174,
+        64,
+        61,
+        129,
+        68,
+        26,
+        45,
+        50,
+        22,
+        13,
+        35,
+        24,
+        9,
+        14,
+        34
+       ]
+      },
+      "total": {
+       "lo": 10,
+       "width": 1,
+       "counts": [
+        392,
+        11,
+        33,
+        285,
+        92,
+        56,
+        294,
+        470,
+        32,
+        264,
+        481,
+        247,
+        176,
+        692,
+        616,
+        145,
+        435,
+        998,
+        220,
+        364,
+        948,
+        714,
+        236,
+        711,
+        757,
+        391,
+        429,
+        917,
+        630,
+        280,
+        496,
+        880,
+        267,
+        442,
+        689,
+        428,
+        205,
+        496,
+        454,
+        263,
+        266,
+        421,
+        228,
+        168,
+        217,
+        304,
+        96,
+        157,
+        195,
+        135,
+        69,
+        138,
+        105,
+        58,
+        56,
+        97,
+        46,
+        36,
+        35,
+        61,
+        22,
+        24,
+        24,
+        21,
+        11,
+        22,
+        7,
+        4,
+        9,
+        10,
+        22
+       ]
+      }
+     }
+    },
+    "example_score": {
+     "home": 16,
+     "away": 20,
+     "prob": 0.003
+    }
+   },
+   "ensemble": {
+    "home_win_prob": 0.3437,
+    "margin_home": -4.49,
+    "total": 37.84
+   },
+   "components": {
+    "elo": 0.3999,
+    "kf": 0.4675,
+    "lgbm": 0.4162,
+    "lgbm_mkt": 0.4135
+   },
+   "market": [
+    {
+     "source": "nflverse_line",
+     "captured_at_utc": "2026-12-29T15:30:32Z",
+     "is_closing": false,
+     "home_win_prob": 0.3493,
+     "margin_home": -4.5,
+     "total_line": 37.5,
+     "home_moneyline": 175.0,
+     "away_moneyline": -210.0
+    },
+    {
+     "source": "odds_api_consensus",
+     "captured_at_utc": "2026-12-29T15:30:31Z",
+     "is_closing": false,
+     "home_win_prob": 0.3336,
+     "margin_home": null,
+     "total_line": null,
+     "n_books": 42
+    }
+   ],
+   "context": {
+    "home_qb_change": false,
+    "away_qb_change": false,
+    "home_rest_days": 7,
+    "away_rest_days": 8,
+    "dome": false,
+    "weather_known": false,
+    "temp_f": null,
+    "wind_mph": null,
+    "home_out_lag": 3,
+    "away_out_lag": 2
+   },
+   "absences": {
+    "home": [],
+    "away": []
+   },
+   "news_adjustment": {
+    "applied": false,
+    "applies_to": "ensemble",
+    "margin_points": 0,
+    "home_points_lost": 0,
+    "away_points_lost": 0,
+    "home_win_prob_before": 0.3437,
+    "margin_home_before": -4.49,
+    "items": []
+   },
+   "outcome_bands": {
+    "n_sims": 20000,
+    "seed": 2026,
+    "bands": [
+     {
+      "id": "away_22p",
+      "prob": 0.0636
+     },
+     {
+      "id": "away_15_21",
+      "prob": 0.0965
+     },
+     {
+      "id": "away_8_14",
+      "prob": 0.1662
+     },
+     {
+      "id": "away_4_7",
+      "prob": 0.1462
+     },
+     {
+      "id": "away_1_3",
+      "prob": 0.0906
+     },
+     {
+      "id": "tie",
+      "prob": 0.0037
+     },
+     {
+      "id": "home_1_3",
+      "prob": 0.0898
+     },
+     {
+      "id": "home_4_7",
+      "prob": 0.1286
+     },
+     {
+      "id": "home_8_14",
+      "prob": 0.1273
+     },
+     {
+      "id": "home_15_21",
+      "prob": 0.0577
+     },
+     {
+      "id": "home_22p",
+      "prob": 0.0297
+     }
+    ],
+    "top3": [
+     "away_8_14",
+     "away_4_7",
+     "home_4_7"
+    ]
+   },
+   "explanation": {
+    "season_week": 17,
+    "summary": {
+     "lead_component": "lgbm",
+     "lead_component_margin_home": -1.277,
+     "top_matchup_id": "home_rush",
+     "lgbm_top_group": "team_strength",
+     "lgbm_top_group_margin_home": -3.573,
+     "qb_change_teams": []
+    },
+    "stack": {
+     "components": [
+      "elo",
+      "kf",
+      "lgbm"
+     ],
+     "prob_weights": [
+      0.4078,
+      0.1379,
+      0.5132
+     ],
+     "prob_bias": -0.0587,
+     "logit_contributions": {
+      "elo": -0.1655,
+      "kf": -0.018,
+      "lgbm": -0.1737
+     },
+     "margin_weights": [
+      0.2551,
+      0.3238,
+      0.447
+     ],
+     "margin_contributions": {
+      "elo": -0.72,
+      "kf": -0.344,
+      "lgbm": -1.277
+     }
+    },
+    "lgbm_shap": {
+     "base_margin": 1.874,
+     "pred_margin": -2.857,
+     "groups": {
+      "pass_game": -1.259,
+      "rush_game": -0.005,
+      "efficiency": 0.563,
+      "qb": -0.747,
+      "team_strength": -3.573,
+      "situational": 0.291
+     }
+    },
+    "kalman": {
+     "margin": -1.062,
+     "hfa": 1.842,
+     "home_off": -0.812,
+     "away_def_allowed": -5.597,
+     "away_off": -3.575,
+     "home_def_allowed": 0.071,
+     "home_off_vs_away_def": -6.408,
+     "away_off_vs_home_def": -3.504
+    },
+    "elo": {
+     "margin": -2.82,
+     "team_margin": -4.74,
+     "hfa_margin": 1.92,
+     "home_rating": 1452.0,
+     "away_rating": 1570.5
+    },
+    "matchups": [
+     {
+      "id": "home_rush",
+      "unit": "rush",
+      "off_team": "NYJ",
+      "def_team": "MIN",
+      "off_epa": -0.041,
+      "off_rank": 22,
+      "def_epa_allowed": -0.035,
+      "def_rank": 7,
+      "combined_epa": -0.076,
+      "favors": "MIN"
+     },
+     {
+      "id": "away_rush",
+      "unit": "rush",
+      "off_team": "MIN",
+      "def_team": "NYJ",
+      "off_epa": -0.024,
+      "off_rank": 19,
+      "def_epa_allowed": -0.015,
+      "def_rank": 18,
+      "combined_epa": -0.039,
+      "favors": "NYJ"
+     },
+     {
+      "id": "home_pass",
+      "unit": "pass",
+      "off_team": "NYJ",
+      "def_team": "MIN",
+      "off_epa": 0.041,
+      "off_rank": 13,
+      "def_epa_allowed": -0.079,
+      "def_rank": 1,
+      "combined_epa": -0.039,
+      "favors": "MIN"
+     },
+     {
+      "id": "away_pass",
+      "unit": "pass",
+      "off_team": "MIN",
+      "def_team": "NYJ",
+      "off_epa": -0.07,
+      "off_rank": 30,
+      "def_epa_allowed": 0.054,
+      "def_rank": 25,
+      "combined_epa": -0.016,
+      "favors": "NYJ"
+     }
+    ],
+    "qb_matchup": {
+     "home_epa_per_dropback": 0.006,
+     "away_epa_per_dropback": 0.028,
+     "diff_epa_per_dropback": -0.022,
+     "home_dropbacks": 768.1,
+     "away_dropbacks": 862.0,
+     "home_qb_change": false,
+     "away_qb_change": false
+    },
+    "injury_context": {
+     "source": "nflverse_injuries",
+     "cutoff_utc": "2026-12-29T01:15:00Z",
+     "included_in_model": false,
+     "home": [],
+     "away": []
+    }
+   }
+  },
+  {
+   "game_id": "2026_17_NO_ATL",
+   "home_team": "ATL",
+   "away_team": "NO",
+   "kickoff_utc": "2027-01-03T18:00:00Z",
+   "generated_at_utc": "2026-12-29T15:30:32Z",
+   "headline": {
+    "home_win_prob": 0.4823,
+    "home_points": 22.59,
+    "away_points": 22.94,
+    "distribution": {
+     "n_sims": 20000,
+     "seed": 2026,
+     "p_home": 0.4929,
+     "home_points": [
+      10.0,
+      37.0
+     ],
+     "away_points": [
+      10.0,
+      37.0
+     ],
+     "margin_home": [
+      -18.0,
+      18.0
+     ],
+     "total": [
+      27.0,
+      65.0
+     ],
+     "histogram": {
+      "margin_home": {
+       "lo": -35,
+       "width": 1,
+       "counts": [
+        138,
+        39,
+        25,
+        57,
+        83,
+        22,
+        37,
+        126,
+        89,
+        65,
+        148,
+        190,
+        103,
+        109,
+        301,
+        200,
+        125,
+        309,
+        383,
+        197,
+        267,
+        511,
+        361,
+        218,
+        531,
+        603,
+        259,
+        378,
+        1034,
+        524,
+        306,
+        720,
+        866,
+        312,
+        493,
+        25,
+        478,
+        312,
+        901,
+        722,
+        307,
+        402,
+        1031,
+        393,
+        280,
+        592,
+        491,
+        223,
+        316,
+        527,
+        242,
+        187,
+        410,
+        287,
+        132,
+        216,
+        255,
+        120,
+        86,
+        185,
+        128,
+        54,
+        81,
+        107,
+        44,
+        36,
+        54,
+        52,
+        24,
+        31,
+        140
+       ]
+      },
+      "total": {
+       "lo": 10,
+       "width": 1,
+       "counts": [
+        72,
+        0,
+        15,
+        81,
+        23,
+        13,
+        89,
+        147,
+        8,
+        87,
+        168,
+        95,
+        72,
+        299,
+        223,
+        75,
+        239,
+        504,
+        119,
+        205,
+        571,
+        428,
+        143,
+        531,
+        519,
+        306,
+        351,
+        721,
+        526,
+        246,
+        530,
+        780,
+        250,
+        507,
+        778,
+        545,
+        290,
+        708,
+        569,
+        358,
+        410,
+        736,
+        453,
+        321,
+        450,
+        601,
+        240,
+        370,
+        487,
+        336,
+        198,
+        400,
+        269,
+        174,
+        208,
+        278,
+        165,
+        153,
+        174,
+        214,
+        90,
+        120,
+        160,
+        100,
+        68,
+        118,
+        72,
+        53,
+        52,
+        53,
+        286
+       ]
+      }
+     }
+    },
+    "example_score": {
+     "home": 20,
+     "away": 23,
+     "prob": 0.004
+    }
+   },
+   "ensemble": {
+    "home_win_prob": 0.4118,
+    "margin_home": -2.99,
+    "total": 44.9
+   },
+   "components": {
+    "elo": 0.4939,
+    "kf": 0.4561,
+    "lgbm": 0.5108,
+    "lgbm_mkt": 0.4762
+   },
+   "market": [
+    {
+     "source": "nflverse_line",
+     "captured_at_utc": "2026-12-29T15:30:32Z",
+     "is_closing": false,
+     "home_win_prob": 0.4104,
+     "margin_home": -3.0,
+     "total_line": 44.5,
+     "home_moneyline": 134.0,
+     "away_moneyline": -159.0
+    },
+    {
+     "source": "odds_api_consensus",
+     "captured_at_utc": "2026-12-29T15:30:31Z",
+     "is_closing": false,
+     "home_win_prob": 0.4017,
+     "margin_home": null,
+     "total_line": null,
+     "n_books": 41
+    }
+   ],
+   "context": {
+    "home_qb_change": false,
+    "away_qb_change": false,
+    "home_rest_days": 7,
+    "away_rest_days": 7,
+    "dome": false,
+    "weather_known": false,
+    "temp_f": null,
+    "wind_mph": null,
+    "home_out_lag": 3,
+    "away_out_lag": 4
+   },
+   "absences": {
+    "home": [],
+    "away": []
+   },
+   "news_adjustment": {
+    "applied": false,
+    "applies_to": "ensemble",
+    "margin_points": 0,
+    "home_points_lost": 0,
+    "away_points_lost": 0,
+    "home_win_prob_before": 0.4118,
+    "margin_home_before": -2.99,
+    "items": []
+   },
+   "outcome_bands": {
+    "n_sims": 20000,
+    "seed": 2026,
+    "bands": [
+     {
+      "id": "away_22p",
+      "prob": 0.0616
+     },
+     {
+      "id": "away_15_21",
+      "prob": 0.0891
+     },
+     {
+      "id": "away_8_14",
+      "prob": 0.1431
+     },
+     {
+      "id": "away_4_7",
+      "prob": 0.1292
+     },
+     {
+      "id": "away_1_3",
+      "prob": 0.0835
+     },
+     {
+      "id": "tie",
+      "prob": 0.0013
+     },
+     {
+      "id": "home_1_3",
+      "prob": 0.0846
+     },
+     {
+      "id": "home_4_7",
+      "prob": 0.1231
+     },
+     {
+      "id": "home_8_14",
+      "prob": 0.1411
+     },
+     {
+      "id": "home_15_21",
+      "prob": 0.0864
+     },
+     {
+      "id": "home_22p",
+      "prob": 0.0571
+     }
+    ],
+    "top3": [
+     "away_8_14",
+     "home_8_14",
+     "away_4_7"
+    ]
+   },
+   "explanation": {
+    "season_week": 17,
+    "summary": {
+     "lead_component": "kf",
+     "lead_component_margin_home": -0.464,
+     "top_matchup_id": "away_pass",
+     "lgbm_top_group": "team_strength",
+     "lgbm_top_group_margin_home": -2.446,
+     "qb_change_teams": []
+    },
+    "stack": {
+     "components": [
+      "elo",
+      "kf",
+      "lgbm"
+     ],
+     "prob_weights": [
+      0.4078,
+      0.1379,
+      0.5132
+     ],
+     "prob_bias": -0.0587,
+     "logit_contributions": {
+      "elo": -0.01,
+      "kf": -0.0243,
+      "lgbm": 0.0222
+     },
+     "margin_weights": [
+      0.2551,
+      0.3238,
+      0.447
+     ],
+     "margin_contributions": {
+      "elo": -0.044,
+      "kf": -0.464,
+      "lgbm": 0.164
+     }
+    },
+    "lgbm_shap": {
+     "base_margin": 1.874,
+     "pred_margin": 0.366,
+     "groups": {
+      "pass_game": 0.1,
+      "rush_game": -0.027,
+      "efficiency": 0.1,
+      "qb": -0.105,
+      "team_strength": -2.446,
+      "situational": 0.87
+     }
+    },
+    "kalman": {
+     "margin": -1.434,
+     "hfa": 1.842,
+     "home_off": -3.651,
+     "away_def_allowed": 2.032,
+     "away_off": -0.216,
+     "home_def_allowed": 1.874,
+     "home_off_vs_away_def": -1.619,
+     "away_off_vs_home_def": 1.657
+    },
+    "elo": {
+     "margin": -0.171,
+     "team_margin": -2.091,
+     "hfa_margin": 1.92,
+     "home_rating": 1356.7,
+     "away_rating": 1409.0
+    },
+    "matchups": [
+     {
+      "id": "away_pass",
+      "unit": "pass",
+      "off_team": "NO",
+      "def_team": "ATL",
+      "off_epa": 0.014,
+      "off_rank": 18,
+      "def_epa_allowed": 0.071,
+      "def_rank": 27,
+      "combined_epa": 0.084,
+      "favors": "NO"
+     },
+     {
+      "id": "away_rush",
+      "unit": "rush",
+      "off_team": "NO",
+      "def_team": "ATL",
+      "off_epa": -0.048,
+      "off_rank": 24,
+      "def_epa_allowed": -0.027,
+      "def_rank": 11,
+      "combined_epa": -0.075,
+      "favors": "ATL"
+     },
+     {
+      "id": "home_pass",
+      "unit": "pass",
+      "off_team": "ATL",
+      "def_team": "NO",
+      "off_epa": -0.068,
+      "off_rank": 29,
+      "def_epa_allowed": 0.002,
+      "def_rank": 13,
+      "combined_epa": -0.066,
+      "favors": "NO"
+     },
+     {
+      "id": "home_rush",
+      "unit": "rush",
+      "off_team": "ATL",
+      "def_team": "NO",
+      "off_epa": -0.006,
+      "off_rank": 14,
+      "def_epa_allowed": 0.016,
+      "def_rank": 29,
+      "combined_epa": 0.01,
+      "favors": "ATL"
+     }
+    ],
+    "qb_matchup": {
+     "home_epa_per_dropback": -0.074,
+     "away_epa_per_dropback": -0.054,
+     "diff_epa_per_dropback": -0.02,
+     "home_dropbacks": 755.6,
+     "away_dropbacks": 388.1,
+     "home_qb_change": false,
+     "away_qb_change": false
+    },
+    "injury_context": {
+     "source": "nflverse_injuries",
+     "cutoff_utc": "2026-12-29T01:15:00Z",
+     "included_in_model": false,
+     "home": [],
+     "away": []
+    }
+   }
+  },
+  {
+   "game_id": "2026_17_NYG_DAL",
+   "home_team": "DAL",
+   "away_team": "NYG",
+   "kickoff_utc": "2027-01-03T18:00:00Z",
+   "generated_at_utc": "2026-12-29T15:30:32Z",
+   "headline": {
+    "home_win_prob": 0.5936,
+    "home_points": 29.93,
+    "away_points": 26.35,
+    "distribution": {
+     "n_sims": 20000,
+     "seed": 2026,
+     "p_home": 0.5956,
+     "home_points": [
+      16.0,
+      45.0
+     ],
+     "away_points": [
+      13.0,
+      41.0
+     ],
+     "margin_home": [
+      -16.0,
+      23.0
+     ],
+     "total": [
+      37.0,
+      77.0
+     ],
+     "histogram": {
+      "margin_home": {
+       "lo": -35,
+       "width": 1,
+       "counts": [
+        104,
+        19,
+        20,
+        40,
+        28,
+        27,
+        52,
+        80,
+        58,
+        46,
+        104,
+        140,
+        81,
+        112,
+        194,
+        128,
+        101,
+        236,
+        264,
+        175,
+        218,
+        355,
+        265,
+        199,
+        414,
+        403,
+        245,
+        371,
+        822,
+        365,
+        312,
+        585,
+        704,
+        333,
+        485,
+        7,
+        444,
+        342,
+        757,
+        637,
+        308,
+        520,
+        1029,
+        433,
+        346,
+        621,
+        579,
+        301,
+        417,
+        631,
+        295,
+        264,
+        477,
+        427,
+        202,
+        279,
+        383,
+        209,
+        185,
+        302,
+        214,
+        105,
+        152,
+        185,
+        86,
+        83,
+        133,
+        104,
+        49,
+        61,
+        348
+       ]
+      },
+      "total": {
+       "lo": 10,
+       "width": 1,
+       "counts": [
+        14,
+        0,
+        4,
+        6,
+        4,
+        3,
+        21,
+        19,
+        4,
+        23,
+        35,
+        20,
+        22,
+        76,
+        80,
+        28,
+        60,
+        148,
+        38,
+        82,
+        197,
+        157,
+        77,
+        251,
+        226,
+        133,
+        187,
+        387,
+        261,
+        188,
+        333,
+        526,
+        180,
+        349,
+        612,
+        381,
+        234,
+        577,
+        484,
+        312,
+        443,
+        770,
+        420,
+        331,
+        565,
+        694,
+        325,
+        507,
+        655,
+        455,
+        306,
+        657,
+        459,
+        294,
+        396,
+        573,
+        305,
+        318,
+        406,
+        454,
+        211,
+        315,
+        372,
+        241,
+        177,
+        268,
+        209,
+        165,
+        186,
+        209,
+        1575
+       ]
+      }
+     }
+    },
+    "example_score": {
+     "home": 30,
+     "away": 27,
+     "prob": 0.0036
+    }
+   },
+   "ensemble": {
+    "home_win_prob": 0.5948,
+    "margin_home": 3.01,
+    "total": 53.99
+   },
+   "components": {
+    "elo": 0.4803,
+    "kf": 0.5463,
+    "lgbm": 0.7037,
+    "lgbm_mkt": 0.6522
+   },
+   "market": [
+    {
+     "source": "nflverse_line",
+     "captured_at_utc": "2026-12-29T15:30:32Z",
+     "is_closing": false,
+     "home_win_prob": 0.5912,
+     "margin_home": 3.0,
+     "total_line": 53.5,
+     "home_moneyline": -160.0,
+     "away_moneyline": 135.0
+    },
+    {
+     "source": "odds_api_consensus",
+     "captured_at_utc": "2026-12-29T15:30:31Z",
+     "is_closing": false,
+     "home_win_prob": 0.5977,
+     "margin_home": null,
+     "total_line": null,
+     "n_books": 35
+    }
+   ],
+   "context": {
+    "home_qb_change": false,
+    "away_qb_change": false,
+    "home_rest_days": 7,
+    "away_rest_days": 6,
+    "dome": false,
+    "weather_known": false,
+    "temp_f": null,
+    "wind_mph": null,
+    "home_out_lag": 1,
+    "away_out_lag": 4
+   },
+   "absences": {
+    "home": [],
+    "away": []
+   },
+   "news_adjustment": {
+    "applied": false,
+    "applies_to": "ensemble",
+    "margin_points": 0,
+    "home_points_lost": 0,
+    "away_points_lost": 0,
+    "home_win_prob_before": 0.5948,
+    "margin_home_before": 3.01,
+    "items": []
+   },
+   "outcome_bands": {
+    "n_sims": 20000,
+    "seed": 2026,
+    "bands": [
+     {
+      "id": "away_22p",
+      "prob": 0.0456
+     },
+     {
+      "id": "away_15_21",
+      "prob": 0.0658
+     },
+     {
+      "id": "away_8_14",
+      "prob": 0.1126
+     },
+     {
+      "id": "away_4_7",
+      "prob": 0.1042
+     },
+     {
+      "id": "away_1_3",
+      "prob": 0.0761
+     },
+     {
+      "id": "tie",
+      "prob": 0.0003
+     },
+     {
+      "id": "home_1_3",
+      "prob": 0.0771
+     },
+     {
+      "id": "home_4_7",
+      "prob": 0.1247
+     },
+     {
+      "id": "home_8_14",
+      "prob": 0.1664
+     },
+     {
+      "id": "home_15_21",
+      "prob": 0.1163
+     },
+     {
+      "id": "home_22p",
+      "prob": 0.1108
+     }
+    ],
+    "top3": [
+     "home_8_14",
+     "home_4_7",
+     "home_15_21"
+    ]
+   },
+   "explanation": {
+    "season_week": 17,
+    "summary": {
+     "lead_component": "lgbm",
+     "lead_component_margin_home": 3.229,
+     "top_matchup_id": "away_pass",
+     "lgbm_top_group": "qb",
+     "lgbm_top_group_margin_home": 2.611,
+     "qb_change_teams": []
+    },
+    "stack": {
+     "components": [
+      "elo",
+      "kf",
+      "lgbm"
+     ],
+     "prob_weights": [
+      0.4078,
+      0.1379,
+      0.5132
+     ],
+     "prob_bias": -0.0587,
+     "logit_contributions": {
+      "elo": -0.0322,
+      "kf": 0.0256,
+      "lgbm": 0.4439
+     },
+     "margin_weights": [
+      0.2551,
+      0.3238,
+      0.447
+     ],
+     "margin_contributions": {
+      "elo": -0.14,
+      "kf": 0.49,
+      "lgbm": 3.229
+     }
+    },
+    "lgbm_shap": {
+     "base_margin": 1.874,
+     "pred_margin": 7.224,
+     "groups": {
+      "pass_game": -0.277,
+      "rush_game": 0.726,
+      "efficiency": 1.553,
+      "qb": 2.611,
+      "team_strength": -0.98,
+      "situational": 1.718
+     }
+    },
+    "kalman": {
+     "margin": 1.515,
+     "hfa": 1.842,
+     "home_off": 4.884,
+     "away_def_allowed": 0.363,
+     "away_off": -1.175,
+     "home_def_allowed": 6.75,
+     "home_off_vs_away_def": 5.247,
+     "away_off_vs_home_def": 5.575
+    },
+    "elo": {
+     "margin": -0.548,
+     "team_margin": -2.468,
+     "hfa_margin": 1.92,
+     "home_rating": 1421.5,
+     "away_rating": 1483.2
+    },
+    "matchups": [
+     {
+      "id": "away_pass",
+      "unit": "pass",
+      "off_team": "NYG",
+      "def_team": "DAL",
+      "off_epa": 0.029,
+      "off_rank": 16,
+      "def_epa_allowed": 0.129,
+      "def_rank": 31,
+      "combined_epa": 0.157,
+      "favors": "NYG"
+     },
+     {
+      "id": "home_pass",
+      "unit": "pass",
+      "off_team": "DAL",
+      "def_team": "NYG",
+      "off_epa": 0.112,
+      "off_rank": 4,
+      "def_epa_allowed": 0.044,
+      "def_rank": 23,
+      "combined_epa": 0.156,
+      "favors": "DAL"
+     },
+     {
+      "id": "away_rush",
+      "unit": "rush",
+      "off_team": "NYG",
+      "def_team": "DAL",
+      "off_epa": -0.017,
+      "off_rank": 15,
+      "def_epa_allowed": 0.071,
+      "def_rank": 32,
+      "combined_epa": 0.055,
+      "favors": "NYG"
+     },
+     {
+      "id": "home_rush",
+      "unit": "rush",
+      "off_team": "DAL",
+      "def_team": "NYG",
+      "off_epa": 0.029,
+      "off_rank": 4,
+      "def_epa_allowed": -0.024,
+      "def_rank": 14,
+      "combined_epa": 0.005,
+      "favors": "DAL"
+     }
+    ],
+    "qb_matchup": {
+     "home_epa_per_dropback": 0.096,
+     "away_epa_per_dropback": -0.013,
+     "diff_epa_per_dropback": 0.109,
+     "home_dropbacks": 922.6,
+     "away_dropbacks": 398.4,
+     "home_qb_change": false,
+     "away_qb_change": false
+    },
+    "injury_context": {
+     "source": "nflverse_injuries",
+     "cutoff_utc": "2026-12-29T01:15:00Z",
+     "included_in_model": false,
+     "home": [],
+     "away": []
+    }
+   }
+  },
+  {
+   "game_id": "2026_17_PIT_TEN",
+   "home_team": "TEN",
+   "away_team": "PIT",
+   "kickoff_utc": "2027-01-03T18:00:00Z",
+   "generated_at_utc": "2026-12-29T15:30:32Z",
+   "headline": {
+    "home_win_prob": 0.3844,
+    "home_points": 17.82,
+    "away_points": 20.52,
+    "distribution": {
+     "n_sims": 20000,
+     "seed": 2026,
+     "p_home": 0.4167,
+     "home_points": [
+      7.0,
+      31.0
+     ],
+     "away_points": [
+      9.0,
+      34.0
+     ],
+     "margin_home": [
+      -20.0,
+      14.0
+     ],
+     "total": [
+      22.0,
+      57.0
+     ],
+     "histogram": {
+      "margin_home": {
+       "lo": -35,
+       "width": 1,
+       "counts": [
+        187,
+        45,
+        27,
+        53,
+        84,
+        45,
+        66,
+        127,
+        119,
+        54,
+        160,
+        244,
+        122,
+        121,
+        367,
+        276,
+        132,
+        376,
+        454,
+        218,
+        253,
+        666,
+        510,
+        235,
+        576,
+        753,
+        286,
+        418,
+        1236,
+        533,
+        277,
+        829,
+        1006,
+        301,
+        479,
+        62,
+        516,
+        283,
+        944,
+        660,
+        201,
+        447,
+        1004,
+        327,
+        210,
+        530,
+        444,
+        174,
+        299,
+        441,
+        199,
+        116,
+        267,
+        199,
+        70,
+        135,
+        190,
+        83,
+        54,
+        114,
+        87,
+        28,
+        56,
+        52,
+        24,
+        19,
+        33,
+        11,
+        11,
+        17,
+        58
+       ]
+      },
+      "total": {
+       "lo": 10,
+       "width": 1,
+       "counts": [
+        255,
+        3,
+        31,
+        207,
+        41,
+        54,
+        210,
+        328,
+        33,
+        209,
+        341,
+        206,
+        150,
+        557,
+        503,
+        134,
+        358,
+        918,
+        202,
+        324,
+        823,
+        619,
+        202,
+        681,
+        753,
+        385,
+        409,
+        911,
+        614,
+        276,
+        595,
+        910,
+        246,
+        459,
+        696,
+        494,
+        245,
+        593,
+        470,
+        255,
+        316,
+        534,
+        324,
+        208,
+        314,
+        422,
+        126,
+        200,
+        287,
+        167,
+        109,
+        213,
+        145,
+        102,
+        100,
+        117,
+        60,
+        52,
+        67,
+        93,
+        31,
+        44,
+        50,
+        31,
+        18,
+        39,
+        18,
+        9,
+        18,
+        17,
+        69
+       ]
+      }
+     }
+    },
+    "example_score": {
+     "home": 17,
+     "away": 20,
+     "prob": 0.0075
+    }
+   },
+   "ensemble": {
+    "home_win_prob": 0.4548,
+    "margin_home": -1.49,
+    "total": 37.84
+   },
+   "components": {
+    "elo": 0.2812,
+    "kf": 0.3756,
+    "lgbm": 0.5196,
+    "lgbm_mkt": 0.5466
+   },
+   "market": [
+    {
+     "source": "nflverse_line",
+     "captured_at_utc": "2026-12-29T15:30:32Z",
+     "is_closing": false,
+     "home_win_prob": 0.4642,
+     "margin_home": -1.5,
+     "total_line": 37.5,
+     "home_moneyline": 107.0,
+     "away_moneyline": -126.0
+    },
+    {
+     "source": "odds_api_consensus",
+     "captured_at_utc": "2026-12-29T15:30:31Z",
+     "is_closing": false,
+     "home_win_prob": 0.4639,
+     "margin_home": null,
+     "total_line": null,
+     "n_books": 42
+    }
+   ],
+   "context": {
+    "home_qb_change": false,
+    "away_qb_change": false,
+    "home_rest_days": 7,
+    "away_rest_days": 7,
+    "dome": false,
+    "weather_known": false,
+    "temp_f": null,
+    "wind_mph": null,
+    "home_out_lag": 3,
+    "away_out_lag": 5
+   },
+   "absences": {
+    "home": [],
+    "away": []
+   },
+   "news_adjustment": {
+    "applied": false,
+    "applies_to": "ensemble",
+    "margin_points": 0,
+    "home_points_lost": 0,
+    "away_points_lost": 0,
+    "home_win_prob_before": 0.4548,
+    "margin_home_before": -1.49,
+    "items": []
+   },
+   "outcome_bands": {
+    "n_sims": 20000,
+    "seed": 2026,
+    "bands": [
+     {
+      "id": "away_22p",
+      "prob": 0.0727
+     },
+     {
+      "id": "away_15_21",
+      "prob": 0.1038
+     },
+     {
+      "id": "away_8_14",
+      "prob": 0.1722
+     },
+     {
+      "id": "away_4_7",
+      "prob": 0.1437
+     },
+     {
+      "id": "away_1_3",
+      "prob": 0.0893
+     },
+     {
+      "id": "tie",
+      "prob": 0.0031
+     },
+     {
+      "id": "home_1_3",
+      "prob": 0.0872
+     },
+     {
+      "id": "home_4_7",
+      "prob": 0.1156
+     },
+     {
+      "id": "home_8_14",
+      "prob": 0.1212
+     },
+     {
+      "id": "home_15_21",
+      "prob": 0.0588
+     },
+     {
+      "id": "home_22p",
+      "prob": 0.0323
+     }
+    ],
+    "top3": [
+     "away_8_14",
+     "away_4_7",
+     "home_8_14"
+    ]
+   },
+   "explanation": {
+    "season_week": 17,
+    "summary": {
+     "lead_component": "elo",
+     "lead_component_margin_home": -1.664,
+     "top_matchup_id": "home_rush",
+     "lgbm_top_group": "team_strength",
+     "lgbm_top_group_margin_home": -6.076,
+     "qb_change_teams": []
+    },
+    "stack": {
+     "components": [
+      "elo",
+      "kf",
+      "lgbm"
+     ],
+     "prob_weights": [
+      0.4078,
+      0.1379,
+      0.5132
+     ],
+     "prob_bias": -0.0587,
+     "logit_contributions": {
+      "elo": -0.3827,
+      "kf": -0.0701,
+      "lgbm": 0.0404
+     },
+     "margin_weights": [
+      0.2551,
+      0.3238,
+      0.447
+     ],
+     "margin_contributions": {
+      "elo": -1.664,
+      "kf": -1.336,
+      "lgbm": 0.297
+     }
+    },
+    "lgbm_shap": {
+     "base_margin": 1.874,
+     "pred_margin": 0.665,
+     "groups": {
+      "pass_game": -1.303,
+      "rush_game": 0.33,
+      "efficiency": 0.374,
+      "qb": 3.719,
+      "team_strength": -6.076,
+      "situational": 1.748
+     }
+    },
+    "kalman": {
+     "margin": -4.125,
+     "hfa": 1.842,
+     "home_off": -2.734,
+     "away_def_allowed": -3.831,
+     "away_off": -4.035,
+     "home_def_allowed": 3.437,
+     "home_off_vs_away_def": -6.565,
+     "away_off_vs_home_def": -0.597
+    },
+    "elo": {
+     "margin": -6.521,
+     "team_margin": -8.441,
+     "hfa_margin": 1.92,
+     "home_rating": 1313.7,
+     "away_rating": 1524.7
+    },
+    "matchups": [
+     {
+      "id": "home_rush",
+      "unit": "rush",
+      "off_team": "TEN",
+      "def_team": "PIT",
+      "off_epa": -0.037,
+      "off_rank": 21,
+      "def_epa_allowed": -0.084,
+      "def_rank": 2,
+      "combined_epa": -0.121,
+      "favors": "PIT"
+     },
+     {
+      "id": "away_rush",
+      "unit": "rush",
+      "off_team": "PIT",
+      "def_team": "TEN",
+      "off_epa": -0.048,
+      "off_rank": 25,
+      "def_epa_allowed": -0.002,
+      "def_rank": 24,
+      "combined_epa": -0.05,
+      "favors": "TEN"
+     },
+     {
+      "id": "away_pass",
+      "unit": "pass",
+      "off_team": "PIT",
+      "def_team": "TEN",
+      "off_epa": -0.065,
+      "off_rank": 28,
+      "def_epa_allowed": 0.111,
+      "def_rank": 30,
+      "combined_epa": 0.046,
+      "favors": "PIT"
+     },
+     {
+      "id": "home_pass",
+      "unit": "pass",
+      "off_team": "TEN",
+      "def_team": "PIT",
+      "off_epa": -0.01,
+      "off_rank": 21,
+      "def_epa_allowed": -0.023,
+      "def_rank": 7,
+      "combined_epa": -0.034,
+      "favors": "PIT"
+     }
+    ],
+    "qb_matchup": {
+     "home_epa_per_dropback": -0.053,
+     "away_epa_per_dropback": -0.086,
+     "diff_epa_per_dropback": 0.033,
+     "home_dropbacks": 666.0,
+     "away_dropbacks": 27.0,
+     "home_qb_change": false,
+     "away_qb_change": false
+    },
+    "injury_context": {
+     "source": "nflverse_injuries",
+     "cutoff_utc": "2026-12-29T01:15:00Z",
+     "included_in_model": false,
+     "home": [],
+     "away": []
+    }
+   }
+  },
+  {
+   "game_id": "2026_17_SEA_CAR",
+   "home_team": "CAR",
+   "away_team": "SEA",
+   "kickoff_utc": "2027-01-03T18:00:00Z",
+   "generated_at_utc": "2026-12-29T15:30:32Z",
+   "headline": {
+    "home_win_prob": 0.367,
+    "home_points": 21.22,
+    "away_points": 24.9,
+    "distribution": {
+     "n_sims": 20000,
+     "seed": 2026,
+     "p_home": 0.3928,
+     "home_points": [
+      10.0,
+      34.0
+     ],
+     "away_points": [
+      13.0,
+      38.0
+     ],
+     "margin_home": [
+      -21.0,
+      14.0
+     ],
+     "total": [
+      28.0,
+      65.0
+     ],
+     "histogram": {
+      "margin_home": {
+       "lo": -35,
+       "width": 1,
+       "counts": [
+        313,
+        60,
+        32,
+        70,
+        122,
+        77,
+        80,
+        193,
+        162,
+        75,
+        184,
+        312,
+        137,
+        175,
+        378,
+        265,
+        192,
+        390,
+        494,
+        244,
+        331,
+        628,
+        439,
+        246,
+        670,
+        707,
+        302,
+        415,
+        1180,
+        490,
+        274,
+        731,
+        920,
+        335,
+        501,
+        39,
+        498,
+        319,
+        789,
+        666,
+        249,
+        393,
+        896,
+        327,
+        226,
+        479,
+        401,
+        171,
+        249,
+        392,
+        174,
+        144,
+        226,
+        186,
+        88,
+        129,
+        179,
+        86,
+        54,
+        92,
+        86,
+        34,
+        56,
+        62,
+        28,
+        19,
+        33,
+        30,
+        7,
+        13,
+        56
+       ]
+      },
+      "total": {
+       "lo": 10,
+       "width": 1,
+       "counts": [
+        60,
+        0,
+        6,
+        58,
+        11,
+        17,
+        78,
+        103,
+        7,
+        100,
+        121,
+        88,
+        71,
+        290,
+        232,
+        71,
+        195,
+        460,
+        122,
+        196,
+        524,
+        389,
+        147,
+        489,
+        513,
+        288,
+        335,
+        762,
+        520,
+        265,
+        528,
+        836,
+        243,
+        492,
+        808,
+        566,
+        287,
+        714,
+        568,
+        376,
+        459,
+        735,
+        432,
+        301,
+        480,
+        637,
+        238,
+        385,
+        500,
+        303,
+        211,
+        416,
+        288,
+        189,
+        220,
+        327,
+        175,
+        145,
+        177,
+        206,
+        90,
+        133,
+        146,
+        102,
+        70,
+        122,
+        69,
+        49,
+        60,
+        58,
+        341
+       ]
+      }
+     }
+    },
+    "example_score": {
+     "home": 20,
+     "away": 24,
+     "prob": 0.0061
+    }
+   },
+   "ensemble": {
+    "home_win_prob": 0.3837,
+    "margin_home": -2.99,
+    "total": 45.91
+   },
+   "components": {
+    "elo": 0.3913,
+    "kf": 0.4017,
+    "lgbm": 0.38,
+    "lgbm_mkt": 0.4457
+   },
+   "market": [
+    {
+     "source": "nflverse_line",
+     "captured_at_utc": "2026-12-29T15:30:32Z",
+     "is_closing": false,
+     "home_win_prob": 0.3923,
+     "margin_home": -3.0,
+     "total_line": 45.5,
+     "home_moneyline": 145.0,
+     "away_moneyline": -172.0
+    },
+    {
+     "source": "odds_api_consensus",
+     "captured_at_utc": "2026-12-29T15:30:31Z",
+     "is_closing": false,
+     "home_win_prob": 0.381,
+     "margin_home": null,
+     "total_line": null,
+     "n_books": 41
+    }
+   ],
+   "context": {
+    "home_qb_change": false,
+    "away_qb_change": false,
+    "home_rest_days": 7,
+    "away_rest_days": 9,
+    "dome": false,
+    "weather_known": false,
+    "temp_f": null,
+    "wind_mph": null,
+    "home_out_lag": 2,
+    "away_out_lag": 3
+   },
+   "absences": {
+    "home": [],
+    "away": []
+   },
+   "news_adjustment": {
+    "applied": false,
+    "applies_to": "ensemble",
+    "margin_points": 0,
+    "home_points_lost": 0,
+    "away_points_lost": 0,
+    "home_win_prob_before": 0.3837,
+    "margin_home_before": -2.99,
+    "items": []
+   },
+   "outcome_bands": {
+    "n_sims": 20000,
+    "seed": 2026,
+    "bands": [
+     {
+      "id": "away_22p",
+      "prob": 0.0996
+     },
+     {
+      "id": "away_15_21",
+      "prob": 0.1147
+     },
+     {
+      "id": "away_8_14",
+      "prob": 0.1704
+     },
+     {
+      "id": "away_4_7",
+      "prob": 0.1338
+     },
+     {
+      "id": "away_1_3",
+      "prob": 0.0878
+     },
+     {
+      "id": "tie",
+      "prob": 0.0019
+     },
+     {
+      "id": "home_1_3",
+      "prob": 0.0803
+     },
+     {
+      "id": "home_4_7",
+      "prob": 0.1102
+     },
+     {
+      "id": "home_8_14",
+      "prob": 0.1123
+     },
+     {
+      "id": "home_15_21",
+      "prob": 0.0563
+     },
+     {
+      "id": "home_22p",
+      "prob": 0.0328
+     }
+    ],
+    "top3": [
+     "away_8_14",
+     "away_4_7",
+     "away_15_21"
+    ]
+   },
+   "explanation": {
+    "season_week": 17,
+    "summary": {
+     "lead_component": "lgbm",
+     "lead_component_margin_home": -1.843,
+     "top_matchup_id": "away_pass",
+     "lgbm_top_group": "team_strength",
+     "lgbm_top_group_margin_home": -5.54,
+     "qb_change_teams": []
+    },
+    "stack": {
+     "components": [
+      "elo",
+      "kf",
+      "lgbm"
+     ],
+     "prob_weights": [
+      0.4078,
+      0.1379,
+      0.5132
+     ],
+     "prob_bias": -0.0587,
+     "logit_contributions": {
+      "elo": -0.1803,
+      "kf": -0.055,
+      "lgbm": -0.2512
+     },
+     "margin_weights": [
+      0.2551,
+      0.3238,
+      0.447
+     ],
+     "margin_contributions": {
+      "elo": -0.784,
+      "kf": -1.05,
+      "lgbm": -1.843
+     }
+    },
+    "lgbm_shap": {
+     "base_margin": 1.874,
+     "pred_margin": -4.124,
+     "groups": {
+      "pass_game": -0.207,
+      "rush_game": 0.552,
+      "efficiency": 0.213,
+      "qb": -0.663,
+      "team_strength": -5.54,
+      "situational": -0.352
+     }
+    },
+    "kalman": {
+     "margin": -3.244,
+     "hfa": 1.842,
+     "home_off": 4.042,
+     "away_def_allowed": -6.267,
+     "away_off": 1.323,
+     "home_def_allowed": 1.537,
+     "home_off_vs_away_def": -2.225,
+     "away_off_vs_home_def": 2.861
+    },
+    "elo": {
+     "margin": -3.072,
+     "team_margin": -4.992,
+     "hfa_margin": 1.92,
+     "home_rating": 1555.4,
+     "away_rating": 1680.2
+    },
+    "matchups": [
+     {
+      "id": "away_pass",
+      "unit": "pass",
+      "off_team": "SEA",
+      "def_team": "CAR",
+      "off_epa": 0.08,
+      "off_rank": 8,
+      "def_epa_allowed": 0.029,
+      "def_rank": 18,
+      "combined_epa": 0.109,
+      "favors": "SEA"
+     },
+     {
+      "id": "home_rush",
+      "unit": "rush",
+      "off_team": "CAR",
+      "def_team": "SEA",
+      "off_epa": 0.03,
+      "off_rank": 3,
+      "def_epa_allowed": -0.073,
+      "def_rank": 3,
+      "combined_epa": -0.042,
+      "favors": "SEA"
+     },
+     {
+      "id": "home_pass",
+      "unit": "pass",
+      "off_team": "CAR",
+      "def_team": "SEA",
+      "off_epa": 0.084,
+      "off_rank": 7,
+      "def_epa_allowed": -0.057,
+      "def_rank": 4,
+      "combined_epa": 0.027,
+      "favors": "CAR"
+     },
+     {
+      "id": "away_rush",
+      "unit": "rush",
+      "off_team": "SEA",
+      "def_team": "CAR",
+      "off_epa": -0.024,
+      "off_rank": 18,
+      "def_epa_allowed": 0.017,
+      "def_rank": 30,
+      "combined_epa": -0.007,
+      "favors": "CAR"
+     }
+    ],
+    "qb_matchup": {
+     "home_epa_per_dropback": 0.022,
+     "away_epa_per_dropback": 0.044,
+     "diff_epa_per_dropback": -0.023,
+     "home_dropbacks": 825.2,
+     "away_dropbacks": 732.0,
+     "home_qb_change": false,
+     "away_qb_change": false
+    },
+    "injury_context": {
+     "source": "nflverse_injuries",
+     "cutoff_utc": "2026-12-29T01:15:00Z",
+     "included_in_model": false,
+     "home": [],
+     "away": []
+    }
+   }
+  },
+  {
+   "game_id": "2026_17_LV_ARI",
+   "home_team": "ARI",
+   "away_team": "LV",
+   "kickoff_utc": "2027-01-03T21:05:00Z",
+   "generated_at_utc": "2026-12-29T15:30:32Z",
+   "headline": {
+    "home_win_prob": 0.3998,
+    "home_points": 24.99,
+    "away_points": 27.88,
+    "distribution": {
+     "n_sims": 20000,
+     "seed": 2026,
+     "p_home": 0.4189,
+     "home_points": [
+      13.0,
+      38.0
+     ],
+     "away_points": [
+      14.0,
+      42.0
+     ],
+     "margin_home": [
+      -21.0,
+      16.0
+     ],
+     "total": [
+      34.0,
+      73.0
+     ],
+     "histogram": {
+      "margin_home": {
+       "lo": -35,
+       "width": 1,
+       "counts": [
+        284,
+        63,
+        42,
+        108,
+        102,
+        76,
+        76,
+        172,
+        143,
+        101,
+        207,
+        260,
+        159,
+        189,
+        367,
+        267,
+        195,
+        364,
+        465,
+        226,
+        336,
+        590,
+        399,
+        256,
+        568,
+        655,
+        325,
+        408,
+        1100,
+        526,
+        299,
+        637,
+        802,
+        350,
+        496,
+        17,
+        488,
+        303,
+        749,
+        602,
+        319,
+        362,
+        885,
+        351,
+        248,
+        467,
+        443,
+        203,
+        269,
+        429,
+        218,
+        154,
+        271,
+        243,
+        115,
+        152,
+        204,
+        127,
+        67,
+        125,
+        90,
+        42,
+        62,
+        78,
+        43,
+        28,
+        43,
+        37,
+        16,
+        26,
+        111
+       ]
+      },
+      "total": {
+       "lo": 10,
+       "width": 1,
+       "counts": [
+        21,
+        1,
+        2,
+        20,
+        7,
+        7,
+        27,
+        45,
+        3,
+        35,
+        58,
+        35,
+        26,
+        128,
+        98,
+        24,
+        105,
+        221,
+        64,
+        122,
+        272,
+        215,
+        95,
+        295,
+        282,
+        177,
+        236,
+        565,
+        345,
+        195,
+        419,
+        631,
+        216,
+        411,
+        662,
+        467,
+        248,
+        655,
+        571,
+        347,
+        502,
+        756,
+        468,
+        343,
+        542,
+        665,
+        281,
+        440,
+        629,
+        457,
+        279,
+        633,
+        422,
+        297,
+        333,
+        507,
+        294,
+        254,
+        316,
+        389,
+        160,
+        252,
+        295,
+        219,
+        146,
+        243,
+        166,
+        115,
+        125,
+        156,
+        963
+       ]
+      }
+     }
+    },
+    "example_score": {
+     "home": 24,
+     "away": 28,
+     "prob": 0.0025
+    }
+   },
+   "ensemble": {
+    "home_win_prob": 0.2907,
+    "margin_home": -5.5,
+    "total": 46.92
+   },
+   "components": {
+    "elo": 0.4527,
+    "kf": 0.413,
+    "lgbm": 0.3937,
+    "lgbm_mkt": 0.3402
+   },
+   "market": [
+    {
+     "source": "nflverse_line",
+     "captured_at_utc": "2026-12-29T15:30:32Z",
+     "is_closing": false,
+     "home_win_prob": 0.2975,
+     "margin_home": -5.5,
+     "total_line": 46.5,
+     "home_moneyline": 223.0,
+     "away_moneyline": -272.0
+    },
+    {
+     "source": "odds_api_consensus",
+     "captured_at_utc": "2026-12-29T15:30:31Z",
+     "is_closing": false,
+     "home_win_prob": 0.2998,
+     "margin_home": null,
+     "total_line": null,
+     "n_books": 41
+    }
+   ],
+   "context": {
+    "home_qb_change": false,
+    "away_qb_change": false,
+    "home_rest_days": 7,
+    "away_rest_days": 7,
+    "dome": false,
+    "weather_known": false,
+    "temp_f": null,
+    "wind_mph": null,
+    "home_out_lag": 2,
+    "away_out_lag": 2
+   },
+   "absences": {
+    "home": [],
+    "away": []
+   },
+   "news_adjustment": {
+    "applied": false,
+    "applies_to": "ensemble",
+    "margin_points": 0,
+    "home_points_lost": 0,
+    "away_points_lost": 0,
+    "home_win_prob_before": 0.2907,
+    "margin_home_before": -5.5,
+    "items": []
+   },
+   "outcome_bands": {
+    "n_sims": 20000,
+    "seed": 2026,
+    "bands": [
+     {
+      "id": "away_22p",
+      "prob": 0.0991
+     },
+     {
+      "id": "away_15_21",
+      "prob": 0.111
+     },
+     {
+      "id": "away_8_14",
+      "prob": 0.16
+     },
+     {
+      "id": "away_4_7",
+      "prob": 0.1281
+     },
+     {
+      "id": "away_1_3",
+      "prob": 0.0824
+     },
+     {
+      "id": "tie",
+      "prob": 0.0008
+     },
+     {
+      "id": "home_1_3",
+      "prob": 0.077
+     },
+     {
+      "id": "home_4_7",
+      "prob": 0.1084
+     },
+     {
+      "id": "home_8_14",
+      "prob": 0.1205
+     },
+     {
+      "id": "home_15_21",
+      "prob": 0.0678
+     },
+     {
+      "id": "home_22p",
+      "prob": 0.0447
+     }
+    ],
+    "top3": [
+     "away_8_14",
+     "away_4_7",
+     "home_8_14"
+    ]
+   },
+   "explanation": {
+    "season_week": 17,
+    "summary": {
+     "lead_component": "lgbm",
+     "lead_component_margin_home": -1.628,
+     "top_matchup_id": "away_pass",
+     "lgbm_top_group": "team_strength",
+     "lgbm_top_group_margin_home": -4.579,
+     "qb_change_teams": []
+    },
+    "stack": {
+     "components": [
+      "elo",
+      "kf",
+      "lgbm"
+     ],
+     "prob_weights": [
+      0.4078,
+      0.1379,
+      0.5132
+     ],
+     "prob_bias": -0.0587,
+     "logit_contributions": {
+      "elo": -0.0774,
+      "kf": -0.0485,
+      "lgbm": -0.2216
+     },
+     "margin_weights": [
+      0.2551,
+      0.3238,
+      0.447
+     ],
+     "margin_contributions": {
+      "elo": -0.337,
+      "kf": -0.928,
+      "lgbm": -1.628
+     }
+    },
+    "lgbm_shap": {
+     "base_margin": 1.874,
+     "pred_margin": -3.641,
+     "groups": {
+      "pass_game": -0.352,
+      "rush_game": 0.281,
+      "efficiency": 0.023,
+      "qb": -1.59,
+      "team_strength": -4.579,
+      "situational": 0.703
+     }
+    },
+    "kalman": {
+     "margin": -2.867,
+     "hfa": 1.842,
+     "home_off": -3.043,
+     "away_def_allowed": 4.388,
+     "away_off": -0.819,
+     "home_def_allowed": 6.873,
+     "home_off_vs_away_def": 1.344,
+     "away_off_vs_home_def": 6.054
+    },
+    "elo": {
+     "margin": -1.32,
+     "team_margin": -3.24,
+     "hfa_margin": 1.92,
+     "home_rating": 1292.1,
+     "away_rating": 1373.1
+    },
+    "matchups": [
+     {
+      "id": "away_pass",
+      "unit": "pass",
+      "off_team": "LV",
+      "def_team": "ARI",
+      "off_epa": 0.005,
+      "off_rank": 20,
+      "def_epa_allowed": 0.147,
+      "def_rank": 32,
+      "combined_epa": 0.152,
+      "favors": "LV"
+     },
+     {
+      "id": "away_rush",
+      "unit": "rush",
+      "off_team": "LV",
+      "def_team": "ARI",
+      "off_epa": -0.075,
+      "off_rank": 31,
+      "def_epa_allowed": -0.012,
+      "def_rank": 19,
+      "combined_epa": -0.086,
+      "favors": "ARI"
+     },
+     {
+      "id": "home_rush",
+      "unit": "rush",
+      "off_team": "ARI",
+      "def_team": "LV",
+      "off_epa": -0.033,
+      "off_rank": 20,
+      "def_epa_allowed": -0.005,
+      "def_rank": 21,
+      "combined_epa": -0.039,
+      "favors": "LV"
+     },
+     {
+      "id": "home_pass",
+      "unit": "pass",
+      "off_team": "ARI",
+      "def_team": "LV",
+      "off_epa": -0.079,
+      "off_rank": 31,
+      "def_epa_allowed": 0.098,
+      "def_rank": 29,
+      "combined_epa": 0.02,
+      "favors": "ARI"
+     }
+    ],
+    "qb_matchup": {
+     "home_epa_per_dropback": -0.028,
+     "away_epa_per_dropback": -0.017,
+     "diff_epa_per_dropback": -0.011,
+     "home_dropbacks": 58.9,
+     "away_dropbacks": 194.0,
+     "home_qb_change": false,
+     "away_qb_change": false
+    },
+    "injury_context": {
+     "source": "nflverse_injuries",
+     "cutoff_utc": "2026-12-29T01:15:00Z",
+     "included_in_model": false,
+     "home": [],
+     "away": []
+    }
+   }
+  },
+  {
+   "game_id": "2026_17_DET_CHI",
+   "home_team": "CHI",
+   "away_team": "DET",
+   "kickoff_utc": "2027-01-03T21:25:00Z",
+   "generated_at_utc": "2026-12-29T15:30:32Z",
+   "headline": {
+    "home_win_prob": 0.5585,
+    "home_points": 26.87,
+    "away_points": 24.64,
+    "distribution": {
+     "n_sims": 20000,
+     "seed": 2026,
+     "p_home": 0.5631,
+     "home_points": [
+      14.0,
+      41.0
+     ],
+     "away_points": [
+      13.0,
+      38.0
+     ],
+     "margin_home": [
+      -17.0,
+      21.0
+     ],
+     "total": [
+      33.0,
+      72.0
+     ],
+     "histogram": {
+      "margin_home": {
+       "lo": -35,
+       "width": 1,
+       "counts": [
+        126,
+        18,
+        14,
+        35,
+        50,
+        29,
+        39,
+        88,
+        81,
+        51,
+        129,
+        144,
+        87,
+        107,
+        226,
+        171,
+        113,
+        262,
+        323,
+        149,
+        233,
+        448,
+        286,
+        223,
+        447,
+        497,
+        249,
+        356,
+        907,
+        380,
+        308,
+        631,
+        770,
+        306,
+        446,
+        16,
+        469,
+        359,
+        820,
+        709,
+        323,
+        482,
+        1087,
+        442,
+        285,
+        617,
+        530,
+        254,
+        390,
+        618,
+        283,
+        233,
+        417,
+        370,
+        172,
+        272,
+        332,
+        167,
+        135,
+        260,
+        165,
+        72,
+        155,
+        160,
+        82,
+        61,
+        104,
+        67,
+        45,
+        60,
+        258
+       ]
+      },
+      "total": {
+       "lo": 10,
+       "width": 1,
+       "counts": [
+        17,
+        0,
+        4,
+        26,
+        10,
+        5,
+        39,
+        46,
+        7,
+        36,
+        99,
+        33,
+        41,
+        150,
+        136,
+        34,
+        120,
+        255,
+        62,
+        141,
+        332,
+        233,
+        81,
+        352,
+        329,
+        200,
+        264,
+        557,
+        329,
+        218,
+        416,
+        626,
+        229,
+        379,
+        726,
+        482,
+        280,
+        682,
+        565,
+        372,
+        501,
+        800,
+        466,
+        344,
+        566,
+        698,
+        291,
+        485,
+        622,
+        404,
+        275,
+        586,
+        397,
+        292,
+        331,
+        438,
+        261,
+        253,
+        276,
+        359,
+        140,
+        209,
+        253,
+        168,
+        118,
+        199,
+        173,
+        112,
+        125,
+        146,
+        799
+       ]
+      }
+     }
+    },
+    "example_score": {
+     "home": 27,
+     "away": 24,
+     "prob": 0.0065
+    }
+   },
+   "ensemble": {
+    "home_win_prob": 0.6212,
+    "margin_home": 3.5,
+    "total": 50.96
+   },
+   "components": {
+    "elo": 0.5901,
+    "kf": 0.5797,
+    "lgbm": 0.549,
+    "lgbm_mkt": 0.5845
+   },
+   "market": [
+    {
+     "source": "nflverse_line",
+     "captured_at_utc": "2026-12-29T15:30:32Z",
+     "is_closing": false,
+     "home_win_prob": 0.6361,
+     "margin_home": 3.5,
+     "total_line": 50.5,
+     "home_moneyline": -196.0,
+     "away_moneyline": 164.0
+    },
+    {
+     "source": "odds_api_consensus",
+     "captured_at_utc": "2026-12-29T15:30:31Z",
+     "is_closing": false,
+     "home_win_prob": 0.6636,
+     "margin_home": null,
+     "total_line": null,
+     "n_books": 36
+    }
+   ],
+   "context": {
+    "home_qb_change": false,
+    "away_qb_change": false,
+    "home_rest_days": 9,
+    "away_rest_days": 6,
+    "dome": false,
+    "weather_known": false,
+    "temp_f": null,
+    "wind_mph": null,
+    "home_out_lag": 4,
+    "away_out_lag": 3
+   },
+   "absences": {
+    "home": [],
+    "away": []
+   },
+   "news_adjustment": {
+    "applied": false,
+    "applies_to": "ensemble",
+    "margin_points": 0,
+    "home_points_lost": 0,
+    "away_points_lost": 0,
+    "home_win_prob_before": 0.6212,
+    "margin_home_before": 3.5,
+    "items": []
+   },
+   "outcome_bands": {
+    "n_sims": 20000,
+    "seed": 2026,
+    "bands": [
+     {
+      "id": "away_22p",
+      "prob": 0.0499
+     },
+     {
+      "id": "away_15_21",
+      "prob": 0.0738
+     },
+     {
+      "id": "away_8_14",
+      "prob": 0.1253
+     },
+     {
+      "id": "away_4_7",
+      "prob": 0.1113
+     },
+     {
+      "id": "away_1_3",
+      "prob": 0.0761
+     },
+     {
+      "id": "tie",
+      "prob": 0.0008
+     },
+     {
+      "id": "home_1_3",
+      "prob": 0.0824
+     },
+     {
+      "id": "home_4_7",
+      "prob": 0.13
+     },
+     {
+      "id": "home_8_14",
+      "prob": 0.1568
+     },
+     {
+      "id": "home_15_21",
+      "prob": 0.104
+     },
+     {
+      "id": "home_22p",
+      "prob": 0.0896
+     }
+    ],
+    "top3": [
+     "home_8_14",
+     "home_4_7",
+     "away_8_14"
+    ]
+   },
+   "explanation": {
+    "season_week": 17,
+    "summary": {
+     "lead_component": "kf",
+     "lead_component_margin_home": 0.844,
+     "top_matchup_id": "away_pass",
+     "lgbm_top_group": "situational",
+     "lgbm_top_group_margin_home": 0.782,
+     "qb_change_teams": []
+    },
+    "stack": {
+     "components": [
+      "elo",
+      "kf",
+      "lgbm"
+     ],
+     "prob_weights": [
+      0.4078,
+      0.1379,
+      0.5132
+     ],
+     "prob_bias": -0.0587,
+     "logit_contributions": {
+      "elo": 0.1485,
+      "kf": 0.0443,
+      "lgbm": 0.1009
+     },
+     "margin_weights": [
+      0.2551,
+      0.3238,
+      0.447
+     ],
+     "margin_contributions": {
+      "elo": 0.646,
+      "kf": 0.844,
+      "lgbm": 0.743
+     }
+    },
+    "lgbm_shap": {
+     "base_margin": 1.874,
+     "pred_margin": 1.662,
+     "groups": {
+      "pass_game": 0.35,
+      "rush_game": -0.038,
+      "efficiency": -0.4,
+      "qb": -0.803,
+      "team_strength": -0.101,
+      "situational": 0.782
+     }
+    },
+    "kalman": {
+     "margin": 2.608,
+     "hfa": 1.842,
+     "home_off": 3.753,
+     "away_def_allowed": -0.349,
+     "away_off": 3.831,
+     "home_def_allowed": -1.192,
+     "home_off_vs_away_def": 3.404,
+     "away_off_vs_home_def": 2.638
+    },
+    "elo": {
+     "margin": 2.531,
+     "team_margin": 0.611,
+     "hfa_margin": 1.92,
+     "home_rating": 1668.5,
+     "away_rating": 1653.2
+    },
+    "matchups": [
+     {
+      "id": "away_pass",
+      "unit": "pass",
+      "off_team": "DET",
+      "def_team": "CHI",
+      "off_epa": 0.101,
+      "off_rank": 6,
+      "def_epa_allowed": -0.014,
+      "def_rank": 9,
+      "combined_epa": 0.087,
+      "favors": "DET"
+     },
+     {
+      "id": "home_pass",
+      "unit": "pass",
+      "off_team": "CHI",
+      "def_team": "DET",
+      "off_epa": 0.059,
+      "off_rank": 9,
+      "def_epa_allowed": 0.021,
+      "def_rank": 16,
+      "combined_epa": 0.079,
+      "favors": "CHI"
+     },
+     {
+      "id": "away_rush",
+      "unit": "rush",
+      "off_team": "DET",
+      "def_team": "CHI",
+      "off_epa": 0.018,
+      "off_rank": 8,
+      "def_epa_allowed": -0.003,
+      "def_rank": 23,
+      "combined_epa": 0.015,
+      "favors": "DET"
+     },
+     {
+      "id": "home_rush",
+      "unit": "rush",
+      "off_team": "CHI",
+      "def_team": "DET",
+      "off_epa": 0.019,
+      "off_rank": 7,
+      "def_epa_allowed": -0.007,
+      "def_rank": 20,
+      "combined_epa": 0.012,
+      "favors": "CHI"
+     }
+    ],
+    "qb_matchup": {
+     "home_epa_per_dropback": 0.045,
+     "away_epa_per_dropback": 0.131,
+     "diff_epa_per_dropback": -0.086,
+     "home_dropbacks": 775.2,
+     "away_dropbacks": 892.6,
+     "home_qb_change": false,
+     "away_qb_change": false
+    },
+    "injury_context": {
+     "source": "nflverse_injuries",
+     "cutoff_utc": "2026-12-29T01:15:00Z",
+     "included_in_model": false,
+     "home": [],
+     "away": []
+    }
+   }
+  },
+  {
+   "game_id": "2026_17_PHI_SF",
+   "home_team": "SF",
+   "away_team": "PHI",
+   "kickoff_utc": "2027-01-03T21:25:00Z",
+   "generated_at_utc": "2026-12-29T15:30:32Z",
+   "headline": {
+    "home_win_prob": 0.8934,
+    "home_points": 30.89,
+    "away_points": 15.35,
+    "distribution": {
+     "n_sims": 20000,
+     "seed": 2026,
+     "p_home": 0.8759,
+     "home_points": [
+      17.0,
+      45.0
+     ],
+     "away_points": [
+      6.0,
+      27.0
+     ],
+     "margin_home": [
+      -3.0,
+      33.0
+     ],
+     "total": [
+      28.0,
+      65.0
+     ],
+     "histogram": {
+      "margin_home": {
+       "lo": -35,
+       "width": 1,
+       "counts": [
+        0,
+        1,
+        1,
+        3,
+        3,
+        2,
+        1,
+        8,
+        3,
+        2,
+        9,
+        13,
+        5,
+        11,
+        23,
+        22,
+        20,
+        35,
+        50,
+        18,
+        48,
+        78,
+        57,
+        35,
+        118,
+        147,
+        74,
+        115,
+        322,
+        147,
+        99,
+        289,
+        330,
+        154,
+        232,
+        13,
+        273,
+        240,
+        589,
+        435,
+        224,
+        466,
+        870,
+        364,
+        349,
+        804,
+        673,
+        304,
+        650,
+        866,
+        401,
+        385,
+        842,
+        567,
+        279,
+        601,
+        783,
+        358,
+        384,
+        720,
+        521,
+        235,
+        506,
+        565,
+        235,
+        235,
+        436,
+        281,
+        135,
+        268,
+        1668
+       ]
+      },
+      "total": {
+       "lo": 10,
+       "width": 1,
+       "counts": [
+        40,
+        0,
+        7,
+        60,
+        15,
+        15,
+        78,
+        98,
+        15,
+        66,
+        183,
+        84,
+        67,
+        261,
+        222,
+        63,
+        191,
+        435,
+        139,
+        210,
+        497,
+        435,
+        134,
+        469,
+        581,
+        237,
+        359,
+        751,
+        499,
+        258,
+        589,
+        837,
+        280,
+        422,
+        769,
+        579,
+        296,
+        715,
+        619,
+        335,
+        449,
+        769,
+        472,
+        296,
+        528,
+        618,
+        235,
+        366,
+        503,
+        334,
+        231,
+        406,
+        315,
+        185,
+        239,
+        315,
+        170,
+        121,
+        195,
+        164,
+        94,
+        116,
+        172,
+        101,
+        74,
+        94,
+        85,
+        54,
+        46,
+        53,
+        290
+       ]
+      }
+     }
+    },
+    "example_score": {
+     "home": 31,
+     "away": 14,
+     "prob": 0.005
+    }
+   },
+   "ensemble": {
+    "home_win_prob": 0.925,
+    "margin_home": 17.52,
+    "total": 41.88
+   },
+   "components": {
+    "elo": 0.902,
+    "kf": 0.8528,
+    "lgbm": 0.883,
+    "lgbm_mkt": 0.9398
+   },
+   "market": [
+    {
+     "source": "nflverse_line",
+     "captured_at_utc": "2026-12-29T15:30:32Z",
+     "is_closing": false,
+     "home_win_prob": 0.9039,
+     "margin_home": 17.5,
+     "total_line": 41.5,
+     "home_moneyline": -1580.0,
+     "away_moneyline": 900.0
+    },
+    {
+     "source": "odds_api_consensus",
+     "captured_at_utc": "2026-12-29T15:30:31Z",
+     "is_closing": false,
+     "home_win_prob": 0.923,
+     "margin_home": null,
+     "total_line": null,
+     "n_books": 41
+    }
+   ],
+   "context": {
+    "home_qb_change": false,
+    "away_qb_change": false,
+    "home_rest_days": 7,
+    "away_rest_days": 10,
+    "dome": false,
+    "weather_known": false,
+    "temp_f": null,
+    "wind_mph": null,
+    "home_out_lag": 4,
+    "away_out_lag": 6
+   },
+   "absences": {
+    "home": [],
+    "away": []
+   },
+   "news_adjustment": {
+    "applied": false,
+    "applies_to": "ensemble",
+    "margin_points": 0,
+    "home_points_lost": 0,
+    "away_points_lost": 0,
+    "home_win_prob_before": 0.925,
+    "margin_home_before": 17.52,
+    "items": []
+   },
+   "outcome_bands": {
+    "n_sims": 20000,
+    "seed": 2026,
+    "bands": [
+     {
+      "id": "away_22p",
+      "prob": 0.0031
+     },
+     {
+      "id": "away_15_21",
+      "prob": 0.0108
+     },
+     {
+      "id": "away_8_14",
+      "prob": 0.0312
+     },
+     {
+      "id": "away_4_7",
+      "prob": 0.0428
+     },
+     {
+      "id": "away_1_3",
+      "prob": 0.0358
+     },
+     {
+      "id": "tie",
+      "prob": 0.0006
+     },
+     {
+      "id": "home_1_3",
+      "prob": 0.0551
+     },
+     {
+      "id": "home_4_7",
+      "prob": 0.0998
+     },
+     {
+      "id": "home_8_14",
+      "prob": 0.2005
+     },
+     {
+      "id": "home_15_21",
+      "prob": 0.1929
+     },
+     {
+      "id": "home_22p",
+      "prob": 0.3273
+     }
+    ],
+    "top3": [
+     "home_22p",
+     "home_8_14",
+     "home_15_21"
+    ]
+   },
+   "explanation": {
+    "season_week": 17,
+    "summary": {
+     "lead_component": "lgbm",
+     "lead_component_margin_home": 7.182,
+     "top_matchup_id": "home_pass",
+     "lgbm_top_group": "team_strength",
+     "lgbm_top_group_margin_home": 8.427,
+     "qb_change_teams": []
+    },
+    "stack": {
+     "components": [
+      "elo",
+      "kf",
+      "lgbm"
+     ],
+     "prob_weights": [
+      0.4078,
+      0.1379,
+      0.5132
+     ],
+     "prob_bias": -0.0587,
+     "logit_contributions": {
+      "elo": 0.9051,
+      "kf": 0.2423,
+      "lgbm": 1.0372
+     },
+     "margin_weights": [
+      0.2551,
+      0.3238,
+      0.447
+     ],
+     "margin_contributions": {
+      "elo": 3.935,
+      "kf": 4.419,
+      "lgbm": 7.182
+     }
+    },
+    "lgbm_shap": {
+     "base_margin": 1.874,
+     "pred_margin": 16.065,
+     "groups": {
+      "pass_game": -0.076,
+      "rush_game": 0.079,
+      "efficiency": 0.551,
+      "qb": 3.89,
+      "team_strength": 8.427,
+      "situational": 1.321
+     }
+    },
+    "kalman": {
+     "margin": 13.645,
+     "hfa": 1.842,
+     "home_off": 4.929,
+     "away_def_allowed": 1.35,
+     "away_off": -3.97,
+     "home_def_allowed": -1.555,
+     "home_off_vs_away_def": 6.279,
+     "away_off_vs_home_def": -5.525
+    },
+    "elo": {
+     "margin": 15.422,
+     "team_margin": 13.502,
+     "hfa_margin": 1.92,
+     "home_rating": 1686.8,
+     "away_rating": 1349.2
+    },
+    "matchups": [
+     {
+      "id": "home_pass",
+      "unit": "pass",
+      "off_team": "SF",
+      "def_team": "PHI",
+      "off_epa": 0.143,
+      "off_rank": 1,
+      "def_epa_allowed": 0.045,
+      "def_rank": 24,
+      "combined_epa": 0.188,
+      "favors": "SF"
+     },
+     {
+      "id": "away_rush",
+      "unit": "rush",
+      "off_team": "PHI",
+      "def_team": "SF",
+      "off_epa": -0.067,
+      "off_rank": 29,
+      "def_epa_allowed": -0.032,
+      "def_rank": 8,
+      "combined_epa": -0.098,
+      "favors": "SF"
+     },
+     {
+      "id": "away_pass",
+      "unit": "pass",
+      "off_team": "PHI",
+      "def_team": "SF",
+      "off_epa": -0.063,
+      "off_rank": 26,
+      "def_epa_allowed": -0.011,
+      "def_rank": 11,
+      "combined_epa": -0.074,
+      "favors": "SF"
+     },
+     {
+      "id": "home_rush",
+      "unit": "rush",
+      "off_team": "SF",
+      "def_team": "PHI",
+      "off_epa": 0.019,
+      "off_rank": 6,
+      "def_epa_allowed": 0.004,
+      "def_rank": 27,
+      "combined_epa": 0.023,
+      "favors": "SF"
+     }
+    ],
+    "qb_matchup": {
+     "home_epa_per_dropback": 0.15,
+     "away_epa_per_dropback": -0.033,
+     "diff_epa_per_dropback": 0.182,
+     "home_dropbacks": 728.7,
+     "away_dropbacks": 195.1,
+     "home_qb_change": false,
+     "away_qb_change": false
+    },
+    "injury_context": {
+     "source": "nflverse_injuries",
+     "cutoff_utc": "2026-12-29T01:15:00Z",
+     "included_in_model": false,
+     "home": [],
+     "away": []
+    }
+   }
+  },
+  {
+   "game_id": "2026_17_DEN_NE",
+   "home_team": "NE",
+   "away_team": "DEN",
+   "kickoff_utc": "2027-01-04T01:20:00Z",
+   "generated_at_utc": "2026-12-29T15:30:32Z",
+   "headline": {
+    "home_win_prob": 0.3952,
+    "home_points": 20.71,
+    "away_points": 23.25,
+    "distribution": {
+     "n_sims": 20000,
+     "seed": 2026,
+     "p_home": 0.426,
+     "home_points": [
+      9.0,
+      34.0
+     ],
+     "away_points": [
+      10.0,
+      37.0
+     ],
+     "margin_home": [
+      -20.0,
+      14.0
+     ],
+     "total": [
+      26.0,
+      63.0
+     ],
+     "histogram": {
+      "margin_home": {
+       "lo": -35,
+       "width": 1,
+       "counts": [
+        214,
+        42,
+        26,
+        69,
+        102,
+        55,
+        70,
+        150,
+        122,
+        77,
+        181,
+        247,
+        110,
+        156,
+        356,
+        261,
+        158,
+        347,
+        486,
+        224,
+        273,
+        651,
+        446,
+        235,
+        585,
+        696,
+        279,
+        410,
+        1143,
+        499,
+        293,
+        766,
+        905,
+        344,
+        484,
+        37,
+        477,
+        313,
+        841,
+        660,
+        266,
+        464,
+        970,
+        376,
+        253,
+        524,
+        447,
+        188,
+        299,
+        434,
+        206,
+        120,
+        271,
+        234,
+        78,
+        129,
+        175,
+        77,
+        69,
+        130,
+        84,
+        36,
+        70,
+        63,
+        37,
+        32,
+        43,
+        26,
+        13,
+        24,
+        72
+       ]
+      },
+      "total": {
+       "lo": 10,
+       "width": 1,
+       "counts": [
+        112,
+        0,
+        14,
+        119,
+        18,
+        21,
+        129,
+        144,
+        17,
+        136,
+        191,
+        98,
+        89,
+        341,
+        277,
+        70,
+        233,
+        509,
+        119,
+        261,
+        576,
+        468,
+        159,
+        584,
+        592,
+        281,
+        362,
+        853,
+        567,
+        238,
+        566,
+        840,
+        269,
+        472,
+        837,
+        548,
+        286,
+        726,
+        592,
+        341,
+        418,
+        675,
+        392,
+        289,
+        448,
+        566,
+        208,
+        344,
+        453,
+        295,
+        180,
+        355,
+        255,
+        159,
+        200,
+        255,
+        153,
+        131,
+        155,
+        177,
+        62,
+        89,
+        128,
+        67,
+        43,
+        81,
+        51,
+        34,
+        35,
+        48,
+        199
+       ]
+      }
+     }
+    },
+    "example_score": {
+     "home": 20,
+     "away": 23,
+     "prob": 0.0028
+    }
+   },
+   "ensemble": {
+    "home_win_prob": 0.4234,
+    "margin_home": -2.99,
+    "total": 38.85
+   },
+   "components": {
+    "elo": 0.4475,
+    "kf": 0.4834,
+    "lgbm": 0.3707,
+    "lgbm_mkt": 0.504
+   },
+   "market": [
+    {
+     "source": "nflverse_line",
+     "captured_at_utc": "2026-12-29T15:30:32Z",
+     "is_closing": false,
+     "home_win_prob": 0.421,
+     "margin_home": -3.0,
+     "total_line": 38.5,
+     "home_moneyline": 128.0,
+     "away_moneyline": -152.0
+    },
+    {
+     "source": "odds_api_consensus",
+     "captured_at_utc": "2026-12-29T15:30:31Z",
+     "is_closing": false,
+     "home_win_prob": 0.4013,
+     "margin_home": null,
+     "total_line": null,
+     "n_books": 39
+    }
+   ],
+   "context": {
+    "home_qb_change": false,
+    "away_qb_change": false,
+    "home_rest_days": 7,
+    "away_rest_days": 9,
+    "dome": false,
+    "weather_known": false,
+    "temp_f": null,
+    "wind_mph": null,
+    "home_out_lag": 3,
+    "away_out_lag": 2
+   },
+   "absences": {
+    "home": [],
+    "away": []
+   },
+   "news_adjustment": {
+    "applied": false,
+    "applies_to": "ensemble",
+    "margin_points": 0,
+    "home_points_lost": 0,
+    "away_points_lost": 0,
+    "home_win_prob_before": 0.4234,
+    "margin_home_before": -2.99,
+    "items": []
+   },
+   "outcome_bands": {
+    "n_sims": 20000,
+    "seed": 2026,
+    "bands": [
+     {
+      "id": "away_22p",
+      "prob": 0.081
+     },
+     {
+      "id": "away_15_21",
+      "prob": 0.1052
+     },
+     {
+      "id": "away_8_14",
+      "prob": 0.1651
+     },
+     {
+      "id": "away_4_7",
+      "prob": 0.1351
+     },
+     {
+      "id": "away_1_3",
+      "prob": 0.0867
+     },
+     {
+      "id": "tie",
+      "prob": 0.0019
+     },
+     {
+      "id": "home_1_3",
+      "prob": 0.0815
+     },
+     {
+      "id": "home_4_7",
+      "prob": 0.118
+     },
+     {
+      "id": "home_8_14",
+      "prob": 0.126
+     },
+     {
+      "id": "home_15_21",
+      "prob": 0.0607
+     },
+     {
+      "id": "home_22p",
+      "prob": 0.0388
+     }
+    ],
+    "top3": [
+     "away_8_14",
+     "away_4_7",
+     "home_8_14"
+    ]
+   },
+   "explanation": {
+    "season_week": 17,
+    "summary": {
+     "lead_component": "lgbm",
+     "lead_component_margin_home": -1.991,
+     "top_matchup_id": "home_rush",
+     "lgbm_top_group": "team_strength",
+     "lgbm_top_group_margin_home": -3.534,
+     "qb_change_teams": []
+    },
+    "stack": {
+     "components": [
+      "elo",
+      "kf",
+      "lgbm"
+     ],
+     "prob_weights": [
+      0.4078,
+      0.1379,
+      0.5132
+     ],
+     "prob_bias": -0.0587,
+     "logit_contributions": {
+      "elo": -0.0859,
+      "kf": -0.0092,
+      "lgbm": -0.2716
+     },
+     "margin_weights": [
+      0.2551,
+      0.3238,
+      0.447
+     ],
+     "margin_contributions": {
+      "elo": -0.373,
+      "kf": -0.176,
+      "lgbm": -1.991
+     }
+    },
+    "lgbm_shap": {
+     "base_margin": 1.874,
+     "pred_margin": -4.455,
+     "groups": {
+      "pass_game": -0.292,
+      "rush_game": -0.477,
+      "efficiency": 0.298,
+      "qb": -2.59,
+      "team_strength": -3.534,
+      "situational": 0.267
+     }
+    },
+    "kalman": {
+     "margin": -0.542,
+     "hfa": 1.842,
+     "home_off": -0.565,
+     "away_def_allowed": -1.389,
+     "away_off": 1.291,
+     "home_def_allowed": -0.861,
+     "home_off_vs_away_def": -1.954,
+     "away_off_vs_home_def": 0.43
+    },
+    "elo": {
+     "margin": -1.463,
+     "team_margin": -3.383,
+     "hfa_margin": 1.92,
+     "home_rating": 1527.4,
+     "away_rating": 1612.0
+    },
+    "matchups": [
+     {
+      "id": "home_rush",
+      "unit": "rush",
+      "off_team": "NE",
+      "def_team": "DEN",
+      "off_epa": -0.048,
+      "off_rank": 26,
+      "def_epa_allowed": -0.027,
+      "def_rank": 12,
+      "combined_epa": -0.075,
+      "favors": "DEN"
+     },
+     {
+      "id": "away_pass",
+      "unit": "pass",
+      "off_team": "DEN",
+      "def_team": "NE",
+      "off_epa": 0.033,
+      "off_rank": 15,
+      "def_epa_allowed": 0.037,
+      "def_rank": 21,
+      "combined_epa": 0.07,
+      "favors": "DEN"
+     },
+     {
+      "id": "away_rush",
+      "unit": "rush",
+      "off_team": "DEN",
+      "def_team": "NE",
+      "off_epa": -0.022,
+      "off_rank": 17,
+      "def_epa_allowed": -0.031,
+      "def_rank": 9,
+      "combined_epa": -0.054,
+      "favors": "NE"
+     },
+     {
+      "id": "home_pass",
+      "unit": "pass",
+      "off_team": "NE",
+      "def_team": "DEN",
+      "off_epa": 0.047,
+      "off_rank": 11,
+      "def_epa_allowed": -0.002,
+      "def_rank": 12,
+      "combined_epa": 0.044,
+      "favors": "NE"
+     }
+    ],
+    "qb_matchup": {
+     "home_epa_per_dropback": -0.064,
+     "away_epa_per_dropback": 0.042,
+     "diff_epa_per_dropback": -0.105,
+     "home_dropbacks": 265.7,
+     "away_dropbacks": 827.7,
+     "home_qb_change": false,
+     "away_qb_change": false
+    },
+    "injury_context": {
+     "source": "nflverse_injuries",
+     "cutoff_utc": "2026-12-29T01:15:00Z",
+     "included_in_model": false,
+     "home": [],
+     "away": []
+    }
+   }
+  },
+  {
+   "game_id": "2026_17_HOU_GB",
+   "home_team": "GB",
+   "away_team": "HOU",
+   "kickoff_utc": "2027-01-05T01:15:00Z",
+   "generated_at_utc": "2026-12-29T15:30:32Z",
+   "headline": {
+    "home_win_prob": 0.6051,
+    "home_points": 23.04,
+    "away_points": 19.54,
+    "distribution": {
+     "n_sims": 20000,
+     "seed": 2026,
+     "p_home": 0.6018,
+     "home_points": [
+      10.0,
+      37.0
+     ],
+     "away_points": [
+      7.0,
+      33.0
+     ],
+     "margin_home": [
+      -14.0,
+      21.0
+     ],
+     "total": [
+      25.0,
+      61.0
+     ],
+     "histogram": {
+      "margin_home": {
+       "lo": -35,
+       "width": 1,
+       "counts": [
+        60,
+        8,
+        11,
+        23,
+        34,
+        24,
+        15,
+        61,
+        55,
+        28,
+        89,
+        122,
+        61,
+        77,
+        190,
+        139,
+        79,
+        202,
+        284,
+        134,
+        178,
+        408,
+        246,
+        156,
+        398,
+        482,
+        231,
+        354,
+        964,
+        407,
+        242,
+        683,
+        805,
+        270,
+        431,
+        28,
+        483,
+        302,
+        943,
+        814,
+        292,
+        500,
+        1187,
+        408,
+        308,
+        747,
+        575,
+        218,
+        467,
+        677,
+        266,
+        239,
+        506,
+        408,
+        154,
+        270,
+        417,
+        160,
+        138,
+        311,
+        161,
+        83,
+        146,
+        192,
+        85,
+        59,
+        110,
+        65,
+        46,
+        50,
+        234
+       ]
+      },
+      "total": {
+       "lo": 10,
+       "width": 1,
+       "counts": [
+        122,
+        6,
+        16,
+        109,
+        23,
+        26,
+        149,
+        174,
+        13,
+        133,
+        237,
+        115,
+        90,
+        382,
+        360,
+        97,
+        256,
+        619,
+        155,
+        270,
+        695,
+        525,
+        153,
+        566,
+        586,
+        359,
+        374,
+        890,
+        572,
+        260,
+        561,
+        929,
+        289,
+        489,
+        857,
+        515,
+        242,
+        652,
+        535,
+        321,
+        409,
+        657,
+        420,
+        256,
+        401,
+        504,
+        219,
+        293,
+        400,
+        247,
+        170,
+        365,
+        225,
+        136,
+        158,
+        231,
+        124,
+        78,
+        121,
+        128,
+        57,
+        91,
+        84,
+        71,
+        54,
+        67,
+        35,
+        39,
+        33,
+        33,
+        172
+       ]
+      }
+     }
+    },
+    "example_score": {
+     "home": 23,
+     "away": 17,
+     "prob": 0.0036
+    }
+   },
+   "ensemble": {
+    "home_win_prob": 0.6168,
+    "margin_home": 3.5,
+    "total": 42.89
+   },
+   "components": {
+    "elo": 0.6038,
+    "kf": 0.5697,
+    "lgbm": 0.6309,
+    "lgbm_mkt": 0.6293
+   },
+   "market": [
+    {
+     "source": "nflverse_line",
+     "captured_at_utc": "2026-12-29T15:30:32Z",
+     "is_closing": false,
+     "home_win_prob": 0.616,
+     "margin_home": 3.5,
+     "total_line": 42.5,
+     "home_moneyline": -179.0,
+     "away_moneyline": 150.0
+    },
+    {
+     "source": "odds_api_consensus",
+     "captured_at_utc": "2026-12-29T15:30:31Z",
+     "is_closing": false,
+     "home_win_prob": 0.6347,
+     "margin_home": null,
+     "total_line": null,
+     "n_books": 39
+    }
+   ],
+   "context": {
+    "home_qb_change": false,
+    "away_qb_change": false,
+    "home_rest_days": 10,
+    "away_rest_days": 11,
+    "dome": false,
+    "weather_known": false,
+    "temp_f": null,
+    "wind_mph": null,
+    "home_out_lag": 3,
+    "away_out_lag": 4
+   },
+   "absences": {
+    "home": [],
+    "away": []
+   },
+   "news_adjustment": {
+    "applied": false,
+    "applies_to": "ensemble",
+    "margin_points": 0,
+    "home_points_lost": 0,
+    "away_points_lost": 0,
+    "home_win_prob_before": 0.6168,
+    "margin_home_before": 3.5,
+    "items": []
+   },
+   "outcome_bands": {
+    "n_sims": 20000,
+    "seed": 2026,
+    "bands": [
+     {
+      "id": "away_22p",
+      "prob": 0.0334
+     },
+     {
+      "id": "away_15_21",
+      "prob": 0.0603
+     },
+     {
+      "id": "away_8_14",
+      "prob": 0.1138
+     },
+     {
+      "id": "away_4_7",
+      "prob": 0.1148
+     },
+     {
+      "id": "away_1_3",
+      "prob": 0.0753
+     },
+     {
+      "id": "tie",
+      "prob": 0.0014
+     },
+     {
+      "id": "home_1_3",
+      "prob": 0.0864
+     },
+     {
+      "id": "home_4_7",
+      "prob": 0.1396
+     },
+     {
+      "id": "home_8_14",
+      "prob": 0.17
+     },
+     {
+      "id": "home_15_21",
+      "prob": 0.113
+     },
+     {
+      "id": "home_22p",
+      "prob": 0.092
+     }
+    ],
+    "top3": [
+     "home_8_14",
+     "home_4_7",
+     "away_4_7"
+    ]
+   },
+   "explanation": {
+    "season_week": 17,
+    "summary": {
+     "lead_component": "lgbm",
+     "lead_component_margin_home": 2.017,
+     "top_matchup_id": "away_rush",
+     "lgbm_top_group": "qb",
+     "lgbm_top_group_margin_home": 1.584,
+     "qb_change_teams": []
+    },
+    "stack": {
+     "components": [
+      "elo",
+      "kf",
+      "lgbm"
+     ],
+     "prob_weights": [
+      0.4078,
+      0.1379,
+      0.5132
+     ],
+     "prob_bias": -0.0587,
+     "logit_contributions": {
+      "elo": 0.1717,
+      "kf": 0.0387,
+      "lgbm": 0.2752
+     },
+     "margin_weights": [
+      0.2551,
+      0.3238,
+      0.447
+     ],
+     "margin_contributions": {
+      "elo": 0.747,
+      "kf": 0.741,
+      "lgbm": 2.017
+     }
+    },
+    "lgbm_shap": {
+     "base_margin": 1.874,
+     "pred_margin": 4.513,
+     "groups": {
+      "pass_game": -0.12,
+      "rush_game": -0.064,
+      "efficiency": 0.605,
+      "qb": 1.584,
+      "team_strength": 1.081,
+      "situational": -0.446
+     }
+    },
+    "kalman": {
+     "margin": 2.288,
+     "hfa": 1.842,
+     "home_off": 1.464,
+     "away_def_allowed": -2.698,
+     "away_off": -0.586,
+     "home_def_allowed": -1.094,
+     "home_off_vs_away_def": -1.233,
+     "away_off_vs_home_def": -1.679
+    },
+    "elo": {
+     "margin": 2.926,
+     "team_margin": 1.006,
+     "hfa_margin": 1.92,
+     "home_rating": 1538.1,
+     "away_rating": 1512.9
+    },
+    "matchups": [
+     {
+      "id": "away_rush",
+      "unit": "rush",
+      "off_team": "HOU",
+      "def_team": "GB",
+      "off_epa": -0.087,
+      "off_rank": 32,
+      "def_epa_allowed": -0.017,
+      "def_rank": 16,
+      "combined_epa": -0.104,
+      "favors": "GB"
+     },
+     {
+      "id": "home_pass",
+      "unit": "pass",
+      "off_team": "GB",
+      "def_team": "HOU",
+      "off_epa": 0.116,
+      "off_rank": 3,
+      "def_epa_allowed": -0.036,
+      "def_rank": 5,
+      "combined_epa": 0.08,
+      "favors": "GB"
+     },
+     {
+      "id": "home_rush",
+      "unit": "rush",
+      "off_team": "GB",
+      "def_team": "HOU",
+      "off_epa": -0.052,
+      "off_rank": 27,
+      "def_epa_allowed": -0.021,
+      "def_rank": 15,
+      "combined_epa": -0.073,
+      "favors": "HOU"
+     },
+     {
+      "id": "away_pass",
+      "unit": "pass",
+      "off_team": "HOU",
+      "def_team": "GB",
+      "off_epa": 0.037,
+      "off_rank": 14,
+      "def_epa_allowed": 0.013,
+      "def_rank": 14,
+      "combined_epa": 0.05,
+      "favors": "HOU"
+     }
+    ],
+    "qb_matchup": {
+     "home_epa_per_dropback": 0.115,
+     "away_epa_per_dropback": 0.029,
+     "diff_epa_per_dropback": 0.087,
+     "home_dropbacks": 822.0,
+     "away_dropbacks": 862.7,
+     "home_qb_change": false,
+     "away_qb_change": false
+    },
+    "injury_context": {
+     "source": "nflverse_injuries",
+     "cutoff_utc": "2026-12-29T01:15:00Z",
+     "included_in_model": false,
+     "home": [],
+     "away": []
+    }
+   }
+  }
+ ]
+}
